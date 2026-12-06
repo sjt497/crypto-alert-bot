@@ -1,0 +1,49 @@
+# 复制为 config.yaml 后按需调整；不复制也可直接用 main.py 内的默认值。
+
+market:
+  base_url: "https://data-api.binance.vision"   # Binance 公共只读行情域名
+  quote_asset: "USDT"
+  # 直接排除的稳定币/挂钩币交易对
+  exclude_symbols:
+    - "USDCUSDT"
+    - "FDUSDUSDT"
+    - "TUSDUSDT"
+    - "BUSDUSDT"
+    - "DAIUSDT"
+    - "USDPUSDT"
+    - "USDUSDT"
+    - "EURIUSDT"
+    - "USD1USDT"
+    - "USDSUSDT"
+    - "XUSDUSDT"
+    - "RWUSDUSDT"
+  # 排除的基准币（大盘币），不想排除就留空 []
+  exclude_base:
+    - "BTC"
+    - "ETH"
+    - "BNB"
+
+filters:
+  min_quote_volume_24h: 50000    # 24h 最低成交额（USDT），过滤无量空气
+  min_15m_change_pct: 5.0        # 15m 最小涨幅 %
+  min_24h_change_pct: 0.0        # 24h 最小涨幅 %
+  max_24h_change_pct: 200.0      # 24h 最大涨幅 %（排除已经爆拉的）
+  min_price: 0.0
+  max_price: 1000000
+  candidate_limit: 50            # 粗筛后最多拉取多少个 15m K线（控制请求量）
+
+dedup:
+  cooldown_hours: 12             # 同一币种多久内不重复推送
+
+feishu:
+  # 推送方式：app = 自建应用机器人；webhook = 群自定义机器人
+  mode: "app"
+  # --- app 模式（默认）---
+  app_id_env: "LARK_APP_ID"
+  app_secret_env: "LARK_APP_SECRET"
+  chat_id_env: "LARK_CHAT_ID"
+  open_base_url: "https://open.feishu.cn"
+  # --- webhook 模式（mode 改为 webhook 时使用）---
+  webhook_env: "FEISHU_WEBHOOK"
+  sign_secret_env: "FEISHU_SECRET"    # 可选：机器人启用签名校验时填写
+  keyword: "异动"                      # 若机器人启用关键词校验，卡片需包含该词
