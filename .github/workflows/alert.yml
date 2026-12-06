@@ -1,0 +1,46 @@
+name: crypto-alert
+
+# 每 10 分钟跑一次（UTC）。GitHub 定时任务可能有几分钟延迟。
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}   # 允许在 Actions 页面手动点 “Run workflow” 测试
+
+permissions:
+  contents: write         # 允许回写 state.json 用于跨次去重
+
+jobs:
+  alert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # app 模式（默认）：自建应用机器人凭证 + 目标群 chat_id
+      LARK_APP_ID: ${{ secrets.LARK_APP_ID }}
+      LARK_APP_SECRET: ${{ secrets.LARK_APP_SECRET }}
+      # 目标群已固定；如需换群，可在 Secrets 里覆盖 LARK_CHAT_ID
+      LARK_CHAT_ID: ${{ secrets.LARK_CHAT_ID || 'oc_e9ad7b65bf7b8f9c05bff5c1629e4e70' }}
+      # webhook 模式（config.yaml 里 mode 改为 webhook 时才需要）
+      FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+      FEISHU_SECRET: ${{ secrets.FEISHU_SECRET }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run monitor
+        run: python main.py
+
+      - name: Persist dedup state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json
+          git commit -m "chore: update alert state [skip ci]" || echo "no state change"
+          git push || echo "push skipped"
