@@ -67,7 +67,7 @@ filters:
   funnel_workers: 8               # 第一层并发拉 5m K 线的线程数
 
   # --- 第三层漏斗：推送门槛 ---
-  push_min_winrate: 65            # 综合胜率低于该值不推送（0-100）
+  push_min_winrate: 62            # 综合胜率低于该值不推送（实测候选集中在 57-68，设 65 会几乎不推）
   push_only_long: false           # false = 多空都推（按事实判方向，推荐）；true = 只推做多
 
   # --- 实战风控（山寨币踩过的坑）---

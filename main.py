@@ -88,7 +88,7 @@ DEFAULTS: dict[str, Any] = {
         "funnel_enabled": True,           # 只放行「5m 放量 + 涨幅达标」的真异动
         "funnel_prefilter_limit": 0,      # 0 = 用 candidate_limit；大于 0 时第一层只拉这么多
         # --- 第三层漏斗（推送门槛）---
-        "push_min_winrate": 65,           # 综合胜率低于该值不推送
+        "push_min_winrate": 62,           # 综合胜率低于该值不推送（实测候选集中在 57-68，65 会几乎不推）
         "push_only_long": False,          # False = 多空都推（按事实判方向）；True = 只推做多
         # --- 实战风控 ---
         "btc_filter_enabled": True,       # BTC 1h 急跌时，山寨突破一律不推（假突破高发）
