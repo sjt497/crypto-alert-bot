@@ -21,6 +21,7 @@
 
 import argparse
 import base64
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import hmac
 import json
@@ -64,10 +65,15 @@ DEFAULTS: dict[str, Any] = {
         "max_24h_change_pct": 200.0,      # 24h 最大涨幅 %
         "min_price": 0.0,
         "max_price": 1_000_000,
-        "candidate_limit": 60,            # 粗筛后最多拉多少个 K线
+        "candidate_limit": 150,
+        "funnel_workers": 8,               # 第一层并发拉 5m K 线的线程数            # 粗筛后最多拉多少个 K线
         # --- 5 分钟动态放量（相对阈值，不用固定成交额）---
-        "surge_5m_pct": 1.0,              # 5m 价格涨幅门槛 %
-        "surge_5m_vol_mult": 2.0,         # 当前 5m 量 / 前 5 根均量 的倍数
+        "surge_5m_pct": 0.8,              # 5m 价格涨幅门槛 %
+        "surge_5m_vol_mult": 1.8,
+        "surge_5m_cum_bars": 3,            # 连续 N 根 5m 累计放量也算触发（捕捉慢速爬升/阴跌）
+        "surge_5m_cum_vol_mult": 1.6,      # 累计量 / 基准量
+        "surge_5m_cum_pct_mult": 1.5,      # 累计涨跌幅 ≥ 单根阈值 × 该倍数
+        "surge_5m_sigma": 3.0,             # 自适应：单根涨跌幅门槛 = 该币近 20 根平均振幅 × 该系数         # 当前 5m 量 / 前 5 根均量 的倍数
         "surge_5m_lookback": 5,
         # --- 4 小时趋势确认（右侧突破）---
         "breakout_4h_lookback": 20,       # 突破过去 20 根 4h 最高价
@@ -80,7 +86,7 @@ DEFAULTS: dict[str, Any] = {
         "funnel_enabled": True,           # 只放行「5m 放量 + 涨幅达标」的真异动
         "funnel_prefilter_limit": 0,      # 0 = 用 candidate_limit；大于 0 时第一层只拉这么多
         # --- 第三层漏斗（推送门槛）---
-        "push_min_winrate": 70,           # 综合胜率低于该值不推送
+        "push_min_winrate": 65,           # 综合胜率低于该值不推送
         "push_only_long": False,          # False = 多空都推（按事实判方向）；True = 只推做多
         # --- 实战风控 ---
         "btc_filter_enabled": True,       # BTC 1h 急跌时，山寨突破一律不推（假突破高发）
@@ -94,7 +100,17 @@ DEFAULTS: dict[str, Any] = {
         "pin_range_pct": 8.0,             # 5m 振幅超该值且收在低位 → 插针
         "position_pct_of_volume": 0.005,  # 建议单笔上限 = 24h 成交额 × 0.5%（滑点控制）
         "low_liquidity_utc_hours": [18, 19, 20, 21],  # 北京 2-6 点流动性最差，门槛抬高
-        "low_liquidity_winrate_bump": 10,  # 深夜时段胜率门槛 +10
+        "low_liquidity_winrate_bump": 5,  # 深夜时段胜率门槛 +5
+        # ---- 仓位计划 ----
+        "position_plan_enabled": True,
+        # 胜率 → 总仓位占本金 %（从高到低匹配第一档）
+        "position_tiers": [[90, 30], [85, 25], [80, 20], [75, 15], [70, 10], [65, 6]],
+        "position_max_risk_pct": 1.5,     # 满仓打止损时，最大亏损占本金 %
+        "position_batches": [0.4, 0.35, 0.25],  # 建仓分批占比（越后面越轻）
+        "roll_winrate_min": 80,           # 允许滚仓的最低胜率
+        "roll_amp_max_pct": 20,           # 24h 振幅超过该值不允许滚仓
+        "roll_liq_min": 8000000,          # 24h 额低于该值不允许滚仓
+        "roll_max_expand": 1.5,           # 滚仓后总仓位最多放大到计划的几倍
     },
     "dedup": {
         "cooldown_hours": 2,              # 同一币种多久内不重复推送
@@ -117,6 +133,13 @@ DEFAULTS: dict[str, Any] = {
         "tree_news_enabled": True,         # Tree News 快讯频道
         "tree_news_channel": "TreeNewsFeed",
         "cryptopanic_enabled": True,       # CryptoPanic 情绪投票（需 CRYPTOPANIC_TOKEN）
+        "rss_enabled": True,               # 免费 RSS 新闻源（无需 Key）
+        "rss_feeds": [                     # 名称::地址，任一可用即可
+            "Cointelegraph::https://cointelegraph.com/rss",
+            "CoinDesk::https://www.coindesk.com/arc/outboundfeeds/rss/",
+            "Decrypt::https://decrypt.co/feed",
+            "TheBlock::https://www.theblock.co/rss.xml",
+        ],
         "news_match_min_len": 3,           # 币种名匹配公告标题的最小长度
     },
     "feishu": {
@@ -427,8 +450,31 @@ def analyse_symbol(t: dict, k15: list, k5: list, k4h: list, cfg: dict, mcap: flo
         and abs(change_15m) >= f.get("turnover_min_abs_change_pct", 1.0)
     ):
         types.append("换手率激增")
-    if vol_ratio_5m >= f["surge_5m_vol_mult"] and abs(change_5m) >= f["surge_5m_pct"]:
+    need_5m = _adaptive_pct(closed5, f) if k5 and len(k5) >= 5 else f["surge_5m_pct"]
+    if vol_ratio_5m >= f["surge_5m_vol_mult"] and abs(change_5m) >= need_5m:
         types.append("短线异动（5m放量）" if change_5m >= 0 else "短线砸盘（5m放量）")
+
+    # 连续 N 根 5m 累计放量同向推进（慢速行情的主触发）
+    vol_ratio_5m_cum = 0.0
+    cum_chg = 0.0
+    cn = int(f.get("surge_5m_cum_bars", 3))
+    if k5 and len(k5) >= cn + 3:
+        _cl5 = k5[:-1]
+        _seg = _cl5[-cn:]
+        _base_cum = _avg([float(k[5]) for k in _cl5[-(int(f["surge_5m_lookback"]) + 1):-1]]) * cn
+        try:
+            _cum_v = sum(float(x[5]) for x in _seg)
+            _so, _sc = float(_seg[0][1]), float(_seg[-1][4])
+        except (TypeError, ValueError, IndexError):
+            _cum_v, _so, _sc = 0.0, 0.0, 0.0
+        if _base_cum > 0 and _so > 0:
+            vol_ratio_5m_cum = _cum_v / _base_cum
+            cum_chg = (_sc / _so - 1) * 100
+            if (
+                vol_ratio_5m_cum >= f.get("surge_5m_cum_vol_mult", 1.6)
+                and abs(cum_chg) >= need_5m * f.get("surge_5m_cum_pct_mult", 1.5)
+            ):
+                types.append(f"连续放量{'拉升' if cum_chg > 0 else '下跌'}（5m×{cn}）")
     if change_15m <= -f["min_15m_change_pct"] and vol_ratio >= 1.5:
         types.append("放量下跌")
     if breakout_4h:
@@ -476,6 +522,8 @@ def analyse_symbol(t: dict, k15: list, k5: list, k4h: list, cfg: dict, mcap: flo
         "quote_volume_24h": quote_volume,
         "vol_ratio": vol_ratio,
         "vol_ratio_5m": vol_ratio_5m,
+        "vol_ratio_5m_cum": vol_ratio_5m_cum,
+        "cum_chg_5m": cum_chg,
         "vol_ratio_4h": vol_ratio_4h,
         "breakout_4h": breakout_4h,
         "hi20_4h": hi20_4h,
@@ -529,6 +577,23 @@ def fetch_btc_context(cfg: dict) -> dict:
     }
 
 
+def _adaptive_pct(closed: list, f: dict) -> float:
+    """按该币自身近期波动率给 5m 异动门槛：静市用低门槛，躁动用高门槛。"""
+    base = float(f.get("surge_5m_pct", 0.8))
+    vals = []
+    for k in closed[-20:]:
+        try:
+            o, c = float(k[1]), float(k[4])
+        except (TypeError, ValueError, IndexError):
+            continue
+        if o > 0:
+            vals.append(abs(c / o - 1) * 100)
+    if not vals:
+        return base
+    need = _avg(vals) * float(f.get("surge_5m_sigma", 3.0))
+    return max(base * 0.5, min(base * 1.5, need))
+
+
 def five_min_trigger(cfg: dict, k5: list) -> dict | None:
     """第一层漏斗：只看 5m 量价，不达标直接丢，省掉后续所有请求与算力。"""
     f = cfg["filters"]
@@ -546,8 +611,25 @@ def five_min_trigger(cfg: dict, k5: list) -> dict | None:
         return None
     change = (c / o - 1) * 100
     ratio = v / base
-    if ratio >= f["surge_5m_vol_mult"] and abs(change) >= f["surge_5m_pct"]:
-        return {"change_5m": change, "vol_ratio_5m": ratio}
+    need = _adaptive_pct(closed, f)
+    if ratio >= f["surge_5m_vol_mult"] and abs(change) >= need:
+        return {"change_5m": change, "vol_ratio_5m": ratio, "mode": "single"}
+
+    # 慢速行情：单根不够猛，但连续几根持续放量同向推进，也算异动
+    n = int(f.get("surge_5m_cum_bars", 3))
+    if n >= 2 and len(closed) >= n + 2:
+        seg = closed[-n:]
+        try:
+            cum_v = sum(float(x[5]) for x in seg)
+            seg_open = float(seg[0][1])
+            seg_close = float(seg[-1][4])
+        except (TypeError, ValueError):
+            return None
+        if base > 0 and seg_open > 0:
+            cum_ratio = cum_v / (base * n)
+            cum_chg = (seg_close / seg_open - 1) * 100
+            if cum_ratio >= f.get("surge_5m_cum_vol_mult", 1.6) and abs(cum_chg) >= need * f.get("surge_5m_cum_pct_mult", 1.5):
+                return {"change_5m": change, "vol_ratio_5m": ratio, "mode": "cum", "cum_chg": cum_chg}
     return None
 
 
@@ -561,14 +643,24 @@ def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[
     funnel = bool(f.get("funnel_enabled", True))
     stats = {"coarse": len(coarse), "triggered": 0, "analysed": 0}
     hits: list[dict] = []
-    for t in coarse:
+
+    # 第一层漏斗并发拉 5m K 线（顺序拉 100+ 个币太慢，会拖垮 5 分钟一轮的 cron）
+    def _pull(t: dict):
+        try:
+            return t, fetch_klines(cfg, t["symbol"], "5m", 40)
+        except Exception as err:  # noqa: BLE001
+            print(f"  [warn] 拉取 {t['symbol']} 5m K线失败：{err}")
+            return t, None
+
+    workers = max(1, int(f.get("funnel_workers", 8)))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        prefetched = list(pool.map(_pull, coarse))
+
+    for t, k5 in prefetched:
         sym = t["symbol"]
         base = sym[: -len(cfg["market"]["quote_asset"])]
         mcap = (market_map.get(base) or {}).get("market_cap") or None
-        try:
-            k5 = fetch_klines(cfg, sym, "5m", 40)
-        except Exception as err:  # noqa: BLE001
-            print(f"  [warn] 拉取 {sym} 5m K线失败：{err}")
+        if not k5:
             continue
 
         # 第一层：5m 量价不达标 → 直接跳过，不拉 15m/4h、不体检、不搜消息
@@ -820,6 +912,37 @@ def fetch_tree_news(cfg: dict) -> list[str]:
     return out
 
 
+def fetch_rss_news(cfg: dict) -> list[tuple[str, str]]:
+    """免费 RSS 新闻源（主流加密媒体，无需 Key），返回 [(标题, 来源)]。"""
+    e = cfg["enrich"]
+    if not e.get("rss_enabled", True):
+        return []
+    out: list[tuple[str, str]] = []
+    for feed in e.get("rss_feeds") or []:
+        if "::" not in feed:
+            continue
+        name, url = feed.split("::", 1)
+        try:
+            resp = SESSION.get(url, timeout=e["news_timeout"],
+                               headers={"User-Agent": "Mozilla/5.0 (compatible; crypto-alert-bot)"})
+            if resp.status_code >= 400:
+                continue
+            items = re.findall(r"<item[^>]*>(.*?)</item>", resp.text, re.S)[:25]
+            if not items:
+                items = re.findall(r"<entry[^>]*>(.*?)</entry>", resp.text, re.S)[:25]
+            for it in items:
+                m = re.search(r"<title[^>]*>(.*?)</title>", it, re.S)
+                if not m:
+                    continue
+                title = html_unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
+                title = re.sub(r"\s+", " ", title)
+                if title:
+                    out.append((title, f"{name} RSS"))
+        except Exception:  # noqa: BLE001
+            continue
+    return out
+
+
 def fetch_cryptopanic(cfg: dict, base: str) -> dict | None:
     """CryptoPanic 社区情绪投票，需要 CRYPTOPANIC_TOKEN（免费档即可）。"""
     e = cfg["enrich"]
@@ -962,7 +1085,7 @@ def fetch_open_interest(cfg: dict, symbol: str) -> dict | None:
                     "top_lsr": _f(last, "top_lsr_account"),
                     "top_lsr_prev": _f(first, "top_lsr_account"),
                     "top_lsr_size": _f(last, "top_lsr_size"),
-                    "taker_ratio": _median([x for x in (_f(r, "lsr_taker") for r in rows) if x]),
+                    "taker_ratio": _median([x for x in (_f(r, "lsr_taker") for r in rows) if x and 0 < x <= 5]),
                     "funding": _f(last, "last_funding_rate"),
                     "long_liq_usd": sum(float(r.get("long_liq_usd") or 0) for r in rows),
                     "short_liq_usd": sum(float(r.get("short_liq_usd") or 0) for r in rows),
@@ -1127,7 +1250,16 @@ def assess_news(hit: dict, cfg: dict) -> None:
             if pattern.search(title.upper()):
                 found.append((title, "CryptoPanic"))
 
-    # 4) 通用搜索兜底（有 Key 才跑）
+    # 4) 免费 RSS 主流媒体（无需 Key）
+    rss = fetch_rss_news(cfg)
+    if rss:
+        sources_ok += 1
+    if pattern:
+        for title, src in rss:
+            if pattern.search(title.upper()):
+                found.append((title[:120], src))
+
+    # 5) 通用搜索兜底（有 Key 才跑）
     if not found and any(
         os.environ.get(k, "").strip() for k in ("SERPER_API_KEY", "TAVILY_API_KEY", "BOCHA_API_KEY")
     ):
@@ -1353,6 +1485,11 @@ def _short_term(hit: dict, cfg: dict) -> tuple[str, str]:
     stop, sl_pct = _stop_from_zone(z_low, z_high, direction, hit, f)
     price = float(hit["price"])
     inside = z_low <= price <= z_high
+    hit["plan_entry_low"] = z_low
+    hit["plan_entry_high"] = z_high
+    hit["plan_stop"] = stop
+    hit["plan_stop_pct"] = sl_pct
+    hit["plan_basis"] = basis
     if direction == "做多":
         how = "现价已在区间，挂区间内限价" if inside else "等回踩挂单，不追现价"
         chase = f"放量站稳 {fmt_price(res)} 才算右侧确认，可直接追；跌破 {fmt_price(sup)} 结构走坏，撤单"
@@ -1364,6 +1501,122 @@ def _short_term(hit: dict, cfg: dict) -> tuple[str, str]:
         f"｜止损 {fmt_price(stop)}（{sl_pct:+.1f}%）"
         f"｜{level_txt}｜{how}｜{chase}｜挂单 {int(f.get('order_ttl_min', 60))} 分钟不成交就撤｜{reason}"
     )
+
+
+def _position_plan(hit: dict, cfg: dict) -> str:
+    """仓位计划：总仓位占本金多少 + 分几批 + 每批多少 + 能不能滚仓、怎么滚。
+
+    风控优先：先按胜率给基准仓位，再乘风险系数（振幅/流动性/深夜/逆势），
+    最后用"满仓打止损亏损不超过本金 X%"反推上限——仓位是风险算出来的，不是感觉出来的。
+    """
+    f = cfg["filters"]
+    if not f.get("position_plan_enabled", True):
+        return ""
+    direction = hit.get("st_dir")
+    if direction not in ("做多", "做空"):
+        return ""
+
+    wr = hit.get("winrate") or 0
+    tiers = f.get("position_tiers") or [[90, 30], [85, 25], [80, 20], [75, 15], [70, 10], [65, 6]]
+    base_pct = 0.0
+    for th, pct in tiers:
+        if wr >= th:
+            base_pct = float(pct)
+            break
+    if base_pct <= 0:
+        base_pct = max(3.0, round(wr / 10.0, 1))   # 未达最低档给个象征性小仓
+
+    # 风险系数
+    coefs: list[str] = []
+    mult = 1.0
+    amp = abs(hit.get("change_24h") or 0)
+    if amp > 35:
+        mult *= 0.7
+        coefs.append("振幅过大×0.7")
+    qv = hit["quote_volume_24h"]
+    if qv < 5e6:
+        mult *= 0.6
+        coefs.append("流动性差×0.6")
+    night_hours = f.get("low_liquidity_utc_hours") or []
+    if datetime.now(timezone.utc).hour in night_hours:
+        mult *= 0.7
+        coefs.append("深夜薄盘×0.7")
+    lt_dir = hit.get("lt_dir")
+    if (lt_dir == "看多" and direction == "做空") or (lt_dir == "看空" and direction == "做多"):
+        mult *= 0.6
+        coefs.append("逆势短打×0.6")
+
+    total_pct = base_pct * mult
+    sl_pct = abs(hit.get("plan_stop_pct") or 3.0)
+    risk_cap = float(f.get("position_max_risk_pct", 1.5))
+    capped = False
+    if sl_pct > 0 and total_pct * sl_pct / 100.0 > risk_cap:
+        total_pct = risk_cap / sl_pct * 100.0
+        capped = True
+    total_pct = max(1.0, round(total_pct, 1))
+
+    # 分 3 批：做多从区间上沿往下买，做空从区间下沿往上卖
+    z_low = float(hit.get("plan_entry_low") or hit["price"])
+    z_high = float(hit.get("plan_entry_high") or hit["price"])
+    mid = (z_low + z_high) / 2
+    batches = f.get("position_batches") or [0.4, 0.35, 0.25]
+    prices = [z_high, mid, z_low] if direction == "做多" else [z_low, mid, z_high]
+    parts = []
+    for i, w in enumerate(batches):
+        px = prices[i] if i < len(prices) else prices[-1]
+        parts.append(f"{w*100:.0f}%（本金 {total_pct*w:.1f}%）@{fmt_price(px)}")
+    batches_txt = f"分 {len(batches)} 批：" + "、".join(parts)
+
+    loss_pct = total_pct * sl_pct / 100.0
+    slip_cap = qv * float(f.get("position_pct_of_volume", 0.005))
+    head = (
+        f"总仓 {total_pct:.1f}% 本金（胜率 {wr}%→基准 {base_pct:.0f}%"
+        + (f"×{mult:.2f}" if coefs else "")
+        + "）"
+    )
+    if coefs:
+        head += "｜" + "、".join(coefs)
+    if capped:
+        head += f"｜受单笔亏损 ≤{risk_cap}% 本金约束已压缩"
+
+    body = (
+        f"{head}｜{batches_txt}"
+        f"｜止损 {sl_pct:.1f}% → 满仓打止损亏 {loss_pct:.2f}% 本金"
+        f"｜滑点上限 ${human_amount(slip_cap)}（24h 额×0.5%）"
+    )
+
+    # 滚仓资格
+    roll_min = float(f.get("roll_winrate_min", 80))
+    roll_amp = float(f.get("roll_amp_max_pct", 20))
+    roll_liq = float(f.get("roll_liq_min", 10000000))
+    roll_block: list[str] = []
+    if wr < roll_min:
+        roll_block.append(f"胜率 {wr}% < {roll_min:.0f}%")
+    if amp > roll_amp:
+        roll_block.append(f"24h 振幅 {amp:.0f}% 太大")
+    if qv < roll_liq:
+        roll_block.append(f"流动性 ${human_amount(qv)} 不足")
+    if (lt_dir == "看多" and direction == "做空") or (lt_dir == "看空" and direction == "做多"):
+        roll_block.append("逆势短打")
+    if hit.get("news_level") == "重大利空" and direction == "做多":
+        roll_block.append("消息面反向")
+
+    expand = float(f.get("roll_max_expand", 1.5))
+    if roll_block:
+        body += "｜滚仓：本轮不允许（" + "、".join(roll_block) + "），一笔一清，到止损或到目标就走"
+    else:
+        follow = "最近 2 根 5m 低点" if direction == "做多" else "最近 2 根 5m 高点"
+        cut = "跌破 5m 20MA" if direction == "做多" else "站上 5m 20MA"
+        body += (
+            f"｜滚仓：可以滚（胜率 {wr}%、顺势、振幅 {amp:.0f}%、额 ${human_amount(qv)}）"
+            f"→ 浮盈到 1R（=止损距离 {sl_pct:.1f}%）先把止损移到成本；"
+            f"到 2R 加原仓位 50%（总仓最多到计划 {expand:g} 倍 = {total_pct*expand:.1f}%），"
+            f"同时把止损提到 1R 位置锁住保本；此后每上一个 ATR 把止损跟到{follow}；"
+            f"{cut} 立刻减半，跌破成本价清仓"
+        )
+    hit["plan_total_pct"] = total_pct
+    hit["plan_roll_ok"] = not roll_block
+    return body
 
 
 def _long_view(hit: dict, daily: dict | None) -> tuple[str, str]:
@@ -1407,108 +1660,207 @@ def _insider_hint(hit: dict) -> str:
 
 
 def assess_guru(hit: dict, cfg: dict) -> None:
-    """胜率模型：量价 40 + 消息 30 + 合约 30，数据缺失该项归零并标注。"""
+    """胜率模型（0-100）：量价 35 + 合约 25 + 消息 20 + 位置风险 20。
+
+    数据缺失的维度从分母里剔除（重新归一化），避免"取不到消息就永远不及格"。
+    """
     f = cfg["filters"]
     notes: list[str] = []
 
-    # 先定方向，后面的量价/合约评分都要和方向比对（顺势加分、逆势归零）
+    # 先定方向，后面的每个维度都要和方向比对（顺势加分、逆势归零）
     hit["st_dir"], hit["st_plan"] = _short_term(hit, cfg)
     direction = hit["st_dir"]
 
-    # 量价配合 40% = 量能强度 20 + 结构配合 20
     daily = fetch_daily_stats(cfg, hit["symbol"])
+    pos = None
+    if daily and daily["hi"] > daily["lo"]:
+        pos = (hit["price"] - daily["lo"]) / (daily["hi"] - daily["lo"])
+        hit["pos_20d"] = pos
+
+    missing = 0          # 缺失维度的满分之和
+    parts: dict[str, str] = {}
+
+    # ---------- A 量价结构 35 = 量能 12 + 结构 13 + 5m 量能 5 + 换手 5 ----------
     if daily and daily["vol_avg"] > 0:
         ratio = hit["quote_volume_24h"] / daily["vol_avg"]
         hit["vol_vs_20d"] = ratio
         if ratio >= 2:
-            vol_score, vol_note = 20, f"量能 {ratio:.2f}×20日均量（显著放量）"
+            vol_score = 12
         elif ratio >= 1.5:
-            vol_score, vol_note = 16, f"量能 {ratio:.2f}×20日均量（温和放量）"
+            vol_score = 10
         elif ratio >= 1.0:
-            vol_score, vol_note = 12, f"量能 {ratio:.2f}×20日均量（正常）"
+            vol_score = 7
         elif ratio >= 0.7:
-            vol_score, vol_note = 8, f"量能 {ratio:.2f}×20日均量（偏缩量）"
+            vol_score = 4
         else:
-            vol_score, vol_note = 4, f"量能仅 {ratio:.2f}×20日均量（地量异动，持续性差）"
+            vol_score = 2
+        vol_txt = f"量能 {ratio:.2f}×20日均量"
         if ratio >= 10:
-            vol_note += "，当心刚上币或已爆量"
+            vol_txt += "（当心刚上币/已爆量）"
     else:
         hit["vol_vs_20d"] = None
-        vol_score, vol_note = 0, "量能 数据缺失"
+        vol_score = 0
+        missing += 12
+        vol_txt = "量能 数据缺失"
         notes.append("20 日均量数据缺失")
 
-    align_score, align_note = _vp_align(hit, direction)
-    score_vp = min(40, vol_score + align_score)
-    vp_note = f"量价 {vol_note} + {align_note} → {score_vp}/40"
+    align_raw, align_txt = _vp_align(hit, direction)
+    struct_score = {20: 13, 12: 8, 8: 5, 0: 0}.get(align_raw, 5)
 
-    # 消息面共振 30%
-    level = hit.get("news_level") or "无"
-    if not hit.get("news_ok"):
-        score_news = 0
-        news_note = "消息 数据缺失 → 0/30"
-        notes.append("消息源数据缺失")
-    elif level == "重大利好":
-        if direction == "做多":
-            score_news, news_note = 30, "消息 重大利好共振 → 30/30"
-        elif direction == "做空":
-            score_news, news_note = 0, "消息 重大利好与做空相悖 → 0/30"
-        else:
-            score_news, news_note = 15, "消息 重大利好 → 15/30"
-    elif level == "重大利空":
-        if direction == "做空":
-            score_news, news_note = 30, "消息 重大利空共振 → 30/30"
-        elif direction == "做多":
-            score_news, news_note = 0, "消息 重大利空与做多相悖 → 0/30"
-        else:
-            score_news, news_note = 15, "消息 重大利空 → 15/30"
+    vr5 = max(hit.get("vol_ratio_5m") or 0, (hit.get("vol_ratio_5m_cum") or 0) * 0.9)
+    v5_score = 5 if vr5 >= 3 else (4 if vr5 >= 2 else (3 if vr5 >= 1.5 else (2 if vr5 >= 1 else 1)))
+
+    turnover = hit.get("turnover")
+    if turnover:
+        turn_score = 5 if turnover >= 20 else (4 if turnover >= 10 else (3 if turnover >= 5 else 1))
+        turn_txt = f"换手 {turnover:.0f}%"
     else:
-        score_news = 10
-        news_note = "消息 无重大变化 → 10/30"
+        turn_score = 0
+        missing += 5
+        turn_txt = "换手 数据缺失"
 
-    # 合约数据 30% = 持仓量 10 + 资金费率 10 + 大户多空比 10
+    score_vp = vol_score + struct_score + v5_score + turn_score
+    parts["量价"] = f"{score_vp}/35（{vol_txt} + {align_txt} + 5m量 {vr5:.1f}× + {turn_txt}）"
+
+    # ---------- B 合约 25 = OI 8 + 大户多空比 8 + 主动买卖比 5 + 费率 4 ----------
     oi = hit.get("oi_change")
     fr = hit.get("funding_rate")
     if fr is None:
         fr = fetch_funding_rate(cfg, hit["base"])
         hit["funding_rate"] = fr
     lsr = hit.get("top_lsr")
+    taker = hit.get("taker_ratio")
 
     if oi is None:
-        score_oi, oi_note = 0, "OI 数据缺失 → 0/10"
+        oi_score = 0
+        missing += 8
+        oi_txt = "OI 数据缺失"
         notes.append("持仓量数据缺失")
-    elif oi >= f["oi_spike_pct"]:
-        score_oi, oi_note = 10, f"OI {oi:+.1f}% 激增 → 10/10"
+    elif oi >= 5:
+        oi_score, oi_txt = 8, f"OI {oi:+.1f}% 大增仓"
+    elif oi >= 3:
+        oi_score, oi_txt = 7, f"OI {oi:+.1f}% 增仓"
+    elif oi >= 1:
+        oi_score, oi_txt = 5, f"OI {oi:+.1f}% 温和增仓"
     elif oi >= 0:
-        score_oi, oi_note = 5, f"OI {oi:+.1f}% 平缓 → 5/10"
+        oi_score, oi_txt = 4, f"OI {oi:+.1f}% 基本持平"
     else:
-        score_oi, oi_note = 0, f"OI {oi:+.1f}% 下降 → 0/10"
-
-    if fr is None:
-        score_fr, fr_note = 0, "费率 数据缺失 → 0/10"
-        notes.append("资金费率数据缺失")
-    elif abs(fr) <= 0.0005:
-        score_fr, fr_note = 10, f"费率 {fr*100:.3f}% 正常 → 10/10"
-    elif (fr > 0 and direction == "做空") or (fr < 0 and direction == "做多"):
-        score_fr, fr_note = 10, f"费率 {fr*100:.3f}% 反向有利 → 10/10"
-    else:
-        score_fr, fr_note = 3, f"费率 {fr*100:.3f}% 同向拥挤（易反杀）→ 3/10"
+        oi_score, oi_txt = 2, f"OI {oi:+.1f}% 减仓"
 
     if lsr is None:
-        score_lsr, lsr_note = 0, "大户多空比 数据缺失 → 0/10"
+        lsr_score = 0
+        missing += 8
+        lsr_txt = "大户多空比 数据缺失"
         notes.append("大户多空比数据缺失")
-    elif direction == "做多" and lsr >= 1.2:
-        score_lsr, lsr_note = 10, f"大户多空比 {lsr:.2f} 净多 → 10/10"
-    elif direction == "做空" and lsr <= 0.85:
-        score_lsr, lsr_note = 10, f"大户多空比 {lsr:.2f} 净空 → 10/10"
-    elif 0.85 < lsr < 1.2:
-        score_lsr, lsr_note = 5, f"大户多空比 {lsr:.2f} 中性 → 5/10"
     else:
-        score_lsr, lsr_note = 0, f"大户多空比 {lsr:.2f} 与方向相反 → 0/10"
+        if direction == "做多":
+            lsr_score = 8 if lsr >= 1.5 else (6 if lsr >= 1.2 else (4 if lsr >= 0.9 else 0))
+        elif direction == "做空":
+            lsr_score = 8 if lsr <= 0.8 else (6 if lsr <= 0.9 else (4 if lsr <= 1.1 else 0))
+        else:
+            lsr_score = 4
+        lsr_txt = f"大户多空比 {lsr:.2f}"
 
-    hit["contract_detail"] = f"{oi_note}；{fr_note}；{lsr_note}"
-    hit["position_cap"] = hit["quote_volume_24h"] * float(f.get("position_pct_of_volume", 0.005))
-    hit["winrate"] = int(score_vp + score_news + score_oi + score_fr + score_lsr)
-    hit["winrate_detail"] = f"{vp_note}；{news_note}；{oi_note}；{fr_note}；{lsr_note}"
+    if taker is None:
+        taker_score = 0
+        missing += 5
+        taker_txt = "主动买卖比 数据缺失"
+    else:
+        if direction == "做多":
+            taker_score = 5 if taker >= 1.5 else (3 if taker >= 1.2 else (2 if taker >= 0.85 else 0))
+        elif direction == "做空":
+            taker_score = 5 if taker <= 0.7 else (3 if taker <= 0.85 else (2 if taker <= 1.15 else 0))
+        else:
+            taker_score = 2
+        taker_txt = f"主动买卖比 {taker:.2f}"
+
+    if fr is None:
+        fr_score = 0
+        missing += 4
+        fr_txt = "费率 数据缺失"
+        notes.append("资金费率数据缺失")
+    elif abs(fr) <= 0.0005:
+        fr_score, fr_txt = 4, f"费率 {fr*100:.3f}% 正常"
+    elif (fr > 0 and direction == "做空") or (fr < 0 and direction == "做多"):
+        fr_score, fr_txt = 4, f"费率 {fr*100:.3f}% 反向有利"
+    else:
+        fr_score, fr_txt = 1, f"费率 {fr*100:.3f}% 同向拥挤"
+
+    score_oi = oi_score + lsr_score + taker_score + fr_score
+    parts["合约"] = f"{score_oi}/25（{oi_txt}、{lsr_txt}、{taker_txt}、{fr_txt}）"
+    hit["contract_detail"] = f"{oi_txt}；{lsr_txt}；{taker_txt}；{fr_txt}"
+
+    # ---------- C 消息 20 ----------
+    level = hit.get("news_level") or "无"
+    resonance = hit.get("resonance") or ""
+    if not hit.get("news_ok"):
+        news_score = 0
+        missing += 20
+        news_txt = "消息 数据缺失"
+        notes.append("消息源数据缺失")
+    elif resonance in ("强烈做多", "强烈做空"):
+        same = (resonance == "强烈做多" and direction == "做多") or (resonance == "强烈做空" and direction == "做空")
+        if same:
+            news_score, news_txt = 20, f"消息 {level} 与方向共振"
+        elif direction == "观望":
+            news_score, news_txt = 12, f"消息 {level}"
+        else:
+            news_score, news_txt = 0, f"消息 {level} 与方向相悖"
+    elif resonance in ("诱多风险", "诱空风险"):
+        news_score, news_txt = 0, f"消息 {resonance}"
+    elif level in ("重大利好", "重大利空"):
+        same = (level == "重大利好" and direction == "做多") or (level == "重大利空" and direction == "做空")
+        news_score, news_txt = (16, f"消息 {level} 顺向") if same else (0, f"消息 {level} 与方向相悖")
+    elif level == "多空交织":
+        news_score, news_txt = 8, "消息 多空交织"
+    elif level == "一般":
+        news_score, news_txt = 12, "消息 有相关报道"
+    else:
+        news_score, news_txt = 6, "消息 24h 内无对应快讯"
+    parts["消息"] = f"{news_score}/20（{news_txt}）"
+
+    # ---------- D 位置与风险 20 = 位置 8 + 幅度 6 + 流动性 6 ----------
+    if pos is None:
+        pos_score = 0
+        missing += 8
+        pos_txt = "20 日位置 数据缺失"
+    elif direction == "做多":
+        pos_score = 8 if pos <= 0.3 else (7 if pos <= 0.5 else (5 if pos <= 0.7 else (3 if pos <= 0.85 else 1)))
+        pos_txt = f"20 日位置 {pos*100:.0f}%"
+    elif direction == "做空":
+        pos_score = 8 if pos >= 0.7 else (7 if pos >= 0.5 else (5 if pos >= 0.3 else (3 if pos >= 0.15 else 1)))
+        pos_txt = f"20 日位置 {pos*100:.0f}%"
+    else:
+        pos_score, pos_txt = 4, f"20 日位置 {pos*100:.0f}%"
+
+    ch24 = abs(hit.get("change_24h") or 0)
+    amp_score = 6 if ch24 <= 10 else (5 if ch24 <= 20 else (3 if ch24 <= 35 else (1 if ch24 <= 50 else 0)))
+    amp_txt = f"24h 振幅 {ch24:.0f}%"
+
+    qv = hit["quote_volume_24h"]
+    liq_score = 6 if qv >= 5e7 else (5 if qv >= 2e7 else (4 if qv >= 1e7 else (3 if qv >= 5e6 else 2)))
+    liq_txt = f"24h 额 ${human_amount(qv)}"
+
+    score_pos = pos_score + amp_score + liq_score
+    parts["位置"] = f"{score_pos}/20（{pos_txt}、{amp_txt}、{liq_txt}）"
+
+    # ---------- 汇总（缺失维度重新归一化）----------
+    raw = score_vp + score_oi + news_score + score_pos
+    denom = max(1, 100 - missing)
+    hit["winrate"] = int(round(raw / denom * 100))
+    hit["winrate_raw"] = raw
+    hit["winrate_denom"] = denom
+    hit["score_parts"] = parts
+    detail = "；".join(parts.values())
+    if missing:
+        detail += f"（已剔除 {missing} 分缺失维度，按 {denom} 分制折算）"
+    hit["winrate_detail"] = detail
+    hit["winrate_brief"] = " · ".join(
+        f"{name} {v.split('/')[0]}/{v.split('/')[1].split('（')[0]}"
+        for name, v in parts.items()
+    ) + (f"（{denom} 分制折算）" if missing else "")
+
+    hit["position_cap"] = qv * float(f.get("position_pct_of_volume", 0.005))
 
     # 时间戳（触发 K 线开盘时间，本地时区）
     ts = hit.get("candle_time")
@@ -1517,53 +1869,58 @@ def assess_guru(hit: dict, cfg: dict) -> None:
     else:
         hit["event_time"] = datetime.now(TZ_CN).strftime("%Y-%m-%d %H:%M")
 
-    # 长周期（短期方向上面已算）
+    # 长周期
     hit["lt_dir"], hit["lt_stage"] = _long_view(hit, daily)
 
     # 核心逻辑：一句话，只用已拿到的数据
-    parts: list[str] = []
+    logic: list[str] = []
     if hit.get("breakout_4h"):
-        parts.append(f"4h 放量突破 20 根高点（量 {hit['vol_ratio_4h']:.1f}×）")
+        logic.append(f"4h 放量突破 20 根高点（量 {hit['vol_ratio_4h']:.1f}×）")
+    elif hit.get("breakdown_4h"):
+        logic.append(f"4h 放量破 20 根低点（量 {hit['vol_ratio_4h']:.1f}×）")
+    elif any(str(t).startswith("连续放量") for t in hit["types"]):
+        logic.append(
+            f"5m 连续 {int(f.get('surge_5m_cum_bars', 3))} 根累计放量 "
+            f"{hit.get('vol_ratio_5m_cum', 0):.1f}×、累计 {hit.get('cum_chg_5m', 0):+.1f}%"
+        )
     elif hit.get("vol_ratio_5m", 0) >= f["surge_5m_vol_mult"]:
         c5v = hit.get("change_5m", 0)
         word = "拉升" if c5v >= 0.5 else ("砸盘" if c5v <= -0.5 else "异动")
-        parts.append(f"5m 放量 {hit['vol_ratio_5m']:.1f}× {word} {hit.get('change_5m', 0):+.1f}%")
+        logic.append(f"5m 放量 {hit['vol_ratio_5m']:.1f}× {word} {c5v:+.1f}%")
     elif "底部放量" in hit["types"]:
-        parts.append(f"15m 放量 {hit['vol_ratio']:.1f}× 拉升")
+        logic.append(f"15m 放量 {hit['vol_ratio']:.1f}× 拉升")
     elif "缩量假跌" in hit["types"]:
-        parts.append(f"缩量回踩（量仅 {hit['vol_ratio']:.2f}×），抛压不重")
+        logic.append(f"缩量回踩（量仅 {hit['vol_ratio']:.2f}×），抛压不重")
     else:
-        parts.append(" / ".join(hit["types"]))
+        logic.append(" / ".join(hit["types"]))
     if level == "重大利好":
-        parts.append(f"消息面利好（{hit.get('news_source') or '公告'}）")
+        logic.append(f"消息面利好（{hit.get('news_source') or '公告'}）")
     elif level == "重大利空":
-        parts.append("消息面利空")
+        logic.append("消息面利空")
     if oi is not None:
-        parts.append(f"OI {oi:+.1f}%")
+        logic.append(f"OI {oi:+.1f}%")
     hint = _insider_hint(hit)
     if hint:
         hit["insider"] = hint
-        parts.append(hint)
+        logic.append(hint)
     if notes:
-        parts.append("、".join(notes))
+        logic.append("、".join(notes))
     stage_word = "吸筹" if hit["lt_dir"] == "看多" else "派发"
     if hit["st_dir"] == "观望":
-        parts.append(f"庄家{stage_word}迹象，但短期不满足入场条件，观望")
+        logic.append(f"庄家{stage_word}迹象，但短期不满足入场条件，观望")
     elif hit["lt_dir"] == "看多" and hit["st_dir"] == "做空":
-        parts.append("低位吸筹阶段的砸盘洗盘，短线偏空但空间有限，轻仓快进快出")
+        logic.append("低位吸筹阶段的砸盘洗盘，短线偏空但空间有限，轻仓快进快出")
     elif hit["lt_dir"] == "看空" and hit["st_dir"] == "做多":
-        parts.append("高位派发阶段的超跌反抽，多头只能短打，不宜恋战")
+        logic.append("高位派发阶段的超跌反抽，多头只能短打，不宜恋战")
     elif hit["st_dir"] == "做多":
-        parts.append(f"庄家{stage_word}明显，短期顺势做多")
+        logic.append(f"庄家{stage_word}明显，短期顺势做多")
     else:
-        parts.append(f"庄家{stage_word}明显，短期顺势做空")
-    hit["logic"] = "，".join(parts) + "。"
+        logic.append(f"庄家{stage_word}明显，短期顺势做空")
+    hit["logic"] = "，".join(logic) + "。"
+    hit["plan"] = _position_plan(hit, cfg)
     hit["score"] = score_hit(hit)
 
 
-# ---------------------------------------------------------------------------
-# 操作建议（规则信号，非投资建议）
-# ---------------------------------------------------------------------------
 def _trap_side(msg: str) -> str:
     """陷阱属于哪一侧：砸盘被买回 / 多头洗盘 只否决做空，其余否决做多。"""
     if "下影" in msg or "洗盘" in msg:
@@ -1828,9 +2185,9 @@ def render_advice(hit: dict) -> str:
 
 def _dir_html(direction: str) -> str:
     if direction == "做多":
-        return "<font color='red'>**做多**</font>"
+        return "<font color='green'>**做多**</font>"
     if direction == "做空":
-        return "<font color='green'>**做空**</font>"
+        return "<font color='red'>**做空**</font>"
     return "<font color='grey'>**观望**</font>"
 
 
@@ -1843,7 +2200,7 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
         elif h.get("risk_level") == "警惕增发":
             risk_line = f"\n**【风控】**：<font color='orange'>**警惕增发**</font>"
 
-        detail = "" if compact else f"（{h.get('winrate_detail', '')}）"
+        detail = "" if compact else f"（{h.get('winrate_brief') or h.get('winrate_detail', '')}）"
         btc = h.get("btc") or {}
         btc_line = ""
         if btc.get("ok"):
@@ -1862,7 +2219,9 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
             if seg:
                 contract_line = "\n**【合约】**：" + "｜".join(seg)
         pos_line = ""
-        if h.get("st_dir") in ("做多", "做空"):
+        if h.get("plan"):
+            pos_line = f"\n**【仓位计划】**：{h['plan']}"
+        elif h.get("st_dir") in ("做多", "做空"):
             cap = h.get("position_cap") or h["quote_volume_24h"] * 0.005
             pos_line = f"\n**【仓位】**：建议单笔 ≤ ${human_amount(cap)}（24h 额 ${human_amount(h['quote_volume_24h'])} × 0.5%，控滑点）"
         blocks.append(
@@ -1889,9 +2248,9 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
     )
     dirs = [h.get("st_dir") for h in hits]
     if dirs and all(d == "做空" for d in dirs):
-        tpl = "green"
-    elif dirs and all(d == "做多" for d in dirs):
         tpl = "red"
+    elif dirs and all(d == "做多" for d in dirs):
+        tpl = "green"
     else:
         tpl = "blue"
     card = {
@@ -2018,6 +2377,7 @@ def main() -> int:
     parser.add_argument("--config", help="配置文件路径")
     parser.add_argument("--no-enrich", action="store_true", help="跳过合约体检/新闻/换手率")
     parser.add_argument("--test-push", action="store_true", help="发一张测试卡片验证通道，不拉行情")
+    parser.add_argument("--debug-scores", action="store_true", help="打印每个候选的胜率明细（调权重用）")
     parser.add_argument("--check-news", action="store_true", help="自检消息源连通性（公告/快讯/情绪）")
     parser.add_argument("--add-to-extra", action="store_true", help="尝试把机器人拉进附加群")
     parser.add_argument("--list-chats", action="store_true", help="列出机器人所在的群及 chat_id")
@@ -2077,7 +2437,9 @@ def main() -> int:
         main_long = dict(demo_long)
         main_long.update({
             "winrate": 78,
-            "winrate_detail": "量价 量能 2.10×20日均量（显著放量） + 量价结构多头配合 → 40/40；消息 重大利好共振 → 30/30；OI +4.2% 激增 → 10/10；费率 0.010% 正常 → 10/10；大户多空比 1.62 净多 → 10/10",
+            "winrate_detail": "量价 33/35（量能 2.10×20日均量 + 多头配合 + 5m量 3.2× + 换手 18%）；合约 24/25（OI +4.2% 增仓、大户多空比 1.62、主动买卖比 1.48、费率 0.010% 正常）；消息 20/20（重大利好共振）；位置 17/20（20 日位置 22%、24h 振幅 8%、24h 额 $18.0M）",
+            "winrate_brief": "量价 33/35 · 合约 24/25 · 消息 20/20 · 位置 17/20",
+            "plan": "总仓 30.0% 本金（胜率 91%→基准 30%）｜分 3 批：40%（本金 12.0%）@0.35295、35%（本金 10.5%）@0.35172、25%（本金 7.5%）@0.35048｜止损 1.4% → 满仓打止损亏 0.42% 本金｜滑点上限 $90.00K（24h 额×0.5%）｜滚仓：可以滚（胜率 91%、顺势、振幅 8%、额 $18.00M）→ 浮盈到 1R（=止损距离 1.4%）先把止损移到成本；到 2R 加原仓位 50%（总仓最多到计划 1.5 倍 = 45.0%），同时把止损提到 1R 位置锁住保本；此后每上一个 ATR 把止损跟到最近 2 根 5m 低点；跌破 5m 20MA 立刻减半，跌破成本价清仓",
             "st_dir": "做多",
             "st_plan": "挂单 0.1208–0.1231（关键支撑）｜止损 0.1152（-5.5%）｜支撑 0.1180（2h 低点）/ 阻力 0.1350｜等回踩挂单，不追现价｜放量站稳 0.135 才算右侧确认，可直接追；跌破 0.118 结构走坏，撤单｜挂单 60 分钟不成交就撤｜4h 突破 20 根高点（量 1.7×）、OI +4.2% 增仓上行、大户多空比 1.62 净多",
             "lt_dir": "看多", "lt_stage": "吸筹完成、右侧突破",
@@ -2098,7 +2460,9 @@ def main() -> int:
             "taker_ratio": 0.55, "long_liq": 210000, "short_liq": 0,
             "btc": {"ok": True, "chg_1h": -0.4, "chg_4h": 1.2, "above_ma20": True, "risk_off": False, "bias": "震荡"},
             "winrate": 72,
-            "winrate_detail": "量价 量能 1.19×20日均量（正常） + 量价结构空头配合 → 32/40；消息 无重大变化 → 10/30；OI +6.2% 激增 → 10/10；费率 0.008% 正常 → 10/10；大户多空比 0.72 净空 → 10/10",
+            "winrate_detail": "量价 29/35（量能 1.19×20日均量 + 空头配合 + 5m量 3.4× + 换手 12%）；合约 25/25（OI +6.2% 增仓、大户多空比 0.72、主动买卖比 0.55、费率 0.008% 正常）；消息 6/20（无对应快讯）；位置 17/20（20 日位置 78%、24h 振幅 6%、24h 额 $8.2M）",
+            "winrate_brief": "量价 29/35 · 合约 25/25 · 消息 6/20 · 位置 17/20",
+            "plan": "总仓 12.0% 本金（胜率 78%→基准 15%×0.70 深夜薄盘×0.7... ）｜分 3 批：40%（本金 4.8%）@0.35405、35%（本金 4.2%）@0.35453、25%（本金 3.0%）@0.35500｜止损 1.2% → 满仓打止损亏 0.14% 本金｜滑点上限 $41.00K（24h 额×0.5%）｜滚仓：本轮不允许（24h 振幅 26% 太大、逆势短打），一笔一清，到止损或到目标就走",
             "st_dir": "做空",
             "st_plan": "挂单 0.3541–0.3550（关键阻力）｜止损 0.3588（+1.2%）｜阻力 0.3550（前低转阻力）/ 支撑 0.3501｜等反抽挂单，不追现价｜放量站上 0.355 就撤单（结构转强）；跌破 0.3501 才确认右侧｜挂单 60 分钟不成交就撤｜4h 破 20 根低点（量 1.6×）、5m 放量 3.4× 砸盘 -2.2%、OI +6.2% 增仓下行",
             "lt_dir": "看空", "lt_stage": "派发完成、右侧破位",
@@ -2156,6 +2520,14 @@ def main() -> int:
         bump = int(cfg["filters"].get("low_liquidity_winrate_bump", 10))
         min_wr += bump
         print(f"深夜低流动性时段（北京 2-6 点），胜率门槛提高到 {min_wr}%")
+    if args.debug_scores:
+        print("\n胜率明细（全部候选）：")
+        for h in sorted(hits, key=lambda x: x.get("winrate", 0), reverse=True):
+            print(f"  {h['symbol']:<12} {h.get('st_dir', '-'):<4} 胜率 {h.get('winrate', 0):>3}% "
+                  f"（{h.get('winrate_raw', 0)}/{h.get('winrate_denom', 100)}）")
+            for k, v in (h.get("score_parts") or {}).items():
+                print(f"      {k}：{v}")
+
     only_long = bool(cfg["filters"].get("push_only_long", False))
     gated: list[dict] = []
     for h in hits:

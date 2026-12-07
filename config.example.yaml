@@ -43,10 +43,13 @@ filters:
   max_24h_change_pct: 200.0      # 排除已经爆拉的
   min_price: 0.0
   max_price: 1000000
-  candidate_limit: 60
+  candidate_limit: 150
   # --- 5m 动态放量（相对阈值，基准 = 前 5 根 5m 均量）---
-  surge_5m_pct: 1.0               # 5m 涨幅门槛 %
-  surge_5m_vol_mult: 2.0          # 当前 5m 量 ≥ 前 5 根均量的 2 倍
+  surge_5m_pct: 0.8               # 5m 单根涨跌幅门槛 %
+  surge_5m_vol_mult: 1.8          # 当前 5m 量 ≥ 前 5 根均量的 1.8 倍
+  surge_5m_cum_bars: 3            # 连续 N 根 5m 累计放量也算触发（捕捉慢速爬升/阴跌）
+  surge_5m_cum_vol_mult: 1.6      # 连续 N 根累计量 / 基准量 门槛
+  surge_5m_cum_pct_mult: 1.5      # 连续 N 根累计涨跌幅 ≥ 单根门槛 × 该倍数
   surge_5m_lookback: 5
   # --- 4h 右侧突破（基准 = 过去 20 根 4h）---
   breakout_4h_lookback: 20
@@ -59,9 +62,10 @@ filters:
   # --- 第一层漏斗：只放行 5m 放量 + 涨幅达标的真异动 ---
   funnel_enabled: true            # false = 老逻辑（每根 K 线全量分析，浪费请求）
   funnel_prefilter_limit: 0       # 0 = 用 candidate_limit；填数字可进一步限制第一层数量
+  funnel_workers: 8               # 第一层并发拉 5m K 线的线程数
 
   # --- 第三层漏斗：推送门槛 ---
-  push_min_winrate: 70            # 综合胜率低于该值不推送（0-100）
+  push_min_winrate: 65            # 综合胜率低于该值不推送（0-100）
   push_only_long: false           # false = 多空都推（按事实判方向，推荐）；true = 只推做多
 
   # --- 实战风控（山寨币踩过的坑）---
@@ -76,7 +80,7 @@ filters:
   pin_range_pct: 8.0              # 5m 振幅超该值且收在低位 → 判插针
   position_pct_of_volume: 0.005   # 建议单笔上限 = 24h 成交额 × 0.5%（控滑点）
   low_liquidity_utc_hours: [18, 19, 20, 21]   # 北京 2-6 点流动性最差
-  low_liquidity_winrate_bump: 10  # 深夜时段胜率门槛 +10
+  low_liquidity_winrate_bump: 5   # 深夜时段胜率门槛 +5
 
 dedup:
   cooldown_hours: 2              # 同一币种多久内不重复推送
