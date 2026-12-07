@@ -29,7 +29,7 @@ import random
 import re
 import re
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from html import unescape as html_unescape
 from pathlib import Path
 from typing import Any
@@ -52,7 +52,7 @@ DEFAULTS: dict[str, Any] = {
         "exclude_base": ["BTC", "ETH", "BNB"],
     },
     "filters": {
-        "min_quote_volume_24h": 1_000_000,  # 24h 最低成交额（USDT），低于此视为流动性陷阱，直接忽略
+        "min_quote_volume_24h": 3_000_000,  # 24h 最低成交额（USDT）：100 万 U 的盘子几百 U 就能拉飞，抬到 300 万
         "min_15m_change_pct": 2.5,        # 15m 急涨门槛 %
         # --- 缩量假跌 ---
         "shrink_drop_min_pct": -3.0,      # 15m 跌幅下限（跌得比这个更狠不算假跌）
@@ -82,6 +82,16 @@ DEFAULTS: dict[str, Any] = {
         # --- 第三层漏斗（推送门槛）---
         "push_min_winrate": 70,           # 综合胜率低于该值不推送
         "push_only_long": True,           # 只推做多（专捕右侧做多机会）
+        # --- 实战风控 ---
+        "btc_filter_enabled": True,       # BTC 1h 急跌时，山寨突破一律不推（假突破高发）
+        "btc_drop_1h_pct": -1.5,          # BTC 1h 跌幅超过该值 → 风险关闭
+        "max_chase_24h_pct": 40.0,        # 24h 已涨超该值不追高
+        "max_5m_pump_pct": 5.0,           # 单根 5m 涨超该值不追，等回踩
+        "max_stop_pct": 12.0,             # 止损最远距离（防止止损位太远失去意义）
+        "pin_range_pct": 8.0,             # 5m 振幅超该值且收在低位 → 插针
+        "position_pct_of_volume": 0.005,  # 建议单笔上限 = 24h 成交额 × 0.5%（滑点控制）
+        "low_liquidity_utc_hours": [18, 19, 20, 21],  # 北京 2-6 点流动性最差，门槛抬高
+        "low_liquidity_winrate_bump": 10,  # 深夜时段胜率门槛 +10
     },
     "dedup": {
         "cooldown_hours": 2,              # 同一币种多久内不重复推送
@@ -121,6 +131,7 @@ DEFAULTS: dict[str, Any] = {
     },
 }
 
+TZ_CN = timezone(timedelta(hours=8))  # 统一按北京时间显示，避免 runner 用 UTC 差 8 小时
 STATE_FILE = Path(__file__).with_name("state.json")
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": "crypto-alert-bot/2.0"})
@@ -341,17 +352,32 @@ def analyse_symbol(t: dict, k15: list, k5: list, k4h: list, cfg: dict, mcap: flo
 
     turnover = (quote_volume / mcap * 100) if mcap else None
 
-    # ---------- 5m 动态放量：当前 5m 量 vs 前 5 根均量 ----------
+    # ---------- 5m 动态放量 + K 线结构（上影 / 收盘位置 / 振幅 / ATR / MA20）----------
     change_5m = 0.0
     vol_ratio_5m = 0.0
+    upper_shadow = 0.0      # 上影线占整根振幅比例
+    close_pos = 0.5         # 收盘价在当根 K 线区间的位置（0=最低 1=最高）
+    range_pct = 0.0         # 当根振幅 %
+    atr5m = 0.0             # 14 根 5m 平均振幅（做止损用）
+    above_ma20_5m = False   # 价格是否站上 5m 20 均线
     lookback5 = int(f["surge_5m_lookback"])
     if k5 and len(k5) >= lookback5 + 3:
         closed5 = k5[:-1]
         cur5 = closed5[-1]
         o5, c5, v5 = float(cur5[1]), float(cur5[4]), float(cur5[5])
+        hi5, lo5 = float(cur5[2]), float(cur5[3])
         base5 = _avg([float(k[5]) for k in closed5[-(lookback5 + 1):-1]])
         change_5m = ((c5 / o5 - 1) * 100) if o5 > 0 else 0.0
         vol_ratio_5m = (v5 / base5) if base5 > 0 else 0.0
+        rng = hi5 - lo5
+        if rng > 0:
+            close_pos = (c5 - lo5) / rng
+            upper_shadow = (hi5 - max(o5, c5)) / rng
+            range_pct = rng / lo5 * 100 if lo5 > 0 else 0.0
+        trs = [float(k[2]) - float(k[3]) for k in closed5[-14:]]
+        atr5m = _avg(trs)
+        closes5 = [float(k[4]) for k in closed5[-20:]]
+        above_ma20_5m = c5 > _avg(closes5) if closes5 else False
 
     # ---------- 4h 右侧突破：收盘破 20 根高点 + 放量 ----------
     breakout_4h = False
@@ -390,6 +416,15 @@ def analyse_symbol(t: dict, k15: list, k5: list, k4h: list, cfg: dict, mcap: flo
         traps.append(f"5m 涨 {change_5m:.1f}% 但现货量仅 {vol_ratio_5m:.1f} 倍，疑似画门")
     if change_15m >= f["min_15m_change_pct"] and vol_ratio < fake:
         traps.append(f"15m 涨 {change_15m:.1f}% 但量比 {vol_ratio:.1f}，量价背离")
+    # 插针：长上影 + 收盘回落到区间下半部（庄家拉高派发）
+    if change_5m >= f["surge_5m_pct"] and upper_shadow >= 0.5 and close_pos <= 0.5:
+        traps.append(f"长上影线，上影占 {upper_shadow*100:.0f}%、收盘只在区间 {close_pos*100:.0f}% 位置，疑似插针出货")
+    # 巨振插针：单根振幅过大且收在低位
+    if range_pct >= f.get("pin_range_pct", 8.0) and close_pos <= 0.4:
+        traps.append(f"5m 振幅 {range_pct:.1f}% 却收在区间 {close_pos*100:.0f}% 位置，插针风险")
+    # 下跌中继：放量但价格在 5m 20 均线下方 → 反抽诱多，不是右侧
+    if vol_ratio_5m >= f["surge_5m_vol_mult"] and change_5m >= f["surge_5m_pct"] and not above_ma20_5m:
+        traps.append("放量但价格仍在 5m 20 均线下方，属下跌反抽")
 
     if not types:
         return None
@@ -419,6 +454,41 @@ def analyse_symbol(t: dict, k15: list, k5: list, k4h: list, cfg: dict, mcap: flo
         "lo_24h": float(t["lowPrice"]),
         "hi_2h": hi_2h,
         "lo_2h": lo_2h,
+        "upper_shadow": upper_shadow,
+        "close_pos": close_pos,
+        "range_pct": range_pct,
+        "atr5m": atr5m,
+        "above_ma20_5m": above_ma20_5m,
+    }
+
+
+def fetch_btc_context(cfg: dict) -> dict:
+    """BTC 1h 环境：山寨币实战里大盘急跌时，所有山寨放量突破大概率是假的。"""
+    if not cfg["filters"].get("btc_filter_enabled", True):
+        return {"ok": False}
+    sym = "BTC" + cfg["market"]["quote_asset"]
+    try:
+        k = fetch_klines(cfg, sym, "1h", 30)
+    except Exception:  # noqa: BLE001
+        return {"ok": False}
+    if not k or len(k) < 22:
+        return {"ok": False}
+    closed = k[:-1]
+    closes = [float(x[4]) for x in closed]
+    ma20 = _avg(closes[-20:])
+    last = closes[-1]
+    chg_1h = (last / closes[-2] - 1) * 100 if closes[-2] > 0 else 0.0
+    chg_4h = (last / closes[-5] - 1) * 100 if len(closes) >= 5 and closes[-5] > 0 else 0.0
+    above = last >= ma20
+    risk_off = chg_1h <= cfg["filters"].get("btc_drop_1h_pct", -1.5) or (not above and chg_1h <= -0.8)
+    return {
+        "ok": True,
+        "price": last,
+        "chg_1h": chg_1h,
+        "chg_4h": chg_4h,
+        "above_ma20": above,
+        "risk_off": risk_off,
+        "bias": "急跌·关闭做多" if risk_off else ("偏多" if above else "震荡偏弱"),
     }
 
 
@@ -845,6 +915,28 @@ def fetch_open_interest(cfg: dict, symbol: str) -> dict | None:
                 }
         except Exception:  # noqa: BLE001
             pass
+
+    # 3) Bybit 永续兜底（覆盖 Gate 没上合约的币）
+    try:
+        resp = SESSION.get(
+            "https://api.bybit.com/v5/market/open-interest",
+            params={"category": "linear", "symbol": f"{base}USDT", "intervalTime": "5min", "limit": 6},
+            timeout=timeout,
+        )
+        if resp.status_code < 400:
+            rows = ((resp.json() or {}).get("result") or {}).get("list") or []
+            if len(rows) >= 2:
+                rows = sorted(rows, key=lambda r: int(r.get("timestamp") or 0))
+                seq = [float(r["openInterest"]) for r in rows]
+                if seq[0] > 0:
+                    return {
+                        "change_pct": (seq[-1] / seq[0] - 1) * 100,
+                        "source": "Bybit",
+                        "short_liq": 0.0,
+                        "long_liq": 0.0,
+                    }
+    except Exception:  # noqa: BLE001
+        pass
     return None
 
 
@@ -1056,27 +1148,78 @@ def fetch_funding_rate(cfg: dict, base: str) -> float | None:
         )
         if resp.status_code >= 400:
             return None
-        return float((resp.json() or {}).get("funding_rate"))
+        rate = (resp.json() or {}).get("funding_rate")
+        if rate is not None:
+            return float(rate)
     except Exception:  # noqa: BLE001
-        return None
+        pass
+    try:
+        resp = SESSION.get(
+            "https://api.bybit.com/v5/market/tickers",
+            params={"category": "linear", "symbol": f"{base}USDT"},
+            timeout=cfg["enrich"]["news_timeout"],
+        )
+        if resp.status_code < 400:
+            rows = ((resp.json() or {}).get("result") or {}).get("list") or []
+            if rows and rows[0].get("fundingRate") not in (None, ""):
+                return float(rows[0]["fundingRate"])
+    except Exception:  # noqa: BLE001
+        pass
+    return None
 
 
-def _short_term(hit: dict) -> tuple[str, str]:
-    """短期（1 日内）：洗盘 or 出货 → 明确方向 + 点位 + 现在能不能进。"""
+def _stop_price(entry: float, direction: str, hit: dict, f: dict) -> tuple[float, float]:
+    """止损：结构位（2h 高低点）与 1.2×ATR 取更宽的一侧，再按 max_stop_pct 兜底。"""
+    atr = float(hit.get("atr5m") or 0.0)
+    cap = float(f.get("max_stop_pct", 12.0))
+    if direction == "做多":
+        stop = min(entry - 1.2 * atr, hit["lo_2h"]) if atr > 0 else hit["lo_2h"]
+        stop = max(stop, entry * (1 - cap / 100))
+    else:
+        stop = max(entry + 1.2 * atr, hit["hi_2h"]) if atr > 0 else hit["hi_2h"]
+        stop = min(stop, entry * (1 + cap / 100))
+    if entry <= 0:
+        return stop, 0.0
+    return stop, (stop / entry - 1) * 100
+
+
+def _short_term(hit: dict, cfg: dict) -> tuple[str, str]:
+    """短期（1 日内）：洗盘 or 出货 → 明确方向 + 入场价 + 止损（含实战否决条件）。"""
+    f = cfg["filters"]
     traps = hit.get("traps") or []
+    btc = hit.get("btc") or {}
+
     if hit.get("risk_high"):
         return "观望", "合约高危，放弃（不参与）"
     if traps:
         return "观望", f"放弃（{traps[0]}）"
+    if btc.get("risk_off"):
+        return "观望", f"放弃（BTC 1h {btc.get('chg_1h', 0):+.1f}% 急跌，山寨突破多为假突破）"
+
     direction, _ = decide_direction(hit)
     if direction == "观望":
         direction = "做空" if hit["change_15m"] < 0 else "做多"
-    fresh = hit.get("vol_ratio_5m", 0) >= 2.0 or hit.get("breakout_4h")
+
     if direction == "做多":
-        entry = "现在可入场" if fresh else f"等待回踩 {fmt_price(hit['lo_2h'])} 再入"
-        return "做多", f"@ {fmt_price(hit['hi_2h'])}（止损 {fmt_price(hit['lo_2h'])}）｜{entry}"
-    entry = "现在可入场" if fresh else f"等待反抽 {fmt_price(hit['hi_2h'])} 再入"
-    return "做空", f"@ {fmt_price(hit['lo_2h'])}（止损 {fmt_price(hit['hi_2h'])}）｜{entry}"
+        if hit["change_24h"] >= f["max_chase_24h_pct"]:
+            return "观望", f"不追高（24h 已涨 {hit['change_24h']:.0f}%），等回踩 {fmt_price(hit['lo_2h'])}"
+        if hit["change_5m"] >= f["max_5m_pump_pct"]:
+            return "观望", f"等回踩（单根 5m 已涨 {hit['change_5m']:.1f}%，追进去容易被套）"
+        if hit["change_24h"] <= -25 and not hit.get("breakout_4h"):
+            return "观望", f"不接刀（24h 跌 {abs(hit['change_24h']):.0f}%，缩量反抽不是右侧）"
+        if not hit.get("above_ma20_5m") and not hit.get("breakout_4h"):
+            return "观望", "价格仍在 5m 20 均线下方，右侧没成立"
+
+    fresh = hit.get("vol_ratio_5m", 0) >= f["surge_5m_vol_mult"] or hit.get("breakout_4h")
+    if direction == "做多":
+        entry = hit["price"] if fresh else hit["lo_2h"]
+        stop, sl_pct = _stop_price(entry, direction, hit, f)
+        note = "现在可入场" if fresh else f"等回踩 {fmt_price(entry)} 再入"
+        return "做多", f"@ {fmt_price(entry)}（止损 {fmt_price(stop)}，{sl_pct:+.1f}%）｜{note}"
+    entry = hit["price"] if fresh else hit["hi_2h"]
+    stop, sl_pct = _stop_price(entry, direction, hit, f)
+    note = "现在可入场" if fresh else f"等反抽 {fmt_price(entry)} 再入"
+    return "做空", f"@ {fmt_price(entry)}（止损 {fmt_price(stop)}，{sl_pct:+.1f}%）｜{note}"
 
 
 def _long_view(hit: dict, daily: dict | None) -> tuple[str, str]:
@@ -1112,6 +1255,8 @@ def assess_guru(hit: dict, cfg: dict) -> None:
         hit["vol_vs_20d"] = ratio
         score_vp = 40 if ratio >= 1.5 else 10
         vp_note = f"量价 {ratio:.2f}×20日均量 → {score_vp}/40"
+        if ratio >= 10:
+            vp_note += "，量能异常放大（当心刚上币/已爆量）"
     else:
         hit["vol_vs_20d"] = None
         score_vp = 0
@@ -1152,18 +1297,19 @@ def assess_guru(hit: dict, cfg: dict) -> None:
         score_oi = 15
         oi_note = f"合约 OI {oi:+.1f}% 平缓 → 15/30"
 
+    hit["position_cap"] = hit["quote_volume_24h"] * float(f.get("position_pct_of_volume", 0.005))
     hit["winrate"] = int(score_vp + score_news + score_oi)
     hit["winrate_detail"] = f"{vp_note}；{news_note}；{oi_note}"
 
     # 时间戳（触发 K 线开盘时间，本地时区）
     ts = hit.get("candle_time")
     if ts:
-        hit["event_time"] = datetime.fromtimestamp(ts / 1000).strftime("%Y-%m-%d %H:%M")
+        hit["event_time"] = datetime.fromtimestamp(ts / 1000, TZ_CN).strftime("%Y-%m-%d %H:%M")
     else:
-        hit["event_time"] = datetime.now().strftime("%Y-%m-%d %H:%M")
+        hit["event_time"] = datetime.now(TZ_CN).strftime("%Y-%m-%d %H:%M")
 
     # 短 / 长周期
-    hit["st_dir"], hit["st_plan"] = _short_term(hit)
+    hit["st_dir"], hit["st_plan"] = _short_term(hit, cfg)
     hit["lt_dir"], hit["lt_stage"] = _long_view(hit, daily)
 
     # 核心逻辑：一句话，只用已拿到的数据
@@ -1187,8 +1333,11 @@ def assess_guru(hit: dict, cfg: dict) -> None:
     if notes:
         parts.append("、".join(notes))
     stage_word = "吸筹" if hit["lt_dir"] == "看多" else "派发"
-    short_word = {"做多": "短期洗盘偏多", "做空": "短期出货偏空"}.get(hit["st_dir"], "短期诱多不追")
-    parts.append(f"庄家{stage_word}明显，{short_word}")
+    if hit["st_dir"] == "观望":
+        parts.append(f"庄家{stage_word}迹象，但短期不满足入场条件，观望")
+    else:
+        short_word = "短期洗盘偏多" if hit["st_dir"] == "做多" else "短期出货偏空"
+        parts.append(f"庄家{stage_word}明显，{short_word}")
     hit["logic"] = "，".join(parts) + "。"
     hit["score"] = score_hit(hit)
 
@@ -1344,6 +1493,14 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
             risk_line = f"\n**【风控】**：<font color='orange'>**警惕增发**</font>"
 
         detail = "" if compact else f"（{h.get('winrate_detail', '')}）"
+        btc = h.get("btc") or {}
+        btc_line = ""
+        if btc.get("ok"):
+            btc_line = f"\n**【大盘】**：BTC 1h {btc['chg_1h']:+.1f}% / 4h {btc['chg_4h']:+.1f}% · {btc['bias']}"
+        pos_line = ""
+        if h.get("st_dir") == "做多":
+            cap = h.get("position_cap") or h["quote_volume_24h"] * 0.005
+            pos_line = f"\n**【仓位】**：建议单笔 ≤ ${human_amount(cap)}（24h 额 ${human_amount(h['quote_volume_24h'])} × 0.5%，控滑点）"
         blocks.append(
             f"**{h['base']} / {h['symbol']}**　现价 `{fmt_price(h['price'])}`\n"
             f"**【异动时间】**：{h.get('event_time', '数据缺失')}\n"
@@ -1351,10 +1508,12 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
             f"**【短期策略】**：{_dir_html(h.get('st_dir', '观望'))} {h.get('st_plan', '')}\n"
             f"**【长期预判】**：{h.get('lt_dir', '数据缺失')}（庄家处于{h.get('lt_stage', '未知')}）\n"
             f"**【核心逻辑】**：{h.get('logic', '数据缺失')}"
+            + btc_line
+            + pos_line
             + risk_line
         )
 
-    now = datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d %H:%M")
+    now = datetime.now(TZ_CN).strftime("%Y-%m-%d %H:%M")
     elements: list[dict] = []
     for i, block in enumerate(blocks):
         if i:
@@ -1553,9 +1712,16 @@ def main() -> int:
             "news_ok": True,
             "resonance": "",
             "score": 78,
-            "event_time": datetime.now().strftime("%Y-%m-%d %H:%M"),
+            "event_time": datetime.now(TZ_CN).strftime("%Y-%m-%d %H:%M"),
             "winrate": 78,
             "winrate_detail": "量价 1.8×20日均量 → 40/40；消息 重大利好 → 30/30；合约 OI +4.2% 且费率 0.010% 正常 → 30/30",
+            "above_ma20_5m": True,
+            "atr5m": 0.0032,
+            "upper_shadow": 0.12,
+            "close_pos": 0.82,
+            "range_pct": 2.6,
+            "position_cap": 16000,
+            "btc": {"ok": True, "chg_1h": 0.4, "chg_4h": 1.2, "above_ma20": True, "risk_off": False, "bias": "偏多"},
             "st_dir": "做多",
             "st_plan": "@ 0.126（止损 0.118）｜现在可入场",
             "lt_dir": "看多",
@@ -1570,7 +1736,7 @@ def main() -> int:
         print("测试卡片已发送，请检查各目标群。")
         return 0
 
-    print(f"[{datetime.now().isoformat(timespec='seconds')}] 拉取行情…")
+    print(f"[{datetime.now(TZ_CN).strftime('%Y-%m-%d %H:%M:%S')}] 拉取行情…")
     tickers = fetch_tickers(cfg)
     print(f"共 {len(tickers)} 个交易对，开始筛选…")
 
@@ -1590,7 +1756,14 @@ def main() -> int:
     if not hits:
         return 0
 
+    btc = fetch_btc_context(cfg)
+    if btc.get("ok"):
+        print(f"大盘：BTC 1h {btc['chg_1h']:+.2f}% / 4h {btc['chg_4h']:+.2f}% → {btc['bias']}")
+    else:
+        print("大盘：BTC 数据缺失，不做大盘过滤")
+
     for h in hits:
+        h["btc"] = btc
         assess_security(h, cfg, market_map)
         assess_oi(h, cfg)
         assess_news(h, cfg)
@@ -1599,6 +1772,11 @@ def main() -> int:
 
     # 第三层漏斗：胜率门槛 + 只推做多（不达标不推送，也不写冷却）
     min_wr = int(cfg["filters"].get("push_min_winrate", 70))
+    night_hours = cfg["filters"].get("low_liquidity_utc_hours") or []
+    if datetime.now(timezone.utc).hour in night_hours:
+        bump = int(cfg["filters"].get("low_liquidity_winrate_bump", 10))
+        min_wr += bump
+        print(f"深夜低流动性时段（北京 2-6 点），胜率门槛提高到 {min_wr}%")
     only_long = bool(cfg["filters"].get("push_only_long", True))
     gated: list[dict] = []
     for h in hits:

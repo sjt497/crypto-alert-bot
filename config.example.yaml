@@ -24,7 +24,7 @@ market:
     - "BNB"
 
 filters:
-  min_quote_volume_24h: 1000000    # 24h 最低成交额（USDT），过滤无量空气
+  min_quote_volume_24h: 3000000    # 24h 最低成交额（USDT）：100 万 U 的盘子几百 U 就能拉飞
 
   # --- 信号 1：急涨 ---
   min_15m_change_pct: 2.5        # 15m 涨幅超过该值推送（原 5.0，已下调）
@@ -63,6 +63,17 @@ filters:
   # --- 第三层漏斗：推送门槛 ---
   push_min_winrate: 70            # 综合胜率低于该值不推送（0-100）
   push_only_long: true            # 只推做多（专捕右侧做多机会），false = 多空都推
+
+  # --- 实战风控（山寨币踩过的坑）---
+  btc_filter_enabled: true        # BTC 1h 急跌时，山寨突破一律不推（假突破高发）
+  btc_drop_1h_pct: -1.5           # BTC 1h 跌幅超过该值 → 关闭做多
+  max_chase_24h_pct: 40.0         # 24h 已涨超该值不追高，等回踩
+  max_5m_pump_pct: 5.0            # 单根 5m 涨超该值不追（插针/一根拉升）
+  max_stop_pct: 12.0              # 止损最远距离 %
+  pin_range_pct: 8.0              # 5m 振幅超该值且收在低位 → 判插针
+  position_pct_of_volume: 0.005   # 建议单笔上限 = 24h 成交额 × 0.5%（控滑点）
+  low_liquidity_utc_hours: [18, 19, 20, 21]   # 北京 2-6 点流动性最差
+  low_liquidity_winrate_bump: 10  # 深夜时段胜率门槛 +10
 
 dedup:
   cooldown_hours: 2              # 同一币种多久内不重复推送
