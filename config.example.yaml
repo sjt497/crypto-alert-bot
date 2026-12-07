@@ -24,7 +24,7 @@ market:
     - "BNB"
 
 filters:
-  min_quote_volume_24h: 50000    # 24h 最低成交额（USDT），过滤无量空气
+  min_quote_volume_24h: 1000000    # 24h 最低成交额（USDT），过滤无量空气
 
   # --- 信号 1：急涨 ---
   min_15m_change_pct: 2.5        # 15m 涨幅超过该值推送（原 5.0，已下调）
@@ -43,7 +43,18 @@ filters:
   max_24h_change_pct: 200.0      # 排除已经爆拉的
   min_price: 0.0
   max_price: 1000000
-  candidate_limit: 60            # 粗筛后最多拉取多少个 15m K线（控制请求量）
+  candidate_limit: 60
+  # --- 5m 动态放量（相对阈值，基准 = 前 5 根 5m 均量）---
+  surge_5m_pct: 1.0               # 5m 涨幅门槛 %
+  surge_5m_vol_mult: 2.0          # 当前 5m 量 ≥ 前 5 根均量的 2 倍
+  surge_5m_lookback: 5
+  # --- 4h 右侧突破（基准 = 过去 20 根 4h）---
+  breakout_4h_lookback: 20
+  breakout_4h_vol_mult: 1.5
+  # --- 画门 / 诱多识别 ---
+  fake_volume_ratio: 1.2          # 涨了但量比低于此值 → 假放量
+  oi_spike_pct: 3.0               # 合约持仓量 5m 增幅门槛 %
+  oi_enabled: true            # 粗筛后最多拉取多少个 15m K线（控制请求量）
 
 dedup:
   cooldown_hours: 2              # 同一币种多久内不重复推送

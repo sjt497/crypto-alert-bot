@@ -52,7 +52,7 @@ DEFAULTS: dict[str, Any] = {
         "exclude_base": ["BTC", "ETH", "BNB"],
     },
     "filters": {
-        "min_quote_volume_24h": 50_000,   # 24h 最低成交额（USDT）
+        "min_quote_volume_24h": 1_000_000,  # 24h 最低成交额（USDT），低于此视为流动性陷阱，直接忽略
         "min_15m_change_pct": 2.5,        # 15m 急涨门槛 %
         # --- 缩量假跌 ---
         "shrink_drop_min_pct": -3.0,      # 15m 跌幅下限（跌得比这个更狠不算假跌）
@@ -64,7 +64,18 @@ DEFAULTS: dict[str, Any] = {
         "max_24h_change_pct": 200.0,      # 24h 最大涨幅 %
         "min_price": 0.0,
         "max_price": 1_000_000,
-        "candidate_limit": 60,            # 粗筛后最多拉多少个 15m K线
+        "candidate_limit": 60,            # 粗筛后最多拉多少个 K线
+        # --- 5 分钟动态放量（相对阈值，不用固定成交额）---
+        "surge_5m_pct": 1.0,              # 5m 价格涨幅门槛 %
+        "surge_5m_vol_mult": 2.0,         # 当前 5m 量 / 前 5 根均量 的倍数
+        "surge_5m_lookback": 5,
+        # --- 4 小时趋势确认（右侧突破）---
+        "breakout_4h_lookback": 20,       # 突破过去 20 根 4h 最高价
+        "breakout_4h_vol_mult": 1.5,      # 4h 量 / 过去 20 根均量 的倍数
+        # --- 画门 / 诱多识别 ---
+        "fake_volume_ratio": 1.2,         # 涨幅达标但量比低于此值 → 假放量嫌疑
+        "oi_spike_pct": 3.0,              # 合约持仓量 5m 增幅门槛 %
+        "oi_enabled": True,
     },
     "dedup": {
         "cooldown_hours": 2,              # 同一币种多久内不重复推送
@@ -134,7 +145,14 @@ MAJOR_BEAR_WORDS = ["下架", "delist", "黑客", "hack", "exploit", "被盗", "
                     "清算", "liquidation", "漏洞", "脱锚", "depeg", "增发"]
 
 # 信号类型基础分（异动评分体系）
-TYPE_BASE_SCORE = {"底部放量": 40, "缩量假跌": 35, "换手率激增": 35, "急涨（未放量）": 25}
+TYPE_BASE_SCORE = {
+    "右侧突破（4h）": 50,
+    "短线异动（5m放量）": 45,
+    "底部放量": 40,
+    "缩量假跌": 35,
+    "换手率激增": 35,
+    "急涨（未放量）": 25,
+}
 
 
 def deep_merge(base: dict, override: dict) -> dict:
@@ -195,11 +213,15 @@ def fetch_tickers(cfg: dict) -> list[dict]:
     return _get(f"{cfg['market']['base_url']}/api/v3/ticker/24hr")
 
 
-def fetch_15m_klines(cfg: dict, symbol: str, limit: int = 100) -> list:
+def fetch_klines(cfg: dict, symbol: str, interval: str, limit: int) -> list:
     return _get(
         f"{cfg['market']['base_url']}/api/v3/klines",
-        {"symbol": symbol, "interval": "15m", "limit": limit},
+        {"symbol": symbol, "interval": interval, "limit": limit},
     )
+
+
+def fetch_15m_klines(cfg: dict, symbol: str, limit: int = 100) -> list:
+    return fetch_klines(cfg, symbol, "15m", limit)
 
 
 def human_amount(value: float) -> str:
@@ -279,31 +301,64 @@ def passes_coarse_filter(t: dict, cfg: dict) -> bool:
     return True
 
 
-def analyse_symbol(t: dict, klines: list, cfg: dict, mcap: float | None) -> dict | None:
-    """根据 K 线与市值判定信号，未命中返回 None。"""
-    if not klines or len(klines) < 30:
+def _avg(values: list[float]) -> float:
+    return sum(values) / len(values) if values else 0.0
+
+
+def analyse_symbol(t: dict, k15: list, k5: list, k4h: list, cfg: dict, mcap: float | None) -> dict | None:
+    """多周期动态阈值判定：15m 异动 + 5m 放量 + 4h 右侧突破，并识别画门假放量。"""
+    if not k15 or len(k15) < 30:
         return None
 
     f = cfg["filters"]
     sym = t["symbol"]
     last_price = float(t["lastPrice"])
+    quote_volume = float(t["quoteVolume"])
 
-    prev_close = float(klines[-2][4])
+    # 流动性陷阱：24h 成交额过低直接忽略
+    if quote_volume < f["min_quote_volume_24h"]:
+        return None
+
+    # ---------- 15m 基准 ----------
+    prev_close = float(k15[-2][4])
     if prev_close <= 0:
         return None
     change_15m = (last_price / prev_close - 1) * 100
 
-    # 成交量：最近一根已收盘 K 线 vs 过去 24h（96 根）均量
-    vols = [float(k[5]) for k in klines[:-1]]
+    vols = [float(k[5]) for k in k15[:-1]]
     if len(vols) < 20:
         return None
     vol_last = vols[-1]
-    vol_avg = sum(vols[-97:-1]) / max(1, len(vols[-97:-1]))
+    vol_avg = _avg(vols[-97:-1])
     vol_ratio = (vol_last / vol_avg) if vol_avg > 0 else 0.0
 
-    # 换手率 = 24h 成交额 / 流通市值
-    quote_volume = float(t["quoteVolume"])
     turnover = (quote_volume / mcap * 100) if mcap else None
+
+    # ---------- 5m 动态放量：当前 5m 量 vs 前 5 根均量 ----------
+    change_5m = 0.0
+    vol_ratio_5m = 0.0
+    lookback5 = int(f["surge_5m_lookback"])
+    if k5 and len(k5) >= lookback5 + 3:
+        closed5 = k5[:-1]
+        cur5 = closed5[-1]
+        o5, c5, v5 = float(cur5[1]), float(cur5[4]), float(cur5[5])
+        base5 = _avg([float(k[5]) for k in closed5[-(lookback5 + 1):-1]])
+        change_5m = ((c5 / o5 - 1) * 100) if o5 > 0 else 0.0
+        vol_ratio_5m = (v5 / base5) if base5 > 0 else 0.0
+
+    # ---------- 4h 右侧突破：收盘破 20 根高点 + 放量 ----------
+    breakout_4h = False
+    vol_ratio_4h = 0.0
+    hi20_4h = 0.0
+    lookback4 = int(f["breakout_4h_lookback"])
+    if k4h and len(k4h) >= lookback4 + 2:
+        closed4 = k4h[:-1]
+        cur4 = closed4[-1]
+        prev4 = closed4[-(lookback4 + 1):-1]
+        hi20_4h = max(float(k[2]) for k in prev4)
+        base4 = _avg([float(k[5]) for k in prev4])
+        vol_ratio_4h = (float(cur4[5]) / base4) if base4 > 0 else 0.0
+        breakout_4h = float(cur4[4]) > hi20_4h and vol_ratio_4h >= f["breakout_4h_vol_mult"]
 
     types: list[str] = []
     if change_15m >= f["min_15m_change_pct"]:
@@ -315,14 +370,24 @@ def analyse_symbol(t: dict, klines: list, cfg: dict, mcap: float | None) -> dict
         and turnover >= f["turnover_pct"]
         and abs(change_15m) >= f.get("turnover_min_abs_change_pct", 1.0)
     ):
-        # 只认“换手放大的同时在动”，避免单纯换手刷屏
         types.append("换手率激增")
+    if vol_ratio_5m >= f["surge_5m_vol_mult"] and change_5m >= f["surge_5m_pct"]:
+        types.append("短线异动（5m放量）")
+    if breakout_4h:
+        types.append("右侧突破（4h）")
+
+    # ---------- 画门 / 假放量识别（涨了但现货量没跟上）----------
+    traps: list[str] = []
+    fake = f["fake_volume_ratio"]
+    if change_5m >= f["surge_5m_pct"] and vol_ratio_5m < fake:
+        traps.append(f"5m 涨 {change_5m:.1f}% 但现货量仅 {vol_ratio_5m:.1f} 倍，疑似画门")
+    if change_15m >= f["min_15m_change_pct"] and vol_ratio < fake:
+        traps.append(f"15m 涨 {change_15m:.1f}% 但量比 {vol_ratio:.1f}，量价背离")
 
     if not types:
         return None
 
-    # 关键点位：近 2 小时（8 根）高低点 + 24h 高低点
-    recent = klines[-9:-1]
+    recent = k15[-9:-1]
     hi_2h = max(float(k[2]) for k in recent)
     lo_2h = min(float(k[3]) for k in recent)
 
@@ -331,11 +396,17 @@ def analyse_symbol(t: dict, klines: list, cfg: dict, mcap: float | None) -> dict
         "base": sym[: -len(cfg["market"]["quote_asset"])],
         "price": last_price,
         "change_15m": change_15m,
+        "change_5m": change_5m,
         "change_24h": float(t["priceChangePercent"]),
         "quote_volume_24h": quote_volume,
         "vol_ratio": vol_ratio,
+        "vol_ratio_5m": vol_ratio_5m,
+        "vol_ratio_4h": vol_ratio_4h,
+        "breakout_4h": breakout_4h,
+        "hi20_4h": hi20_4h,
         "turnover": turnover,
         "types": types,
+        "traps": traps,
         "hi_24h": float(t["highPrice"]),
         "lo_24h": float(t["lowPrice"]),
         "hi_2h": hi_2h,
@@ -354,11 +425,13 @@ def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[
         base = sym[: -len(cfg["market"]["quote_asset"])]
         mcap = (market_map.get(base) or {}).get("market_cap") or None
         try:
-            klines = fetch_15m_klines(cfg, sym)
+            k15 = fetch_klines(cfg, sym, "15m", 100)
+            k5 = fetch_klines(cfg, sym, "5m", 40)
+            k4h = fetch_klines(cfg, sym, "4h", 40)
         except Exception as err:  # noqa: BLE001
             print(f"  [warn] 拉取 {sym} K线失败：{err}")
             continue
-        hit = analyse_symbol(t, klines, cfg, mcap)
+        hit = analyse_symbol(t, k15, k5, k4h, cfg, mcap)
         if hit:
             hits.append(hit)
     hits.sort(key=lambda x: abs(x["change_15m"]), reverse=True)
@@ -675,6 +748,43 @@ def add_bot_to_extra(cfg: dict) -> int:
     return 0 if resp.status_code < 400 and (resp.json() or {}).get("code") == 0 else 1
 
 
+def fetch_open_interest(cfg: dict, symbol: str) -> list | None:
+    """合约持仓量 5m 序列（仅对有永续合约的币；失败返回 None）。"""
+    try:
+        return _safe_get(
+            "https://fapi.binance.com/futures/data/openInterestHist",
+            {"symbol": symbol, "period": "5m", "limit": 6},
+            timeout=cfg["enrich"]["news_timeout"],
+        )
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def assess_oi(hit: dict, cfg: dict) -> None:
+    """合约持仓量激增 + 现货没量 → 疑似空头挤压/诱多，写入 traps。"""
+    f = cfg["filters"]
+    hit["oi_change"] = None
+    if not f.get("oi_enabled", True):
+        return
+    hist = fetch_open_interest(cfg, hit["symbol"])
+    if not hist or len(hist) < 2:
+        return
+    try:
+        first = float(hist[0]["sumOpenInterest"])
+        last = float(hist[-1]["sumOpenInterest"])
+    except Exception:  # noqa: BLE001
+        return
+    if first <= 0:
+        return
+    change = (last / first - 1) * 100
+    hit["oi_change"] = change
+    fake = f["fake_volume_ratio"]
+    if change >= f["oi_spike_pct"] and (hit["vol_ratio_5m"] < fake or hit["vol_ratio"] < fake):
+        hit.setdefault("traps", []).append(
+            f"持仓量 5m +{change:.1f}% 但现货没放量，疑似空头挤压/诱多"
+        )
+
+
 def diag_sources(cfg: dict) -> None:
     """自检各消息源的连通性（排查区域封锁 / 接口改版）。"""
     probe = [
@@ -700,7 +810,10 @@ def assess_resonance(hit: dict) -> None:
     level = hit.get("news_level") or "无"
     up_volume = hit["vol_ratio"] >= 1.5
     if level == "重大利好":
-        hit["resonance"] = "强烈做多" if up_volume else "诱多风险"
+        if up_volume and not hit.get("traps"):
+            hit["resonance"] = "强烈做多"
+        else:
+            hit["resonance"] = "诱多风险"
     elif level == "重大利空":
         hit["resonance"] = "强烈做空" if hit["change_15m"] < 0 else "诱空风险"
     else:
@@ -718,6 +831,8 @@ def score_hit(hit: dict) -> int:
         score += 8
     elif level == "一般":
         score += 5
+    if hit.get("traps"):
+        score -= 10
     if hit.get("resonance") in ("诱多风险", "诱空风险"):
         score -= 15
     if hit.get("risk_high"):
@@ -819,6 +934,13 @@ def assess_news(hit: dict, cfg: dict) -> None:
 # ---------------------------------------------------------------------------
 def decide_direction(hit: dict) -> tuple[str, str]:
     """给出明确方向：做多 / 做空 / 观望，附一句理由。"""
+    direction, reason = _decide_base(hit)
+    if hit.get("traps") and direction != "做空":
+        return "观望", f"疑似画门假放量：{hit['traps'][0]}"
+    return direction, reason
+
+
+def _decide_base(hit: dict) -> tuple[str, str]:
     types = hit["types"]
     if hit.get("risk_high"):
         return "观望", "合约有高危项（貔貅或高税）"
@@ -831,6 +953,10 @@ def decide_direction(hit: dict) -> tuple[str, str]:
         return "观望", "有消息没放量，警惕诱多"
     if resonance == "诱空风险":
         return "观望", "利空但价格抗跌，警惕诱空"
+    if "右侧突破（4h）" in types:
+        return "做多", f"4h 收盘破 20 根高点且量能 {hit.get('vol_ratio_4h', 0):.1f} 倍，右侧趋势确认"
+    if "短线异动（5m放量）" in types:
+        return "做多", f"5m 量能 {hit.get('vol_ratio_5m', 0):.1f} 倍且涨 {hit.get('change_5m', 0):.1f}%，短线资金进场"
     if "底部放量" in types:
         return "做多", "放量拉升，量价配合"
     if "缩量假跌" in types:
@@ -958,13 +1084,23 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
             tail = (
                 f"现价 `{fmt_price(h['price'])}`　15m {pct(h['change_15m'])}　24h {pct(h['change_24h'])}"
                 f"　量比 {h['vol_ratio']:.2f}{turnover}\n"
-                f"24h 成交额 ${human_amount(h['quote_volume_24h'])}　"
-                f"[Binance 行情](https://www.binance.com/zh-CN/trade/{h['base']}_USDT?type=spot)"
+                f"5m {pct(h.get('change_5m', 0))}（量 {h.get('vol_ratio_5m', 0):.1f}×）"
+                f"　4h 突破 {'是' if h.get('breakout_4h') else '否'}"
+                f"（量 {h.get('vol_ratio_4h', 0):.1f}×）"
+                + (f"　持仓 {h['oi_change']:+.1f}%" if h.get("oi_change") is not None else "")
+                + "\n"
+                + f"24h 成交额 ${human_amount(h['quote_volume_24h'])}　"
+                + f"[Binance 行情](https://www.binance.com/zh-CN/trade/{h['base']}_USDT?type=spot)"
             )
         blocks.append(
             f"**【币种】**：{h['base']} / {h['symbol']}\n"
-            f"**【异动类型】**：{' / '.join(h['types'])}｜评分 {h.get('score', '-')}\n"
-            f"{risk_line}\n"
+            f"**【异动类型】**：{' / '.join(h['types'])}｜评分 {h.get('score', '-')}"
+            + (
+                f"　<font color='orange'>**⚠ 画门嫌疑**</font>\n"
+                if h.get("traps")
+                else "\n"
+            )
+            + f"{risk_line}\n"
             f"**【消息面】**：{h.get('news', '未检测')}"
             + (
                 f"　<font color='red'>**{h['resonance']}**</font>"
@@ -976,8 +1112,8 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
                 )
             )
             + "\n"
-            f"**【操作建议】**：{render_advice(h)}\n"
-            f"{tail}"
+            + f"**【操作建议】**：{render_advice(h)}\n"
+            + f"{tail}"
         )
 
     now = datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d %H:%M")
@@ -1174,6 +1310,13 @@ def main() -> int:
             "risk_detail": "demo · 未发现高危项",
             "risk_high": False,
             "news": "这是通道测试消息，不是真实信号",
+            "change_5m": 1.4,
+            "vol_ratio_5m": 2.6,
+            "vol_ratio_4h": 1.7,
+            "breakout_4h": True,
+            "hi20_4h": 0.1300,
+            "traps": [],
+            "oi_change": 4.2,
             "news_level": "无",
             "resonance": "",
             "score": 78,
@@ -1208,6 +1351,7 @@ def main() -> int:
 
     for h in hits:
         assess_security(h, cfg, market_map)
+        assess_oi(h, cfg)
         assess_news(h, cfg)
         print(f"  {h['symbol']}: 风控={h['risk_level']} | {h.get('news', '')[:40]}")
 
