@@ -625,6 +625,25 @@ def _kw_hits(blob: str, words: list[str]) -> list[str]:
     return [w for w in words if w.lower() in blob]
 
 
+def add_bot_to_extra(cfg: dict) -> int:
+    """尝试用应用自身 token 把机器人拉进附加群（需要 im:chat.members:write_only）。"""
+    chat_id = os.environ.get(cfg["feishu"]["extra_chat_id_env"], "").strip()
+    app_id = os.environ.get(cfg["feishu"]["app_id_env"], "").strip()
+    if not chat_id:
+        print("未配置附加群 chat_id，跳过。")
+        return 1
+    token = _get_tenant_token(cfg)
+    base = cfg["feishu"]["open_base_url"]
+    resp = SESSION.post(
+        f"{base}/open-apis/im/v1/chats/{chat_id}/members",
+        params={"member_id_type": "app_id"},
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+        json={"id_list": [app_id]},
+    )
+    print(f"HTTP {resp.status_code} -> {resp.text[:400]}")
+    return 0 if resp.status_code < 400 and (resp.json() or {}).get("code") == 0 else 1
+
+
 def diag_sources(cfg: dict) -> None:
     """自检各消息源的连通性（排查区域封锁 / 接口改版）。"""
     probe = [
@@ -1072,6 +1091,7 @@ def main() -> int:
     parser.add_argument("--no-enrich", action="store_true", help="跳过合约体检/新闻/换手率")
     parser.add_argument("--test-push", action="store_true", help="发一张测试卡片验证通道，不拉行情")
     parser.add_argument("--check-news", action="store_true", help="自检消息源连通性（公告/快讯/情绪）")
+    parser.add_argument("--add-to-extra", action="store_true", help="尝试把机器人拉进附加群")
     args = parser.parse_args()
 
     cfg = load_config(args.config)
@@ -1079,6 +1099,9 @@ def main() -> int:
         cfg["enrich"]["coingecko_enabled"] = False
         cfg["enrich"]["goplus_enabled"] = False
         cfg["enrich"]["news_enabled"] = False
+
+    if args.add_to_extra:
+        return add_bot_to_extra(cfg)
 
     if args.check_news:
         diag_sources(cfg)
