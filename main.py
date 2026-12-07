@@ -2445,6 +2445,10 @@ def main() -> int:
         print(f"[快讯] 抓到 {len(tree)} 条")
         for t in tree[:3]:
             print(f"  - {t[:100]}")
+        rss = fetch_rss_news(cfg)
+        print(f"[RSS] 抓到 {len(rss)} 条（{len(cfg['enrich'].get('rss_feeds') or [])} 个源）")
+        for title, src in rss[:5]:
+            print(f"  - [{src}] {title[:90]}")
         for probe_sym in ("DOGEUSDT", "SOLUSDT", "ESPUSDT"):
             print(f"[持仓量] {probe_sym}: {fetch_open_interest(cfg, probe_sym)}")
         cp = fetch_cryptopanic(cfg, "CKB")

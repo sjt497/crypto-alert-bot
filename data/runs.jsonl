@@ -3,3 +3,4 @@
 {"ts": "2026-12-07T21:20:59Z", "coarse": 77, "triggered": 1, "analysed": 1, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "XLMUSDT", "dir": "做多", "wr": 60}], "push": []}
 {"ts": "2026-12-07T21:22:12Z", "coarse": 99, "triggered": 2, "analysed": 2, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "XLMUSDT", "dir": "做多", "wr": 60}, {"sym": "INITUSDT", "dir": "观望", "wr": 42}], "push": []}
 {"ts": "2026-12-07T21:23:34Z", "coarse": 99, "triggered": 2, "analysed": 2, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "XLMUSDT", "dir": "做多", "wr": 58}, {"sym": "INITUSDT", "dir": "观望", "wr": 42}], "push": []}
+{"ts": "2026-12-07T21:26:02Z", "coarse": 99, "triggered": 2, "analysed": 2, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "BBUSDT", "dir": "做多", "wr": 58}, {"sym": "WBTCUSDT", "dir": "观望", "wr": 44}], "push": []}
