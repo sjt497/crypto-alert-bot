@@ -537,32 +537,41 @@ def assess_news(hit: dict, cfg: dict) -> None:
 # ---------------------------------------------------------------------------
 # 操作建议（规则信号，非投资建议）
 # ---------------------------------------------------------------------------
-def build_advice(hit: dict) -> str:
-    if hit["risk_high"]:
-        return "不建议参与：合约存在高危项，宁可错过不要踩雷。"
-
+def decide_direction(hit: dict) -> tuple[str, str]:
+    """给出明确方向：做多 / 做空 / 观望，附一句理由。"""
     types = hit["types"]
-    p = hit["price"]
-
-    if "缩量假跌" in types:
-        return (
-            f"偏多观察：缩量回踩通常不是真跌，等放量收回 {hit['hi_2h']:.6g} 再考虑轻仓试多，"
-            f"跌破 {hit['lo_2h']:.6g} 视为失效离场。"
-        )
+    if hit.get("risk_high"):
+        return "观望", "合约有高危项（貔貅或高税）"
     if "底部放量" in types:
-        return (
-            f"偏多：放量突破 {hit['hi_2h']:.6g} 可跟，回踩 {hit['lo_2h']:.6g} 不破是二次机会，"
-            f"跌破 {hit['lo_2h']:.6g} 止损。"
-        )
-    if "换手率激增" in types and "急涨（未放量）" not in types:
-        return (
-            f"方向待确认：换手骤增说明有资金进出，等 15m 收线站上 {hit['hi_2h']:.6g} 偏多，"
-            f"跌破 {hit['lo_2h']:.6g} 偏空，中间不动。"
-        )
-    return (
-        f"谨慎追高：15m 涨 {hit['change_15m']:.2f}% 但量能未跟上，等回踩 {hit['lo_2h']:.6g} 附近再看，"
-        f"现价 {p:.6g} 不追。"
-    )
+        return "做多", "放量拉升，量价配合"
+    if "缩量假跌" in types:
+        return "做多", "缩量回踩，抛压不重，偏洗盘"
+    if "换手率激增" in types:
+        if hit["change_15m"] >= 0:
+            return "做多", "换手骤增且价格上行，资金进场"
+        return "做空", "换手骤增且价格下行，资金出逃"
+    if "急涨（未放量）" in types:
+        return "观望", "涨了但量能没跟上，追高风险大"
+    return "观望", "信号不明确"
+
+
+def build_advice(hit: dict) -> str:
+    direction, why = decide_direction(hit)
+    hit["direction"] = direction
+    hi = fmt_price(hit["hi_2h"])
+    lo = fmt_price(hit["lo_2h"])
+
+    if hit.get("risk_high"):
+        action = "不参与"
+    elif direction == "做多" and "缩量假跌" in hit["types"]:
+        action = f"等放量收回 {hi} 再轻仓试多，跌破 {lo} 离场"
+    elif direction == "做多":
+        action = f"突破 {hi} 追多，回踩 {lo} 不破可接，跌破 {lo} 止损"
+    elif direction == "做空":
+        action = f"跌破 {lo} 追空，反弹 {hi} 承压可空，站上 {hi} 止损"
+    else:
+        action = f"不进场，站上 {hi} 再偏多、跌破 {lo} 再偏空"
+    return f"{direction}｜{why}。{action}。"
 
 
 # ---------------------------------------------------------------------------
@@ -622,6 +631,22 @@ def fmt_price(p: float) -> str:
     return f"{p:.{d}f}".rstrip("0").rstrip(".")
 
 
+def render_advice(hit: dict) -> str:
+    """方向单独上色：做多红、做空绿、观望灰。"""
+    text = build_advice(hit)
+    direction = hit.get("direction", "")
+    if not direction:
+        return text
+    rest = text[len(direction):].lstrip("｜")
+    if direction == "做多":
+        head = "<font color='red'>**做多**</font>"
+    elif direction == "做空":
+        head = "<font color='green'>**做空**</font>"
+    else:
+        head = "<font color='grey'>**观望**</font>"
+    return f"{head}｜{rest}"
+
+
 def build_card_object(hits: list[dict], keyword: str) -> dict:
     blocks: list[str] = []
     for h in hits:
@@ -640,7 +665,7 @@ def build_card_object(hits: list[dict], keyword: str) -> dict:
             f"**【异动类型】**：{' / '.join(h['types'])}\n"
             f"{risk_line}\n"
             f"**【消息面】**：{h.get('news', '未检测')}\n"
-            f"**【操作建议】**：{build_advice(h)}\n"
+            f"**【操作建议】**：{render_advice(h)}\n"
             f"现价 `{fmt_price(h['price'])}`　15m {pct(h['change_15m'])}　24h {pct(h['change_24h'])}"
             f"　量比 {h['vol_ratio']:.2f}{turnover}\n"
             f"24h 成交额 ${human_amount(h['quote_volume_24h'])}　"
