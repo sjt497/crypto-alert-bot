@@ -154,9 +154,10 @@ BEARISH_WORDS = ["下架", "黑客", "被盗", "漏洞", "诉讼", "起诉", "�
                  "暂停", "脱锚", "清算", "rug", "exploit", "hack", "delist"]
 
 # 重大级别关键词（用于“消息 + 量能”共振判定）
+# 只认真正的强催化：上币 / 主网 / 销毁 / 回购 / 合约上线。
+# 「合作 / 质押 / 空投」这类弱利好故意不算重大利好，否则胜率会被虚抬到 30 分。
 MAJOR_BULL_WORDS = ["will list", "new listing", "will be listed", "上线", "上架", "主网", "mainnet",
-                    "空投", "airdrop", "销毁", "burn", "回购", "buyback", "合作", "partnership",
-                    "质押", "staking", "futures will launch", "合约上线", "上所", "launchpool"]
+                    "销毁", "burn", "回购", "buyback", "futures will launch", "合约上线", "launchpool"]
 MAJOR_BEAR_WORDS = ["下架", "delist", "黑客", "hack", "exploit", "被盗", "攻击", "解锁", "unlock",
                     "暂停", "suspend", "调查", "investigation", "诉讼", "lawsuit", "rug", "跑路",
                     "清算", "liquidation", "漏洞", "脱锚", "depeg", "增发"]
@@ -1807,7 +1808,8 @@ def main() -> int:
         print("无新增命中（均在冷却期内），不推送。")
         return 0
 
-    max_hits = int(cfg["feishu"].get("max_hits", 10))
+    fresh.sort(key=lambda x: x.get("winrate", 0), reverse=True)
+    max_hits = int(cfg["feishu"].get("max_hits", 3))
     if len(fresh) > max_hits:
         print(f"命中 {len(fresh)} 个，卡片只展示前 {max_hits} 个")
         fresh = fresh[:max_hits]

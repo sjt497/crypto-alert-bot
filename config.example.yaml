@@ -114,4 +114,4 @@ feishu:
   extra_webhook_env: "FEISHU_WEBHOOK_EXTRA"
   sign_secret_env: "FEISHU_SECRET"    # 可选：机器人启用签名校验时填写
   keyword: "异动"                      # 若机器人启用关键词校验，卡片需包含该词
-  max_hits: 10                         # 单条卡片最多展示几个币种，防止刷屏
+  max_hits: 3                          # 单条卡片最多几个币种（按胜率降序，普涨时别推一堆同 beta）
