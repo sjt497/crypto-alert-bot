@@ -625,6 +625,37 @@ def _kw_hits(blob: str, words: list[str]) -> list[str]:
     return [w for w in words if w.lower() in blob]
 
 
+def list_bot_chats(cfg: dict) -> int:
+    """列出机器人所在的所有群（用于核对 chat_id）。"""
+    token = _get_tenant_token(cfg)
+    base = cfg["feishu"]["open_base_url"]
+    page = ""
+    total = 0
+    while True:
+        params = {"page_size": 50}
+        if page:
+            params["page_token"] = page
+        resp = SESSION.get(
+            f"{base}/open-apis/im/v1/chats",
+            params=params,
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        payload = resp.json() or {}
+        if payload.get("code") != 0:
+            print(f"HTTP {resp.status_code} code={payload.get('code')} msg={payload.get('msg')}")
+            print(resp.text[:300])
+            return 1
+        data = payload.get("data") or {}
+        for item in data.get("items") or []:
+            total += 1
+            print(f"  {item.get('chat_id')}  {item.get('name')}  members={item.get('member_count')}")
+        page = data.get("page_token") or ""
+        if not data.get("has_more"):
+            break
+    print(f"共 {total} 个群")
+    return 0
+
+
 def add_bot_to_extra(cfg: dict) -> int:
     """尝试用应用自身 token 把机器人拉进附加群（需要 im:chat.members:write_only）。"""
     chat_id = os.environ.get(cfg["feishu"]["extra_chat_id_env"], "").strip()
@@ -1092,6 +1123,7 @@ def main() -> int:
     parser.add_argument("--test-push", action="store_true", help="发一张测试卡片验证通道，不拉行情")
     parser.add_argument("--check-news", action="store_true", help="自检消息源连通性（公告/快讯/情绪）")
     parser.add_argument("--add-to-extra", action="store_true", help="尝试把机器人拉进附加群")
+    parser.add_argument("--list-chats", action="store_true", help="列出机器人所在的群及 chat_id")
     args = parser.parse_args()
 
     cfg = load_config(args.config)
@@ -1099,6 +1131,9 @@ def main() -> int:
         cfg["enrich"]["coingecko_enabled"] = False
         cfg["enrich"]["goplus_enabled"] = False
         cfg["enrich"]["news_enabled"] = False
+
+    if args.list_chats:
+        return list_bot_chats(cfg)
 
     if args.add_to_extra:
         return add_bot_to_extra(cfg)

@@ -15,6 +15,9 @@ on:
       add_to_extra:
         description: "尝试把机器人拉进附加群（true / false）"
         default: "false"
+      list_chats:
+        description: "列出机器人所在群（true / false）"
+        default: "false"
 
 permissions:
   contents: write         # 允许回写 state.json 用于跨次去重
@@ -55,7 +58,9 @@ jobs:
 
       - name: Run monitor
         run: |
-          if [ "${{ github.event.inputs.add_to_extra }}" = "true" ]; then
+          if [ "${{ github.event.inputs.list_chats }}" = "true" ]; then
+            python main.py --list-chats
+          elif [ "${{ github.event.inputs.add_to_extra }}" = "true" ]; then
             python main.py --add-to-extra
           elif [ "${{ github.event.inputs.check_news }}" = "true" ]; then
             python main.py --check-news
