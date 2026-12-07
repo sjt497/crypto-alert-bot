@@ -408,6 +408,7 @@ def analyse_symbol(t: dict, k15: list, k5: list, k4h: list, cfg: dict, mcap: flo
         "turnover": turnover,
         "types": types,
         "traps": traps,
+        "candle_time": int(k15[-2][0]),
         "hi_24h": float(t["highPrice"]),
         "lo_24h": float(t["lowPrice"]),
         "hi_2h": hi_2h,
@@ -895,21 +896,30 @@ def assess_news(hit: dict, cfg: dict) -> None:
         pattern = re.compile(rf"(?<![A-Z0-9]){re.escape(base.upper())}(?![A-Z0-9])")
 
     found: list[tuple[str, str]] = []   # (标题, 来源)
+    sources_ok = 0
 
     # 1) 币安官方公告（最权威）
+    ann = fetch_binance_announcements(cfg)
+    if ann:
+        sources_ok += 1
     if pattern:
-        for art in fetch_binance_announcements(cfg):
+        for art in ann:
             if pattern.search(art["title"].upper()):
                 found.append((art["title"], f"币安公告·{art['catalog']}"))
 
     # 2) Tree News 突发快讯（最快）
+    tree = fetch_tree_news(cfg)
+    if tree:
+        sources_ok += 1
     if pattern:
-        for txt in fetch_tree_news(cfg):
+        for txt in tree:
             if pattern.search(txt.upper()):
                 found.append((txt[:120], "Tree News"))
 
     # 3) CryptoPanic 聚合 + 情绪投票
     cp = fetch_cryptopanic(cfg, base) if pattern else None
+    if cp is not None:
+        sources_ok += 1
     if cp:
         for title in cp["titles"]:
             if pattern.search(title.upper()):
@@ -952,6 +962,7 @@ def assess_news(hit: dict, cfg: dict) -> None:
     elif not sentiment and bear and not bull:
         sentiment = "偏利空"
 
+    hit["news_ok"] = sources_ok > 0
     hit["news_level"] = level
     if found:
         title, source = found[0]
@@ -964,6 +975,173 @@ def assess_news(hit: dict, cfg: dict) -> None:
         hit["news"] = "24h 内无对应公告/快讯，偏向纯资金炒作"
 
     assess_resonance(hit)
+    hit["score"] = score_hit(hit)
+
+
+# ---------------------------------------------------------------------------
+# 庄家行为分析（胜率模型 / 短长周期）
+# ---------------------------------------------------------------------------
+def fetch_daily_stats(cfg: dict, symbol: str) -> dict | None:
+    """20 日基准：日均成交额 + 区间高低点（用于量价权重与吸筹/派发判断）。"""
+    try:
+        k = fetch_klines(cfg, symbol, "1d", 21)
+    except Exception:  # noqa: BLE001
+        return None
+    if not k or len(k) < 15:
+        return None
+    closed = k[:-1][-20:]
+    try:
+        vols = [float(x[7]) for x in closed]
+        highs = [float(x[2]) for x in closed]
+        lows = [float(x[3]) for x in closed]
+    except Exception:  # noqa: BLE001
+        return None
+    return {"vol_avg": _avg(vols), "hi": max(highs), "lo": min(lows), "days": len(closed)}
+
+
+def fetch_funding_rate(cfg: dict, base: str) -> float | None:
+    """Gate 永续资金费率（小数，0.0001 = 0.01%）。"""
+    try:
+        resp = SESSION.get(
+            f"https://api.gateio.ws/api/v4/futures/usdt/contracts/{base}_USDT",
+            timeout=cfg["enrich"]["news_timeout"],
+        )
+        if resp.status_code >= 400:
+            return None
+        return float((resp.json() or {}).get("funding_rate"))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _short_term(hit: dict) -> tuple[str, str]:
+    """短期（1 日内）：洗盘 or 出货 → 明确方向 + 点位 + 现在能不能进。"""
+    traps = hit.get("traps") or []
+    if hit.get("risk_high"):
+        return "观望", "合约高危，放弃（不参与）"
+    if traps:
+        return "观望", f"放弃（{traps[0]}）"
+    direction, _ = decide_direction(hit)
+    if direction == "观望":
+        direction = "做空" if hit["change_15m"] < 0 else "做多"
+    fresh = hit.get("vol_ratio_5m", 0) >= 2.0 or hit.get("breakout_4h")
+    if direction == "做多":
+        entry = "现在可入场" if fresh else f"等待回踩 {fmt_price(hit['lo_2h'])} 再入"
+        return "做多", f"@ {fmt_price(hit['hi_2h'])}（止损 {fmt_price(hit['lo_2h'])}）｜{entry}"
+    entry = "现在可入场" if fresh else f"等待反抽 {fmt_price(hit['hi_2h'])} 再入"
+    return "做空", f"@ {fmt_price(hit['lo_2h'])}（止损 {fmt_price(hit['hi_2h'])}）｜{entry}"
+
+
+def _long_view(hit: dict, daily: dict | None) -> tuple[str, str]:
+    """长期（1-2 周）：吸筹 or 派发 → 明确看多/看空。"""
+    pos = None
+    if daily and daily["hi"] > daily["lo"]:
+        pos = (hit["price"] - daily["lo"]) / (daily["hi"] - daily["lo"])
+        hit["pos_20d"] = pos
+    if hit.get("breakout_4h"):
+        return "看多", "吸筹完成、右侧突破"
+    if pos is not None:
+        if pos >= 0.8 and hit["change_24h"] >= 15:
+            return "看空", "派发 · 20 日高位 + 24h 大涨，警惕借利好出货"
+        if pos >= 0.7:
+            return "看空", "派发 · 20 日区间高位滞涨"
+        if pos <= 0.4:
+            return "看多", "吸筹 · 20 日区间低位"
+        return "看多", "吸筹 · 区间中部蓄势"
+    if hit["change_24h"] >= 0:
+        return "看多", "吸筹 · 4h 结构偏强，日线数据缺失"
+    return "看空", "派发 · 4h 结构偏弱，日线数据缺失"
+
+
+def assess_guru(hit: dict, cfg: dict) -> None:
+    """胜率模型：量价 40 + 消息 30 + 合约 30，数据缺失该项归零并标注。"""
+    f = cfg["filters"]
+    notes: list[str] = []
+
+    # 量价配合 40%
+    daily = fetch_daily_stats(cfg, hit["symbol"])
+    if daily and daily["vol_avg"] > 0:
+        ratio = hit["quote_volume_24h"] / daily["vol_avg"]
+        hit["vol_vs_20d"] = ratio
+        score_vp = 40 if ratio >= 1.5 else 10
+        vp_note = f"量价 {ratio:.2f}×20日均量 → {score_vp}/40"
+    else:
+        hit["vol_vs_20d"] = None
+        score_vp = 0
+        vp_note = "量价 数据缺失 → 0/40"
+        notes.append("20 日均量数据缺失")
+
+    # 消息面共振 30%
+    level = hit.get("news_level") or "无"
+    if not hit.get("news_ok"):
+        score_news = 0
+        news_note = "消息 数据缺失 → 0/30"
+        notes.append("消息源数据缺失")
+    elif level == "重大利好":
+        score_news = 30
+        news_note = "消息 重大利好 → 30/30"
+    elif level == "重大利空":
+        score_news = 0
+        news_note = "消息 利空 → 0/30"
+    else:
+        score_news = 10
+        news_note = "消息 无重大变化 → 10/30"
+
+    # 合约数据 30%
+    oi = hit.get("oi_change")
+    fr = fetch_funding_rate(cfg, hit["base"])
+    hit["funding_rate"] = fr
+    if oi is None:
+        score_oi = 0
+        oi_note = "合约 数据缺失 → 0/30"
+        notes.append("持仓量数据缺失")
+    elif oi >= f["oi_spike_pct"] and fr is not None and abs(fr) <= 0.0005:
+        score_oi = 30
+        oi_note = f"合约 OI {oi:+.1f}% 且费率 {fr*100:.3f}% 正常 → 30/30"
+    elif oi < 0:
+        score_oi = 0
+        oi_note = f"合约 OI {oi:+.1f}% 下降 → 0/30"
+    else:
+        score_oi = 15
+        oi_note = f"合约 OI {oi:+.1f}% 平缓 → 15/30"
+
+    hit["winrate"] = int(score_vp + score_news + score_oi)
+    hit["winrate_detail"] = f"{vp_note}；{news_note}；{oi_note}"
+
+    # 时间戳（触发 K 线开盘时间，本地时区）
+    ts = hit.get("candle_time")
+    if ts:
+        hit["event_time"] = datetime.fromtimestamp(ts / 1000).strftime("%Y-%m-%d %H:%M")
+    else:
+        hit["event_time"] = datetime.now().strftime("%Y-%m-%d %H:%M")
+
+    # 短 / 长周期
+    hit["st_dir"], hit["st_plan"] = _short_term(hit)
+    hit["lt_dir"], hit["lt_stage"] = _long_view(hit, daily)
+
+    # 核心逻辑：一句话，只用已拿到的数据
+    parts: list[str] = []
+    if hit.get("breakout_4h"):
+        parts.append(f"4h 放量突破 20 根高点（量 {hit['vol_ratio_4h']:.1f}×）")
+    elif hit.get("vol_ratio_5m", 0) >= f["surge_5m_vol_mult"]:
+        parts.append(f"5m 放量 {hit['vol_ratio_5m']:.1f}× 拉升")
+    elif "底部放量" in hit["types"]:
+        parts.append(f"15m 放量 {hit['vol_ratio']:.1f}× 拉升")
+    elif "缩量假跌" in hit["types"]:
+        parts.append(f"缩量回踩（量仅 {hit['vol_ratio']:.2f}×），抛压不重")
+    else:
+        parts.append(" / ".join(hit["types"]))
+    if level == "重大利好":
+        parts.append(f"消息面利好（{hit.get('news_source') or '公告'}）")
+    elif level == "重大利空":
+        parts.append("消息面利空")
+    if oi is not None:
+        parts.append(f"OI {oi:+.1f}%")
+    if notes:
+        parts.append("、".join(notes))
+    stage_word = "吸筹" if hit["lt_dir"] == "看多" else "派发"
+    short_word = {"做多": "短期洗盘偏多", "做空": "短期出货偏空"}.get(hit["st_dir"], "短期诱多不追")
+    parts.append(f"庄家{stage_word}明显，{short_word}")
+    hit["logic"] = "，".join(parts) + "。"
     hit["score"] = score_hit(hit)
 
 
@@ -1100,59 +1278,32 @@ def render_advice(hit: dict) -> str:
     return f"{head}｜{rest}"
 
 
+def _dir_html(direction: str) -> str:
+    if direction == "做多":
+        return "<font color='red'>**做多**</font>"
+    if direction == "做空":
+        return "<font color='green'>**做空**</font>"
+    return "<font color='grey'>**观望**</font>"
+
+
 def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> dict:
     blocks: list[str] = []
     for h in hits:
-        risk = h.get("risk_level", "未检测")
-        risk_line = f"**【风控评级】**：{risk}"
+        risk_line = ""
         if h.get("risk_high"):
-            risk_line = f"**【风控评级】**：<font color='red'>**{risk}**</font>"
-        elif risk == "警惕增发":
-            risk_line = f"**【风控评级】**：<font color='orange'>**{risk}**</font>"
-        if h.get("risk_detail"):
-            risk_line += f"（{h['risk_detail']}）"
+            risk_line = f"\n**【风控】**：<font color='red'>**{h.get('risk_level')}（高危，不参与）**</font>"
+        elif h.get("risk_level") == "警惕增发":
+            risk_line = f"\n**【风控】**：<font color='orange'>**警惕增发**</font>"
 
-        turnover = f"　换手 {h['turnover']:.1f}%" if h.get("turnover") else ""
-        if compact:
-            tail = (
-                f"现价 `{fmt_price(h['price'])}`　15m {pct(h['change_15m'])}　24h {pct(h['change_24h'])}\n"
-                f"[Binance 行情](https://www.binance.com/zh-CN/trade/{h['base']}_USDT?type=spot)"
-            )
-        else:
-            tail = (
-                f"现价 `{fmt_price(h['price'])}`　15m {pct(h['change_15m'])}　24h {pct(h['change_24h'])}"
-                f"　量比 {h['vol_ratio']:.2f}{turnover}\n"
-                f"5m {pct(h.get('change_5m', 0))}（量 {h.get('vol_ratio_5m', 0):.1f}×）"
-                f"　4h 突破 {'是' if h.get('breakout_4h') else '否'}"
-                f"（量 {h.get('vol_ratio_4h', 0):.1f}×）"
-                + (f"　持仓 {h['oi_change']:+.1f}%" if h.get("oi_change") is not None else "")
-                + ("　" + "；".join(h["notes"]) if h.get("notes") else "")
-                + "\n"
-                + f"24h 成交额 ${human_amount(h['quote_volume_24h'])}　"
-                + f"[Binance 行情](https://www.binance.com/zh-CN/trade/{h['base']}_USDT?type=spot)"
-            )
+        detail = "" if compact else f"（{h.get('winrate_detail', '')}）"
         blocks.append(
-            f"**【币种】**：{h['base']} / {h['symbol']}\n"
-            f"**【异动类型】**：{' / '.join(h['types'])}｜评分 {h.get('score', '-')}"
-            + (
-                f"　<font color='orange'>**⚠ 画门嫌疑**</font>\n"
-                if h.get("traps")
-                else "\n"
-            )
-            + f"{risk_line}\n"
-            f"**【消息面】**：{h.get('news', '未检测')}"
-            + (
-                f"　<font color='red'>**{h['resonance']}**</font>"
-                if h.get("resonance") in ("强烈做多", "诱空风险")
-                else (
-                    f"　<font color='green'>**{h['resonance']}**</font>"
-                    if h.get("resonance") in ("强烈做空", "诱多风险")
-                    else ""
-                )
-            )
-            + "\n"
-            + f"**【操作建议】**：{render_advice(h)}\n"
-            + f"{tail}"
+            f"**{h['base']} / {h['symbol']}**　现价 `{fmt_price(h['price'])}`\n"
+            f"**【异动时间】**：{h.get('event_time', '数据缺失')}\n"
+            f"**【综合胜率】**：{h.get('winrate', '-')}%{detail}\n"
+            f"**【短期策略】**：{_dir_html(h.get('st_dir', '观望'))} {h.get('st_plan', '')}\n"
+            f"**【长期预判】**：{h.get('lt_dir', '数据缺失')}（庄家处于{h.get('lt_stage', '未知')}）\n"
+            f"**【核心逻辑】**：{h.get('logic', '数据缺失')}"
+            + risk_line
         )
 
     now = datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d %H:%M")
@@ -1162,23 +1313,14 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
             elements.append({"tag": "hr"})
         elements.append({"tag": "div", "text": {"tag": "lark_md", "content": block}})
     elements.append(
-        {
-            "tag": "note",
-            "elements": [
-                {
-                    "tag": "plain_text",
-                    "content": "规则信号，非投资建议；合约体检与新闻摘要可能存在漏报误报，请自行复核。",
-                }
-            ],
-        }
+        {"tag": "note", "elements": [{"tag": "plain_text", "content": f"{keyword} · {now} · 规则模型，非投资建议"}]}
     )
-    return {
-        "header": {
-            "title": {"tag": "plain_text", "content": f"🚨 山寨币{keyword}提醒（{now}）"},
-            "template": "red" if any(h.get("risk_high") for h in hits) else "orange",
-        },
+    card = {
+        "config": {"wide_screen_mode": True},
+        "header": {"template": "red", "title": {"tag": "plain_text", "content": f"{keyword}｜庄家行为分析"}},
         "elements": elements,
     }
+    return card
 
 
 def build_webhook_payload(card: dict) -> dict:
@@ -1358,9 +1500,19 @@ def main() -> int:
             "hi20_4h": 0.1300,
             "traps": [],
             "oi_change": 4.2,
-            "news_level": "无",
+            "news_level": "重大利好",
+            "news_source": "币安公告·新币上线",
+            "news_ok": True,
             "resonance": "",
             "score": 78,
+            "event_time": datetime.now().strftime("%Y-%m-%d %H:%M"),
+            "winrate": 78,
+            "winrate_detail": "量价 1.8×20日均量 → 40/40；消息 重大利好 → 30/30；合约 OI +4.2% 且费率 0.010% 正常 → 30/30",
+            "st_dir": "做多",
+            "st_plan": "@ 0.126（止损 0.118）｜现在可入场",
+            "lt_dir": "看多",
+            "lt_stage": "吸筹完成、右侧突破",
+            "logic": "4h 放量突破 20 根高点（量 1.7×），消息面利好（币安公告），OI +4.2%，庄家处于吸筹完成、右侧突破，短期洗盘偏多。",
         }
         if args.dry_run:
             print(json.dumps(build_card_object([demo], cfg["feishu"]["keyword"]), ensure_ascii=False, indent=1))
@@ -1394,12 +1546,16 @@ def main() -> int:
         assess_security(h, cfg, market_map)
         assess_oi(h, cfg)
         assess_news(h, cfg)
+        assess_guru(h, cfg)
         print(f"  {h['symbol']}: 风控={h['risk_level']} | {h.get('news', '')[:40]}")
 
     if args.dry_run:
         print("dry-run：不推送、不写状态。")
-        for h in hits:
-            print(f"\n--- {h['symbol']} ---\n{build_advice(h)}")
+        card = build_card_object(hits, "异动")
+        for el in card["elements"]:
+            text = (el.get("text") or {}).get("content")
+            if text:
+                print("\n" + "-" * 46 + "\n" + text)
         return 0
 
     state = load_state()
