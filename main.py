@@ -770,11 +770,19 @@ def fetch_open_interest(cfg: dict, symbol: str) -> dict | None:
             pass
 
     # 2) Gate 永续（含多空清算量，可交叉验证空头挤压）
-    rows = _safe_get(
-        "https://api.gateio.ws/api/v4/futures/usdt/contract_stats",
-        {"contract": f"{base}_USDT", "interval": "5m", "limit": 6},
-        timeout=timeout,
-    )
+    rows = None
+    try:
+        resp = SESSION.get(
+            "https://api.gateio.ws/api/v4/futures/usdt/contract_stats",
+            params={"contract": f"{base}_USDT", "interval": "5m", "limit": 6},
+            timeout=timeout,
+        )
+        if resp.status_code < 400:
+            rows = resp.json()
+        elif "CONTRACT_NOT_FOUND" not in resp.text:
+            print(f"  [warn] Gate 持仓量失败：{resp.status_code} {resp.text[:120]}")
+    except Exception as err:  # noqa: BLE001
+        print(f"  [warn] Gate 持仓量请求失败：{err}")
     if isinstance(rows, list) and len(rows) >= 2:
         try:
             rows = sorted(rows, key=lambda r: int(r.get("time") or 0))
@@ -1315,6 +1323,8 @@ def main() -> int:
         print(f"[快讯] 抓到 {len(tree)} 条")
         for t in tree[:3]:
             print(f"  - {t[:100]}")
+        for probe_sym in ("DOGEUSDT", "SOLUSDT", "ESPUSDT"):
+            print(f"[持仓量] {probe_sym}: {fetch_open_interest(cfg, probe_sym)}")
         cp = fetch_cryptopanic(cfg, "CKB")
         if cp is None:
             print("[情绪] CryptoPanic: 未配置 CRYPTOPANIC_TOKEN 或请求失败")
