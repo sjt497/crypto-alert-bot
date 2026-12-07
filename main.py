@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 """
-山寨币异动监控 → 飞书推送机器人
+山寨币异动监控 → 飞书推送机器人 v2
 
-功能：
-1. 从 Binance 公共只读行情域名拉取全部 USDT 现货 ticker；
-2. 按成交额 / 24h 涨幅粗筛，再对候选拉 15m K线计算短时涨幅；
-3. 命中规则的币种经本地状态去重（cooldown 内不重复推送）；
-4. 组装飞书卡片，通过自定义机器人 webhook 推送。
+新增（相对 v1）：
+1. 15m 涨幅门槛从 5% 降到 2.5%，更早发现异动；
+2. 新增「缩量假跌」信号：15m 跌幅 -1% ~ -3%，且成交量低于 24h 均量的 50%；
+3. 新增「换手率激增」信号：24h 换手率（成交额 / 流通市值）> 15%，涨跌都推；
+4. 推送前做合约安全体检（GoPlus）：貔貅盘 / 可增发 / 未开源，标红提示；
+5. 推送前抓 24h 新闻标题（需配置搜索 API Key），做关键词级利好/利空判断；
+6. 飞书卡片按「币种 / 异动类型 / 风控评级 / 消息面 / 操作建议」五段式输出。
 
-仅做公开行情数据监控与提醒，不构成任何投资建议。
+仅做公开行情数据的监控与提醒，不构成任何投资建议，虚拟货币波动剧烈，风险自担。
 
 用法：
-    python main.py                 # 正式运行（读取环境变量 FEISHU_WEBHOOK）
+    python main.py                 # 正式运行
     python main.py --dry-run       # 只打印命中结果，不推送、不写状态
     python main.py --config x.yaml # 指定配置文件
+    python main.py --no-enrich     # 跳过 GoPlus / 新闻 / 换手率（离线自检用）
 """
 
 import argparse
@@ -22,6 +25,8 @@ import hashlib
 import hmac
 import json
 import os
+import random
+import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -37,49 +42,83 @@ DEFAULTS: dict[str, Any] = {
     "market": {
         "base_url": "https://data-api.binance.vision",
         "quote_asset": "USDT",
-        # 直接排除的交易对（稳定币对等）
         "exclude_symbols": [
             "USDCUSDT", "FDUSDUSDT", "TUSDUSDT", "BUSDUSDT",
             "DAIUSDT", "USDPUSDT", "USDUSDT", "EURIUSDT",
             "USD1USDT", "USDSUSDT", "XUSDUSDT", "RWUSDUSDT",
         ],
-        # 排除的基准币（大盘币），留空列表则不排除
         "exclude_base": ["BTC", "ETH", "BNB"],
     },
     "filters": {
-        "min_quote_volume_24h": 50_000,   # 24h 最低成交额（USDT），过滤无量空气
-        "min_15m_change_pct": 5.0,        # 15m 最小涨幅 %
-        "min_24h_change_pct": 0.0,        # 24h 最小涨幅 %
-        "max_24h_change_pct": 200.0,      # 24h 最大涨幅 %（排除已经爆拉的）
+        "min_quote_volume_24h": 50_000,   # 24h 最低成交额（USDT）
+        "min_15m_change_pct": 2.5,        # 15m 急涨门槛 %
+        # --- 缩量假跌 ---
+        "shrink_drop_min_pct": -3.0,      # 15m 跌幅下限（跌得比这个更狠不算假跌）
+        "shrink_drop_max_pct": -1.0,      # 15m 跌幅上限
+        "shrink_volume_ratio": 0.5,       # 成交量 / 24h 均量 < 该值 视为缩量
+        # --- 换手率 ---
+        "turnover_pct": 15.0,             # 24h 换手率 % 超过即推送（涨跌都推）
+        "min_24h_change_pct": -60.0,      # 24h 最小涨幅 %（放宽，否则抓不到下跌中的缩量币）
+        "max_24h_change_pct": 200.0,      # 24h 最大涨幅 %
         "min_price": 0.0,
         "max_price": 1_000_000,
-        "candidate_limit": 50,             # 粗筛后最多拉多少个 15m K线
+        "candidate_limit": 60,            # 粗筛后最多拉多少个 15m K线
     },
     "dedup": {
-        "cooldown_hours": 12,              # 同一币种多久内不重复推送
+        "cooldown_hours": 2,              # 同一币种多久内不重复推送
+    },
+    "enrich": {
+        # 换手率 / 合约地址来源（CoinGecko 免费接口，无需 Key）
+        "coingecko_enabled": True,
+        "coingecko_base_url": "https://api.coingecko.com/api/v3",
+        "coingecko_pages": 2,             # 每页 250 个币，2 页覆盖市值前 500
+        # 合约安全体检
+        "goplus_enabled": True,
+        "goplus_base_url": "https://api.gopluslabs.io",
+        # 24h 新闻（需自行配置 Key，见 README）
+        "news_enabled": True,
+        "news_provider": "auto",          # auto | serper | tavily | bocha
+        "news_max_items": 3,
+        "news_timeout": 8,
     },
     "feishu": {
-        # 推送方式：app = 自建应用机器人（tenant_access_token 发消息）；webhook = 群自定义机器人
-        "mode": "app",
-        # webhook 模式相关
+        "mode": "app",                    # app = 自建应用机器人；webhook = 群自定义机器人
         "webhook_env": "FEISHU_WEBHOOK",
-        "sign_secret_env": "FEISHU_SECRET",  # 可选：机器人启用签名校验时填写
-        # app 模式相关
+        "sign_secret_env": "FEISHU_SECRET",
         "app_id_env": "LARK_APP_ID",
         "app_secret_env": "LARK_APP_SECRET",
         "chat_id_env": "LARK_CHAT_ID",
+        # 追加推送目标：留空则只推主目标；填了就双发（如监控群）
+        "extra_chat_id_env": "LARK_CHAT_ID_EXTRA",
+        "extra_webhook_env": "FEISHU_WEBHOOK_EXTRA",
         "open_base_url": "https://open.feishu.cn",
-        "keyword": "异动",                   # 若机器人启用关键词校验，卡片需包含
+        "keyword": "异动",
     },
 }
 
 STATE_FILE = Path(__file__).with_name("state.json")
 SESSION = requests.Session()
-SESSION.headers.update({"User-Agent": "crypto-alert-bot/1.0"})
+SESSION.headers.update({"User-Agent": "crypto-alert-bot/2.0"})
+
+# CoinGecko 平台名 → GoPlus chain_id（只覆盖 EVM 链，其它链跳过体检）
+CHAIN_IDS = {
+    "ethereum": 1,
+    "binance-smart-chain": 56,
+    "polygon-pos": 137,
+    "arbitrum-one": 42161,
+    "optimistic-ethereum": 10,
+    "base": 8453,
+    "avalanche": 43114,
+}
+
+# 消息面关键词打分（粗粒度，只做提示，不做判断依据）
+BULLISH_WORDS = ["上线", "上币", "合作", "融资", "回购", "销毁", "空投", "主网", "升级",
+                 "集成", "获批", "增持", "上线币安", "listing", "partnership", "launch"]
+BEARISH_WORDS = ["下架", "黑客", "被盗", "漏洞", "诉讼", "起诉", "减持", "抛售", "调查",
+                 "暂停", "脱锚", "清算", "rug", "exploit", "hack", "delist"]
 
 
 def deep_merge(base: dict, override: dict) -> dict:
-    """递归合并配置，override 优先。"""
     out = dict(base)
     for key, value in (override or {}).items():
         if isinstance(value, dict) and isinstance(out.get(key), dict):
@@ -90,51 +129,107 @@ def deep_merge(base: dict, override: dict) -> dict:
 
 
 def load_config(path: str | None) -> dict:
-    cfg = DEFAULTS
-    # 未显式指定时，自动加载同目录下的 config.yaml（若存在）
     config_path = path or str(Path(__file__).with_name("config.yaml"))
     if Path(config_path).exists():
         with open(config_path, "r", encoding="utf-8") as f:
             user_cfg = yaml.safe_load(f) or {}
-        cfg = deep_merge(DEFAULTS, user_cfg)
-    return cfg
+        return deep_merge(DEFAULTS, user_cfg)
+    return DEFAULTS
+
+
+# ---------------------------------------------------------------------------
+# HTTP 基座（带退避重试，避免 Binance 429 / 5xx 直接中断）
+# ---------------------------------------------------------------------------
+def _get(url: str, params: dict | None = None, retries: int = 3, timeout: int = 15) -> Any:
+    last_err: Exception | None = None
+    for attempt in range(retries):
+        try:
+            resp = SESSION.get(url, params=params, timeout=timeout)
+            if resp.status_code == 429:
+                # 被限流：按 Retry-After 或指数退避，再加抖动
+                wait = float(resp.headers.get("Retry-After", 0) or 0) or (2 ** attempt) * 2
+                time.sleep(wait + random.uniform(0, 1))
+                last_err = RuntimeError("429 Too Many Requests")
+                continue
+            resp.raise_for_status()
+            return resp.json()
+        except Exception as err:  # noqa: BLE001
+            last_err = err
+            time.sleep((2 ** attempt) + random.uniform(0, 0.5))
+    raise RuntimeError(f"请求失败 {url}: {last_err}")
+
+
+def _safe_get(url: str, params: dict | None = None, timeout: int = 12) -> Any | None:
+    """可选数据源：失败不抛异常，返回 None，让主流程降级继续。"""
+    try:
+        return _get(url, params, retries=1, timeout=timeout)
+    except Exception as err:  # noqa: BLE001
+        print(f"  [warn] 可选数据源失败 {url}: {err}")
+        return None
 
 
 # ---------------------------------------------------------------------------
 # 行情抓取
 # ---------------------------------------------------------------------------
-def _get(url: str, params: dict | None = None, retries: int = 3) -> Any:
-    last_err: Exception | None = None
-    for attempt in range(retries):
-        try:
-            resp = SESSION.get(url, params=params, timeout=15)
-            resp.raise_for_status()
-            return resp.json()
-        except Exception as err:  # noqa: BLE001
-            last_err = err
-            time.sleep(2 ** attempt)
-    raise RuntimeError(f"请求失败 {url}: {last_err}")
-
-
 def fetch_tickers(cfg: dict) -> list[dict]:
-    url = f"{cfg['market']['base_url']}/api/v3/ticker/24hr"
-    return _get(url)
+    return _get(f"{cfg['market']['base_url']}/api/v3/ticker/24hr")
 
 
-def fetch_15m_change(cfg: dict, symbol: str, last_price: float) -> float | None:
-    """返回 15m 涨幅（%）；数据不足时返回 None。"""
-    url = f"{cfg['market']['base_url']}/api/v3/klines"
-    klines = _get(url, {"symbol": symbol, "interval": "15m", "limit": 2})
-    if not klines or len(klines) < 2:
-        return None
-    prev_close = float(klines[-2][4])
-    if prev_close <= 0:
-        return None
-    return (last_price / prev_close - 1) * 100
+def fetch_15m_klines(cfg: dict, symbol: str, limit: int = 100) -> list:
+    return _get(
+        f"{cfg['market']['base_url']}/api/v3/klines",
+        {"symbol": symbol, "interval": "15m", "limit": limit},
+    )
+
+
+def human_amount(value: float) -> str:
+    if value >= 1_000_000_000:
+        return f"{value / 1_000_000_000:.2f}B"
+    if value >= 1_000_000:
+        return f"{value / 1_000_000:.2f}M"
+    if value >= 1_000:
+        return f"{value / 1_000:.2f}K"
+    return f"{value:.0f}"
+
+
+def pct(value: float) -> str:
+    return f"+{value:.2f}%" if value >= 0 else f"{value:.2f}%"
 
 
 # ---------------------------------------------------------------------------
-# 筛选
+# 市值表（换手率 + 合约地址来源）
+# ---------------------------------------------------------------------------
+def build_market_map(cfg: dict) -> dict[str, dict]:
+    """拉 CoinGecko 市值榜，返回 {SYMBOL: {id, market_cap}}。失败返回空表。"""
+    if not cfg["enrich"]["coingecko_enabled"]:
+        return {}
+    base = cfg["enrich"]["coingecko_base_url"]
+    out: dict[str, dict] = {}
+    for page in range(1, int(cfg["enrich"]["coingecko_pages"]) + 1):
+        data = _safe_get(
+            f"{base}/coins/markets",
+            {
+                "vs_currency": "usd",
+                "order": "market_cap_desc",
+                "per_page": 250,
+                "page": page,
+                "sparkline": "false",
+            },
+            timeout=15,
+        )
+        if not data:
+            break
+        for coin in data:
+            sym = (coin.get("symbol") or "").upper()
+            if not sym or sym in out:
+                continue
+            out[sym] = {"id": coin.get("id"), "market_cap": coin.get("market_cap") or 0}
+        time.sleep(1.2)  # 免费额度约 30 次/分钟，稳一点
+    return out
+
+
+# ---------------------------------------------------------------------------
+# 筛选 + 信号判定
 # ---------------------------------------------------------------------------
 def passes_coarse_filter(t: dict, cfg: dict) -> bool:
     quote = cfg["market"]["quote_asset"]
@@ -164,43 +259,300 @@ def passes_coarse_filter(t: dict, cfg: dict) -> bool:
     return True
 
 
-def human_amount(value: float) -> str:
-    if value >= 1_000_000_000:
-        return f"{value / 1_000_000_000:.2f}B"
-    if value >= 1_000_000:
-        return f"{value / 1_000_000:.2f}M"
-    if value >= 1_000:
-        return f"{value / 1_000:.2f}K"
-    return f"{value:.0f}"
+def analyse_symbol(t: dict, klines: list, cfg: dict, mcap: float | None) -> dict | None:
+    """根据 K 线与市值判定信号，未命中返回 None。"""
+    if not klines or len(klines) < 30:
+        return None
+
+    f = cfg["filters"]
+    sym = t["symbol"]
+    last_price = float(t["lastPrice"])
+
+    prev_close = float(klines[-2][4])
+    if prev_close <= 0:
+        return None
+    change_15m = (last_price / prev_close - 1) * 100
+
+    # 成交量：最近一根已收盘 K 线 vs 过去 24h（96 根）均量
+    vols = [float(k[5]) for k in klines[:-1]]
+    if len(vols) < 20:
+        return None
+    vol_last = vols[-1]
+    vol_avg = sum(vols[-97:-1]) / max(1, len(vols[-97:-1]))
+    vol_ratio = (vol_last / vol_avg) if vol_avg > 0 else 0.0
+
+    # 换手率 = 24h 成交额 / 流通市值
+    quote_volume = float(t["quoteVolume"])
+    turnover = (quote_volume / mcap * 100) if mcap else None
+
+    types: list[str] = []
+    if change_15m >= f["min_15m_change_pct"]:
+        types.append("底部放量" if vol_ratio >= 1.5 else "急涨（未放量）")
+    if f["shrink_drop_min_pct"] <= change_15m <= f["shrink_drop_max_pct"] and vol_ratio <= f["shrink_volume_ratio"]:
+        types.append("缩量假跌")
+    if turnover is not None and turnover >= f["turnover_pct"]:
+        types.append("换手率激增")
+
+    if not types:
+        return None
+
+    # 关键点位：近 2 小时（8 根）高低点 + 24h 高低点
+    recent = klines[-9:-1]
+    hi_2h = max(float(k[2]) for k in recent)
+    lo_2h = min(float(k[3]) for k in recent)
+
+    return {
+        "symbol": sym,
+        "base": sym[: -len(cfg["market"]["quote_asset"])],
+        "price": last_price,
+        "change_15m": change_15m,
+        "change_24h": float(t["priceChangePercent"]),
+        "quote_volume_24h": quote_volume,
+        "vol_ratio": vol_ratio,
+        "turnover": turnover,
+        "types": types,
+        "hi_24h": float(t["highPrice"]),
+        "lo_24h": float(t["lowPrice"]),
+        "hi_2h": hi_2h,
+        "lo_2h": lo_2h,
+    }
 
 
-def screen(tickers: list[dict], cfg: dict) -> list[dict]:
+def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[dict]:
     coarse = [t for t in tickers if passes_coarse_filter(t, cfg)]
-    # 按 24h 成交额降序，优先看有流动性的候选
     coarse.sort(key=lambda x: float(x["quoteVolume"]), reverse=True)
     coarse = coarse[: cfg["filters"]["candidate_limit"]]
 
     hits: list[dict] = []
     for t in coarse:
         sym = t["symbol"]
-        last_price = float(t["lastPrice"])
-        change_15m = fetch_15m_change(cfg, sym, last_price)
-        if change_15m is None:
+        base = sym[: -len(cfg["market"]["quote_asset"])]
+        mcap = (market_map.get(base) or {}).get("market_cap") or None
+        try:
+            klines = fetch_15m_klines(cfg, sym)
+        except Exception as err:  # noqa: BLE001
+            print(f"  [warn] 拉取 {sym} K线失败：{err}")
             continue
-        if change_15m < cfg["filters"]["min_15m_change_pct"]:
-            continue
-        hits.append(
-            {
-                "symbol": sym,
-                "price": last_price,
-                "change_15m": change_15m,
-                "change_24h": float(t["priceChangePercent"]),
-                "quote_volume_24h": float(t["quoteVolume"]),
-            }
-        )
-    # 命中后按 15m 涨幅降序
-    hits.sort(key=lambda x: x["change_15m"], reverse=True)
+        hit = analyse_symbol(t, klines, cfg, mcap)
+        if hit:
+            hits.append(hit)
+    hits.sort(key=lambda x: abs(x["change_15m"]), reverse=True)
     return hits
+
+
+# ---------------------------------------------------------------------------
+# 合约安全体检（GoPlus）
+# ---------------------------------------------------------------------------
+def coingecko_platforms(cfg: dict, coin_id: str) -> dict[str, str]:
+    if not coin_id:
+        return {}
+    data = _safe_get(
+        f"{cfg['enrich']['coingecko_base_url']}/coins/{coin_id}",
+        {
+            "localization": "false",
+            "tickers": "false",
+            "market_data": "false",
+            "community_data": "false",
+            "developer_data": "false",
+        },
+        timeout=15,
+    )
+    if not data:
+        return {}
+    return {k: v for k, v in (data.get("platforms") or {}).items() if v}
+
+
+def goplus_check(cfg: dict, chain_id: int, address: str) -> dict | None:
+    data = _safe_get(
+        f"{cfg['enrich']['goplus_base_url']}/api/v1/token_security/{chain_id}",
+        {"contract_addresses": address.lower()},
+        timeout=15,
+    )
+    if not data or data.get("code") != 1:
+        return None
+    return (data.get("result") or {}).get(address.lower())
+
+
+def assess_security(hit: dict, cfg: dict, market_map: dict[str, dict]) -> None:
+    """给 hit 补充 risk_level / risk_detail / risk_high。"""
+    hit["risk_level"] = "未检测"
+    hit["risk_detail"] = ""
+    hit["risk_high"] = False
+
+    if not cfg["enrich"]["goplus_enabled"]:
+        hit["risk_detail"] = "已关闭合约体检"
+        return
+
+    coin = market_map.get(hit["base"]) or {}
+    platforms = coingecko_platforms(cfg, coin.get("id", ""))
+    if not platforms:
+        hit["risk_detail"] = "未匹配到链上合约，跳过体检"
+        return
+
+    for platform, address in platforms.items():
+        chain_id = CHAIN_IDS.get(platform)
+        if not chain_id or not address:
+            continue
+        sec = goplus_check(cfg, chain_id, address)
+        if not sec:
+            continue
+
+        flags: list[str] = []
+        if str(sec.get("is_honeypot")) == "1":
+            hit["risk_level"] = "貔貅（拦截）"
+            hit["risk_high"] = True
+            flags.append("貔貅盘，买入无法卖出")
+        if str(sec.get("is_mintable")) == "1":
+            if hit["risk_level"] in ("未检测", "安全"):
+                hit["risk_level"] = "警惕增发"
+            flags.append("可增发")
+        if str(sec.get("is_open_source")) == "0":
+            if hit["risk_level"] in ("未检测", "安全"):
+                hit["risk_level"] = "未开源（谨慎）"
+            flags.append("合约未开源")
+        if str(sec.get("cannot_sell_all")) == "1":
+            flags.append("无法全额卖出")
+        buy_tax = sec.get("buy_tax")
+        sell_tax = sec.get("sell_tax")
+        try:
+            if sell_tax is not None and float(sell_tax) >= 0.1:
+                flags.append(f"卖出税 {float(sell_tax) * 100:.0f}%")
+                hit["risk_high"] = hit["risk_high"] or float(sell_tax) >= 0.2
+        except (TypeError, ValueError):
+            pass
+
+        if hit["risk_level"] == "未检测":
+            hit["risk_level"] = "安全"
+        hit["risk_detail"] = f"{platform} · " + ("，".join(flags) if flags else "未发现高危项")
+        return
+
+    hit["risk_detail"] = "GoPlus 未返回该合约数据"
+
+
+# ---------------------------------------------------------------------------
+# 消息面（可选：需要搜索 API Key）
+# ---------------------------------------------------------------------------
+def _news_search(cfg: dict, query: str) -> list[dict]:
+    e = cfg["enrich"]
+    provider = (e.get("news_provider") or "auto").lower()
+    timeout = e["news_timeout"]
+
+    serper = os.environ.get("SERPER_API_KEY", "").strip()
+    tavily = os.environ.get("TAVILY_API_KEY", "").strip()
+    bocha = os.environ.get("BOCHA_API_KEY", "").strip()
+
+    if provider in ("auto", "serper") and serper:
+        try:
+            resp = SESSION.post(
+                "https://google.serper.dev/search",
+                headers={"X-API-KEY": serper, "Content-Type": "application/json"},
+                json={"q": query, "tbs": "qdr:d", "num": 10},
+                timeout=timeout,
+            )
+            resp.raise_for_status()
+            return [
+                {"title": i.get("title", ""), "source": i.get("source") or i.get("link", "")}
+                for i in (resp.json().get("organic") or [])
+            ]
+        except Exception as err:  # noqa: BLE001
+            print(f"  [warn] Serper 搜索失败：{err}")
+
+    if provider in ("auto", "tavily") and tavily:
+        try:
+            resp = SESSION.post(
+                "https://api.tavily.com/search",
+                json={
+                    "api_key": tavily,
+                    "query": query,
+                    "topic": "news",
+                    "days": 1,
+                    "max_results": 10,
+                },
+                timeout=timeout,
+            )
+            resp.raise_for_status()
+            return [
+                {"title": i.get("title", ""), "source": i.get("url", "")}
+                for i in (resp.json().get("results") or [])
+            ]
+        except Exception as err:  # noqa: BLE001
+            print(f"  [warn] Tavily 搜索失败：{err}")
+
+    if provider in ("auto", "bocha") and bocha:
+        try:
+            resp = SESSION.post(
+                "https://api.bochaai.com/v1/web-search",
+                headers={"Authorization": f"Bearer {bocha}", "Content-Type": "application/json"},
+                json={"query": query, "freshness": "oneDay", "count": 10, "summary": False},
+                timeout=timeout,
+            )
+            resp.raise_for_status()
+            pages = (((resp.json().get("data") or {}).get("webPages") or {}).get("value")) or []
+            return [{"title": p.get("name", ""), "source": p.get("siteName", "")} for p in pages]
+        except Exception as err:  # noqa: BLE001
+            print(f"  [warn] 博查搜索失败：{err}")
+
+    return []
+
+
+def assess_news(hit: dict, cfg: dict) -> None:
+    if not cfg["enrich"]["news_enabled"]:
+        hit["news"] = "已关闭消息面检索"
+        return
+    if not any(os.environ.get(k, "").strip() for k in ("SERPER_API_KEY", "TAVILY_API_KEY", "BOCHA_API_KEY")):
+        hit["news"] = "未配置搜索 API Key，本项跳过"
+        return
+
+    query = f"{hit['base']} 币 新闻 公告"
+    items = _news_search(cfg, query)
+    if not items:
+        hit["news"] = "24h 内未检索到公开新闻，偏向纯资金推动"
+        return
+
+    titles = [i["title"] for i in items if i.get("title")][: cfg["enrich"]["news_max_items"]]
+    blob = " ".join(titles).lower()
+    bull = sum(1 for w in BULLISH_WORDS if w.lower() in blob)
+    bear = sum(1 for w in BEARISH_WORDS if w.lower() in blob)
+    if bull > bear:
+        tone = "偏利好"
+    elif bear > bull:
+        tone = "偏利空"
+    else:
+        tone = "中性"
+
+    head = "；".join(titles[:2])
+    hit["news"] = f"{tone}｜{head}" if head else tone
+
+
+# ---------------------------------------------------------------------------
+# 操作建议（规则信号，非投资建议）
+# ---------------------------------------------------------------------------
+def build_advice(hit: dict) -> str:
+    if hit["risk_high"]:
+        return "不建议参与：合约存在高危项，宁可错过不要踩雷。"
+
+    types = hit["types"]
+    p = hit["price"]
+
+    if "缩量假跌" in types:
+        return (
+            f"偏多观察：缩量回踩通常不是真跌，等放量收回 {hit['hi_2h']:.6g} 再考虑轻仓试多，"
+            f"跌破 {hit['lo_2h']:.6g} 视为失效离场。"
+        )
+    if "底部放量" in types:
+        return (
+            f"偏多：放量突破 {hit['hi_2h']:.6g} 可跟，回踩 {hit['lo_2h']:.6g} 不破是二次机会，"
+            f"跌破 {hit['lo_2h']:.6g} 止损。"
+        )
+    if "换手率激增" in types and "急涨（未放量）" not in types:
+        return (
+            f"方向待确认：换手骤增说明有资金进出，等 15m 收线站上 {hit['hi_2h']:.6g} 偏多，"
+            f"跌破 {hit['lo_2h']:.6g} 偏空，中间不动。"
+        )
+    return (
+        f"谨慎追高：15m 涨 {hit['change_15m']:.2f}% 但量能未跟上，等回踩 {hit['lo_2h']:.6g} 附近再看，"
+        f"现价 {p:.6g} 不追。"
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -224,14 +576,12 @@ def filter_recent(hits: list[dict], cfg: dict, state: dict) -> list[dict]:
     now = time.time()
     pushed = state.setdefault("pushed", {})
 
-    # 顺手清理过期记录
     for sym in [s for s, ts in pushed.items() if now - ts > cooldown]:
         pushed.pop(sym, None)
 
     fresh: list[dict] = []
     for h in hits:
-        last = pushed.get(h["symbol"], 0)
-        if now - last < cooldown:
+        if now - pushed.get(h["symbol"], 0) < cooldown:
             continue
         fresh.append(h)
         pushed[h["symbol"]] = now
@@ -247,34 +597,69 @@ def _sign(secret: str, timestamp: int) -> str:
     return base64.b64encode(digest).decode("utf-8")
 
 
+def fmt_price(p: float) -> str:
+    """按量级选择小数位，避免小币价格变成科学计数法。"""
+    if p >= 1000:
+        return f"{p:,.2f}"
+    if p >= 1:
+        d = 4
+    elif p >= 0.01:
+        d = 6
+    elif p >= 0.0001:
+        d = 8
+    else:
+        d = 10
+    return f"{p:.{d}f}".rstrip("0").rstrip(".")
+
+
 def build_card_object(hits: list[dict], keyword: str) -> dict:
-    lines: list[str] = []
+    blocks: list[str] = []
     for h in hits:
-        base = h["symbol"][: -len("USDT")]
-        change_15 = f"+{h['change_15m']:.2f}%" if h["change_15m"] >= 0 else f"{h['change_15m']:.2f}%"
-        change_24 = f"+{h['change_24h']:.2f}%" if h["change_24h"] >= 0 else f"{h['change_24h']:.2f}%"
-        lines.append(
-            f"**{h['symbol']}**　{keyword}\n"
-            f"现价：`{h['price']:.8g}`　｜　15m：**{change_15}**　｜　24h：{change_24}\n"
-            f"24h 成交额：${human_amount(h['quote_volume_24h'])}　｜　"
-            f"[Binance 行情](https://www.binance.com/en/trade/{base}_USDT)"
+        risk = h.get("risk_level", "未检测")
+        risk_line = f"**【风控评级】**：{risk}"
+        if h.get("risk_high"):
+            risk_line = f"**【风控评级】**：<font color='red'>**{risk}**</font>"
+        elif risk == "警惕增发":
+            risk_line = f"**【风控评级】**：<font color='orange'>**{risk}**</font>"
+        if h.get("risk_detail"):
+            risk_line += f"（{h['risk_detail']}）"
+
+        turnover = f"　换手 {h['turnover']:.1f}%" if h.get("turnover") else ""
+        blocks.append(
+            f"**【币种】**：{h['base']} / {h['symbol']}\n"
+            f"**【异动类型】**：{' / '.join(h['types'])}\n"
+            f"{risk_line}\n"
+            f"**【消息面】**：{h.get('news', '未检测')}\n"
+            f"**【操作建议】**：{build_advice(h)}\n"
+            f"现价 `{fmt_price(h['price'])}`　15m {pct(h['change_15m'])}　24h {pct(h['change_24h'])}"
+            f"　量比 {h['vol_ratio']:.2f}{turnover}\n"
+            f"24h 成交额 ${human_amount(h['quote_volume_24h'])}　"
+            f"[Binance 行情](https://www.binance.com/zh-CN/trade/{h['base']}_USDT?type=spot)"
         )
-    body = "\n\n".join(lines)
+
     now = datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d %H:%M")
+    elements: list[dict] = []
+    for i, block in enumerate(blocks):
+        if i:
+            elements.append({"tag": "hr"})
+        elements.append({"tag": "div", "text": {"tag": "lark_md", "content": block}})
+    elements.append(
+        {
+            "tag": "note",
+            "elements": [
+                {
+                    "tag": "plain_text",
+                    "content": "规则信号，非投资建议；合约体检与新闻摘要可能存在漏报误报，请自行复核。",
+                }
+            ],
+        }
+    )
     return {
         "header": {
-            "title": {"tag": "plain_text", "content": f"🚨 山寨币异动提醒（{now}）"},
-            "template": "red",
+            "title": {"tag": "plain_text", "content": f"🚨 山寨币{keyword}提醒（{now}）"},
+            "template": "red" if any(h.get("risk_high") for h in hits) else "orange",
         },
-        "elements": [
-            {"tag": "div", "text": {"tag": "lark_md", "content": body}},
-            {
-                "tag": "note",
-                "elements": [
-                    {"tag": "plain_text", "content": "仅公开行情数据监控，不构成投资建议，风险自担"}
-                ],
-            },
-        ],
+        "elements": elements,
     }
 
 
@@ -300,8 +685,8 @@ def _get_tenant_token(cfg: dict) -> str:
     return data["tenant_access_token"]
 
 
-def push_via_app(card: dict, cfg: dict) -> None:
-    chat_id = os.environ.get(cfg["feishu"]["chat_id_env"], "").strip()
+def push_via_app(card: dict, cfg: dict, chat_id: str | None = None) -> None:
+    chat_id = chat_id or os.environ.get(cfg["feishu"]["chat_id_env"], "").strip()
     if not chat_id:
         raise RuntimeError(f"未设置环境变量 {cfg['feishu']['chat_id_env']}")
     token = _get_tenant_token(cfg)
@@ -322,8 +707,8 @@ def push_via_app(card: dict, cfg: dict) -> None:
         raise RuntimeError(f"飞书应用机器人返回错误: {data}")
 
 
-def push_via_webhook(card: dict, cfg: dict) -> None:
-    webhook = os.environ.get(cfg["feishu"]["webhook_env"], "").strip()
+def push_via_webhook(card: dict, cfg: dict, webhook: str | None = None) -> None:
+    webhook = webhook or os.environ.get(cfg["feishu"]["webhook_env"], "").strip()
     if not webhook:
         raise RuntimeError(f"未设置环境变量 {cfg['feishu']['webhook_env']}")
     payload = build_webhook_payload(card)
@@ -344,34 +729,66 @@ def push_via_webhook(card: dict, cfg: dict) -> None:
 def push_feishu(hits: list[dict], cfg: dict) -> None:
     card = build_card_object(hits, cfg["feishu"]["keyword"])
     mode = cfg["feishu"].get("mode", "app")
+
     if mode == "webhook":
         push_via_webhook(card, cfg)
+        extra = os.environ.get(cfg["feishu"]["extra_webhook_env"], "").strip()
+        if extra:
+            push_via_webhook(card, cfg, extra)
+            print("已同步推送到附加群（webhook）。")
     else:
         push_via_app(card, cfg)
+        extra_chat = os.environ.get(cfg["feishu"]["extra_chat_id_env"], "").strip()
+        if extra_chat:
+            push_via_app(card, cfg, extra_chat)
+            print("已同步推送到附加群（chat_id）。")
 
 
 # ---------------------------------------------------------------------------
 # 主流程
 # ---------------------------------------------------------------------------
 def main() -> int:
-    parser = argparse.ArgumentParser(description="山寨币异动监控 → 飞书推送")
+    parser = argparse.ArgumentParser(description="山寨币异动监控 → 飞书推送 v2")
     parser.add_argument("--dry-run", action="store_true", help="只打印，不推送、不写状态")
     parser.add_argument("--config", help="配置文件路径")
+    parser.add_argument("--no-enrich", action="store_true", help="跳过合约体检/新闻/换手率")
     args = parser.parse_args()
 
     cfg = load_config(args.config)
+    if args.no_enrich:
+        cfg["enrich"]["coingecko_enabled"] = False
+        cfg["enrich"]["goplus_enabled"] = False
+        cfg["enrich"]["news_enabled"] = False
 
     print(f"[{datetime.now().isoformat(timespec='seconds')}] 拉取行情…")
     tickers = fetch_tickers(cfg)
     print(f"共 {len(tickers)} 个交易对，开始筛选…")
 
-    hits = screen(tickers, cfg)
-    print(f"粗筛+15m 命中 {len(hits)} 个：")
+    market_map: dict[str, dict] = {}
+    if cfg["enrich"]["coingecko_enabled"]:
+        market_map = build_market_map(cfg)
+        print(f"市值表加载 {len(market_map)} 个币种（用于换手率与合约定位）")
+
+    hits = screen(tickers, cfg, market_map)
+    print(f"命中 {len(hits)} 个：")
     for h in hits:
-        print(f"  {h['symbol']:14s} 15m {h['change_15m']:+6.2f}%  24h {h['change_24h']:+7.2f}%  成交额 ${human_amount(h['quote_volume_24h'])}")
+        print(
+            f"  {h['symbol']:14s} 15m {h['change_15m']:+6.2f}%  24h {h['change_24h']:+7.2f}%"
+            f"  量比 {h['vol_ratio']:.2f}  类型 {'/'.join(h['types'])}"
+        )
+
+    if not hits:
+        return 0
+
+    for h in hits:
+        assess_security(h, cfg, market_map)
+        assess_news(h, cfg)
+        print(f"  {h['symbol']}: 风控={h['risk_level']} | {h.get('news', '')[:40]}")
 
     if args.dry_run:
         print("dry-run：不推送、不写状态。")
+        for h in hits:
+            print(f"\n--- {h['symbol']} ---\n{build_advice(h)}")
         return 0
 
     state = load_state()

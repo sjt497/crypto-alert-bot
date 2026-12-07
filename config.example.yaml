@@ -25,15 +25,38 @@ market:
 
 filters:
   min_quote_volume_24h: 50000    # 24h 最低成交额（USDT），过滤无量空气
-  min_15m_change_pct: 5.0        # 15m 最小涨幅 %
-  min_24h_change_pct: 0.0        # 24h 最小涨幅 %
-  max_24h_change_pct: 200.0      # 24h 最大涨幅 %（排除已经爆拉的）
+
+  # --- 信号 1：急涨 ---
+  min_15m_change_pct: 2.5        # 15m 涨幅超过该值推送（原 5.0，已下调）
+
+  # --- 信号 2：缩量假跌 ---
+  shrink_drop_min_pct: -3.0      # 15m 跌幅下限，跌得比这更狠不算假跌
+  shrink_drop_max_pct: -1.0      # 15m 跌幅上限
+  shrink_volume_ratio: 0.5       # 最近 15m 成交量 / 24h 均量 < 该值 视为缩量
+
+  # --- 信号 3：换手率激增 ---
+  turnover_pct: 15.0             # 24h 换手率 %，超过即推送（涨跌都推）
+
+  # --- 24h 粗筛 ---
+  min_24h_change_pct: -60.0      # 放宽到 -60，否则抓不到下跌途中的缩量币
+  max_24h_change_pct: 200.0      # 排除已经爆拉的
   min_price: 0.0
   max_price: 1000000
-  candidate_limit: 50            # 粗筛后最多拉取多少个 15m K线（控制请求量）
+  candidate_limit: 60            # 粗筛后最多拉取多少个 15m K线（控制请求量）
 
 dedup:
-  cooldown_hours: 12             # 同一币种多久内不重复推送
+  cooldown_hours: 2              # 同一币种多久内不重复推送
+
+enrich:
+  # 换手率与合约地址来源（CoinGecko 免费接口，无需 Key，约 30 次/分钟）
+  coingecko_enabled: true
+  coingecko_pages: 2             # 每页 250 个币，2 页覆盖市值前 500
+  # 合约安全体检（GoPlus 免费接口，无需 Key）
+  goplus_enabled: true
+  # 24h 新闻（需在 Secrets 里配置 SERPER_API_KEY / TAVILY_API_KEY / BOCHA_API_KEY 之一）
+  news_enabled: true
+  news_provider: "auto"          # auto | serper | tavily | bocha
+  news_max_items: 3
 
 feishu:
   # 推送方式：app = 自建应用机器人；webhook = 群自定义机器人
@@ -42,8 +65,11 @@ feishu:
   app_id_env: "LARK_APP_ID"
   app_secret_env: "LARK_APP_SECRET"
   chat_id_env: "LARK_CHAT_ID"
+  # 附加推送目标（双发）：填了就同时推一份到监控群，留空则只推主目标
+  extra_chat_id_env: "LARK_CHAT_ID_EXTRA"
   open_base_url: "https://open.feishu.cn"
   # --- webhook 模式（mode 改为 webhook 时使用）---
   webhook_env: "FEISHU_WEBHOOK"
+  extra_webhook_env: "FEISHU_WEBHOOK_EXTRA"
   sign_secret_env: "FEISHU_SECRET"    # 可选：机器人启用签名校验时填写
   keyword: "异动"                      # 若机器人启用关键词校验，卡片需包含该词

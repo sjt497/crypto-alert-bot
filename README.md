@@ -1,22 +1,44 @@
 # 山寨币异动监控 → 飞书推送机器人
 
-定时扫描 Binance 现货 USDT 交易对，按成交额、15m / 24h 涨幅筛选出异动币种，去重后通过**飞书自定义机器人**推送到群里。跑在 **GitHub Actions 免费云端**，无需自己买服务器。
+定时扫描 Binance 现货 USDT 交易对，捕捉**急涨放量 / 缩量假跌 / 换手率激增**三类异动，推送前做**合约安全体检**和**消息面检索**，去重后通过飞书推送到群。跑在 **GitHub Actions 免费云端**，无需自己买服务器。
 
 > 仅做公开行情数据的监控与提醒，**不构成任何投资建议**，虚拟货币波动剧烈，风险自担。
 
 ## 它是怎么工作的
 
-1. 每 10 分钟（可改）从 Binance 公共只读行情接口拉取全部 USDT 现货 24h ticker；
-2. 先按 24h 成交额、24h 涨幅、价格做粗筛，排除稳定币和大盘币；
-3. 对候选币种拉 15m K线，计算短时涨幅，命中阈值即记录；
-4. `state.json` 做冷却去重（同一币种冷却期内不重复推送）；
-5. 组装飞书卡片 POST 到群机器人 webhook。
+1. 每 5 分钟（可改）从 Binance 公共只读行情接口拉取全部 USDT 现货 24h ticker；
+2. 按 24h 成交额、24h 涨幅、价格做粗筛，排除稳定币和大盘币；
+3. 对候选币种拉 15m K线，判定三类信号：
+   - **底部放量**：15m 涨幅 ≥ `2.5%` 且成交量 ≥ 24h 均量的 1.5 倍
+   - **急涨（未放量）**：15m 涨幅 ≥ `2.5%` 但量能没跟上
+   - **缩量假跌**：15m 跌幅在 `-3% ~ -1%` 之间，且成交量 < 24h 均量的 `50%`
+   - **换手率激增**：24h 换手率（成交额 / 流通市值）≥ `15%`，涨跌都推
+4. 命中的币种做三项增强：
+   - **合约体检**（GoPlus）：貔貅盘、可增发、未开源、买卖税
+   - **消息面**（可选搜索 API）：抓最近 24h 新闻标题，按关键词给出偏利好 / 偏利空 / 中性
+   - **换手率**（CoinGecko 市值）：成交额 ÷ 流通市值
+5. `state.json` 冷却去重（默认同一币种 2 小时内不重复推送）；
+6. 组装飞书卡片推送，支持主目标 + 附加目标**双发**。
+
+## 推送卡片长这样
+
+```
+【币种】：XXX / XXXUSDT
+【异动类型】：缩量假跌 / 换手率激增
+【风控评级】：警惕增发（ethereum · 可增发）
+【消息面】：偏利好｜项目方宣布上线新交易所
+【操作建议】：偏多观察：缩量回踩通常不是真跌，等放量收回 0.1234 再考虑轻仓试多，跌破 0.1100 视为失效离场。
+现价 0.1180　15m -2.10%　24h +8.40%　量比 0.31　换手 18.2%
+24h 成交额 $12.3M　[Binance 行情](...)
+```
+
+风控为貔貅或高危项时，该行会**红色加粗**，操作建议直接给「不建议参与」。
 
 ## 文件结构
 
 ```
 crypto-alert-bot/
-├── main.py                      # 主程序：抓取 → 筛选 → 去重 → 推送
+├── main.py                      # 主程序：抓取 → 信号判定 → 增强 → 去重 → 推送
 ├── config.example.yaml          # 配置示例（复制为 config.yaml 后修改）
 ├── requirements.txt             # Python 依赖
 ├── state.json                   # 去重状态（需保留在仓库里，不要删除）
@@ -32,6 +54,9 @@ pip install -r requirements.txt
 # dry-run：只打印命中结果，不推送、不写状态
 python main.py --dry-run
 
+# 关掉外部增强（不查市值/合约/新闻），纯看筛选结果
+python main.py --dry-run --no-enrich
+
 # 用自定义配置跑
 python main.py --config config.yaml --dry-run
 ```
@@ -45,7 +70,7 @@ python main.py --config config.yaml --dry-run
 1. 打开 [open.feishu.cn/app](https://open.feishu.cn/app) → 创建**企业自建应用**；
 2. **应用能力 → 添加应用能力 → 机器人**；
 3. **权限管理**开通应用身份权限 `im:message:send_as_bot`（以应用身份发消息）；
-4. **版本管理与发布**创建版本并发布（自建小组织通常免审），可见范围包含你自己；
+4. **版本管理与发布**创建版本并发布，可见范围包含你自己；
 5. 把该机器人拉进目标群；
 6. 在 **凭证与基础信息** 记下 **App ID** 和 **App Secret**。
 
@@ -55,35 +80,44 @@ python main.py --config config.yaml --dry-run
 2. 安全设置选**关键词**、填 `异动`（或用签名校验）；
 3. 复制 webhook 地址；并把 `config.yaml` 里 `feishu.mode` 改为 `webhook`。
 
-### 2. 把代码推到 GitHub
+> 找不到「自定义机器人」通常是企业管理员关闭了该功能，需要管理员在飞书管理后台放开。
 
-1. 新建一个 GitHub 仓库（公开仓库用 Actions 分钟数更宽松；私有仓库免费额度约 2000 分钟/月）；
-2. 把本目录所有文件提交并推送上去，**`state.json` 必须一起提交**（去重依赖它）。
-
-### 3. 配置 Secrets
+### 2. 配置 Secrets
 
 仓库 **Settings → Secrets and variables → Actions → New repository secret**：
 
-**app 模式（方式 A，默认）：**
+**app 模式（默认）：**
 
 | Secret 名 | 值 |
 |---|---|
 | `LARK_APP_ID` | 应用 App ID（`cli_xxx`） |
 | `LARK_APP_SECRET` | 应用 App Secret |
-| `LARK_CHAT_ID` | 目标群 chat_id（群链接 `openChatId=` 后的 `oc_xxx`） |
+| `LARK_CHAT_ID` | 主目标群 chat_id（群链接 `openChatId=` 后的 `oc_xxx`） |
+| `LARK_CHAT_ID_EXTRA` | 可选，附加目标群 chat_id（双发，比如监控群） |
 
-**webhook 模式（方式 B）：**
+**webhook 模式：**
 
 | Secret 名 | 值 |
 |---|---|
-| `FEISHU_WEBHOOK` | 第 1 步复制的 webhook 地址 |
+| `FEISHU_WEBHOOK` | webhook 地址 |
+| `FEISHU_WEBHOOK_EXTRA` | 可选，第二个群的 webhook（双发） |
 | `FEISHU_SECRET` | 可选，启用签名校验时填签名密钥 |
 
-### 4. 启用并测试
+**消息面检索（可选，配一个即可）：**
+
+| Secret 名 | 说明 |
+|---|---|
+| `SERPER_API_KEY` | [serper.dev](https://serper.dev) Google 搜索结果 API，免费 2500 次 |
+| `TAVILY_API_KEY` | [tavily.com](https://tavily.com) 搜索 API，免费额度 |
+| `BOCHA_API_KEY` | [博查](https://bochaai.com) 中文搜索 API |
+
+> 三个都不配也能跑，只是卡片里【消息面】会显示「未配置搜索 API Key，本项跳过」。
+
+### 3. 启用并测试
 
 1. 仓库 **Actions** 标签页，确认 `crypto-alert` 工作流已启用；
-2. 点 **Run workflow** 手动跑一次，正常情况下飞书群会收到卡片（无命中则不发消息）；
-3. 之后按 cron 每 10 分钟自动运行。
+2. 点 **Run workflow** 手动跑一次，无命中则不发消息；
+3. 之后按 cron 每 5 分钟自动运行。
 
 ## 调整筛选规则
 
@@ -91,17 +125,21 @@ python main.py --config config.yaml --dry-run
 
 ```yaml
 filters:
-  min_quote_volume_24h: 50000    # 24h 最低成交额（USDT），调大可过滤无量空气
-  min_15m_change_pct: 5.0        # 15m 最小涨幅 %，想更灵敏就调低（如 3.0）
-  min_24h_change_pct: 0.0
-  max_24h_change_pct: 200.0
-  candidate_limit: 50            # 粗筛后最多拉多少个 15m K线（控制请求量）
+  min_quote_volume_24h: 50000    # 24h 最低成交额，调大可过滤无量空气
+  min_15m_change_pct: 2.5        # 急涨门槛，想更灵敏调低，想清净调高
+  shrink_drop_min_pct: -3.0      # 缩量假跌的跌幅下限
+  shrink_drop_max_pct: -1.0      # 缩量假跌的跌幅上限
+  shrink_volume_ratio: 0.5       # 缩量判定：当前量 / 24h 均量
+  turnover_pct: 15.0             # 换手率门槛
+  candidate_limit: 60            # 粗筛后最多拉多少 K线（控制请求量）
 
 dedup:
-  cooldown_hours: 12             # 同一币种多久内不重复推送
+  cooldown_hours: 2              # 同一币种多久内不重复推送
 
-market:
-  exclude_base: ["BTC", "ETH", "BNB"]   # 不想看的大盘币，按需增删
+enrich:
+  coingecko_enabled: true        # 换手率 + 合约地址来源
+  goplus_enabled: true           # 合约安全体检
+  news_enabled: true             # 消息面
 ```
 
 > 改完 `config.yaml` 要随代码一起 push，Actions 才会生效。
@@ -111,19 +149,21 @@ market:
 编辑 `.github/workflows/alert.yml` 里的 cron（UTC 时间）：
 
 ```yaml
-cron: "*/10 * * * *"   # 每 10 分钟；*/15 为每 15 分钟
+cron: "*/5 * * * *"   # 每 5 分钟；*/10 为每 10 分钟
 ```
 
-注意：GitHub 定时任务在高峰期可能有几分钟延迟；免费计划下过于频繁会消耗分钟数。
+注意：GitHub Actions 的 cron 最小粒度是 5 分钟，且高峰期可能有 5–15 分钟延迟。想要秒级，必须换常驻环境（云主机 + 长连接/事件订阅），Actions 做不到。
 
-## 免费额度与备选
+## 已知限制
 
-- **GitHub Actions**：公开仓库基本无限制；私有仓库免费约 2000 分钟/月。本任务每次运行仅几秒到十几秒。
-- 若 Actions 额度不够，可把同样的 `main.py` 搬到 **Cloudflare Workers**（定时触发器 Cron Triggers，免费 10 万次/天）或其他支持定时任务的免费平台，只需保留推送逻辑。
+- **换手率依赖 CoinGecko 市值**：只覆盖市值前 500 的币，小市值币算不出换手率，该信号会跳过。
+- **合约体检依赖合约地址**：CEX 现货币需要先查到链上合约地址，找不到（或不是 EVM 链）时显示「未检测」。
+- **消息面是标题 + 关键词判断**：不是语义分析，利好/利空只是关键词命中，别当结论用。
+- **Binance 限流**：代码带指数退避重试；如遇 429，降低 `candidate_limit` 或拉长 cron 间隔。
 
 ## 常见问题
 
-- **收不到消息**：先手动 Run workflow 看日志；app 模式检查 `LARK_APP_ID / LARK_APP_SECRET / LARK_CHAT_ID` 是否填对、机器人是否已在群内、应用是否已发布生效；webhook 模式检查 webhook 地址和关键词/签名是否匹配。
-- **同一币反复推**：确认 `state.json` 已提交且 Actions 有 `contents: write` 权限（工作流已配置）。
-- **命中太多/太少**：调高 `min_quote_volume_24h` 和 `min_15m_change_pct` 减少噪音，反之调灵敏。
-- **数据源访问**：代码默认走 Binance 公共只读域名 `data-api.binance.vision`，无需 API Key；GitHub Actions 服务器在境外可正常访问。
+- **收不到消息**：先手动 Run workflow 看日志；app 模式检查三个 Secret 是否填对、机器人是否已在群内、应用是否已发布生效；webhook 模式检查地址和关键词/签名。
+- **同一币反复推**：确认 `state.json` 已提交且 Actions 有 `contents: write` 权限。
+- **命中太多/太少**：调 `min_15m_change_pct` 和 `min_quote_volume_24h`。
+- **数据源访问**：代码默认走 `data-api.binance.vision`，无需 API Key；GitHub Actions 服务器在境外可正常访问。
