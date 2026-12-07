@@ -629,6 +629,8 @@ def diag_sources(cfg: dict) -> None:
         try:
             resp = SESSION.get(url, timeout=12, headers={"Accept": "*/*"})
             print(f"[diag] {resp.status_code} len={len(resp.content)} {url[:70]}")
+            if "bapi" in url and resp.status_code < 400:
+                print(f"       body: {resp.text[:400]}")
         except Exception as err:  # noqa: BLE001
             print(f"[diag] ERR {url[:60]} -> {err}")
 
