@@ -1040,6 +1040,7 @@ def main() -> int:
     parser.add_argument("--config", help="配置文件路径")
     parser.add_argument("--no-enrich", action="store_true", help="跳过合约体检/新闻/换手率")
     parser.add_argument("--test-push", action="store_true", help="发一张测试卡片验证通道，不拉行情")
+    parser.add_argument("--check-news", action="store_true", help="自检消息源连通性（公告/快讯/情绪）")
     args = parser.parse_args()
 
     cfg = load_config(args.config)
@@ -1047,6 +1048,22 @@ def main() -> int:
         cfg["enrich"]["coingecko_enabled"] = False
         cfg["enrich"]["goplus_enabled"] = False
         cfg["enrich"]["news_enabled"] = False
+
+    if args.check_news:
+        ann = fetch_binance_announcements(cfg)
+        print(f"[公告] 抓到 {len(ann)} 条")
+        for a in ann[:5]:
+            print(f"  - [{a['catalog']}] {a['title']}")
+        tree = fetch_tree_news(cfg)
+        print(f"[快讯] 抓到 {len(tree)} 条")
+        for t in tree[:3]:
+            print(f"  - {t[:100]}")
+        cp = fetch_cryptopanic(cfg, "CKB")
+        if cp is None:
+            print("[情绪] CryptoPanic: 未配置 CRYPTOPANIC_TOKEN 或请求失败")
+        else:
+            print(f"[情绪] CryptoPanic: 看涨 {cp['pos']} / 看跌 {cp['neg']}，新闻 {len(cp['titles'])} 条")
+        return 0
 
     if args.test_push:
         demo = {

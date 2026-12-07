@@ -9,6 +9,9 @@ on:
       test_push:
         description: "只发一张测试卡片验证通道（true / false）"
         default: "false"
+      check_news:
+        description: "只自检消息源连通性（true / false）"
+        default: "false"
 
 permissions:
   contents: write         # 允许回写 state.json 用于跨次去重
@@ -48,7 +51,14 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run monitor
-        run: python main.py ${{ (github.event.inputs.test_push == 'true') && '--test-push' || '' }}
+        run: |
+          if [ "${{ github.event.inputs.check_news }}" = "true" ]; then
+            python main.py --check-news
+          elif [ "${{ github.event.inputs.test_push }}" = "true" ]; then
+            python main.py --test-push
+          else
+            python main.py
+          fi
 
       - name: Persist dedup state
         run: |
