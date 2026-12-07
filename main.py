@@ -197,12 +197,13 @@ def _get(url: str, params: dict | None = None, retries: int = 3, timeout: int = 
     raise RuntimeError(f"请求失败 {url}: {last_err}")
 
 
-def _safe_get(url: str, params: dict | None = None, timeout: int = 12) -> Any | None:
+def _safe_get(url: str, params: dict | None = None, timeout: int = 12, quiet: bool = False) -> Any | None:
     """可选数据源：失败不抛异常，返回 None，让主流程降级继续。"""
     try:
         return _get(url, params, retries=1, timeout=timeout)
     except Exception as err:  # noqa: BLE001
-        print(f"  [warn] 可选数据源失败 {url}: {err}")
+        if not quiet:
+            print(f"  [warn] 可选数据源失败 {url}: {err}")
         return None
 
 
@@ -748,16 +749,46 @@ def add_bot_to_extra(cfg: dict) -> int:
     return 0 if resp.status_code < 400 and (resp.json() or {}).get("code") == 0 else 1
 
 
-def fetch_open_interest(cfg: dict, symbol: str) -> list | None:
-    """合约持仓量 5m 序列（仅对有永续合约的币；失败返回 None）。"""
-    try:
-        return _safe_get(
-            "https://fapi.binance.com/futures/data/openInterestHist",
-            {"symbol": symbol, "period": "5m", "limit": 6},
-            timeout=cfg["enrich"]["news_timeout"],
-        )
-    except Exception:  # noqa: BLE001
-        return None
+def fetch_open_interest(cfg: dict, symbol: str) -> dict | None:
+    """合约持仓量 5m 变化。优先 Binance 合约接口（美国 IP 会被 451 拦），失败回落 Gate。"""
+    base = symbol[: -len(cfg["market"]["quote_asset"])]
+    timeout = cfg["enrich"]["news_timeout"]
+
+    # 1) Binance 合约（原生，但美国 IP 被墙）
+    data = _safe_get(
+        "https://fapi.binance.com/futures/data/openInterestHist",
+        {"symbol": symbol, "period": "5m", "limit": 6},
+        timeout=timeout,
+        quiet=True,   # 美国 IP 固定 451，属预期降级，不刷日志
+    )
+    if isinstance(data, list) and len(data) >= 2:
+        try:
+            seq = [float(x["sumOpenInterest"]) for x in data]
+            if seq[0] > 0:
+                return {"change_pct": (seq[-1] / seq[0] - 1) * 100, "source": "Binance", "short_liq": 0.0, "long_liq": 0.0}
+        except Exception:  # noqa: BLE001
+            pass
+
+    # 2) Gate 永续（含多空清算量，可交叉验证空头挤压）
+    rows = _safe_get(
+        "https://api.gateio.ws/api/v4/futures/usdt/contract_stats",
+        {"contract": f"{base}_USDT", "interval": "5m", "limit": 6},
+        timeout=timeout,
+    )
+    if isinstance(rows, list) and len(rows) >= 2:
+        try:
+            rows = sorted(rows, key=lambda r: int(r.get("time") or 0))
+            seq = [float(r["open_interest"]) for r in rows]
+            if seq[0] > 0:
+                return {
+                    "change_pct": (seq[-1] / seq[0] - 1) * 100,
+                    "source": "Gate",
+                    "short_liq": sum(float(r.get("short_liq_size") or 0) for r in rows),
+                    "long_liq": sum(float(r.get("long_liq_size") or 0) for r in rows),
+                }
+        except Exception:  # noqa: BLE001
+            pass
+    return None
 
 
 def assess_oi(hit: dict, cfg: dict) -> None:
@@ -766,22 +797,21 @@ def assess_oi(hit: dict, cfg: dict) -> None:
     hit["oi_change"] = None
     if not f.get("oi_enabled", True):
         return
-    hist = fetch_open_interest(cfg, hit["symbol"])
-    if not hist or len(hist) < 2:
+    oi = fetch_open_interest(cfg, hit["symbol"])
+    if not oi:
         return
-    try:
-        first = float(hist[0]["sumOpenInterest"])
-        last = float(hist[-1]["sumOpenInterest"])
-    except Exception:  # noqa: BLE001
-        return
-    if first <= 0:
-        return
-    change = (last / first - 1) * 100
-    hit["oi_change"] = change
+    hit["oi_change"] = oi["change_pct"]
+    hit["oi_source"] = oi["source"]
     fake = f["fake_volume_ratio"]
-    if change >= f["oi_spike_pct"] and (hit["vol_ratio_5m"] < fake or hit["vol_ratio"] < fake):
+    if oi["change_pct"] >= f["oi_spike_pct"] and (
+        hit["vol_ratio_5m"] < fake or hit["vol_ratio"] < fake
+    ):
         hit.setdefault("traps", []).append(
-            f"持仓量 5m +{change:.1f}% 但现货没放量，疑似空头挤压/诱多"
+            f"持仓量 5m +{oi['change_pct']:.1f}%（{oi['source']}）但现货没放量，疑似空头挤压/诱多"
+        )
+    elif oi["short_liq"] > oi["long_liq"] * 2 and oi["short_liq"] > 0:
+        hit.setdefault("notes", []).append(
+            f"近 30 分钟空头清算 {oi['short_liq']:.0f} 张 > 多头 {oi['long_liq']:.0f} 张，空头挤压"
         )
 
 
@@ -1088,6 +1118,7 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
                 f"　4h 突破 {'是' if h.get('breakout_4h') else '否'}"
                 f"（量 {h.get('vol_ratio_4h', 0):.1f}×）"
                 + (f"　持仓 {h['oi_change']:+.1f}%" if h.get("oi_change") is not None else "")
+                + ("　" + "；".join(h["notes"]) if h.get("notes") else "")
                 + "\n"
                 + f"24h 成交额 ${human_amount(h['quote_volume_24h'])}　"
                 + f"[Binance 行情](https://www.binance.com/zh-CN/trade/{h['base']}_USDT?type=spot)"
