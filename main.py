@@ -151,7 +151,8 @@ def _get(url: str, params: dict | None = None, retries: int = 3, timeout: int = 
                 time.sleep(wait + random.uniform(0, 1))
                 last_err = RuntimeError("429 Too Many Requests")
                 continue
-            resp.raise_for_status()
+            if resp.status_code >= 400:
+                raise RuntimeError(f"{resp.status_code} {url} -> {resp.text[:200]}")
             return resp.json()
         except Exception as err:  # noqa: BLE001
             last_err = err
@@ -455,7 +456,8 @@ def _news_search(cfg: dict, query: str) -> list[dict]:
                 json={"q": query, "tbs": "qdr:d", "num": 10},
                 timeout=timeout,
             )
-            resp.raise_for_status()
+            if resp.status_code >= 400:
+                raise RuntimeError(f"{resp.status_code} {resp.url} -> {resp.text[:200]}")
             return [
                 {"title": i.get("title", ""), "source": i.get("source") or i.get("link", "")}
                 for i in (resp.json().get("organic") or [])
@@ -476,7 +478,8 @@ def _news_search(cfg: dict, query: str) -> list[dict]:
                 },
                 timeout=timeout,
             )
-            resp.raise_for_status()
+            if resp.status_code >= 400:
+                raise RuntimeError(f"{resp.status_code} {resp.url} -> {resp.text[:200]}")
             return [
                 {"title": i.get("title", ""), "source": i.get("url", "")}
                 for i in (resp.json().get("results") or [])
@@ -492,7 +495,8 @@ def _news_search(cfg: dict, query: str) -> list[dict]:
                 json={"query": query, "freshness": "oneDay", "count": 10, "summary": False},
                 timeout=timeout,
             )
-            resp.raise_for_status()
+            if resp.status_code >= 400:
+                raise RuntimeError(f"{resp.status_code} {resp.url} -> {resp.text[:200]}")
             pages = (((resp.json().get("data") or {}).get("webPages") or {}).get("value")) or []
             return [{"title": p.get("name", ""), "source": p.get("siteName", "")} for p in pages]
         except Exception as err:  # noqa: BLE001
@@ -684,6 +688,8 @@ def _get_tenant_token(cfg: dict) -> str:
         json={"app_id": app_id, "app_secret": app_secret},
         timeout=15,
     )
+    if resp.status_code >= 400:
+        raise RuntimeError(f"飞书返回 {resp.status_code}：{resp.text[:300]}")
     resp.raise_for_status()
     data = resp.json()
     if data.get("code") != 0:
@@ -707,6 +713,8 @@ def push_via_app(card: dict, cfg: dict, chat_id: str | None = None) -> None:
         },
         timeout=15,
     )
+    if resp.status_code >= 400:
+        raise RuntimeError(f"飞书返回 {resp.status_code}：{resp.text[:300]}")
     resp.raise_for_status()
     data = resp.json()
     if data.get("code") != 0:
@@ -726,6 +734,8 @@ def push_via_webhook(card: dict, cfg: dict, webhook: str | None = None) -> None:
         payload["sign"] = _sign(secret, timestamp)
 
     resp = SESSION.post(webhook, json=payload, timeout=15)
+    if resp.status_code >= 400:
+        raise RuntimeError(f"飞书返回 {resp.status_code}：{resp.text[:300]}")
     resp.raise_for_status()
     data = resp.json()
     if data.get("code", 0) not in (0, None):
@@ -740,14 +750,21 @@ def push_feishu(hits: list[dict], cfg: dict) -> None:
         push_via_webhook(card, cfg)
         extra = os.environ.get(cfg["feishu"]["extra_webhook_env"], "").strip()
         if extra:
-            push_via_webhook(card, cfg, extra)
-            print("已同步推送到附加群（webhook）。")
+            try:
+                push_via_webhook(card, cfg, extra)
+                print("已同步推送到附加群（webhook）。")
+            except Exception as err:  # noqa: BLE001
+                print(f"[warn] 附加群推送失败（主群已发出）：{err}")
     else:
         push_via_app(card, cfg)
         extra_chat = os.environ.get(cfg["feishu"]["extra_chat_id_env"], "").strip()
         if extra_chat:
-            push_via_app(card, cfg, extra_chat)
-            print("已同步推送到附加群（chat_id）。")
+            try:
+                push_via_app(card, cfg, extra_chat)
+                print("已同步推送到附加群（chat_id）。")
+            except Exception as err:  # noqa: BLE001
+                # 附加群失败不能影响主群推送结果
+                print(f"[warn] 附加群推送失败（主群已发出）：{err}")
 
 
 # ---------------------------------------------------------------------------
