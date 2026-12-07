@@ -647,7 +647,7 @@ def render_advice(hit: dict) -> str:
     return f"{head}｜{rest}"
 
 
-def build_card_object(hits: list[dict], keyword: str) -> dict:
+def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> dict:
     blocks: list[str] = []
     for h in hits:
         risk = h.get("risk_level", "未检测")
@@ -660,16 +660,25 @@ def build_card_object(hits: list[dict], keyword: str) -> dict:
             risk_line += f"（{h['risk_detail']}）"
 
         turnover = f"　换手 {h['turnover']:.1f}%" if h.get("turnover") else ""
+        if compact:
+            tail = (
+                f"现价 `{fmt_price(h['price'])}`　15m {pct(h['change_15m'])}　24h {pct(h['change_24h'])}\n"
+                f"[Binance 行情](https://www.binance.com/zh-CN/trade/{h['base']}_USDT?type=spot)"
+            )
+        else:
+            tail = (
+                f"现价 `{fmt_price(h['price'])}`　15m {pct(h['change_15m'])}　24h {pct(h['change_24h'])}"
+                f"　量比 {h['vol_ratio']:.2f}{turnover}\n"
+                f"24h 成交额 ${human_amount(h['quote_volume_24h'])}　"
+                f"[Binance 行情](https://www.binance.com/zh-CN/trade/{h['base']}_USDT?type=spot)"
+            )
         blocks.append(
             f"**【币种】**：{h['base']} / {h['symbol']}\n"
             f"**【异动类型】**：{' / '.join(h['types'])}\n"
             f"{risk_line}\n"
             f"**【消息面】**：{h.get('news', '未检测')}\n"
             f"**【操作建议】**：{render_advice(h)}\n"
-            f"现价 `{fmt_price(h['price'])}`　15m {pct(h['change_15m'])}　24h {pct(h['change_24h'])}"
-            f"　量比 {h['vol_ratio']:.2f}{turnover}\n"
-            f"24h 成交额 ${human_amount(h['quote_volume_24h'])}　"
-            f"[Binance 行情](https://www.binance.com/zh-CN/trade/{h['base']}_USDT?type=spot)"
+            f"{tail}"
         )
 
     now = datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d %H:%M")
@@ -784,12 +793,23 @@ def push_feishu(hits: list[dict], cfg: dict) -> None:
         push_via_app(card, cfg)
         extra_chat = os.environ.get(cfg["feishu"]["extra_chat_id_env"], "").strip()
         if extra_chat:
-            try:
-                push_via_app(card, cfg, extra_chat)
-                print("已同步推送到附加群（chat_id）。")
-            except Exception as err:  # noqa: BLE001
-                # 附加群失败不能影响主群推送结果
-                print(f"[warn] 附加群推送失败（主群已发出）：{err}")
+            extra_hits = hits
+            if cfg["feishu"].get("extra_skip_watch", True):
+                extra_hits = [h for h in hits if h.get("direction") in ("做多", "做空")]
+            if not extra_hits:
+                print("附加群：本轮只有观望信号，已跳过不打扰。")
+            else:
+                extra_card = build_card_object(
+                    extra_hits,
+                    cfg["feishu"]["keyword"],
+                    compact=bool(cfg["feishu"].get("extra_compact", True)),
+                )
+                try:
+                    push_via_app(extra_card, cfg, extra_chat)
+                    print(f"已同步推送到附加群（{len(extra_hits)} 个，仅做多/做空）。")
+                except Exception as err:  # noqa: BLE001
+                    # 附加群失败不能影响主群推送结果
+                    print(f"[warn] 附加群推送失败（主群已发出）：{err}")
 
 
 # ---------------------------------------------------------------------------

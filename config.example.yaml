@@ -69,6 +69,9 @@ feishu:
   chat_id_env: "LARK_CHAT_ID"
   # 附加推送目标（双发）：填了就同时推一份到监控群，留空则只推主目标
   extra_chat_id_env: "LARK_CHAT_ID_EXTRA"
+  # 附加群（监控群）单独策略：主群维持全量，监控群只收有明确方向的
+  extra_skip_watch: true     # 观望信号不发到监控群，只发 做多 / 做空
+  extra_compact: true        # 监控群用精简卡片：去掉量比、换手、24h 成交额
   open_base_url: "https://open.feishu.cn"
   # --- webhook 模式（mode 改为 webhook 时使用）---
   webhook_env: "FEISHU_WEBHOOK"

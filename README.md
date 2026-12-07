@@ -18,7 +18,7 @@
    - **消息面**（可选搜索 API）：抓最近 24h 新闻标题，按关键词给出偏利好 / 偏利空 / 中性
    - **换手率**（CoinGecko 市值）：成交额 ÷ 流通市值
 5. `state.json` 冷却去重（默认同一币种 2 小时内不重复推送）；
-6. 组装飞书卡片推送，支持主目标 + 附加目标**双发**。
+6. 组装飞书卡片推送，支持主目标 + 附加目标**双发**；两个群可以各用一套口径——主群发全量，监控群只发有明确方向的信号（观望不发），且用精简卡片。
 
 ## 推送卡片长这样
 
@@ -95,7 +95,7 @@ python main.py --config config.yaml --dry-run
 | `LARK_APP_ID` | 应用 App ID（`cli_xxx`） |
 | `LARK_APP_SECRET` | 应用 App Secret |
 | `LARK_CHAT_ID` | 主目标群 chat_id（群链接 `openChatId=` 后的 `oc_xxx`） |
-| `LARK_CHAT_ID_EXTRA` | 可选，附加目标群 chat_id（双发，比如监控群） |
+| `LARK_CHAT_ID_EXTRA` | 可选，附加目标群 chat_id（双发，比如监控群；该群默认只收做多/做空 + 精简卡片） |
 
 **webhook 模式：**
 
