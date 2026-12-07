@@ -1,9 +1,9 @@
 name: crypto-alert
 
-# 每 10 分钟跑一次（UTC）。GitHub 定时任务可能有几分钟延迟。
+# 每 5 分钟跑一次（UTC）。GitHub 定时任务高峰期可能有几分钟延迟，这是平台限制。
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch: {}   # 允许在 Actions 页面手动点 “Run workflow” 测试
 
 permissions:
@@ -19,9 +19,16 @@ jobs:
       LARK_APP_SECRET: ${{ secrets.LARK_APP_SECRET }}
       # 目标群已固定；如需换群，可在 Secrets 里覆盖 LARK_CHAT_ID
       LARK_CHAT_ID: ${{ secrets.LARK_CHAT_ID || 'oc_e9ad7b65bf7b8f9c05bff5c1629e4e70' }}
+      # 附加推送目标（双发到监控群）；不配置则只推主目标
+      LARK_CHAT_ID_EXTRA: ${{ secrets.LARK_CHAT_ID_EXTRA }}
       # webhook 模式（config.yaml 里 mode 改为 webhook 时才需要）
       FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+      FEISHU_WEBHOOK_EXTRA: ${{ secrets.FEISHU_WEBHOOK_EXTRA }}
       FEISHU_SECRET: ${{ secrets.FEISHU_SECRET }}
+      # 消息面检索：配任意一个即可，都不配则跳过该项
+      SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+      TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+      BOCHA_API_KEY: ${{ secrets.BOCHA_API_KEY }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
