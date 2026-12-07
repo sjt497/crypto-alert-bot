@@ -36,6 +36,7 @@ filters:
 
   # --- 信号 3：换手率激增 ---
   turnover_pct: 15.0             # 24h 换手率 %，超过即推送（涨跌都推）
+  turnover_min_abs_change_pct: 1.0   # 附加条件：15m 波动需 >= 该值，过滤单纯换手
 
   # --- 24h 粗筛 ---
   min_24h_change_pct: -60.0      # 放宽到 -60，否则抓不到下跌途中的缩量币

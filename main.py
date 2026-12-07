@@ -290,7 +290,12 @@ def analyse_symbol(t: dict, klines: list, cfg: dict, mcap: float | None) -> dict
         types.append("底部放量" if vol_ratio >= 1.5 else "急涨（未放量）")
     if f["shrink_drop_min_pct"] <= change_15m <= f["shrink_drop_max_pct"] and vol_ratio <= f["shrink_volume_ratio"]:
         types.append("缩量假跌")
-    if turnover is not None and turnover >= f["turnover_pct"]:
+    if (
+        turnover is not None
+        and turnover >= f["turnover_pct"]
+        and abs(change_15m) >= f.get("turnover_min_abs_change_pct", 1.0)
+    ):
+        # 只认“换手放大的同时在动”，避免单纯换手刷屏
         types.append("换手率激增")
 
     if not types:
