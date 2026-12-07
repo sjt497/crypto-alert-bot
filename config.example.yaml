@@ -24,7 +24,7 @@ market:
     - "BNB"
 
 filters:
-  min_quote_volume_24h: 3000000    # 24h 最低成交额（USDT）：100 万 U 的盘子几百 U 就能拉飞
+  min_quote_volume_24h: 2000000    # 24h 最低成交额（USDT）：100 万 U 的盘子几百 U 就能拉飞
 
   # --- 信号 1：急涨 ---
   min_15m_change_pct: 2.5        # 15m 涨幅超过该值推送（原 5.0，已下调）

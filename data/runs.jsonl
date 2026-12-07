@@ -1,0 +1,4 @@
+{"ts": "2026-12-07T21:19:53Z", "coarse": 77, "triggered": 1, "analysed": 1, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "WLFIUSDT", "dir": "做空", "wr": 51}], "push": []}
+{"ts": "2026-12-07T21:20:26Z", "coarse": 77, "triggered": 1, "analysed": 1, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "XLMUSDT", "dir": "做多", "wr": 60}], "push": []}
+{"ts": "2026-12-07T21:20:59Z", "coarse": 77, "triggered": 1, "analysed": 1, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "XLMUSDT", "dir": "做多", "wr": 60}], "push": []}
+{"ts": "2026-12-07T21:22:12Z", "coarse": 99, "triggered": 2, "analysed": 2, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "XLMUSDT", "dir": "做多", "wr": 60}, {"sym": "INITUSDT", "dir": "观望", "wr": 42}], "push": []}

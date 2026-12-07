@@ -20,6 +20,7 @@
 """
 
 import argparse
+import atexit
 import base64
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
@@ -53,7 +54,7 @@ DEFAULTS: dict[str, Any] = {
         "exclude_base": ["BTC", "ETH", "BNB"],
     },
     "filters": {
-        "min_quote_volume_24h": 3_000_000,  # 24h 最低成交额（USDT）：100 万 U 的盘子几百 U 就能拉飞，抬到 300 万
+        "min_quote_volume_24h": 2_000_000,  # 24h 最低成交额（USDT）：100 万 U 的盘子几百 U 就能拉飞，抬到 300 万
         "min_15m_change_pct": 2.5,        # 15m 急涨门槛 %
         # --- 缩量假跌 ---
         "shrink_drop_min_pct": -3.0,      # 15m 跌幅下限（跌得比这个更狠不算假跌）
@@ -344,6 +345,41 @@ def passes_coarse_filter(t: dict, cfg: dict) -> bool:
     if price < f["min_price"] or price > f["max_price"]:
         return False
     return True
+
+
+# ---------------------------------------------------------------------------
+# 运行日志：每轮扫描写一行 JSON，用于实战测试复盘（--stats 汇总）
+# ---------------------------------------------------------------------------
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+RUN_LOG_PATH = os.path.join(DATA_DIR, "runs.jsonl")
+RUN_STATS: dict = {"skip": True}
+
+
+def _write_run_log() -> None:
+    """进程退出时落一行运行记录（含漏斗各级数量与达标明细）。"""
+    st = RUN_STATS
+    if st.get("skip"):
+        return
+    try:
+        os.makedirs(DATA_DIR, exist_ok=True)
+        rec = {
+            "ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "coarse": st.get("coarse", 0),
+            "triggered": st.get("triggered", 0),
+            "analysed": st.get("analysed", 0),
+            "min_wr": st.get("min_wr", 0),
+            "gated": st.get("gated", 0),
+            "pushed": st.get("pushed", 0),
+            "cands": st.get("cands", []),
+            "push": st.get("push", []),
+        }
+        with open(RUN_LOG_PATH, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    except Exception as err:  # noqa: BLE001
+        print(f"  [warn] 写运行日志失败：{err}")
+
+
+atexit.register(_write_run_log)
 
 
 def _median(values: list[float]) -> float:
@@ -680,6 +716,8 @@ def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[
             stats["analysed"] += 1
 
     hits.sort(key=lambda x: abs(x["change_15m"]), reverse=True)
+    RUN_STATS.update({"skip": False, "coarse": stats["coarse"], "triggered": stats["triggered"],
+                      "analysed": stats["analysed"]})
     print(
         f"漏斗：粗筛 {stats['coarse']} → 5m 触发 {stats['triggered']}"
         f" → 成立 {stats['analysed']}（拦截 {stats['coarse'] - stats['triggered']} 个）"
@@ -2378,6 +2416,8 @@ def main() -> int:
     parser.add_argument("--no-enrich", action="store_true", help="跳过合约体检/新闻/换手率")
     parser.add_argument("--test-push", action="store_true", help="发一张测试卡片验证通道，不拉行情")
     parser.add_argument("--debug-scores", action="store_true", help="打印每个候选的胜率明细（调权重用）")
+    parser.add_argument("--stats", type=int, nargs="?", const=24, default=None,
+                        help="汇总最近 N 小时（默认 24）的运行记录：轮次/触发率/推送数/胜率分布")
     parser.add_argument("--check-news", action="store_true", help="自检消息源连通性（公告/快讯/情绪）")
     parser.add_argument("--add-to-extra", action="store_true", help="尝试把机器人拉进附加群")
     parser.add_argument("--list-chats", action="store_true", help="列出机器人所在的群及 chat_id")
@@ -2513,6 +2553,10 @@ def main() -> int:
         assess_guru(h, cfg)
         print(f"  {h['symbol']}: 风控={h['risk_level']} | {h.get('news', '')[:40]}")
 
+    RUN_STATS["cands"] = [
+        {"sym": h["symbol"], "dir": h.get("st_dir"), "wr": h.get("winrate")} for h in hits
+    ]
+
     # 第三层漏斗：胜率门槛 + 方向门槛（不达标不推送，也不写冷却）
     min_wr = int(cfg["filters"].get("push_min_winrate", 70))
     night_hours = cfg["filters"].get("low_liquidity_utc_hours") or []
@@ -2541,6 +2585,8 @@ def main() -> int:
             print(f"  漏斗拦下 {h['symbol']}：短期方向 {h.get('st_dir')}（只推做多）")
             continue
         gated.append(h)
+    RUN_STATS.update({"min_wr": min_wr, "gated": len(gated),
+                      "push": [{"sym": h["symbol"], "dir": h.get("st_dir"), "wr": h.get("winrate")} for h in gated]})
     dir_note = "只推做多" if only_long else "多空都推"
     print(f"第三层漏斗：{len(hits)} 个分析结果 → {len(gated)} 个达标（胜率 ≥{min_wr}% · {dir_note}）")
     if not gated:
@@ -2548,6 +2594,7 @@ def main() -> int:
     hits = gated
 
     if args.dry_run:
+        RUN_STATS["skip"] = True
         print("dry-run：不推送、不写状态。")
         card = build_card_object(hits, "异动")
         for el in card["elements"]:
@@ -2570,6 +2617,7 @@ def main() -> int:
 
     push_feishu(fresh, cfg)
     save_state(state)
+    RUN_STATS["pushed"] = len(fresh)
     print(f"已推送 {len(fresh)} 个币种到飞书。")
     return 0
 

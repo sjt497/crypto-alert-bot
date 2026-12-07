@@ -74,6 +74,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state.json
-          git commit -m "chore: update alert state [skip ci]" || echo "no state change"
+          mkdir -p data
+          git add state.json data/runs.jsonl 2>/dev/null || git add state.json
+          git commit -m "chore: update alert state + run log [skip ci]" || echo "no state change"
           git push || echo "push skipped"
