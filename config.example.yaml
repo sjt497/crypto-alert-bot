@@ -51,6 +51,7 @@ enrich:
   # 换手率与合约地址来源（CoinGecko 免费接口，无需 Key，约 30 次/分钟）
   coingecko_enabled: true
   coingecko_pages: 2             # 每页 250 个币，2 页覆盖市值前 500
+  coingecko_delay: 1.5           # 每次查询币种详情之间的间隔秒数，防 429
   # 合约安全体检（GoPlus 免费接口，无需 Key）
   goplus_enabled: true
   # 24h 新闻（需在 Secrets 里配置 SERPER_API_KEY / TAVILY_API_KEY / BOCHA_API_KEY 之一）
@@ -73,3 +74,4 @@ feishu:
   extra_webhook_env: "FEISHU_WEBHOOK_EXTRA"
   sign_secret_env: "FEISHU_SECRET"    # 可选：机器人启用签名校验时填写
   keyword: "异动"                      # 若机器人启用关键词校验，卡片需包含该词
+  max_hits: 10                         # 单条卡片最多展示几个币种，防止刷屏

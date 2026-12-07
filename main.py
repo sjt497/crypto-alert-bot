@@ -384,6 +384,7 @@ def assess_security(hit: dict, cfg: dict, market_map: dict[str, dict]) -> None:
         return
 
     coin = market_map.get(hit["base"]) or {}
+    time.sleep(float(cfg["enrich"].get("coingecko_delay", 1.5)))
     platforms = coingecko_platforms(cfg, coin.get("id", ""))
     if not platforms:
         hit["risk_detail"] = "未匹配到链上合约，跳过体检"
@@ -796,6 +797,11 @@ def main() -> int:
     if not fresh:
         print("无新增命中（均在冷却期内），不推送。")
         return 0
+
+    max_hits = int(cfg["feishu"].get("max_hits", 10))
+    if len(fresh) > max_hits:
+        print(f"命中 {len(fresh)} 个，卡片只展示前 {max_hits} 个")
+        fresh = fresh[:max_hits]
 
     push_feishu(fresh, cfg)
     save_state(state)
