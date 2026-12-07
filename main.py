@@ -74,6 +74,7 @@ DEFAULTS: dict[str, Any] = {
         "surge_5m_cum_bars": 3,            # 连续 N 根 5m 累计放量也算触发（捕捉慢速爬升/阴跌）
         "surge_5m_cum_vol_mult": 1.6,      # 累计量 / 基准量
         "surge_5m_cum_pct_mult": 1.5,      # 累计涨跌幅 ≥ 单根阈值 × 该倍数
+        "trigger_scan_bars": 3,            # 每轮回看最近 N 根 5m（Actions cron 常被节流，只看最后一根会漏）
         "surge_5m_sigma": 3.0,             # 自适应：单根涨跌幅门槛 = 该币近 20 根平均振幅 × 该系数         # 当前 5m 量 / 前 5 根均量 的倍数
         "surge_5m_lookback": 5,
         # --- 4 小时趋势确认（右侧突破）---
@@ -448,6 +449,13 @@ def analyse_symbol(t: dict, k15: list, k5: list, k4h: list, cfg: dict, mcap: flo
         o5, c5, v5 = float(cur5[1]), float(cur5[4]), float(cur5[5])
         hi5, lo5 = float(cur5[2]), float(cur5[3])
         base5 = _avg([float(k[5]) for k in closed5[-(lookback5 + 1):-1]])
+        # cron 被节流时异动可能出现在几根之前，按回看窗口选最强那根
+        _off, _sc, _sr, _need = _pick_sig_bar(closed5, f)
+        if _off > 1:
+            cur5 = closed5[-_off]
+            o5, c5, v5 = float(cur5[1]), float(cur5[4]), float(cur5[5])
+            hi5, lo5 = float(cur5[2]), float(cur5[3])
+            base5 = _avg([float(k[5]) for k in closed5[-(_off + lookback5):-_off]])
         change_5m = ((c5 / o5 - 1) * 100) if o5 > 0 else 0.0
         vol_ratio_5m = (v5 / base5) if base5 > 0 else 0.0
         rng = hi5 - lo5
@@ -619,6 +627,39 @@ def fetch_btc_context(cfg: dict) -> dict:
     }
 
 
+def _pick_sig_bar(closed: list, f: dict) -> tuple[int, float, float, float]:
+    """在最近 trigger_scan_bars 根 5m 里挑最符合异动条件的一根。
+
+    GitHub Actions 的 cron 会被节流（实测常常 30-60 分钟才跑一次），
+    只看最后一根会漏掉两次运行之间的异动，所以回看几根。
+    返回 (偏移量, 涨跌幅, 量比, 自适应门槛)；偏移量 1 = 最后一根；无命中返回 (1, 0, 0, 0)。
+    """
+    n_scan = max(1, int(f.get("trigger_scan_bars", 3)))
+    lookback = int(f["surge_5m_lookback"])
+    best = None
+    for off in range(1, n_scan + 1):
+        if len(closed) < off + lookback + 2:
+            break
+        bar = closed[-off]
+        base = _avg([float(k[5]) for k in closed[-(off + lookback):-off]])
+        try:
+            o, c, v = float(bar[1]), float(bar[4]), float(bar[5])
+        except (TypeError, ValueError, IndexError):
+            continue
+        if base <= 0 or o <= 0:
+            continue
+        chg = (c / o - 1) * 100
+        ratio = v / base
+        need = _adaptive_pct(closed[: len(closed) - off + 1], f)
+        if ratio >= f["surge_5m_vol_mult"] and abs(chg) >= need:
+            score = abs(chg) * min(ratio, 10)
+            if best is None or score > best[0]:
+                best = (score, off, chg, ratio, need)
+    if best:
+        return best[1], best[2], best[3], best[4]
+    return 1, 0.0, 0.0, _adaptive_pct(closed, f)
+
+
 def _adaptive_pct(closed: list, f: dict) -> float:
     """按该币自身近期波动率给 5m 异动门槛：静市用低门槛，躁动用高门槛。"""
     base = float(f.get("surge_5m_pct", 0.8))
@@ -654,6 +695,9 @@ def five_min_trigger(cfg: dict, k5: list) -> dict | None:
     change = (c / o - 1) * 100
     ratio = v / base
     need = _adaptive_pct(closed, f)
+    off, sig_chg, sig_ratio, need = _pick_sig_bar(closed, f)
+    if sig_ratio > 0:
+        return {"change_5m": sig_chg, "vol_ratio_5m": sig_ratio, "mode": "single", "bar_offset": off}
     if ratio >= f["surge_5m_vol_mult"] and abs(change) >= need:
         return {"change_5m": change, "vol_ratio_5m": ratio, "mode": "single"}
 

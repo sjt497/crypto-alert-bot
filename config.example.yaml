@@ -51,6 +51,8 @@ filters:
   surge_5m_cum_vol_mult: 1.6      # 连续 N 根累计量 / 基准量 门槛
   surge_5m_cum_pct_mult: 1.5      # 连续 N 根累计涨跌幅 ≥ 单根门槛 × 该倍数
   surge_5m_lookback: 5
+  trigger_scan_bars: 3            # 每轮回看最近 N 根 5m（Actions cron 常被节流到 30-60 分钟，只看最后一根会漏）
+  surge_5m_sigma: 3.0             # 自适应：门槛 = 该币近 20 根 5m 平均振幅 × 该系数（下限 0.4%、上限 1.2%）
   # --- 4h 右侧突破（基准 = 过去 20 根 4h）---
   breakout_4h_lookback: 20
   breakout_4h_vol_mult: 1.5
