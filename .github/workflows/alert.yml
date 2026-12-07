@@ -4,7 +4,11 @@ name: crypto-alert
 on:
   schedule:
     - cron: "*/5 * * * *"
-  workflow_dispatch: {}   # 允许在 Actions 页面手动点 “Run workflow” 测试
+  workflow_dispatch:      # 允许在 Actions 页面手动点 “Run workflow” 测试
+    inputs:
+      test_push:
+        description: "只发一张测试卡片验证通道（true / false）"
+        default: "false"
 
 permissions:
   contents: write         # 允许回写 state.json 用于跨次去重
@@ -42,7 +46,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run monitor
-        run: python main.py
+        run: python main.py ${{ (github.event.inputs.test_push == 'true') && '--test-push' || '' }}
 
       - name: Persist dedup state
         run: |

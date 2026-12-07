@@ -758,6 +758,7 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true", help="只打印，不推送、不写状态")
     parser.add_argument("--config", help="配置文件路径")
     parser.add_argument("--no-enrich", action="store_true", help="跳过合约体检/新闻/换手率")
+    parser.add_argument("--test-push", action="store_true", help="发一张测试卡片验证通道，不拉行情")
     args = parser.parse_args()
 
     cfg = load_config(args.config)
@@ -765,6 +766,34 @@ def main() -> int:
         cfg["enrich"]["coingecko_enabled"] = False
         cfg["enrich"]["goplus_enabled"] = False
         cfg["enrich"]["news_enabled"] = False
+
+    if args.test_push:
+        demo = {
+            "symbol": "DEMOUSDT",
+            "base": "DEMO",
+            "price": 0.1234,
+            "change_15m": 2.8,
+            "change_24h": 12.5,
+            "quote_volume_24h": 3_200_000,
+            "vol_ratio": 2.1,
+            "turnover": 18.6,
+            "types": ["底部放量"],
+            "hi_24h": 0.1350,
+            "lo_24h": 0.1080,
+            "hi_2h": 0.1260,
+            "lo_2h": 0.1180,
+            "risk_level": "安全",
+            "risk_detail": "demo · 未发现高危项",
+            "risk_high": False,
+            "news": "这是通道测试消息，不是真实信号",
+        }
+        if args.dry_run:
+            print(json.dumps(build_card_object([demo], cfg["feishu"]["keyword"]), ensure_ascii=False, indent=1))
+            print("dry-run：未实际发送。")
+            return 0
+        push_feishu([demo], cfg)
+        print("测试卡片已发送，请检查各目标群。")
+        return 0
 
     print(f"[{datetime.now().isoformat(timespec='seconds')}] 拉取行情…")
     tickers = fetch_tickers(cfg)
