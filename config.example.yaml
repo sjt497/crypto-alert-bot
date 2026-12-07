@@ -54,7 +54,15 @@ filters:
   # --- 画门 / 诱多识别 ---
   fake_volume_ratio: 1.2          # 涨了但量比低于此值 → 假放量
   oi_spike_pct: 3.0               # 合约持仓量 5m 增幅门槛 %
-  oi_enabled: true            # 粗筛后最多拉取多少个 15m K线（控制请求量）
+  oi_enabled: true
+
+  # --- 第一层漏斗：只放行 5m 放量 + 涨幅达标的真异动 ---
+  funnel_enabled: true            # false = 老逻辑（每根 K 线全量分析，浪费请求）
+  funnel_prefilter_limit: 0       # 0 = 用 candidate_limit；填数字可进一步限制第一层数量
+
+  # --- 第三层漏斗：推送门槛 ---
+  push_min_winrate: 70            # 综合胜率低于该值不推送（0-100）
+  push_only_long: true            # 只推做多（专捕右侧做多机会），false = 多空都推
 
 dedup:
   cooldown_hours: 2              # 同一币种多久内不重复推送

@@ -76,6 +76,12 @@ DEFAULTS: dict[str, Any] = {
         "fake_volume_ratio": 1.2,         # 涨幅达标但量比低于此值 → 假放量嫌疑
         "oi_spike_pct": 3.0,              # 合约持仓量 5m 增幅门槛 %
         "oi_enabled": True,
+        # --- 第一层漏斗（低成本拦截）---
+        "funnel_enabled": True,           # 只放行「5m 放量 + 涨幅达标」的真异动
+        "funnel_prefilter_limit": 0,      # 0 = 用 candidate_limit；大于 0 时第一层只拉这么多
+        # --- 第三层漏斗（推送门槛）---
+        "push_min_winrate": 70,           # 综合胜率低于该值不推送
+        "push_only_long": True,           # 只推做多（专捕右侧做多机会）
     },
     "dedup": {
         "cooldown_hours": 2,              # 同一币种多久内不重复推送
@@ -416,19 +422,55 @@ def analyse_symbol(t: dict, k15: list, k5: list, k4h: list, cfg: dict, mcap: flo
     }
 
 
+def five_min_trigger(cfg: dict, k5: list) -> dict | None:
+    """第一层漏斗：只看 5m 量价，不达标直接丢，省掉后续所有请求与算力。"""
+    f = cfg["filters"]
+    lookback = int(f["surge_5m_lookback"])
+    if not k5 or len(k5) < lookback + 3:
+        return None
+    closed = k5[:-1]
+    cur = closed[-1]
+    try:
+        o, c, v = float(cur[1]), float(cur[4]), float(cur[5])
+        base = _avg([float(k[5]) for k in closed[-(lookback + 1):-1]])
+    except (TypeError, ValueError, IndexError):
+        return None
+    if base <= 0 or o <= 0:
+        return None
+    change = (c / o - 1) * 100
+    ratio = v / base
+    if ratio >= f["surge_5m_vol_mult"] and change >= f["surge_5m_pct"]:
+        return {"change_5m": change, "vol_ratio_5m": ratio}
+    return None
+
+
 def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[dict]:
+    f = cfg["filters"]
     coarse = [t for t in tickers if passes_coarse_filter(t, cfg)]
     coarse.sort(key=lambda x: float(x["quoteVolume"]), reverse=True)
-    coarse = coarse[: cfg["filters"]["candidate_limit"]]
+    limit = int(f.get("funnel_prefilter_limit") or 0) or int(f["candidate_limit"])
+    coarse = coarse[:limit]
 
+    funnel = bool(f.get("funnel_enabled", True))
+    stats = {"coarse": len(coarse), "triggered": 0, "analysed": 0}
     hits: list[dict] = []
     for t in coarse:
         sym = t["symbol"]
         base = sym[: -len(cfg["market"]["quote_asset"])]
         mcap = (market_map.get(base) or {}).get("market_cap") or None
         try:
-            k15 = fetch_klines(cfg, sym, "15m", 100)
             k5 = fetch_klines(cfg, sym, "5m", 40)
+        except Exception as err:  # noqa: BLE001
+            print(f"  [warn] 拉取 {sym} 5m K线失败：{err}")
+            continue
+
+        # 第一层：5m 量价不达标 → 直接跳过，不拉 15m/4h、不体检、不搜消息
+        if funnel and not five_min_trigger(cfg, k5):
+            continue
+        stats["triggered"] += 1
+
+        try:
+            k15 = fetch_klines(cfg, sym, "15m", 100)
             k4h = fetch_klines(cfg, sym, "4h", 40)
         except Exception as err:  # noqa: BLE001
             print(f"  [warn] 拉取 {sym} K线失败：{err}")
@@ -436,7 +478,13 @@ def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[
         hit = analyse_symbol(t, k15, k5, k4h, cfg, mcap)
         if hit:
             hits.append(hit)
+            stats["analysed"] += 1
+
     hits.sort(key=lambda x: abs(x["change_15m"]), reverse=True)
+    print(
+        f"漏斗：粗筛 {stats['coarse']} → 5m 触发 {stats['triggered']}"
+        f" → 成立 {stats['analysed']}（拦截 {stats['coarse'] - stats['triggered']} 个）"
+    )
     return hits
 
 
@@ -1536,7 +1584,7 @@ def main() -> int:
     for h in hits:
         print(
             f"  {h['symbol']:14s} 15m {h['change_15m']:+6.2f}%  24h {h['change_24h']:+7.2f}%"
-            f"  量比 {h['vol_ratio']:.2f}  类型 {'/'.join(h['types'])}"
+            f"  量比 {h['vol_ratio']:.2f}  5m {h.get('vol_ratio_5m', 0):.1f}×  类型 {'/'.join(h['types'])}"
         )
 
     if not hits:
@@ -1548,6 +1596,23 @@ def main() -> int:
         assess_news(h, cfg)
         assess_guru(h, cfg)
         print(f"  {h['symbol']}: 风控={h['risk_level']} | {h.get('news', '')[:40]}")
+
+    # 第三层漏斗：胜率门槛 + 只推做多（不达标不推送，也不写冷却）
+    min_wr = int(cfg["filters"].get("push_min_winrate", 70))
+    only_long = bool(cfg["filters"].get("push_only_long", True))
+    gated: list[dict] = []
+    for h in hits:
+        if h.get("winrate", 0) < min_wr:
+            print(f"  漏斗拦下 {h['symbol']}：胜率 {h.get('winrate', 0)}% < {min_wr}%")
+            continue
+        if only_long and h.get("st_dir") != "做多":
+            print(f"  漏斗拦下 {h['symbol']}：短期方向 {h.get('st_dir')}（只推做多）")
+            continue
+        gated.append(h)
+    print(f"第三层漏斗：{len(hits)} 个分析结果 → {len(gated)} 个达标（胜率 ≥{min_wr}% 且方向做多）")
+    if not gated:
+        return 0
+    hits = gated
 
     if args.dry_run:
         print("dry-run：不推送、不写状态。")
