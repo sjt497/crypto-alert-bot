@@ -1892,8 +1892,9 @@ def push_via_webhook(card: dict, cfg: dict, webhook: str | None = None) -> None:
         raise RuntimeError(f"飞书返回错误: {data}")
 
 
-def push_feishu(hits: list[dict], cfg: dict) -> None:
-    card = build_card_object(hits, cfg["feishu"]["keyword"])
+def push_feishu(hits: list[dict], cfg: dict, keyword_override: str | None = None) -> None:
+    kw = keyword_override or cfg["feishu"]["keyword"]
+    card = build_card_object(hits, kw)
     mode = cfg["feishu"].get("mode", "app")
 
     if mode == "webhook":
@@ -1918,7 +1919,7 @@ def push_feishu(hits: list[dict], cfg: dict) -> None:
             else:
                 extra_card = build_card_object(
                     extra_hits,
-                    cfg["feishu"]["keyword"],
+                    kw,
                     compact=bool(cfg["feishu"].get("extra_compact", True)),
                 )
                 try:
@@ -1975,58 +1976,63 @@ def main() -> int:
         return 0
 
     if args.test_push:
-        demo = {
-            "symbol": "DEMOUSDT",
-            "base": "DEMO",
-            "price": 0.1234,
-            "change_15m": 2.8,
-            "change_24h": 12.5,
-            "quote_volume_24h": 3_200_000,
-            "vol_ratio": 2.1,
-            "turnover": 18.6,
-            "types": ["底部放量"],
-            "hi_24h": 0.1350,
-            "lo_24h": 0.1080,
-            "hi_2h": 0.1260,
-            "lo_2h": 0.1180,
-            "risk_level": "安全",
-            "risk_detail": "demo · 未发现高危项",
-            "risk_high": False,
-            "news": "这是通道测试消息，不是真实信号",
-            "change_5m": 1.4,
-            "vol_ratio_5m": 2.6,
-            "vol_ratio_4h": 1.7,
-            "breakout_4h": True,
-            "hi20_4h": 0.1300,
-            "traps": [],
-            "oi_change": 4.2,
-            "news_level": "重大利好",
-            "news_source": "币安公告·新币上线",
-            "news_ok": True,
-            "resonance": "",
-            "score": 78,
-            "event_time": datetime.now(TZ_CN).strftime("%Y-%m-%d %H:%M"),
-            "winrate": 78,
-            "winrate_detail": "量价 1.8×20日均量 → 40/40；消息 重大利好 → 30/30；合约 OI +4.2% 且费率 0.010% 正常 → 30/30",
-            "above_ma20_5m": True,
-            "atr5m": 0.0032,
-            "upper_shadow": 0.12,
-            "close_pos": 0.82,
-            "range_pct": 2.6,
-            "position_cap": 16000,
+        now_str = datetime.now(TZ_CN).strftime("%Y-%m-%d %H:%M")
+        demo_long = {
+            "symbol": "DEMOUSDT", "base": "DEMO", "price": 0.1234,
+            "change_15m": 2.8, "change_5m": 1.4, "change_24h": 12.5,
+            "quote_volume_24h": 3_200_000, "vol_ratio": 2.1, "vol_ratio_5m": 2.6, "vol_ratio_4h": 1.7,
+            "turnover": 18.6, "types": ["底部放量", "右侧突破（4h）"], "traps": [],
+            "hi_24h": 0.1350, "lo_24h": 0.1080, "hi_2h": 0.1260, "lo_2h": 0.1180,
+            "breakout_4h": True, "breakdown_4h": False, "hi20_4h": 0.1300,
+            "risk_level": "安全", "risk_detail": "demo · 未发现高危项", "risk_high": False,
+            "news": "这是通道测试消息，不是真实信号", "news_level": "重大利好",
+            "news_source": "币安公告·新币上线", "news_ok": True, "resonance": "",
+            "oi_change": 4.2, "funding_rate": 0.0001, "top_lsr": 1.62, "top_lsr_size": 1.55,
+            "taker_ratio": 1.48, "short_liq": 0, "long_liq": 0,
+            "above_ma20_5m": True, "atr5m": 0.0032, "upper_shadow": 0.12, "lower_shadow": 0.08,
+            "close_pos": 0.82, "range_pct": 2.6, "position_cap": 16000,
             "btc": {"ok": True, "chg_1h": 0.4, "chg_4h": 1.2, "above_ma20": True, "risk_off": False, "bias": "偏多"},
-            "st_dir": "做多",
-            "st_plan": "@ 0.126（止损 0.118）｜现在可入场",
-            "lt_dir": "看多",
-            "lt_stage": "吸筹完成、右侧突破",
-            "logic": "4h 放量突破 20 根高点（量 1.7×），消息面利好（币安公告），OI +4.2%，庄家处于吸筹完成、右侧突破，短期洗盘偏多。",
+            "event_time": now_str, "score": 78,
         }
+        main_long = dict(demo_long)
+        main_long.update({
+            "winrate": 78,
+            "winrate_detail": "量价 量能 2.10×20日均量（显著放量） + 量价结构多头配合 → 40/40；消息 重大利好共振 → 30/30；OI +4.2% 激增 → 10/10；费率 0.010% 正常 → 10/10；大户多空比 1.62 净多 → 10/10",
+            "st_dir": "做多",
+            "st_plan": "@ 0.126（止损 0.118，-6.3%）｜现在可入场｜4h 破 20 根高点（量 1.7×）、OI +4.2% 增仓上行、大户多空比 1.62 净多",
+            "lt_dir": "看多", "lt_stage": "吸筹完成、右侧突破",
+            "logic": "4h 放量突破 20 根高点（量 1.7×），消息面利好（币安公告），OI +4.2%，庄家吸筹明显，短期顺势做多。",
+        })
+
+        demo_short = dict(demo_long)
+        demo_short.update({
+            "symbol": "DEMOUSDT", "base": "DEMO", "price": 0.3521,
+            "change_15m": -3.4, "change_5m": -2.2, "change_24h": -6.5,
+            "quote_volume_24h": 8_200_000, "vol_ratio_5m": 3.4, "vol_ratio_4h": 1.6,
+            "types": ["右侧破位（4h）", "短线砸盘（5m放量）"],
+            "breakout_4h": False, "breakdown_4h": True,
+            "hi_2h": 0.3720, "lo_2h": 0.3501, "above_ma20_5m": False,
+            "atr5m": 0.0038, "close_pos": 0.2, "position_cap": 41000,
+            "news_level": "无", "news_source": "", "resonance": "",
+            "oi_change": 6.2, "funding_rate": 0.00008, "top_lsr": 0.72, "top_lsr_size": 0.78,
+            "taker_ratio": 0.55, "long_liq": 210000, "short_liq": 0,
+            "btc": {"ok": True, "chg_1h": -0.4, "chg_4h": 1.2, "above_ma20": True, "risk_off": False, "bias": "震荡"},
+            "winrate": 72,
+            "winrate_detail": "量价 量能 1.19×20日均量（正常） + 量价结构空头配合 → 32/40；消息 无重大变化 → 10/30；OI +6.2% 激增 → 10/10；费率 0.008% 正常 → 10/10；大户多空比 0.72 净空 → 10/10",
+            "st_dir": "做空",
+            "st_plan": "@ 0.3521（止损 0.3720，+5.7%）｜现在可入场｜4h 破 20 根低点（量 1.6×）、5m 放量 3.4× 砸盘 -2.2%、OI +6.2% 增仓下行",
+            "lt_dir": "看空", "lt_stage": "派发完成、右侧破位",
+            "logic": "5m 放量 3.4× 砸盘 -2.2%，OI +6.2%，庄家派发明显，短期顺势做空。",
+        })
+
         if args.dry_run:
-            print(json.dumps(build_card_object([demo], cfg["feishu"]["keyword"]), ensure_ascii=False, indent=1))
+            print(json.dumps(build_card_object([main_long], "通道测试·做多"), ensure_ascii=False, indent=1))
+            print(json.dumps(build_card_object([demo_short], "通道测试·做空"), ensure_ascii=False, indent=1))
             print("dry-run：未实际发送。")
             return 0
-        push_feishu([demo], cfg)
-        print("测试卡片已发送，请检查各目标群。")
+        push_feishu([main_long], cfg, keyword_override="通道测试·做多")
+        push_feishu([demo_short], cfg, keyword_override="通道测试·做空")
+        print("测试卡片已发送（做多 + 做空各一张），请检查各目标群。")
         return 0
 
     print(f"[{datetime.now(TZ_CN).strftime('%Y-%m-%d %H:%M:%S')}] 拉取行情…")
