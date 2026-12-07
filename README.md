@@ -203,6 +203,7 @@ crypto-alert-bot/
 ├── config.example.yaml          # 配置示例（复制为 config.yaml 后修改）
 ├── requirements.txt             # Python 依赖
 ├── state.json                   # 去重状态（需保留在仓库里，不要删除）
+├── data/runs.jsonl              # 每轮运行记录（--stats 复盘用，自动滚动保留最近 2000 轮）
 ├── .github/workflows/alert.yml  # GitHub Actions 定时任务
 └── README.md
 ```
@@ -220,7 +221,18 @@ python main.py --dry-run --no-enrich
 
 # 用自定义配置跑
 python main.py --config config.yaml --dry-run
+
+# 打印每个候选的四维胜率明细（调权重、校门槛用）
+python main.py --debug-scores --dry-run
+
+# 实战复盘：汇总最近 N 小时的运行记录（默认 24h）
+python main.py --stats 6
+
+# 只自检消息源连通性（公告 / 快讯 / RSS / CryptoPanic）
+python main.py --check-news
 ```
+
+**运行日志**：每轮扫描会往 `data/runs.jsonl` 追加一行（粗筛数、5m 触发数、成立数、门槛、达标数、推送数、候选胜率、推送明细），由 Actions 自动提交回仓库。`--stats` 就是读这个文件做复盘——这是判断「推送是不是太少」「门槛该不该降」的唯一依据，不靠感觉。
 
 ## 部署到 GitHub Actions（免费）
 
@@ -278,7 +290,17 @@ python main.py --config config.yaml --dry-run
 |---|---|
 | `CRYPTOPANIC_TOKEN` | [cryptopanic.com/developers](https://cryptopanic.com/developers/api/) 免费档即可，用于社区看涨/看跌投票 |
 
-> 币安公告和 Tree News 是免费公开源，不配任何 Key 也会自动抓；三个搜索 Key 全不配时，仅在公告/快讯都没命中时才缺少兜底。
+**免费源（不配 Key 也能用，实测每次抓到）：**
+
+| 源 | 抓取量 | 用途 |
+| --- | --- | --- |
+| 币安公告 | ~140 条 | 上币 / 下架 / 合约上新，最硬的催化 |
+| Tree News 快讯 | ~20 条 | 实时快讯 |
+| RSS ×4（Cointelegraph / CoinDesk / Decrypt / TheBlock） | ~50 条 | 主流媒体标题，补公告和快讯漏掉的叙事 |
+
+> 以上四个源全部免费、无需注册。三个搜索 Key 全不配时，只有在上述源都没命中时才缺兜底；`CRYPTOPANIC_TOKEN` 只影响「社区看涨/看跌投票」这一项。
+>
+> **做不到的**：X/Twitter 实时喊单（官方 API 付费）、链上大额转账与交易所充提异常（需 Etherscan/Arkham Key）、中文社群情绪（无公开免费接口）。这三项没有免费方案，别指望。
 
 ### 3. 启用并测试
 

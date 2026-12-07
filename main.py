@@ -375,6 +375,12 @@ def _write_run_log() -> None:
         }
         with open(RUN_LOG_PATH, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        # 只留最近 2000 轮，避免仓库被日志撑大
+        with open(RUN_LOG_PATH, encoding="utf-8") as fh:
+            lines = fh.readlines()
+        if len(lines) > 3000:
+            with open(RUN_LOG_PATH, "w", encoding="utf-8") as fh:
+                fh.writelines(lines[-2000:])
     except Exception as err:  # noqa: BLE001
         print(f"  [warn] 写运行日志失败：{err}")
 
