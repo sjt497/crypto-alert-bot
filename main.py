@@ -81,11 +81,12 @@ DEFAULTS: dict[str, Any] = {
         "funnel_prefilter_limit": 0,      # 0 = 用 candidate_limit；大于 0 时第一层只拉这么多
         # --- 第三层漏斗（推送门槛）---
         "push_min_winrate": 70,           # 综合胜率低于该值不推送
-        "push_only_long": True,           # 只推做多（专捕右侧做多机会）
+        "push_only_long": False,          # False = 多空都推（按事实判方向）；True = 只推做多
         # --- 实战风控 ---
         "btc_filter_enabled": True,       # BTC 1h 急跌时，山寨突破一律不推（假突破高发）
         "btc_drop_1h_pct": -1.5,          # BTC 1h 跌幅超过该值 → 风险关闭
         "max_chase_24h_pct": 40.0,        # 24h 已涨超该值不追高
+        "max_dump_24h_pct": 20.0,         # 24h 已跌超该值不追空（山寨跌多了赔率差）
         "max_5m_pump_pct": 5.0,           # 单根 5m 涨超该值不追，等回踩
         "max_stop_pct": 12.0,             # 止损最远距离（防止止损位太远失去意义）
         "pin_range_pct": 8.0,             # 5m 振幅超该值且收在低位 → 插针
@@ -320,6 +321,16 @@ def passes_coarse_filter(t: dict, cfg: dict) -> bool:
     return True
 
 
+def _median(values: list[float]) -> float:
+    if not values:
+        return 0.0
+    ordered = sorted(values)
+    mid = len(ordered) // 2
+    if len(ordered) % 2:
+        return ordered[mid]
+    return (ordered[mid - 1] + ordered[mid]) / 2
+
+
 def _avg(values: list[float]) -> float:
     return sum(values) / len(values) if values else 0.0
 
@@ -357,6 +368,7 @@ def analyse_symbol(t: dict, k15: list, k5: list, k4h: list, cfg: dict, mcap: flo
     change_5m = 0.0
     vol_ratio_5m = 0.0
     upper_shadow = 0.0      # 上影线占整根振幅比例
+    lower_shadow = 0.0      # 下影线占整根振幅比例
     close_pos = 0.5         # 收盘价在当根 K 线区间的位置（0=最低 1=最高）
     range_pct = 0.0         # 当根振幅 %
     atr5m = 0.0             # 14 根 5m 平均振幅（做止损用）
@@ -374,6 +386,7 @@ def analyse_symbol(t: dict, k15: list, k5: list, k4h: list, cfg: dict, mcap: flo
         if rng > 0:
             close_pos = (c5 - lo5) / rng
             upper_shadow = (hi5 - max(o5, c5)) / rng
+            lower_shadow = (min(o5, c5) - lo5) / rng
             range_pct = rng / lo5 * 100 if lo5 > 0 else 0.0
         trs = [float(k[2]) - float(k[3]) for k in closed5[-14:]]
         atr5m = _avg(trs)
@@ -382,17 +395,21 @@ def analyse_symbol(t: dict, k15: list, k5: list, k4h: list, cfg: dict, mcap: flo
 
     # ---------- 4h 右侧突破：收盘破 20 根高点 + 放量 ----------
     breakout_4h = False
+    breakdown_4h = False
     vol_ratio_4h = 0.0
     hi20_4h = 0.0
+    lo20_4h = 0.0
     lookback4 = int(f["breakout_4h_lookback"])
     if k4h and len(k4h) >= lookback4 + 2:
         closed4 = k4h[:-1]
         cur4 = closed4[-1]
         prev4 = closed4[-(lookback4 + 1):-1]
         hi20_4h = max(float(k[2]) for k in prev4)
+        lo20_4h = min(float(k[3]) for k in prev4)
         base4 = _avg([float(k[5]) for k in prev4])
         vol_ratio_4h = (float(cur4[5]) / base4) if base4 > 0 else 0.0
         breakout_4h = float(cur4[4]) > hi20_4h and vol_ratio_4h >= f["breakout_4h_vol_mult"]
+        breakdown_4h = float(cur4[4]) < lo20_4h and vol_ratio_4h >= f["breakout_4h_vol_mult"]
 
     types: list[str] = []
     if change_15m >= f["min_15m_change_pct"]:
@@ -405,10 +422,14 @@ def analyse_symbol(t: dict, k15: list, k5: list, k4h: list, cfg: dict, mcap: flo
         and abs(change_15m) >= f.get("turnover_min_abs_change_pct", 1.0)
     ):
         types.append("换手率激增")
-    if vol_ratio_5m >= f["surge_5m_vol_mult"] and change_5m >= f["surge_5m_pct"]:
-        types.append("短线异动（5m放量）")
+    if vol_ratio_5m >= f["surge_5m_vol_mult"] and abs(change_5m) >= f["surge_5m_pct"]:
+        types.append("短线异动（5m放量）" if change_5m >= 0 else "短线砸盘（5m放量）")
+    if change_15m <= -f["min_15m_change_pct"] and vol_ratio >= 1.5:
+        types.append("放量下跌")
     if breakout_4h:
         types.append("右侧突破（4h）")
+    if breakdown_4h:
+        types.append("右侧破位（4h）")
 
     # ---------- 画门 / 假放量识别（涨了但现货量没跟上）----------
     traps: list[str] = []
@@ -426,6 +447,12 @@ def analyse_symbol(t: dict, k15: list, k5: list, k4h: list, cfg: dict, mcap: flo
     # 下跌中继：放量但价格在 5m 20 均线下方 → 反抽诱多，不是右侧
     if vol_ratio_5m >= f["surge_5m_vol_mult"] and change_5m >= f["surge_5m_pct"] and not above_ma20_5m:
         traps.append("放量但价格仍在 5m 20 均线下方，属下跌反抽")
+    # 做空侧的对称陷阱：长下影 + 收盘回到区间上半部（空头被砸出后拉回，别追空）
+    if change_5m <= -f["surge_5m_pct"] and lower_shadow >= 0.5 and close_pos >= 0.5:
+        traps.append(f"长下影线，下影占 {lower_shadow*100:.0f}%、收盘回到区间 {close_pos*100:.0f}% 位置，砸盘被买回")
+    # 均线上方放量砸盘 → 多头趋势中的洗盘，不追空
+    if vol_ratio_5m >= f["surge_5m_vol_mult"] and change_5m <= -f["surge_5m_pct"] and above_ma20_5m:
+        traps.append("放量砸盘但价格仍在 5m 20 均线上方，属多头洗盘")
 
     if not types:
         return None
@@ -456,6 +483,9 @@ def analyse_symbol(t: dict, k15: list, k5: list, k4h: list, cfg: dict, mcap: flo
         "hi_2h": hi_2h,
         "lo_2h": lo_2h,
         "upper_shadow": upper_shadow,
+        "lower_shadow": lower_shadow,
+        "breakdown_4h": breakdown_4h,
+        "lo20_4h": lo20_4h,
         "close_pos": close_pos,
         "range_pct": range_pct,
         "atr5m": atr5m,
@@ -510,7 +540,7 @@ def five_min_trigger(cfg: dict, k5: list) -> dict | None:
         return None
     change = (c / o - 1) * 100
     ratio = v / base
-    if ratio >= f["surge_5m_vol_mult"] and change >= f["surge_5m_pct"]:
+    if ratio >= f["surge_5m_vol_mult"] and abs(change) >= f["surge_5m_pct"]:
         return {"change_5m": change, "vol_ratio_5m": ratio}
     return None
 
@@ -908,11 +938,28 @@ def fetch_open_interest(cfg: dict, symbol: str) -> dict | None:
             rows = sorted(rows, key=lambda r: int(r.get("time") or 0))
             seq = [float(r["open_interest"]) for r in rows]
             if seq[0] > 0:
+                last = rows[-1]
+                first = rows[0]
+
+                def _f(row, key):
+                    try:
+                        val = row.get(key)
+                        return float(val) if val not in (None, "") else None
+                    except (TypeError, ValueError):
+                        return None
+
                 return {
                     "change_pct": (seq[-1] / seq[0] - 1) * 100,
                     "source": "Gate",
                     "short_liq": sum(float(r.get("short_liq_size") or 0) for r in rows),
                     "long_liq": sum(float(r.get("long_liq_size") or 0) for r in rows),
+                    "top_lsr": _f(last, "top_lsr_account"),
+                    "top_lsr_prev": _f(first, "top_lsr_account"),
+                    "top_lsr_size": _f(last, "top_lsr_size"),
+                    "taker_ratio": _median([x for x in (_f(r, "lsr_taker") for r in rows) if x]),
+                    "funding": _f(last, "last_funding_rate"),
+                    "long_liq_usd": sum(float(r.get("long_liq_usd") or 0) for r in rows),
+                    "short_liq_usd": sum(float(r.get("short_liq_usd") or 0) for r in rows),
                 }
         except Exception:  # noqa: BLE001
             pass
@@ -952,6 +999,14 @@ def assess_oi(hit: dict, cfg: dict) -> None:
         return
     hit["oi_change"] = oi["change_pct"]
     hit["oi_source"] = oi["source"]
+    hit["top_lsr"] = oi.get("top_lsr")
+    hit["top_lsr_prev"] = oi.get("top_lsr_prev")
+    hit["top_lsr_size"] = oi.get("top_lsr_size")
+    hit["taker_ratio"] = oi.get("taker_ratio")
+    hit["liq_long_usd"] = oi.get("long_liq_usd")
+    hit["liq_short_usd"] = oi.get("short_liq_usd")
+    if oi.get("funding") is not None:
+        hit["funding_rate"] = oi["funding"]
     fake = f["fake_volume_ratio"]
     if oi["change_pct"] >= f["oi_spike_pct"] and (
         hit["vol_ratio_5m"] < fake or hit["vol_ratio"] < fake
@@ -1185,21 +1240,21 @@ def _stop_price(entry: float, direction: str, hit: dict, f: dict) -> tuple[float
 
 
 def _short_term(hit: dict, cfg: dict) -> tuple[str, str]:
-    """短期（1 日内）：洗盘 or 出货 → 明确方向 + 入场价 + 止损（含实战否决条件）。"""
+    """短期（1 日内）：依据事实判做多/做空，给入场价 + ATR 止损 + 能不能现在进。"""
     f = cfg["filters"]
-    traps = hit.get("traps") or []
     btc = hit.get("btc") or {}
+    if btc.get("risk_off") and hit.get("change_15m", 0) >= 0:
+        return "观望", f"放弃（BTC 1h {btc.get('chg_1h', 0):+.1f}% 急跌，山寨做多假突破高发）"
 
-    if hit.get("risk_high"):
-        return "观望", "合约高危，放弃（不参与）"
-    if traps:
-        return "观望", f"放弃（{traps[0]}）"
-    if btc.get("risk_off"):
-        return "观望", f"放弃（BTC 1h {btc.get('chg_1h', 0):+.1f}% 急跌，山寨突破多为假突破）"
-
-    direction, _ = decide_direction(hit)
+    direction, reason = decide_direction(hit)
     if direction == "观望":
-        direction = "做空" if hit["change_15m"] < 0 else "做多"
+        return "观望", reason
+
+    fr = hit.get("funding_rate")
+    if fr is not None and direction == "做多" and fr >= 0.001:
+        return "观望", f"放弃（费率 {fr*100:.3f}% 多头极度拥挤，做多易被反杀）"
+    if fr is not None and direction == "做空" and fr <= -0.001:
+        return "观望", f"放弃（费率 {fr*100:.3f}% 空头极度拥挤，做空易被轧空）"
 
     if direction == "做多":
         if hit["change_24h"] >= f["max_chase_24h_pct"]:
@@ -1210,17 +1265,26 @@ def _short_term(hit: dict, cfg: dict) -> tuple[str, str]:
             return "观望", f"不接刀（24h 跌 {abs(hit['change_24h']):.0f}%，缩量反抽不是右侧）"
         if not hit.get("above_ma20_5m") and not hit.get("breakout_4h"):
             return "观望", "价格仍在 5m 20 均线下方，右侧没成立"
+    else:  # 做空
+        if hit["change_24h"] <= -f["max_dump_24h_pct"]:
+            return "观望", f"不追杀（24h 已跌 {abs(hit['change_24h']):.0f}%，低位做空赔率差），等反抽 {fmt_price(hit['hi_2h'])}"
+        if hit["change_5m"] <= -f["max_5m_pump_pct"]:
+            return "观望", f"等反抽（单根 5m 已跌 {abs(hit['change_5m']):.1f}%，追空容易被打脸）"
+        if hit["change_24h"] >= 25 and not hit.get("breakdown_4h"):
+            return "观望", f"不摸顶（24h 涨 {hit['change_24h']:.0f}%，没有 4h 破位不做空）"
+        if hit.get("above_ma20_5m") and not hit.get("breakdown_4h"):
+            return "观望", "价格还在 5m 20 均线上方，做空右侧没成立"
 
-    fresh = hit.get("vol_ratio_5m", 0) >= f["surge_5m_vol_mult"] or hit.get("breakout_4h")
+    fresh = hit.get("vol_ratio_5m", 0) >= f["surge_5m_vol_mult"] or hit.get("breakout_4h") or hit.get("breakdown_4h")
     if direction == "做多":
         entry = hit["price"] if fresh else hit["lo_2h"]
         stop, sl_pct = _stop_price(entry, direction, hit, f)
         note = "现在可入场" if fresh else f"等回踩 {fmt_price(entry)} 再入"
-        return "做多", f"@ {fmt_price(entry)}（止损 {fmt_price(stop)}，{sl_pct:+.1f}%）｜{note}"
+        return "做多", f"@ {fmt_price(entry)}（止损 {fmt_price(stop)}，{sl_pct:+.1f}%）｜{note}｜{reason}"
     entry = hit["price"] if fresh else hit["hi_2h"]
     stop, sl_pct = _stop_price(entry, direction, hit, f)
     note = "现在可入场" if fresh else f"等反抽 {fmt_price(entry)} 再入"
-    return "做空", f"@ {fmt_price(entry)}（止损 {fmt_price(stop)}，{sl_pct:+.1f}%）｜{note}"
+    return "做空", f"@ {fmt_price(entry)}（止损 {fmt_price(stop)}，{sl_pct:+.1f}%）｜{note}｜{reason}"
 
 
 def _long_view(hit: dict, daily: dict | None) -> tuple[str, str]:
@@ -1231,6 +1295,8 @@ def _long_view(hit: dict, daily: dict | None) -> tuple[str, str]:
         hit["pos_20d"] = pos
     if hit.get("breakout_4h"):
         return "看多", "吸筹完成、右侧突破"
+    if hit.get("breakdown_4h"):
+        return "看空", "派发完成、右侧破位"
     if pos is not None:
         if pos >= 0.8 and hit["change_24h"] >= 15:
             return "看空", "派发 · 20 日高位 + 24h 大涨，警惕借利好出货"
@@ -1244,25 +1310,57 @@ def _long_view(hit: dict, daily: dict | None) -> tuple[str, str]:
     return "看空", "派发 · 4h 结构偏弱，日线数据缺失"
 
 
+def _insider_hint(hit: dict) -> str:
+    """老鼠仓 / 抢跑的代理指标（用公开数据推，不是真的知道谁在建仓）。"""
+    vr5 = hit.get("vol_ratio_5m") or 0
+    c5 = hit.get("change_5m") or 0
+    oi = hit.get("oi_change")
+    v20 = hit.get("vol_vs_20d")
+    c15 = hit.get("change_15m") or 0
+
+    if vr5 >= 3 and abs(c5) < 0.5:
+        return "5m 巨量但价格几乎不动，疑似对倒/老鼠仓试盘"
+    if v20 is not None and v20 >= 2 and oi is not None and oi < 1:
+        return "现货放量但合约未增仓，疑似知情资金抢跑（消息可能还没公开）"
+    if oi is not None and oi >= 5 and abs(c15) < 1:
+        return "合约增仓但价格横盘，疑似提前埋伏建仓"
+    return ""
+
+
 def assess_guru(hit: dict, cfg: dict) -> None:
     """胜率模型：量价 40 + 消息 30 + 合约 30，数据缺失该项归零并标注。"""
     f = cfg["filters"]
     notes: list[str] = []
 
-    # 量价配合 40%
+    # 先定方向，后面的量价/合约评分都要和方向比对（顺势加分、逆势归零）
+    hit["st_dir"], hit["st_plan"] = _short_term(hit, cfg)
+    direction = hit["st_dir"]
+
+    # 量价配合 40% = 量能强度 20 + 结构配合 20
     daily = fetch_daily_stats(cfg, hit["symbol"])
     if daily and daily["vol_avg"] > 0:
         ratio = hit["quote_volume_24h"] / daily["vol_avg"]
         hit["vol_vs_20d"] = ratio
-        score_vp = 40 if ratio >= 1.5 else 10
-        vp_note = f"量价 {ratio:.2f}×20日均量 → {score_vp}/40"
+        if ratio >= 2:
+            vol_score, vol_note = 20, f"量能 {ratio:.2f}×20日均量（显著放量）"
+        elif ratio >= 1.5:
+            vol_score, vol_note = 16, f"量能 {ratio:.2f}×20日均量（温和放量）"
+        elif ratio >= 1.0:
+            vol_score, vol_note = 12, f"量能 {ratio:.2f}×20日均量（正常）"
+        elif ratio >= 0.7:
+            vol_score, vol_note = 8, f"量能 {ratio:.2f}×20日均量（偏缩量）"
+        else:
+            vol_score, vol_note = 4, f"量能仅 {ratio:.2f}×20日均量（地量异动，持续性差）"
         if ratio >= 10:
-            vp_note += "，量能异常放大（当心刚上币/已爆量）"
+            vol_note += "，当心刚上币或已爆量"
     else:
         hit["vol_vs_20d"] = None
-        score_vp = 0
-        vp_note = "量价 数据缺失 → 0/40"
+        vol_score, vol_note = 0, "量能 数据缺失"
         notes.append("20 日均量数据缺失")
+
+    align_score, align_note = _vp_align(hit, direction)
+    score_vp = min(40, vol_score + align_score)
+    vp_note = f"量价 {vol_note} + {align_note} → {score_vp}/40"
 
     # 消息面共振 30%
     level = hit.get("news_level") or "无"
@@ -1271,36 +1369,67 @@ def assess_guru(hit: dict, cfg: dict) -> None:
         news_note = "消息 数据缺失 → 0/30"
         notes.append("消息源数据缺失")
     elif level == "重大利好":
-        score_news = 30
-        news_note = "消息 重大利好 → 30/30"
+        if direction == "做多":
+            score_news, news_note = 30, "消息 重大利好共振 → 30/30"
+        elif direction == "做空":
+            score_news, news_note = 0, "消息 重大利好与做空相悖 → 0/30"
+        else:
+            score_news, news_note = 15, "消息 重大利好 → 15/30"
     elif level == "重大利空":
-        score_news = 0
-        news_note = "消息 利空 → 0/30"
+        if direction == "做空":
+            score_news, news_note = 30, "消息 重大利空共振 → 30/30"
+        elif direction == "做多":
+            score_news, news_note = 0, "消息 重大利空与做多相悖 → 0/30"
+        else:
+            score_news, news_note = 15, "消息 重大利空 → 15/30"
     else:
         score_news = 10
         news_note = "消息 无重大变化 → 10/30"
 
-    # 合约数据 30%
+    # 合约数据 30% = 持仓量 10 + 资金费率 10 + 大户多空比 10
     oi = hit.get("oi_change")
-    fr = fetch_funding_rate(cfg, hit["base"])
-    hit["funding_rate"] = fr
-    if oi is None:
-        score_oi = 0
-        oi_note = "合约 数据缺失 → 0/30"
-        notes.append("持仓量数据缺失")
-    elif oi >= f["oi_spike_pct"] and fr is not None and abs(fr) <= 0.0005:
-        score_oi = 30
-        oi_note = f"合约 OI {oi:+.1f}% 且费率 {fr*100:.3f}% 正常 → 30/30"
-    elif oi < 0:
-        score_oi = 0
-        oi_note = f"合约 OI {oi:+.1f}% 下降 → 0/30"
-    else:
-        score_oi = 15
-        oi_note = f"合约 OI {oi:+.1f}% 平缓 → 15/30"
+    fr = hit.get("funding_rate")
+    if fr is None:
+        fr = fetch_funding_rate(cfg, hit["base"])
+        hit["funding_rate"] = fr
+    lsr = hit.get("top_lsr")
 
+    if oi is None:
+        score_oi, oi_note = 0, "OI 数据缺失 → 0/10"
+        notes.append("持仓量数据缺失")
+    elif oi >= f["oi_spike_pct"]:
+        score_oi, oi_note = 10, f"OI {oi:+.1f}% 激增 → 10/10"
+    elif oi >= 0:
+        score_oi, oi_note = 5, f"OI {oi:+.1f}% 平缓 → 5/10"
+    else:
+        score_oi, oi_note = 0, f"OI {oi:+.1f}% 下降 → 0/10"
+
+    if fr is None:
+        score_fr, fr_note = 0, "费率 数据缺失 → 0/10"
+        notes.append("资金费率数据缺失")
+    elif abs(fr) <= 0.0005:
+        score_fr, fr_note = 10, f"费率 {fr*100:.3f}% 正常 → 10/10"
+    elif (fr > 0 and direction == "做空") or (fr < 0 and direction == "做多"):
+        score_fr, fr_note = 10, f"费率 {fr*100:.3f}% 反向有利 → 10/10"
+    else:
+        score_fr, fr_note = 3, f"费率 {fr*100:.3f}% 同向拥挤（易反杀）→ 3/10"
+
+    if lsr is None:
+        score_lsr, lsr_note = 0, "大户多空比 数据缺失 → 0/10"
+        notes.append("大户多空比数据缺失")
+    elif direction == "做多" and lsr >= 1.2:
+        score_lsr, lsr_note = 10, f"大户多空比 {lsr:.2f} 净多 → 10/10"
+    elif direction == "做空" and lsr <= 0.85:
+        score_lsr, lsr_note = 10, f"大户多空比 {lsr:.2f} 净空 → 10/10"
+    elif 0.85 < lsr < 1.2:
+        score_lsr, lsr_note = 5, f"大户多空比 {lsr:.2f} 中性 → 5/10"
+    else:
+        score_lsr, lsr_note = 0, f"大户多空比 {lsr:.2f} 与方向相反 → 0/10"
+
+    hit["contract_detail"] = f"{oi_note}；{fr_note}；{lsr_note}"
     hit["position_cap"] = hit["quote_volume_24h"] * float(f.get("position_pct_of_volume", 0.005))
-    hit["winrate"] = int(score_vp + score_news + score_oi)
-    hit["winrate_detail"] = f"{vp_note}；{news_note}；{oi_note}"
+    hit["winrate"] = int(score_vp + score_news + score_oi + score_fr + score_lsr)
+    hit["winrate_detail"] = f"{vp_note}；{news_note}；{oi_note}；{fr_note}；{lsr_note}"
 
     # 时间戳（触发 K 线开盘时间，本地时区）
     ts = hit.get("candle_time")
@@ -1309,8 +1438,7 @@ def assess_guru(hit: dict, cfg: dict) -> None:
     else:
         hit["event_time"] = datetime.now(TZ_CN).strftime("%Y-%m-%d %H:%M")
 
-    # 短 / 长周期
-    hit["st_dir"], hit["st_plan"] = _short_term(hit, cfg)
+    # 长周期（短期方向上面已算）
     hit["lt_dir"], hit["lt_stage"] = _long_view(hit, daily)
 
     # 核心逻辑：一句话，只用已拿到的数据
@@ -1318,7 +1446,9 @@ def assess_guru(hit: dict, cfg: dict) -> None:
     if hit.get("breakout_4h"):
         parts.append(f"4h 放量突破 20 根高点（量 {hit['vol_ratio_4h']:.1f}×）")
     elif hit.get("vol_ratio_5m", 0) >= f["surge_5m_vol_mult"]:
-        parts.append(f"5m 放量 {hit['vol_ratio_5m']:.1f}× 拉升")
+        c5v = hit.get("change_5m", 0)
+        word = "拉升" if c5v >= 0.5 else ("砸盘" if c5v <= -0.5 else "异动")
+        parts.append(f"5m 放量 {hit['vol_ratio_5m']:.1f}× {word} {hit.get('change_5m', 0):+.1f}%")
     elif "底部放量" in hit["types"]:
         parts.append(f"15m 放量 {hit['vol_ratio']:.1f}× 拉升")
     elif "缩量假跌" in hit["types"]:
@@ -1331,14 +1461,23 @@ def assess_guru(hit: dict, cfg: dict) -> None:
         parts.append("消息面利空")
     if oi is not None:
         parts.append(f"OI {oi:+.1f}%")
+    hint = _insider_hint(hit)
+    if hint:
+        hit["insider"] = hint
+        parts.append(hint)
     if notes:
         parts.append("、".join(notes))
     stage_word = "吸筹" if hit["lt_dir"] == "看多" else "派发"
     if hit["st_dir"] == "观望":
         parts.append(f"庄家{stage_word}迹象，但短期不满足入场条件，观望")
+    elif hit["lt_dir"] == "看多" and hit["st_dir"] == "做空":
+        parts.append("低位吸筹阶段的砸盘洗盘，短线偏空但空间有限，轻仓快进快出")
+    elif hit["lt_dir"] == "看空" and hit["st_dir"] == "做多":
+        parts.append("高位派发阶段的超跌反抽，多头只能短打，不宜恋战")
+    elif hit["st_dir"] == "做多":
+        parts.append(f"庄家{stage_word}明显，短期顺势做多")
     else:
-        short_word = "短期洗盘偏多" if hit["st_dir"] == "做多" else "短期出货偏空"
-        parts.append(f"庄家{stage_word}明显，{short_word}")
+        parts.append(f"庄家{stage_word}明显，短期顺势做空")
     hit["logic"] = "，".join(parts) + "。"
     hit["score"] = score_hit(hit)
 
@@ -1346,42 +1485,174 @@ def assess_guru(hit: dict, cfg: dict) -> None:
 # ---------------------------------------------------------------------------
 # 操作建议（规则信号，非投资建议）
 # ---------------------------------------------------------------------------
-def decide_direction(hit: dict) -> tuple[str, str]:
-    """给出明确方向：做多 / 做空 / 观望，附一句理由。"""
-    direction, reason = _decide_base(hit)
-    if hit.get("traps") and direction != "做空":
-        return "观望", f"疑似画门假放量：{hit['traps'][0]}"
-    return direction, reason
+def _trap_side(msg: str) -> str:
+    """陷阱属于哪一侧：砸盘被买回 / 多头洗盘 只否决做空，其余否决做多。"""
+    if "下影" in msg or "洗盘" in msg:
+        return "做空"
+    return "做多"
 
 
-def _decide_base(hit: dict) -> tuple[str, str]:
+def _contract_bias(hit: dict) -> tuple[int, int, list[str], list[str]]:
+    """合约面打分：大户多空比、主动买卖比、资金费率、清算、增仓方向。"""
+    lp = sp = 0
+    why_l: list[str] = []
+    why_s: list[str] = []
+    oi = hit.get("oi_change")
+    fr = hit.get("funding_rate")
+    lsr = hit.get("top_lsr")
+    taker = hit.get("taker_ratio")
+    up = hit.get("change_15m", 0) >= 0
+
+    if oi is not None:
+        if oi >= 3:
+            if up:
+                lp += 2
+                why_l.append(f"OI {oi:+.1f}% 增仓上行")
+            else:
+                sp += 2
+                why_s.append(f"OI {oi:+.1f}% 增仓下行")
+    if lsr is not None:
+        if lsr >= 1.5:
+            lp += 2
+            why_l.append(f"大户多空比 {lsr:.2f} 净多")
+        elif lsr <= 0.8:
+            sp += 2
+            why_s.append(f"大户多空比 {lsr:.2f} 净空")
+    if taker is not None:
+        if taker >= 1.5:
+            lp += 1
+            why_l.append(f"主动买卖比 {taker:.2f} 买方主导")
+        elif taker <= 0.7:
+            sp += 1
+            why_s.append(f"主动买卖比 {taker:.2f} 卖方主导")
+    if fr is not None:
+        if fr >= 0.0005:
+            sp += 1
+            why_s.append(f"费率 {fr*100:.3f}% 多头拥挤易多杀多")
+        elif fr <= -0.0005:
+            lp += 1
+            why_l.append(f"费率 {fr*100:.3f}% 空头拥挤易轧空")
+    sl = float(hit.get("short_liq") or 0)
+    ll = float(hit.get("long_liq") or 0)
+    if sl >= ll * 2 and sl > 0:
+        lp += 1
+        why_l.append(f"空头清算 {human_amount(sl)} 远大于多头")
+    elif ll >= sl * 2 and ll > 0:
+        sp += 1
+        why_s.append(f"多头清算 {human_amount(ll)} 远大于空头")
+    return lp, sp, why_l, why_s
+
+
+def _vp_align(hit: dict, direction: str) -> tuple[int, str]:
+    """量价结构是否配合方向（0-20 分）。做多要放量上行结构，做空要放量下行结构。"""
     types = hit["types"]
+    strong_l = any(t in types for t in ("右侧突破（4h）", "短线异动（5m放量）", "底部放量"))
+    strong_s = any(t in types for t in ("右侧破位（4h）", "短线砸盘（5m放量）", "放量下跌"))
+    weak_l = "缩量假跌" in types or ("换手率激增" in types and hit.get("change_15m", 0) > 0)
+    weak_s = "换手率激增" in types and hit.get("change_15m", 0) < 0
+
+    if direction == "做多":
+        if strong_l and not strong_s:
+            return 20, "量价结构多头配合"
+        if strong_l and strong_s:
+            return 12, "多空结构并存（冲高回落或砸盘反抽）"
+        if weak_l:
+            return 12, "缩量回踩，抛压不重"
+        if strong_s:
+            return 0, "量价结构与做多相反"
+        return 8, "量价结构中性的"
+    if direction == "做空":
+        if strong_s and not strong_l:
+            return 20, "量价结构空头配合"
+        if strong_s and strong_l:
+            return 12, "多空结构并存（冲高回落或砸盘反抽）"
+        if weak_s:
+            return 12, "换手激增且价格下行"
+        if strong_l:
+            return 0, "量价结构与做空相反"
+        return 8, "量价结构中性的"
+    return 8, "量价结构中性的"
+
+
+def _score_sides(hit: dict) -> tuple[int, int, list[str], list[str]]:
+    """多空双向打分：量价结构 + 合约面 + 消息面，谁分高做谁。"""
+    types = hit["types"]
+    lp = sp = 0
+    why_l: list[str] = []
+    why_s: list[str] = []
+
+    if "右侧突破（4h）" in types:
+        lp += 3
+        why_l.append(f"4h 破 20 根高点（量 {hit.get('vol_ratio_4h', 0):.1f}×）")
+    if "右侧破位（4h）" in types:
+        sp += 3
+        why_s.append(f"4h 破 20 根低点（量 {hit.get('vol_ratio_4h', 0):.1f}×）")
+    if "短线异动（5m放量）" in types:
+        lp += 2
+        why_l.append(f"5m 放量 {hit.get('vol_ratio_5m', 0):.1f}× 拉升 {hit.get('change_5m', 0):+.1f}%")
+    if "短线砸盘（5m放量）" in types:
+        sp += 2
+        why_s.append(f"5m 放量 {hit.get('vol_ratio_5m', 0):.1f}× 砸盘 {hit.get('change_5m', 0):+.1f}%")
+    if "放量下跌" in types:
+        sp += 2
+        why_s.append(f"15m 放量下跌 {hit['change_15m']:+.1f}%")
+    if "底部放量" in types:
+        lp += 2
+        why_l.append(f"15m 放量拉升 {hit['change_15m']:+.1f}%")
+    if "缩量假跌" in types:
+        lp += 1
+        why_l.append("缩量回踩抛压轻")
+    if "换手率激增" in types and abs(hit["change_15m"]) >= 1:
+        if hit["change_15m"] > 0:
+            lp += 1
+            why_l.append(f"换手 {hit['turnover']:.0f}% 且价格上行")
+        else:
+            sp += 1
+            why_s.append(f"换手 {hit['turnover']:.0f}% 且价格下行")
+
+    cl, cs, cwl, cws = _contract_bias(hit)
+    lp += cl
+    sp += cs
+    why_l.extend(cwl)
+    why_s.extend(cws)
+
+    res = hit.get("resonance") or ""
+    if res == "强烈做多":
+        lp += 3
+        why_l.append("消息利好共振")
+    elif res == "强烈做空":
+        sp += 3
+        why_s.append("消息利空共振")
+    return lp, sp, why_l, why_s
+
+
+def decide_direction(hit: dict) -> tuple[str, str]:
+    """依据事实判定做多还是做空（谁胜率高做谁），被陷阱否决则观望。"""
     if hit.get("risk_high"):
-        return "观望", "合约有高危项（貔貅或高税）"
+        return "观望", "合约有高危项（貔貅或高税），放弃"
     resonance = hit.get("resonance") or ""
-    if resonance == "强烈做多":
-        return "做多", "消息面重大利好 + 量能配合，共振做多"
-    if resonance == "强烈做空":
-        return "做空", "消息面重大利空 + 价格走弱，共振做空"
     if resonance == "诱多风险":
         return "观望", "有消息没放量，警惕诱多"
     if resonance == "诱空风险":
         return "观望", "利空但价格抗跌，警惕诱空"
-    if "右侧突破（4h）" in types:
-        return "做多", f"4h 收盘破 20 根高点且量能 {hit.get('vol_ratio_4h', 0):.1f} 倍，右侧趋势确认"
-    if "短线异动（5m放量）" in types:
-        return "做多", f"5m 量能 {hit.get('vol_ratio_5m', 0):.1f} 倍且涨 {hit.get('change_5m', 0):.1f}%，短线资金进场"
-    if "底部放量" in types:
-        return "做多", "放量拉升，量价配合"
-    if "缩量假跌" in types:
-        return "做多", "缩量回踩，抛压不重，偏洗盘"
-    if "换手率激增" in types:
-        if hit["change_15m"] >= 0:
-            return "做多", "换手骤增且价格上行，资金进场"
-        return "做空", "换手骤增且价格下行，资金出逃"
-    if "急涨（未放量）" in types:
-        return "观望", "涨了但量能没跟上，追高风险大"
-    return "观望", "信号不明确"
+
+    lp, sp, why_l, why_s = _score_sides(hit)
+    if lp == sp:
+        if hit["change_15m"] > 0.5:
+            lp += 1
+            why_l.append("15m 方向向上")
+        elif hit["change_15m"] < -0.5:
+            sp += 1
+            why_s.append("15m 方向向下")
+    if lp == sp:
+        return "观望", "多空证据打平，等方向明朗"
+
+    direction = "做多" if lp > sp else "做空"
+    blocked = [t for t in (hit.get("traps") or []) if _trap_side(t) == direction]
+    if blocked:
+        return "观望", f"放弃（{blocked[0]}）"
+    reasons = why_l if direction == "做多" else why_s
+    return direction, "、".join(reasons[:3]) or ("多头结构占优" if direction == "做多" else "空头结构占优")
 
 
 def build_advice(hit: dict) -> str:
@@ -1498,8 +1769,21 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
         btc_line = ""
         if btc.get("ok"):
             btc_line = f"\n**【大盘】**：BTC 1h {btc['chg_1h']:+.1f}% / 4h {btc['chg_4h']:+.1f}% · {btc['bias']}"
+        contract_line = ""
+        if h.get("oi_change") is not None or h.get("top_lsr") is not None or h.get("funding_rate") is not None:
+            seg = []
+            if h.get("oi_change") is not None:
+                seg.append(f"OI {h['oi_change']:+.1f}%")
+            if h.get("funding_rate") is not None:
+                seg.append(f"费率 {h['funding_rate']*100:.3f}%")
+            if h.get("top_lsr") is not None:
+                seg.append(f"大户多空比 {h['top_lsr']:.2f}")
+            if h.get("taker_ratio"):
+                seg.append(f"主动买卖比 {h['taker_ratio']:.2f}")
+            if seg:
+                contract_line = "\n**【合约】**：" + "｜".join(seg)
         pos_line = ""
-        if h.get("st_dir") == "做多":
+        if h.get("st_dir") in ("做多", "做空"):
             cap = h.get("position_cap") or h["quote_volume_24h"] * 0.005
             pos_line = f"\n**【仓位】**：建议单笔 ≤ ${human_amount(cap)}（24h 额 ${human_amount(h['quote_volume_24h'])} × 0.5%，控滑点）"
         blocks.append(
@@ -1510,6 +1794,7 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
             f"**【长期预判】**：{h.get('lt_dir', '数据缺失')}（庄家处于{h.get('lt_stage', '未知')}）\n"
             f"**【核心逻辑】**：{h.get('logic', '数据缺失')}"
             + btc_line
+            + contract_line
             + pos_line
             + risk_line
         )
@@ -1523,9 +1808,16 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
     elements.append(
         {"tag": "note", "elements": [{"tag": "plain_text", "content": f"{keyword} · {now} · 规则模型，非投资建议"}]}
     )
+    dirs = [h.get("st_dir") for h in hits]
+    if dirs and all(d == "做空" for d in dirs):
+        tpl = "green"
+    elif dirs and all(d == "做多" for d in dirs):
+        tpl = "red"
+    else:
+        tpl = "blue"
     card = {
         "config": {"wide_screen_mode": True},
-        "header": {"template": "red", "title": {"tag": "plain_text", "content": f"{keyword}｜庄家行为分析"}},
+        "header": {"template": tpl, "title": {"tag": "plain_text", "content": f"{keyword}｜庄家行为分析"}},
         "elements": elements,
     }
     return card
@@ -1771,16 +2063,19 @@ def main() -> int:
         assess_guru(h, cfg)
         print(f"  {h['symbol']}: 风控={h['risk_level']} | {h.get('news', '')[:40]}")
 
-    # 第三层漏斗：胜率门槛 + 只推做多（不达标不推送，也不写冷却）
+    # 第三层漏斗：胜率门槛 + 方向门槛（不达标不推送，也不写冷却）
     min_wr = int(cfg["filters"].get("push_min_winrate", 70))
     night_hours = cfg["filters"].get("low_liquidity_utc_hours") or []
     if datetime.now(timezone.utc).hour in night_hours:
         bump = int(cfg["filters"].get("low_liquidity_winrate_bump", 10))
         min_wr += bump
         print(f"深夜低流动性时段（北京 2-6 点），胜率门槛提高到 {min_wr}%")
-    only_long = bool(cfg["filters"].get("push_only_long", True))
+    only_long = bool(cfg["filters"].get("push_only_long", False))
     gated: list[dict] = []
     for h in hits:
+        if h.get("st_dir") == "观望":
+            print(f"  漏斗拦下 {h['symbol']}：短期观望（{h.get('st_plan', '')[:30]}）")
+            continue
         if h.get("winrate", 0) < min_wr:
             print(f"  漏斗拦下 {h['symbol']}：胜率 {h.get('winrate', 0)}% < {min_wr}%")
             continue
@@ -1788,7 +2083,8 @@ def main() -> int:
             print(f"  漏斗拦下 {h['symbol']}：短期方向 {h.get('st_dir')}（只推做多）")
             continue
         gated.append(h)
-    print(f"第三层漏斗：{len(hits)} 个分析结果 → {len(gated)} 个达标（胜率 ≥{min_wr}% 且方向做多）")
+    dir_note = "只推做多" if only_long else "多空都推"
+    print(f"第三层漏斗：{len(hits)} 个分析结果 → {len(gated)} 个达标（胜率 ≥{min_wr}% · {dir_note}）")
     if not gated:
         return 0
     hits = gated

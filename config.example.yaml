@@ -62,12 +62,13 @@ filters:
 
   # --- 第三层漏斗：推送门槛 ---
   push_min_winrate: 70            # 综合胜率低于该值不推送（0-100）
-  push_only_long: true            # 只推做多（专捕右侧做多机会），false = 多空都推
+  push_only_long: false           # false = 多空都推（按事实判方向，推荐）；true = 只推做多
 
   # --- 实战风控（山寨币踩过的坑）---
   btc_filter_enabled: true        # BTC 1h 急跌时，山寨突破一律不推（假突破高发）
   btc_drop_1h_pct: -1.5           # BTC 1h 跌幅超过该值 → 关闭做多
-  max_chase_24h_pct: 40.0         # 24h 已涨超该值不追高，等回踩
+  max_chase_24h_pct: 40
+  max_dump_24h_pct: 20             # 24h 已跌超该值不追空（山寨跌多了赔率差）.0         # 24h 已涨超该值不追高，等回踩
   max_5m_pump_pct: 5.0            # 单根 5m 涨超该值不追（插针/一根拉升）
   max_stop_pct: 12.0              # 止损最远距离 %
   pin_range_pct: 8.0              # 5m 振幅超该值且收在低位 → 判插针
