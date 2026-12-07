@@ -615,6 +615,24 @@ def _kw_hits(blob: str, words: list[str]) -> list[str]:
     return [w for w in words if w.lower() in blob]
 
 
+def diag_sources(cfg: dict) -> None:
+    """自检各消息源的连通性（排查区域封锁 / 接口改版）。"""
+    probe = [
+        "https://www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&pageNo=1&pageSize=5",
+        "https://www.binance.com/bapi/apex/v1/public/apex/cms/article/list/query?type=1&pageNo=1&pageSize=5",
+        "https://www.binance.com/en/support/announcement",
+        "https://api.allorigins.win/raw?url=https%3A%2F%2Fwww.binance.com%2Fbapi%2Fcomposite%2Fv1%2Fpublic%2Fcms%2Farticle%2Flist%2Fquery%3Ftype%3D1%26pageNo%3D1%26pageSize%3D5",
+        "https://t.me/s/BinanceAnnouncements",
+        "https://t.me/s/binance_announcements",
+    ]
+    for url in probe:
+        try:
+            resp = SESSION.get(url, timeout=12, headers={"Accept": "*/*"})
+            print(f"[diag] {resp.status_code} len={len(resp.content)} {url[:70]}")
+        except Exception as err:  # noqa: BLE001
+            print(f"[diag] ERR {url[:60]} -> {err}")
+
+
 def assess_resonance(hit: dict) -> None:
     """消息面 × 量能 共振判定。"""
     level = hit.get("news_level") or "无"
@@ -1050,6 +1068,7 @@ def main() -> int:
         cfg["enrich"]["news_enabled"] = False
 
     if args.check_news:
+        diag_sources(cfg)
         ann = fetch_binance_announcements(cfg)
         print(f"[公告] 抓到 {len(ann)} 条")
         for a in ann[:5]:
