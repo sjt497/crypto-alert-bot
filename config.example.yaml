@@ -70,7 +70,9 @@ filters:
   max_chase_24h_pct: 40
   max_dump_24h_pct: 20             # 24h 已跌超该值不追空（山寨跌多了赔率差）.0         # 24h 已涨超该值不追高，等回踩
   max_5m_pump_pct: 5.0            # 单根 5m 涨超该值不追（插针/一根拉升）
-  max_stop_pct: 12.0              # 止损最远距离 %
+  max_stop_pct: 12
+  entry_depth_atr: 1.2             # 挂单区最深回撤（ATR 倍数）
+  order_ttl_min: 60                # 挂单有效期（分钟），5m 信号过期快.0              # 止损最远距离 %
   pin_range_pct: 8.0              # 5m 振幅超该值且收在低位 → 判插针
   position_pct_of_volume: 0.005   # 建议单笔上限 = 24h 成交额 × 0.5%（控滑点）
   low_liquidity_utc_hours: [18, 19, 20, 21]   # 北京 2-6 点流动性最差

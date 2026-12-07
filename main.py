@@ -89,6 +89,8 @@ DEFAULTS: dict[str, Any] = {
         "max_dump_24h_pct": 20.0,         # 24h 已跌超该值不追空（山寨跌多了赔率差）
         "max_5m_pump_pct": 5.0,           # 单根 5m 涨超该值不追，等回踩
         "max_stop_pct": 12.0,             # 止损最远距离（防止止损位太远失去意义）
+        "entry_depth_atr": 1.2,           # 挂单区最深回撤（ATR 倍数）
+        "order_ttl_min": 60,              # 挂单有效期（分钟），5m 信号过期快
         "pin_range_pct": 8.0,             # 5m 振幅超该值且收在低位 → 插针
         "position_pct_of_volume": 0.005,  # 建议单笔上限 = 24h 成交额 × 0.5%（滑点控制）
         "low_liquidity_utc_hours": [18, 19, 20, 21],  # 北京 2-6 点流动性最差，门槛抬高
@@ -373,6 +375,7 @@ def analyse_symbol(t: dict, k15: list, k5: list, k4h: list, cfg: dict, mcap: flo
     range_pct = 0.0         # 当根振幅 %
     atr5m = 0.0             # 14 根 5m 平均振幅（做止损用）
     above_ma20_5m = False   # 价格是否站上 5m 20 均线
+    ma20_5m = 0.0           # 5m 20 均线数值（挂单回踩参照）
     lookback5 = int(f["surge_5m_lookback"])
     if k5 and len(k5) >= lookback5 + 3:
         closed5 = k5[:-1]
@@ -391,7 +394,9 @@ def analyse_symbol(t: dict, k15: list, k5: list, k4h: list, cfg: dict, mcap: flo
         trs = [float(k[2]) - float(k[3]) for k in closed5[-14:]]
         atr5m = _avg(trs)
         closes5 = [float(k[4]) for k in closed5[-20:]]
-        above_ma20_5m = c5 > _avg(closes5) if closes5 else False
+        if closes5:
+            ma20_5m = _avg(closes5)
+            above_ma20_5m = c5 > ma20_5m
 
     # ---------- 4h 右侧突破：收盘破 20 根高点 + 放量 ----------
     breakout_4h = False
@@ -490,6 +495,7 @@ def analyse_symbol(t: dict, k15: list, k5: list, k4h: list, cfg: dict, mcap: flo
         "range_pct": range_pct,
         "atr5m": atr5m,
         "above_ma20_5m": above_ma20_5m,
+        "ma20_5m": ma20_5m,
     }
 
 
@@ -1239,6 +1245,73 @@ def _stop_price(entry: float, direction: str, hit: dict, f: dict) -> tuple[float
     return stop, (stop / entry - 1) * 100
 
 
+def _entry_zone(hit: dict, direction: str, f: dict, sup: float = 0.0, res: float = 0.0) -> tuple[float, float, str]:
+    """限价挂单区间：永远不追现价，只在关键位（支撑/阻力/均线）上挂。返回 (下沿, 上沿, 依据)。"""
+    price = float(hit["price"])
+    atr = float(hit.get("atr5m") or 0.0) or price * 0.004
+    ma20 = float(hit.get("ma20_5m") or 0.0)
+    lo2, hi2 = float(hit["lo_2h"]), float(hit["hi_2h"])
+    depth = float(f.get("entry_depth_atr", 1.2))  # 区间最深回撤（ATR 倍数）
+
+    if direction == "做多":
+        # 锚点优先级：关键支撑 > 5m 20MA > 2h 低点；锚点必须在现价下方
+        cands = [x for x in (sup, ma20, lo2) if 0 < x < price]
+        anchor = max(cands) if cands else price - atr
+        why = "关键支撑" if sup and abs(anchor - sup) < 1e-9 else ("5m 20MA" if ma20 and abs(anchor - ma20) < 1e-9 else "2h 低点")
+        top = min(price - 0.15 * atr, anchor + 0.25 * atr)
+        bottom = max(anchor - 0.4 * atr, price - depth * atr)
+        if bottom >= top:
+            bottom = top - 0.4 * atr
+        return bottom, top, why
+
+    # 做空：锚点优先级 关键阻力 > 5m 20MA > 2h 高点；锚点必须在现价上方
+    cands = [x for x in (res, ma20, hi2) if x > price]
+    anchor = min(cands) if cands else price + atr
+    why = "关键阻力" if res and abs(anchor - res) < 1e-9 else ("5m 20MA" if ma20 and abs(anchor - ma20) < 1e-9 else "2h 高点")
+    bottom = max(price + 0.15 * atr, anchor - 0.25 * atr)
+    top = min(anchor, price + depth * atr)
+    if top <= bottom:
+        top = bottom + 0.4 * atr
+    return bottom, top, why
+
+
+def _key_levels(hit: dict, direction: str) -> tuple[float, float, str]:
+    """关键位：做多给支撑（破了就走）+ 阻力（站上才算右侧确认）；做空反之。"""
+    price = float(hit["price"])
+    lo2, hi2 = float(hit["lo_2h"]), float(hit["hi_2h"])
+    if direction == "做多":
+        sup = float(hit.get("hi20_4h") or 0.0) if hit.get("breakout_4h") else lo2
+        if sup <= 0 or sup > price:
+            sup = lo2
+        res = hi2 if hi2 > price else float(hit.get("hi_24h") or price * 1.02)
+        return sup, res, f"支撑 {fmt_price(sup)}（{'前高转支撑' if hit.get('breakout_4h') else '2h 低点'}）/ 阻力 {fmt_price(res)}"
+    res = float(hit.get("lo20_4h") or 0.0) if hit.get("breakdown_4h") else hi2
+    if res <= 0 or res < price:
+        res = hi2
+    sup = lo2 if lo2 < price else float(hit.get("lo_24h") or price * 0.98)
+    return sup, res, f"阻力 {fmt_price(res)}（{'前低转阻力' if hit.get('breakdown_4h') else '2h 高点'}）/ 支撑 {fmt_price(sup)}"
+
+
+def _stop_from_zone(z_low: float, z_high: float, direction: str, hit: dict, f: dict) -> tuple[float, float]:
+    """止损放在挂单区外侧的结构位之后，再按 max_stop_pct 兜底。"""
+    atr = float(hit.get("atr5m") or 0.0) or (z_low * 0.004)
+    cap = float(f.get("max_stop_pct", 12.0))
+    mid = (z_low + z_high) / 2
+    if direction == "做多":
+        sup = float(hit.get("hi20_4h") or 0.0) if hit.get("breakout_4h") else float(hit["lo_2h"])
+        sup = sup if 0 < sup < z_low else z_low
+        raw = min(z_low - 0.5 * atr, sup - 1.0 * atr)
+        stop = max(raw, mid * (1 - cap / 100))
+    else:
+        res = float(hit.get("lo20_4h") or 0.0) if hit.get("breakdown_4h") else float(hit["hi_2h"])
+        res = res if res > z_high else z_high
+        raw = max(z_high + 0.5 * atr, res + 1.0 * atr)
+        stop = min(raw, mid * (1 + cap / 100))
+    if mid <= 0:
+        return stop, 0.0
+    return stop, (stop / mid - 1) * 100
+
+
 def _short_term(hit: dict, cfg: dict) -> tuple[str, str]:
     """短期（1 日内）：依据事实判做多/做空，给入场价 + ATR 止损 + 能不能现在进。"""
     f = cfg["filters"]
@@ -1275,16 +1348,22 @@ def _short_term(hit: dict, cfg: dict) -> tuple[str, str]:
         if hit.get("above_ma20_5m") and not hit.get("breakdown_4h"):
             return "观望", "价格还在 5m 20 均线上方，做空右侧没成立"
 
-    fresh = hit.get("vol_ratio_5m", 0) >= f["surge_5m_vol_mult"] or hit.get("breakout_4h") or hit.get("breakdown_4h")
+    sup, res, level_txt = _key_levels(hit, direction)
+    z_low, z_high, basis = _entry_zone(hit, direction, f, sup, res)
+    stop, sl_pct = _stop_from_zone(z_low, z_high, direction, hit, f)
+    price = float(hit["price"])
+    inside = z_low <= price <= z_high
     if direction == "做多":
-        entry = hit["price"] if fresh else hit["lo_2h"]
-        stop, sl_pct = _stop_price(entry, direction, hit, f)
-        note = "现在可入场" if fresh else f"等回踩 {fmt_price(entry)} 再入"
-        return "做多", f"@ {fmt_price(entry)}（止损 {fmt_price(stop)}，{sl_pct:+.1f}%）｜{note}｜{reason}"
-    entry = hit["price"] if fresh else hit["hi_2h"]
-    stop, sl_pct = _stop_price(entry, direction, hit, f)
-    note = "现在可入场" if fresh else f"等反抽 {fmt_price(entry)} 再入"
-    return "做空", f"@ {fmt_price(entry)}（止损 {fmt_price(stop)}，{sl_pct:+.1f}%）｜{note}｜{reason}"
+        how = "现价已在区间，挂区间内限价" if inside else "等回踩挂单，不追现价"
+        chase = f"放量站稳 {fmt_price(res)} 才算右侧确认，可直接追；跌破 {fmt_price(sup)} 结构走坏，撤单"
+    else:
+        how = "现价已在区间，挂区间内限价" if inside else "等反抽挂单，不追现价"
+        chase = f"放量站上 {fmt_price(res)} 就撤单（结构转强）；跌破 {fmt_price(sup)} 才确认右侧"
+    return direction, (
+        f"挂单 {fmt_price(z_low)}–{fmt_price(z_high)}（{basis}）"
+        f"｜止损 {fmt_price(stop)}（{sl_pct:+.1f}%）"
+        f"｜{level_txt}｜{how}｜{chase}｜挂单 {int(f.get('order_ttl_min', 60))} 分钟不成交就撤｜{reason}"
+    )
 
 
 def _long_view(hit: dict, daily: dict | None) -> tuple[str, str]:
@@ -1583,7 +1662,7 @@ def _score_sides(hit: dict) -> tuple[int, int, list[str], list[str]]:
 
     if "右侧突破（4h）" in types:
         lp += 3
-        why_l.append(f"4h 破 20 根高点（量 {hit.get('vol_ratio_4h', 0):.1f}×）")
+        why_l.append(f"4h 突破 20 根高点（量 {hit.get('vol_ratio_4h', 0):.1f}×）")
     if "右侧破位（4h）" in types:
         sp += 3
         why_s.append(f"4h 破 20 根低点（量 {hit.get('vol_ratio_4h', 0):.1f}×）")
@@ -1990,6 +2069,7 @@ def main() -> int:
             "oi_change": 4.2, "funding_rate": 0.0001, "top_lsr": 1.62, "top_lsr_size": 1.55,
             "taker_ratio": 1.48, "short_liq": 0, "long_liq": 0,
             "above_ma20_5m": True, "atr5m": 0.0032, "upper_shadow": 0.12, "lower_shadow": 0.08,
+            "ma20_5m": 0.1215, "lo20_4h": 0.1080,
             "close_pos": 0.82, "range_pct": 2.6, "position_cap": 16000,
             "btc": {"ok": True, "chg_1h": 0.4, "chg_4h": 1.2, "above_ma20": True, "risk_off": False, "bias": "偏多"},
             "event_time": now_str, "score": 78,
@@ -1999,7 +2079,7 @@ def main() -> int:
             "winrate": 78,
             "winrate_detail": "量价 量能 2.10×20日均量（显著放量） + 量价结构多头配合 → 40/40；消息 重大利好共振 → 30/30；OI +4.2% 激增 → 10/10；费率 0.010% 正常 → 10/10；大户多空比 1.62 净多 → 10/10",
             "st_dir": "做多",
-            "st_plan": "@ 0.126（止损 0.118，-6.3%）｜现在可入场｜4h 破 20 根高点（量 1.7×）、OI +4.2% 增仓上行、大户多空比 1.62 净多",
+            "st_plan": "挂单 0.1208–0.1231（关键支撑）｜止损 0.1152（-5.5%）｜支撑 0.1180（2h 低点）/ 阻力 0.1350｜等回踩挂单，不追现价｜放量站稳 0.135 才算右侧确认，可直接追；跌破 0.118 结构走坏，撤单｜挂单 60 分钟不成交就撤｜4h 突破 20 根高点（量 1.7×）、OI +4.2% 增仓上行、大户多空比 1.62 净多",
             "lt_dir": "看多", "lt_stage": "吸筹完成、右侧突破",
             "logic": "4h 放量突破 20 根高点（量 1.7×），消息面利好（币安公告），OI +4.2%，庄家吸筹明显，短期顺势做多。",
         })
@@ -2020,7 +2100,7 @@ def main() -> int:
             "winrate": 72,
             "winrate_detail": "量价 量能 1.19×20日均量（正常） + 量价结构空头配合 → 32/40；消息 无重大变化 → 10/30；OI +6.2% 激增 → 10/10；费率 0.008% 正常 → 10/10；大户多空比 0.72 净空 → 10/10",
             "st_dir": "做空",
-            "st_plan": "@ 0.3521（止损 0.3720，+5.7%）｜现在可入场｜4h 破 20 根低点（量 1.6×）、5m 放量 3.4× 砸盘 -2.2%、OI +6.2% 增仓下行",
+            "st_plan": "挂单 0.3541–0.3550（关键阻力）｜止损 0.3588（+1.2%）｜阻力 0.3550（前低转阻力）/ 支撑 0.3501｜等反抽挂单，不追现价｜放量站上 0.355 就撤单（结构转强）；跌破 0.3501 才确认右侧｜挂单 60 分钟不成交就撤｜4h 破 20 根低点（量 1.6×）、5m 放量 3.4× 砸盘 -2.2%、OI +6.2% 增仓下行",
             "lt_dir": "看空", "lt_stage": "派发完成、右侧破位",
             "logic": "5m 放量 3.4× 砸盘 -2.2%，OI +6.2%，庄家派发明显，短期顺势做空。",
         })
