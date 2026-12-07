@@ -1041,6 +1041,7 @@ def push_feishu(hits: list[dict], cfg: dict) -> None:
     else:
         push_via_app(card, cfg)
         extra_chat = os.environ.get(cfg["feishu"]["extra_chat_id_env"], "").strip()
+        print(f"附加目标：{extra_chat[:12]}…" if extra_chat else "附加目标：未配置（只推主群）")
         if extra_chat:
             extra_hits = hits
             if cfg["feishu"].get("extra_skip_watch", True):
