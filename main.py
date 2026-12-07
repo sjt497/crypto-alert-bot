@@ -533,24 +533,34 @@ def fetch_binance_announcements(cfg: dict) -> list[dict]:
         "https://www.binance.com/bapi/composite/v1/public/cms/article/list/query",
         "https://www.binance.com/bapi/composite/v2/public/cms/article/list/query",
     ]
-    params = {"type": 1, "pageNo": 1, "pageSize": 30}
+    params = {"type": 1, "pageNo": 1, "pageSize": 20}
+    last = ""
     for url in urls:
         try:
             resp = SESSION.get(url, params=params, timeout=e["news_timeout"],
-                               headers={"Accept": "application/json"})
+                               headers={"Accept": "application/json", "lang": "en"})
             if resp.status_code >= 400:
+                last = f"HTTP {resp.status_code}"
                 continue
-            data = (resp.json() or {}).get("data") or {}
+            payload = resp.json() or {}
+            data = payload.get("data") or {}
             out: list[dict] = []
             for cat in data.get("catalogs") or []:
                 for art in cat.get("articles") or []:
                     title = (art.get("title") or "").strip()
                     if title:
                         out.append({"title": title, "catalog": cat.get("catalogName") or "最新"})
+            for art in data.get("articles") or []:
+                title = (art.get("title") or "").strip()
+                if title:
+                    out.append({"title": title, "catalog": art.get("catalogName") or "最新"})
             if out:
                 return out
+            last = f"code={payload.get('code')} keys={list(data.keys())[:5]}"
         except Exception as err:  # noqa: BLE001
-            print(f"  [warn] 币安公告抓取失败：{err}")
+            last = str(err)
+    if last:
+        print(f"  [warn] 币安公告未取到内容：{last}")
     return []
 
 
