@@ -59,6 +59,12 @@ enrich:
   news_enabled: true
   news_provider: "auto"          # auto | serper | tavily | bocha
   news_max_items: 3
+  # --- 高优先级消息源（免费，无需 Key，除 CryptoPanic 可选）---
+  binance_announce_enabled: true    # 币安公告中心：新币上架 / 最新动态（最权威）
+  tree_news_enabled: true           # Tree News 快讯频道（最快，突发利好利空）
+  tree_news_channel: "TreeNewsFeed"
+  cryptopanic_enabled: true         # CryptoPanic 情绪投票（需 CRYPTOPANIC_TOKEN）
+  news_match_min_len: 3             # 币种名太短（<3）时不做标题匹配，避免误命中
 
 feishu:
   # 推送方式：app = 自建应用机器人；webhook = 群自定义机器人

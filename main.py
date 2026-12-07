@@ -27,8 +27,10 @@ import json
 import os
 import random
 import re
+import re
 import time
 from datetime import datetime, timezone
+from html import unescape as html_unescape
 from pathlib import Path
 from typing import Any
 
@@ -80,6 +82,12 @@ DEFAULTS: dict[str, Any] = {
         "news_provider": "auto",          # auto | serper | tavily | bocha
         "news_max_items": 3,
         "news_timeout": 8,
+        # 高优先级消息源（均无需付费 Key，除 CryptoPanic 可选）
+        "binance_announce_enabled": True,  # 币安公告中心（新币上架 / 最新动态）
+        "tree_news_enabled": True,         # Tree News 快讯频道
+        "tree_news_channel": "TreeNewsFeed",
+        "cryptopanic_enabled": True,       # CryptoPanic 情绪投票（需 CRYPTOPANIC_TOKEN）
+        "news_match_min_len": 3,           # 币种名匹配公告标题的最小长度
     },
     "feishu": {
         "mode": "app",                    # app = 自建应用机器人；webhook = 群自定义机器人
@@ -116,6 +124,17 @@ BULLISH_WORDS = ["上线", "上币", "合作", "融资", "回购", "销毁", "�
                  "集成", "获批", "增持", "上线币安", "listing", "partnership", "launch"]
 BEARISH_WORDS = ["下架", "黑客", "被盗", "漏洞", "诉讼", "起诉", "减持", "抛售", "调查",
                  "暂停", "脱锚", "清算", "rug", "exploit", "hack", "delist"]
+
+# 重大级别关键词（用于“消息 + 量能”共振判定）
+MAJOR_BULL_WORDS = ["will list", "new listing", "will be listed", "上线", "上架", "主网", "mainnet",
+                    "空投", "airdrop", "销毁", "burn", "回购", "buyback", "合作", "partnership",
+                    "质押", "staking", "futures will launch", "合约上线", "上所", "launchpool"]
+MAJOR_BEAR_WORDS = ["下架", "delist", "黑客", "hack", "exploit", "被盗", "攻击", "解锁", "unlock",
+                    "暂停", "suspend", "调查", "investigation", "诉讼", "lawsuit", "rug", "跑路",
+                    "清算", "liquidation", "漏洞", "脱锚", "depeg", "增发"]
+
+# 信号类型基础分（异动评分体系）
+TYPE_BASE_SCORE = {"底部放量": 40, "缩量假跌": 35, "换手率激增": 35, "急涨（未放量）": 25}
 
 
 def deep_merge(base: dict, override: dict) -> dict:
@@ -505,33 +524,214 @@ def _news_search(cfg: dict, query: str) -> list[dict]:
     return []
 
 
-def assess_news(hit: dict, cfg: dict) -> None:
-    if not cfg["enrich"]["news_enabled"]:
-        hit["news"] = "已关闭消息面检索"
-        return
-    if not any(os.environ.get(k, "").strip() for k in ("SERPER_API_KEY", "TAVILY_API_KEY", "BOCHA_API_KEY")):
-        hit["news"] = "未配置搜索 API Key，本项跳过"
-        return
+def fetch_binance_announcements(cfg: dict) -> list[dict]:
+    """币安公告中心（新币上架 / 最新动态），公开接口，无需 Key。"""
+    e = cfg["enrich"]
+    if not e.get("binance_announce_enabled", True):
+        return []
+    urls = [
+        "https://www.binance.com/bapi/composite/v1/public/cms/article/list/query",
+        "https://www.binance.com/bapi/composite/v2/public/cms/article/list/query",
+    ]
+    params = {"type": 1, "pageNo": 1, "pageSize": 30}
+    for url in urls:
+        try:
+            resp = SESSION.get(url, params=params, timeout=e["news_timeout"],
+                               headers={"Accept": "application/json"})
+            if resp.status_code >= 400:
+                continue
+            data = (resp.json() or {}).get("data") or {}
+            out: list[dict] = []
+            for cat in data.get("catalogs") or []:
+                for art in cat.get("articles") or []:
+                    title = (art.get("title") or "").strip()
+                    if title:
+                        out.append({"title": title, "catalog": cat.get("catalogName") or "最新"})
+            if out:
+                return out
+        except Exception as err:  # noqa: BLE001
+            print(f"  [warn] 币安公告抓取失败：{err}")
+    return []
 
-    query = f"{hit['base']} 币 新闻 公告"
-    items = _news_search(cfg, query)
-    if not items:
-        hit["news"] = "24h 内未检索到公开新闻，偏向纯资金推动"
-        return
 
-    titles = [i["title"] for i in items if i.get("title")][: cfg["enrich"]["news_max_items"]]
-    blob = " ".join(titles).lower()
-    bull = sum(1 for w in BULLISH_WORDS if w.lower() in blob)
-    bear = sum(1 for w in BEARISH_WORDS if w.lower() in blob)
-    if bull > bear:
-        tone = "偏利好"
-    elif bear > bull:
-        tone = "偏利空"
+def fetch_tree_news(cfg: dict) -> list[str]:
+    """Tree News 快讯频道（公开网页版，无需 Key），取最近若干条。"""
+    e = cfg["enrich"]
+    if not e.get("tree_news_enabled", True):
+        return []
+    channel = e.get("tree_news_channel") or "TreeNewsFeed"
+    try:
+        resp = SESSION.get(f"https://t.me/s/{channel}", timeout=e["news_timeout"])
+        if resp.status_code >= 400:
+            return []
+        body = resp.text
+    except Exception as err:  # noqa: BLE001
+        print(f"  [warn] Tree News 抓取失败：{err}")
+        return []
+    blocks = re.findall(r'tgme_widget_message_text[^>]*>(.*?)</div>', body, re.S)
+    out: list[str] = []
+    for b in blocks[-40:]:
+        txt = re.sub(r"<br\s*/?>", " ", b)
+        txt = re.sub(r"<[^>]+>", "", txt)
+        txt = html_unescape(txt).strip()
+        txt = re.sub(r"\s+", " ", txt)
+        if txt:
+            out.append(txt)
+    return out
+
+
+def fetch_cryptopanic(cfg: dict, base: str) -> dict | None:
+    """CryptoPanic 社区情绪投票，需要 CRYPTOPANIC_TOKEN（免费档即可）。"""
+    e = cfg["enrich"]
+    token = os.environ.get("CRYPTOPANIC_TOKEN", "").strip()
+    if not e.get("cryptopanic_enabled", True) or not token:
+        return None
+    try:
+        resp = SESSION.get(
+            "https://cryptopanic.com/api/v1/posts/",
+            params={"auth_token": token, "currencies": base, "public": "true", "kind": "news"},
+            timeout=e["news_timeout"],
+        )
+        if resp.status_code >= 400:
+            print(f"  [warn] CryptoPanic 返回 {resp.status_code}")
+            return None
+        results = (resp.json() or {}).get("results") or []
+    except Exception as err:  # noqa: BLE001
+        print(f"  [warn] CryptoPanic 抓取失败：{err}")
+        return None
+    pos = neg = imp = 0
+    titles: list[str] = []
+    for post in results[:10]:
+        votes = post.get("votes") or {}
+        pos += int(votes.get("positive") or 0)
+        neg += int(votes.get("negative") or 0)
+        imp += int(votes.get("important") or 0)
+        if post.get("title"):
+            titles.append(post["title"])
+    return {"pos": pos, "neg": neg, "important": imp, "titles": titles}
+
+
+def _kw_hits(blob: str, words: list[str]) -> list[str]:
+    return [w for w in words if w.lower() in blob]
+
+
+def assess_resonance(hit: dict) -> None:
+    """消息面 × 量能 共振判定。"""
+    level = hit.get("news_level") or "无"
+    up_volume = hit["vol_ratio"] >= 1.5
+    if level == "重大利好":
+        hit["resonance"] = "强烈做多" if up_volume else "诱多风险"
+    elif level == "重大利空":
+        hit["resonance"] = "强烈做空" if hit["change_15m"] < 0 else "诱空风险"
     else:
-        tone = "中性"
+        hit["resonance"] = ""
 
-    head = "；".join(titles[:2])
-    hit["news"] = f"{tone}｜{head}" if head else tone
+
+def score_hit(hit: dict) -> int:
+    """异动评分（0-100）：信号类型 + 量能 + 消息面 - 风控扣分。"""
+    score = max((TYPE_BASE_SCORE.get(t, 20) for t in hit["types"]), default=20)
+    score += min(20.0, hit["vol_ratio"] * 8)
+    level = hit.get("news_level")
+    if level in ("重大利好", "重大利空"):
+        score += 25
+    elif level == "多空交织":
+        score += 8
+    elif level == "一般":
+        score += 5
+    if hit.get("resonance") in ("诱多风险", "诱空风险"):
+        score -= 15
+    if hit.get("risk_high"):
+        score -= 30
+    return int(max(0, min(100, score)))
+
+
+def assess_news(hit: dict, cfg: dict) -> None:
+    e = cfg["enrich"]
+    hit["news_level"] = "无"
+    hit["news_source"] = ""
+    if not e["news_enabled"]:
+        hit["news"] = "已关闭消息面检索"
+        hit["resonance"] = ""
+        hit["score"] = score_hit(hit)
+        return
+
+    base = hit["base"]
+    if len(base) < int(e.get("news_match_min_len", 3)):
+        pattern = None
+    else:
+        pattern = re.compile(rf"(?<![A-Z0-9]){re.escape(base.upper())}(?![A-Z0-9])")
+
+    found: list[tuple[str, str]] = []   # (标题, 来源)
+
+    # 1) 币安官方公告（最权威）
+    if pattern:
+        for art in fetch_binance_announcements(cfg):
+            if pattern.search(art["title"].upper()):
+                found.append((art["title"], f"币安公告·{art['catalog']}"))
+
+    # 2) Tree News 突发快讯（最快）
+    if pattern:
+        for txt in fetch_tree_news(cfg):
+            if pattern.search(txt.upper()):
+                found.append((txt[:120], "Tree News"))
+
+    # 3) CryptoPanic 聚合 + 情绪投票
+    cp = fetch_cryptopanic(cfg, base) if pattern else None
+    if cp:
+        for title in cp["titles"]:
+            if pattern.search(title.upper()):
+                found.append((title, "CryptoPanic"))
+
+    # 4) 通用搜索兜底（有 Key 才跑）
+    if not found and any(
+        os.environ.get(k, "").strip() for k in ("SERPER_API_KEY", "TAVILY_API_KEY", "BOCHA_API_KEY")
+    ):
+        items = _news_search(cfg, f"{base} 币 新闻 公告")
+        for it in items[: cfg["enrich"]["news_max_items"]]:
+            if it.get("title"):
+                found.append((it["title"], "全网搜索"))
+
+    blob = " ".join(t for t, _ in found).lower()
+    bull = _kw_hits(blob, MAJOR_BULL_WORDS)
+    bear = _kw_hits(blob, MAJOR_BEAR_WORDS)
+    if bull and not bear:
+        level = "重大利好"
+    elif bear and not bull:
+        level = "重大利空"
+    elif bull and bear:
+        level = "多空交织"
+    elif found:
+        level = "一般"
+    else:
+        level = "无"
+
+    # 情绪：CryptoPanic 投票优先，其次关键词
+    sentiment = ""
+    if cp and (cp["pos"] or cp["neg"]):
+        if cp["pos"] > cp["neg"] * 1.2:
+            sentiment = f"社区看涨 {cp['pos']}/{cp['neg']}"
+        elif cp["neg"] > cp["pos"] * 1.2:
+            sentiment = f"社区看跌 {cp['neg']}/{cp['pos']}"
+        else:
+            sentiment = f"多空分歧 {cp['pos']}/{cp['neg']}"
+    if not sentiment and bull and not bear:
+        sentiment = "偏利好"
+    elif not sentiment and bear and not bull:
+        sentiment = "偏利空"
+
+    hit["news_level"] = level
+    if found:
+        title, source = found[0]
+        hit["news_source"] = source
+        head = title if len(title) <= 60 else title[:60] + "…"
+        hit["news"] = f"{sentiment}｜{source}：{head}" if sentiment else f"{source}：{head}"
+    elif sentiment:
+        hit["news"] = f"{sentiment}｜暂无对应快讯"
+    else:
+        hit["news"] = "24h 内无对应公告/快讯，偏向纯资金炒作"
+
+    assess_resonance(hit)
+    hit["score"] = score_hit(hit)
 
 
 # ---------------------------------------------------------------------------
@@ -542,6 +742,15 @@ def decide_direction(hit: dict) -> tuple[str, str]:
     types = hit["types"]
     if hit.get("risk_high"):
         return "观望", "合约有高危项（貔貅或高税）"
+    resonance = hit.get("resonance") or ""
+    if resonance == "强烈做多":
+        return "做多", "消息面重大利好 + 量能配合，共振做多"
+    if resonance == "强烈做空":
+        return "做空", "消息面重大利空 + 价格走弱，共振做空"
+    if resonance == "诱多风险":
+        return "观望", "有消息没放量，警惕诱多"
+    if resonance == "诱空风险":
+        return "观望", "利空但价格抗跌，警惕诱空"
     if "底部放量" in types:
         return "做多", "放量拉升，量价配合"
     if "缩量假跌" in types:
@@ -674,9 +883,19 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
             )
         blocks.append(
             f"**【币种】**：{h['base']} / {h['symbol']}\n"
-            f"**【异动类型】**：{' / '.join(h['types'])}\n"
+            f"**【异动类型】**：{' / '.join(h['types'])}｜评分 {h.get('score', '-')}\n"
             f"{risk_line}\n"
-            f"**【消息面】**：{h.get('news', '未检测')}\n"
+            f"**【消息面】**：{h.get('news', '未检测')}"
+            + (
+                f"　<font color='red'>**{h['resonance']}**</font>"
+                if h.get("resonance") in ("强烈做多", "诱空风险")
+                else (
+                    f"　<font color='green'>**{h['resonance']}**</font>"
+                    if h.get("resonance") in ("强烈做空", "诱多风险")
+                    else ""
+                )
+            )
+            + "\n"
             f"**【操作建议】**：{render_advice(h)}\n"
             f"{tail}"
         )
@@ -848,6 +1067,9 @@ def main() -> int:
             "risk_detail": "demo · 未发现高危项",
             "risk_high": False,
             "news": "这是通道测试消息，不是真实信号",
+            "news_level": "无",
+            "resonance": "",
+            "score": 78,
         }
         if args.dry_run:
             print(json.dumps(build_card_object([demo], cfg["feishu"]["keyword"]), ensure_ascii=False, indent=1))

@@ -29,6 +29,8 @@ jobs:
       FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
       FEISHU_WEBHOOK_EXTRA: ${{ secrets.FEISHU_WEBHOOK_EXTRA }}
       FEISHU_SECRET: ${{ secrets.FEISHU_SECRET }}
+      # 消息面：币安公告 / Tree News 免费无需 Key；CryptoPanic 情绪投票需 TOKEN
+      CRYPTOPANIC_TOKEN: ${{ secrets.CRYPTOPANIC_TOKEN }}
       # 消息面检索：配任意一个即可，都不配则跳过该项
       SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
       TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
