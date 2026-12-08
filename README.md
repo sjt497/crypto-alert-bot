@@ -7,7 +7,8 @@
 ## 它是怎么工作的
 
 1. 每 15 分钟（可改）从 Gate 公共只读接口拉取全部 USDT 永续合约 24h ticker（实测 1038 个合约）；
-   - 行情源可切：`market.source: gate_futures`（默认，合约）或 `binance_spot`（现货）。币安合约接口 `fapi.binance.com` 对美国机房 IP 返回 451，GitHub Actions 用不了，所以合约数据统一走 Gate；
+   - 行情源三选一：`gate_futures`（默认，Gate USDT 永续）、`binance_futures`（币安永续，需要可访问的域名）、`binance_spot`（币安现货）。
+   - **为什么默认不用币安**：币安合约接口 `fapi.binance.com` 对美国机房 IP 返回 **451**——这是地域封锁，不是鉴权问题，**给 API Key 也没用**，GitHub Actions 机房在美西。想用币安数据只有一条路：`market.binance_futures_base` 填一个能通的域名（自建 Cloudflare Worker 反代即可，50 行代码），填好把 `source` 改成 `binance_futures` 就切过去了，代码逻辑不用动；
 2. 按 24h 成交额（≥$2M）、24h 涨幅、价格做粗筛，排除稳定币和大盘币；`candidate_limit: 0` = 不设上限，**扫全域**（实测粗筛后 120-140 个）；
 3. 对候选币种拉 15m K线，判定三类信号：
    - **底部放量**：15m 涨幅 ≥ `2.5%` 且成交量 ≥ 24h 均量的 1.5 倍

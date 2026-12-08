@@ -46,6 +46,7 @@ DEFAULTS: dict[str, Any] = {
     "market": {
         "source": "gate_futures",          # gate_futures = Gate USDT 永续（只做合约）；binance_spot = 币安现货
         "gate_base_url": "https://api.gateio.ws/api/v4",
+        "binance_futures_base": "https://fapi.binance.com",   # 被 451 时填自建反代域名
         "base_url": "https://data-api.binance.vision",
         "quote_asset": "USDT",
         "exclude_symbols": [
@@ -280,9 +281,20 @@ def _gate_contract(symbol: str) -> str:
     return symbol
 
 
+def _binance_fut_base(cfg: dict) -> str:
+    """币安合约域名可配：官方 fapi.binance.com 对美国 IP 返回 451，可填自建反代/镜像域名。"""
+    return str((cfg.get("market") or {}).get("binance_futures_base")
+               or "https://fapi.binance.com").rstrip("/")
+
+
 def fetch_tickers(cfg: dict) -> list[dict]:
-    """24h 行情。gate_futures = Gate USDT 永续（只做合约）；binance_spot = 币安现货。"""
-    if _market_source(cfg) == "gate_futures":
+    """24h 行情。gate_futures = Gate USDT 永续（默认，只做合约）；binance_futures = 币安永续（需可访问域名）；binance_spot = 币安现货。"""
+    src = _market_source(cfg)
+    if src == "binance_futures":
+        data = _get(f"{_binance_fut_base(cfg)}/fapi/v1/ticker/24hr")
+        print(f"行情源 币安 USDT 永续：{len(data or [])} 个合约")
+        return data or []
+    if src == "gate_futures":
         raw = _get(f"{_gate_base(cfg)}/futures/usdt/tickers")
         out: list[dict] = []
         for t in raw or []:
@@ -306,6 +318,11 @@ def fetch_tickers(cfg: dict) -> list[dict]:
 
 def fetch_klines(cfg: dict, symbol: str, interval: str, limit: int) -> list:
     """K 线统一成 Binance 数组格式 [开盘ms, 开, 高, 低, 收, 量]。"""
+    if _market_source(cfg) == "binance_futures":
+        return _get(
+            f"{_binance_fut_base(cfg)}/fapi/v1/klines",
+            {"symbol": symbol, "interval": interval, "limit": limit},
+        )
     if _market_source(cfg) == "gate_futures":
         raw = _safe_get(
             f"{_gate_base(cfg)}/futures/usdt/candlesticks",

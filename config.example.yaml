@@ -3,6 +3,9 @@
 market:
   source: "gate_futures"                       # gate_futures = Gate USDT 永续（只做合约，全域山寨）
   gate_base_url: "https://api.gateio.ws/api/v4"
+  # source=binance_futures 时用：官方 fapi.binance.com 对美西 IP 返回 451（地域封锁，API Key 也救不了），
+  # 有自建反代/可用镜像就填这里，比如 "https://your-worker.example.com"
+  binance_futures_base: "https://fapi.binance.com"
   base_url: "https://data-api.binance.vision"   # source=binance_spot 时才用（现货）
   quote_asset: "USDT"
   # 直接排除的稳定币/挂钩币交易对
