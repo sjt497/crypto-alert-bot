@@ -44,6 +44,14 @@ filters:
   control_min: 90.0              # 控盘率门槛 %（妖币核心特征）
   vol_oi_min: 20.0               # Vol/OI 硬门槛：24h 成交额 / 持仓名义值 > 20 倍 = 庄家对倒刷量
   yao_voi_gate: 10.0             # 妖币通道：Vol/OI 达该值即免 15m 异动门槛（潜伏期本就没异动）
+  # ========== 标注型口子：小所独有的强妖币 ==========
+  # 真妖币常在小所。ZETA 实测 Vol/OI 59.3、24h 额 8100 万，是全场最强，但币安/欧易都没有，
+  # 硬剔等于把最强的漏掉。这里留一条口子，但门槛比主流币更高，卡片上明确标「仅 Gate 可下单」。
+  # 关掉就退回「只推币安/欧易/Bybit 能交易的」。
+  allow_non_major_yao: true
+  non_major_min_quote_volume: 10000000   # 小所币 24h 额必须 >=1000 万 U，否则挂单吃不到量
+  non_major_min_vol_oi: 30.0             # Vol/OI 必须 >=30（主流门槛是 20）
+  non_major_min_control: 90.0            # 控盘率门槛与主流一致（真正该更严的是流动性和 Vol/OI）
   control_top_share_ref: 0.35    # 控盘率算分：大户持仓集中度 35% 记满分
   control_oi_mcap_ref: 0.20      # 控盘率算分：OI/流通市值 20% 记满分
   # 阶段判定阈值

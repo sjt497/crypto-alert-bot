@@ -34,7 +34,6 @@ import json
 import os
 import random
 import re
-import re
 import time
 from datetime import datetime, timedelta, timezone
 from html import unescape as html_unescape
@@ -148,6 +147,13 @@ DEFAULTS: dict[str, Any] = {
         "control_min": 90.0,              # 控盘率门槛 %（妖币核心特征）
         "vol_oi_min": 20.0,               # Vol/OI 硬门槛（>20 倍 = 庄家对倒刷量）
         "yao_voi_gate": 10.0,             # 妖币通道：Vol/OI 达标即免 15m 异动门槛（潜伏期没异动是常态）
+        # ---- 标注型口子：小所独有的强妖币 ----
+        # 真妖币常在小所（ZETA Vol/OI 59.3 全场最强，但币安/欧易都没有）。
+        # 硬剔等于把最强的漏掉，但小所深度差、滑点大，所以门槛抬更高并在卡片上明确标注。
+        "allow_non_major_yao": True,
+        "non_major_min_quote_volume": 10_000_000,  # 小所币额必须 >=1000 万，否则挂单吃不到
+        "non_major_min_vol_oi": 30.0,              # Vol/OI 必须 >=30（比主流门槛 20 更严）
+        "non_major_min_control": 90.0,             # 控盘率门槛与主流一致（该更严的是流动性，不是控盘）
         # --- 股票/指数代币（Gate 的 SPY/TSLA/NVDA 等美股永续）---
         # 实测：32 个股票代币 Vol/OI 中位数 1.8、振幅 5.3%，用妖币指标会全灭。
         # 它们是做市商对冲盘，没有庄家控盘；真正决定盈亏的是美股时段和隔夜跳空。
@@ -1555,7 +1561,9 @@ def _us_session(cfg: dict | None = None) -> tuple[str, bool, str]:
     et = now_utc - _td(hours=off)
     hm = et.hour * 60 + et.minute
     tag = "夏令时" if off == 4 else "冬令时"
-    bj = (et + _td(hours=13)).strftime("%H:%M")
+    # 北京 = UTC+8。夏令时 ET=UTC-4 → 北京 = ET+12；冬令时 ET=UTC-5 → 北京 = ET+13。
+    # 固定写 +13 会让夏令时那半年里所有卡片上的北京时间都差一小时。
+    bj = (et + _td(hours=12 if off == 4 else 13)).strftime("%H:%M")
     if et.weekday() >= 5:
         return "周末休市", False, f"美股周末休市（美东 {et.strftime('%a %H:%M')}）"
     if 4 * 60 <= hm < 9 * 60 + 30:
@@ -1670,12 +1678,16 @@ def yao_prefilter(hit: dict, cfg: dict) -> tuple[bool, str]:
     hit["yao_index"] = _yao_index(hit, cfg)
 
     min_voi = float(f.get("vol_oi_min", 20.0))
+    min_ctrl = float(f.get("control_min", 90.0))
+    # 小所独有的币：深度差、滑点大，门槛比主流币再抬一档，只在结构极凶时才推
+    if hit.get("gate_only"):
+        min_voi = max(min_voi, float(f.get("non_major_min_vol_oi", 30.0)))
+        min_ctrl = max(min_ctrl, float(f.get("non_major_min_control", 90.0)))
     if vol_oi is None:
         return False, "OI 数据缺失（拿不到持仓量，无法判断对倒强度）"
     if vol_oi < min_voi:
         return False, f"Vol/OI {vol_oi:.1f} < {min_voi:.0f}（对倒不够凶）"
 
-    min_ctrl = float(f.get("control_min", 90.0))
     if cr is None:
         return False, "控盘率数据缺失"
     if cr < min_ctrl:
@@ -1684,7 +1696,8 @@ def yao_prefilter(hit: dict, cfg: dict) -> tuple[bool, str]:
     if stage == "派发期":
         return False, f"派发期不追（{why}）"
 
-    return True, f"控盘 {cr:.0f}%｜Vol/OI {vol_oi:.1f}｜{stage}｜妖指 {hit['yao_index']}"
+    _tag = "⚠️仅Gate｜" if hit.get("gate_only") else ""
+    return True, f"{_tag}控盘 {cr:.0f}%｜Vol/OI {vol_oi:.1f}｜{stage}｜妖指 {hit['yao_index']}"
 
 
 def _adaptive_pct(closed: list, f: dict) -> float:
@@ -1869,19 +1882,42 @@ def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[
     coarse = [t for t in tickers if passes_coarse_filter(t, cfg)]
     raw_n = len(coarse)
 
-    # 可下单白名单：只留币安/欧易/Bybit 真能交易的币（小所独有币一律不推）
-    # 股票代币豁免：它们本来就是 Gate 独有产品（币安/欧易没有美股永续），
-    # 按白名单剔等于把整个品类屏蔽掉，和「不屏蔽股票代币」的要求冲突。
+    # 可下单白名单：币安/欧易/Bybit 能交易的正常放行。
+    # 两个例外，都必须留到分析阶段：
+    #  1) 股票代币：Gate 独有产品，按白名单剔等于整个品类屏蔽
+    #  2) 标注型口子：小所独有的强妖币（ZETA 这类），Vol/OI 和成交额都够凶的才留，
+    #     卡片上标「仅 Gate 可下单」，让主人自己决定要不要在别处找替代
     if f.get("tradable_required", True):
         allowed = fetch_tradable(cfg)
         if allowed:
-            dropped = [t["symbol"] for t in coarse
-                       if t["symbol"] not in allowed and not _is_stock(t["symbol"][: -len(cfg["market"]["quote_asset"])])]
-            coarse = [t for t in coarse
-                      if t["symbol"] in allowed or _is_stock(t["symbol"][: -len(cfg["market"]["quote_asset"])])]
+            _q = len(cfg["market"]["quote_asset"])
+            _allow_minor = bool(f.get("allow_non_major_yao", True))
+            _min_qv = float(f.get("non_major_min_quote_volume", 10_000_000))
+            _min_voi = float(f.get("non_major_min_vol_oi", 30.0))
+            dropped, minor = [], []
+            kept: list[dict] = []
+            for t in coarse:
+                sym = t["symbol"]
+                base = sym[:-_q]
+                if sym in allowed or _is_stock(base):
+                    kept.append(t)
+                    continue
+                # 小所独有：用 ticker 自带的额和持仓量做零成本预筛，够凶才放进来
+                _qv = float(t.get("quoteVolume") or 0)
+                _oi = float(t.get("openInterest") or 0)
+                _voi = (_qv / _oi) if _oi > 0 else 0.0
+                if _allow_minor and _qv >= _min_qv and _voi >= _min_voi:
+                    t["_gate_only"] = True
+                    kept.append(t)
+                    minor.append(f"{sym}(Vol/OI {_voi:.0f})")
+                else:
+                    dropped.append(sym)
+            coarse = kept
             if dropped:
                 print(f"  白名单剔除 {len(dropped)} 个（币安/欧易/Bybit 都没有）："
                       + "、".join(dropped[:8]) + ("…" if len(dropped) > 8 else ""))
+            if minor:
+                print(f"  [小所独有] 保留 {len(minor)} 个强妖币（标注「仅 Gate」）：" + "、".join(minor[:5]))
 
     # 交叉校验：主源涨幅和币安现货差太多 → 数据可疑，跳过
     if f.get("cross_check_enabled", True) and coarse and _market_source(cfg) != "binance_spot":
@@ -1981,6 +2017,7 @@ def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[
         if hit:
             hit["name"] = _mi.get("name") or base
             hit["is_stock"] = _is_stk
+            hit["gate_only"] = bool(t.get("_gate_only"))
             hit["oi_usd_ticker"] = _oi_t
             hit["yao_channel"] = is_yao
             if is_yao:
@@ -2108,6 +2145,10 @@ def assess_security(hit: dict, cfg: dict, market_map: dict[str, dict]) -> None:
         buy_tax = sec.get("buy_tax")
         sell_tax = sec.get("sell_tax")
         try:
+            # 买入税同样吃利润，一起算；买卖双边加起来 >=10% 就提示
+            if buy_tax is not None and float(buy_tax) >= 0.1:
+                flags.append(f"买入税 {float(buy_tax) * 100:.0f}%")
+                hit["risk_high"] = hit["risk_high"] or float(buy_tax) >= 0.2
             if sell_tax is not None and float(sell_tax) >= 0.1:
                 flags.append(f"卖出税 {float(sell_tax) * 100:.0f}%")
                 hit["risk_high"] = hit["risk_high"] or float(sell_tax) >= 0.2
@@ -3938,8 +3979,12 @@ def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
     for t in led["trades"]:
         if t.get("status") != "open":
             continue
+        # 按持有周期决定拉多少根 15m K 线：1W 需要 168h = 672 根，
+        # 固定拉 300 根（75h）会让一周单在第 4 天之后的行情完全看不见，漏掉止损。
+        _hold_h = {"1D": 24, "3D": 72, "1W": 168}.get(t.get("hold", "1D"), 24)
+        _need = max(300, int(_hold_h * 4) + 80)
         try:
-            bars = fetch_klines(cfg, t["symbol"], "15m", 300)
+            bars = fetch_klines(cfg, t["symbol"], "15m", min(1000, _need))
         except Exception as err:  # noqa: BLE001
             if verbose:
                 print(f"  [warn] 结算 {t['symbol']} 拉 K 线失败：{err}")
@@ -3949,13 +3994,29 @@ def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
         start_ts = int(t.get("opened_ts") or 0)
         p1, p2, p3 = (t.get("tp_split") or [30, 40, 30])[:3]
         before_pnl = t.get("pnl", 0.0)
-        sign = 1.0 if t["dir"] == "做多" else -1.0
+        _is_long = t["dir"] == "做多"
+        # 挂单只挂 order_ttl_min 分钟，超时不成交就作废（和卡片上写的一致）
+        _ttl_ms = int(float(cfg["filters"].get("order_ttl_min", 60))) * 60_000
         for bar in bars:
-            if int(bar[0]) < start_ts:
+            _ts = int(bar[0])
+            if _ts < start_ts:
                 continue
             hi, lo = float(bar[2]), float(bar[3])
+            # ---- 成交判定：限价单必须先被价格触及才算开仓 ----
+            # 不判这个，模拟就会把「价格一路跑掉、挂单从没成交」的信号也算成盈利单，胜率虚高
+            if not t.get("filled"):
+                touched = (lo <= t["entry"]) if _is_long else (hi >= t["entry"])
+                if touched:
+                    t["filled"] = True
+                    t["filled_at"] = _ts
+                elif _ts - start_ts > _ttl_ms:
+                    t["status"] = "unfilled"
+                    t["closed_at"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
+                    break
+                else:
+                    continue
             # 同一根 K 线内先判止损（最坏假设），避免高估胜率
-            hit_stop = (lo <= t["stop"]) if t["dir"] == "做多" else (hi >= t["stop"])
+            hit_stop = (lo <= t["stop"]) if _is_long else (hi >= t["stop"])
             if hit_stop:
                 why = "止损" if t["stop"] == t.get("stop0") else "移动止盈"
                 _sim_close_leg(t, t.get("remaining", 0.0), t["stop"], why)
@@ -3963,12 +4024,12 @@ def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
                 t["closed_at"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
                 break
             if t.get("remaining", 0) > 0 and not t.get("tp1_done"):
-                reached = (hi >= t["tp1"]) if t["dir"] == "做多" else (lo <= t["tp1"])
+                reached = (hi >= t["tp1"]) if _is_long else (lo <= t["tp1"])
                 if reached:
                     _sim_close_leg(t, p1, t["tp1"], "1R 止盈")
                     t["tp1_done"] = True
             if t.get("remaining", 0) > 0 and not t.get("tp2_done"):
-                reached = (hi >= t["tp2"]) if t["dir"] == "做多" else (lo <= t["tp2"])
+                reached = (hi >= t["tp2"]) if _is_long else (lo <= t["tp2"])
                 if reached:
                     _sim_close_leg(t, p2, t["tp2"], "2R 止盈")
                     t["tp2_done"] = True
@@ -3982,11 +4043,11 @@ def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
                 t["status"] = "closed_win"
                 t["closed_at"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
                 break
-        # 超过持有周期还没了结 → 按最后一根收盘强制平仓
-        if t.get("status") == "open" and bars:
-            age_h = (datetime.now(timezone.utc).timestamp() - start_ts / 1000) / 3600
-            hold_h = {"1D": 24, "3D": 72, "1W": 168}.get(t.get("hold", "1D"), 24)
-            if age_h >= hold_h:
+        # 超过持有周期还没了结 → 按最后一根收盘强制平仓（只算已成交的单）
+        if t.get("status") == "open" and t.get("filled") and bars:
+            _last_ts = int(bars[-1][0])
+            age_h = (_last_ts - start_ts) / 3_600_000
+            if age_h >= _hold_h:
                 last_px = float(bars[-1][4])
                 _sim_close_leg(t, t.get("remaining", 0.0), last_px, f"到期平仓（{t.get('hold')}）")
                 t["status"] = "closed_win" if t.get("pnl", 0) >= 0 else "closed_loss"
@@ -3999,7 +4060,8 @@ def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
     led["equity"] = round(led["start_equity"] + realized, 2)
     led["peak"] = max(led.get("peak", led["equity"]), led["equity"])
     st = led["stats"]
-    done = [t for t in led["trades"] if t.get("status") != "open"]
+    # 只统计真正成交并了结的单；「挂单没成交」不算胜负，否则胜率被白送的平局稀释
+    done = [t for t in led["trades"] if str(t.get("status", "")).startswith("closed")]
     st["n"] = len(done)
     st["win"] = sum(1 for t in done if t.get("pnl", 0) > 0)
     st["loss"] = sum(1 for t in done if t.get("pnl", 0) < 0)
@@ -4060,6 +4122,7 @@ def sim_open(hit: dict, cfg: dict, led: dict) -> dict | None:
         "opened_at": datetime.now(TZ_CN).isoformat(timespec="seconds"),
         "opened_ts": int(datetime.now(timezone.utc).timestamp() * 1000),
         "status": "open",
+        "filled": False,          # 限价单是否已成交：结算时先判价格有没有触及入场价
         "fills": [],
         "pnl": 0.0,
         "stage": hit.get("stage"),
@@ -4079,10 +4142,12 @@ def sim_report(events: list[dict], led: dict) -> str:
     start = led.get("start_equity", SIM_START)
     ret = (eq / start - 1) * 100 if start else 0.0
     lines: list[str] = []
-    if events:
+    _shown = [t for t in events if t.get("status") != "unfilled"]
+    _unfilled = [t for t in events if t.get("status") == "unfilled"]
+    if _shown or _unfilled:
         lines.append(f"📊 **模拟交易复盘**　总资金 **{eq:.2f}u**（{ret:+.1f}%）")
         lines.append("━━━━━━━━━━━━━━━━━━")
-        for t in events:
+        for t in _shown:
             pnl = t.get("pnl", 0.0)
             still_open = t.get("status") == "open"
             # 只走了一部分止盈的，还没落袋为安，不能算赢，标黄
@@ -4094,6 +4159,10 @@ def sim_report(events: list[dict], led: dict) -> str:
             legs = "、".join(f"{f['why']}" for f in (t.get("fills") or [])[-2:])
             tail = f"　剩余持仓 {t.get('remaining', 0):.0f}%（止损已推 {fmt_price(t['stop'])}）" if still_open else ""
             lines.append(f"{icon} {tag}**{t['base']}** {t['dir']} {t['lev']}x ｜ {pnl:+.2f}u ｜ {legs}{tail}")
+        # 挂单没成交的不算输赢，但要让主人知道「推了但没接到」这个事实
+        if _unfilled:
+            names = "、".join(t["base"] for t in _unfilled[:5])
+            lines.append(f"⏭️ 挂单未成交（价格没回到入场区间）：{names}")
     n_open = sum(1 for t in led.get("trades", []) if t.get("status") == "open")
     if n_open:
         lines.append(f"持仓中 **{n_open}** 单（未了结，按 K 线自动跟踪）")
@@ -4148,11 +4217,14 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
         # 股票代币必须一眼看出来：它跟美股走、有收盘时间、隔夜会跳空，交易方式和山寨币完全不同
         if h.get("is_stock"):
             _sess = h.get("us_session") or ""
-            _tag = f"📈 **股票代币**" + (f"｜{_sess}" if _sess else "")
+            _tag = "📈 **股票代币**" + (f"｜{_sess}" if _sess else "")
             lines.append(f"{_tag}")
             lines.append(f"🏛️ 标的：**{name} ({base})**　现价：**${price}**　(24h: {ch24}%)")
         else:
             lines.append(f"🪙 币种：**{name} ({base})**　现价：**${price}**　(24h: {ch24}%)")
+        # 小所独有的币必须标出来：币安/欧易搜不到，下单只能去 Gate 或自己找替代
+        if h.get("gate_only"):
+            lines.append("⚠️ **仅 Gate 可下单**（币安/欧易无此合约，下单前请自行确认深度）")
         lines.append(SEP)
         lines.append(f"{emoji} 方向：**{d}** ｜ 胜率：**{wr}%**")
         _idx_label = "动能" if h.get("is_stock") else "妖指"
@@ -4592,10 +4664,12 @@ def main() -> int:
         _smart_money(h, cfg)
         # 妖币前置筛选器（最高优先级）：控盘率 / Vol-OI / 阶段，不过就不搜消息、不算胜率
         ok, why = yao_prefilter(h, cfg)
+        # 股票代币走的是自己的闸门，日志标签分开，否则看日志会以为股票也在过妖币标准
+        _lab = "股票筛选" if h.get("is_stock") else "妖币筛选"
         if not ok:
-            print(f"  [妖币筛选] 淘汰 {h['symbol']}：{why}")
+            print(f"  [{_lab}] 淘汰 {h['symbol']}：{why}")
             continue
-        print(f"  [妖币筛选] 通过 {h['symbol']}：{why}")
+        print(f"  [{_lab}] 通过 {h['symbol']}：{why}")
         assess_news(h, cfg)
         assess_guru(h, cfg)
         # 拿到消息后再刷新一次叙事（base 名单 + 新闻关键词），妖指同步更新
