@@ -1243,6 +1243,7 @@ def five_min_trigger(cfg: dict, k5: list) -> dict | None:
 # 可下单白名单：只在币安 / 欧易 / Bybit 真能交易的币里选（避免小所独有币）
 # ---------------------------------------------------------------------------
 TRADABLE_CACHE = Path(__file__).with_name("data") / "tradable.json"
+TRADABLE_VER = 2   # 缓存格式版本，改白名单逻辑就 +1，强制重拉
 
 
 def _binance_spot_symbols(cfg: dict) -> set[str]:
@@ -1250,6 +1251,18 @@ def _binance_spot_symbols(cfg: dict) -> set[str]:
     return {
         s.get("symbol") for s in (d.get("symbols") or [])
         if s.get("status") == "TRADING" and str(s.get("symbol") or "").endswith("USDT")
+    }
+
+
+def _binance_futures_symbols(cfg: dict) -> set[str]:
+    """币安 USDT 永续（能开合约的币）。"""
+    base = str(cfg["market"].get("binance_futures_base") or "https://fapi.binance.com").rstrip("/")
+    d = _safe_get(f"{base}/fapi/v1/exchangeInfo", timeout=30, quiet=True) or {}
+    return {
+        s.get("symbol") for s in (d.get("symbols") or [])
+        if s.get("status") == "TRADING"
+        and str(s.get("contractType") or "") == "PERPETUAL"
+        and str(s.get("quoteAsset") or "") == "USDT"
     }
 
 
@@ -1280,11 +1293,12 @@ def fetch_tradable(cfg: dict) -> dict[str, list[str]]:
             cache = json.loads(TRADABLE_CACHE.read_text(encoding="utf-8"))
         except (ValueError, OSError):
             cache = {}
-    if cache.get("date") == today and cache.get("map"):
+    if cache.get("date") == today and cache.get("ver") == TRADABLE_VER and cache.get("map"):
         return cache["map"]
 
     m: dict[str, list[str]] = {}
-    for name, fn in (("币安", _binance_spot_symbols), ("欧易", _okx_swap_symbols), ("Bybit", _bybit_linear_symbols)):
+    for name, fn in (("币安现货", _binance_spot_symbols), ("币安合约", _binance_futures_symbols),
+                     ("欧易", _okx_swap_symbols), ("Bybit", _bybit_linear_symbols)):
         try:
             got = fn(cfg)
         except Exception as err:  # noqa: BLE001
@@ -1297,7 +1311,8 @@ def fetch_tradable(cfg: dict) -> dict[str, list[str]]:
         try:
             TRADABLE_CACHE.parent.mkdir(parents=True, exist_ok=True)
             TRADABLE_CACHE.write_text(
-                json.dumps({"date": today, "map": m}, ensure_ascii=False), encoding="utf-8")
+                json.dumps({"date": today, "ver": TRADABLE_VER, "map": m}, ensure_ascii=False),
+                encoding="utf-8")
         except OSError:
             pass
     return m
@@ -1328,7 +1343,8 @@ def probe_sources(cfg: dict) -> int:
                   + (f" · 最新 {k5[-1][4]}" if k5 else ""))
         except Exception as err:  # noqa: BLE001
             print(f"  [{src}] FAIL · {str(err)[:160]}")
-    for name, fn in (("币安现货列表", _binance_spot_symbols), ("欧易永续列表", _okx_swap_symbols),
+    for name, fn in (("币安现货列表", _binance_spot_symbols), ("币安合约列表", _binance_futures_symbols),
+                     ("欧易永续列表", _okx_swap_symbols),
                      ("Bybit 永续列表", _bybit_linear_symbols)):
         try:
             print(f"  [{name}] OK · {len(fn(cfg))} 个")
