@@ -74,8 +74,9 @@ DEFAULTS: dict[str, Any] = {
         "surge_5m_cum_bars": 3,            # 连续 N 根 5m 累计放量也算触发（捕捉慢速爬升/阴跌）
         "surge_5m_cum_vol_mult": 1.6,      # 累计量 / 基准量
         "surge_5m_cum_pct_mult": 1.5,      # 累计涨跌幅 ≥ 单根阈值 × 该倍数
-        "trigger_scan_bars": 3,            # 每轮回看最近 N 根 5m（Actions cron 常被节流，只看最后一根会漏）
-        "surge_5m_sigma": 3.0,             # 自适应：单根涨跌幅门槛 = 该币近 20 根平均振幅 × 该系数         # 当前 5m 量 / 前 5 根均量 的倍数
+        "trigger_scan_bars": 12,           # 回看最近 N 根 5m：要覆盖 cron 实际间隔（实测 60-100 分钟/次）
+        "surge_5m_sigma": 3.0,             # 单根门槛 = 该币近 20 根 5m 平均振幅 × 该系数
+        "stale_max_dev_pct": 1.2,          # 回看信号现价偏离超过该值算过期，不追
         "surge_5m_lookback": 5,
         # --- 4 小时趋势确认（右侧突破）---
         "breakout_4h_lookback": 20,       # 突破过去 20 根 4h 最高价
@@ -96,6 +97,8 @@ DEFAULTS: dict[str, Any] = {
         "max_chase_24h_pct": 40.0,        # 24h 已涨超该值不追高
         "max_dump_24h_pct": 20.0,         # 24h 已跌超该值不追空（山寨跌多了赔率差）
         "max_5m_pump_pct": 5.0,           # 单根 5m 涨超该值不追，等回踩
+        "min_stop_pct": 0.8,              # 止损幅度下限（结构位太近时按噪音放宽）
+        "min_stop_atr_mult": 1.2,         # 止损至少 1.2×ATR5m
         "max_stop_pct": 12.0,             # 止损最远距离（防止止损位太远失去意义）
         "entry_depth_atr": 1.2,           # 挂单区最深回撤（ATR 倍数）
         "order_ttl_min": 60,              # 挂单有效期（分钟），5m 信号过期快
@@ -403,6 +406,105 @@ def _avg(values: list[float]) -> float:
     return sum(values) / len(values) if values else 0.0
 
 
+def show_stats(hours: int = 24) -> int:
+    """汇总最近 N 小时的运行记录：轮次/触发率/达标率/推送/候选胜率分布。"""
+    if not os.path.exists(RUN_LOG_PATH):
+        print(f"还没有运行日志：{RUN_LOG_PATH}")
+        return 1
+
+    now = datetime.now(timezone.utc)
+    cutoff = now - timedelta(hours=hours)
+    rows = []
+    with open(RUN_LOG_PATH, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                rec = json.loads(line)
+                ts = datetime.strptime(rec["ts"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+            except Exception:  # noqa: BLE001
+                continue
+            if ts >= cutoff:
+                rec["_ts"] = ts
+                rows.append(rec)
+
+    if not rows:
+        print(f"最近 {hours} 小时没有运行记录（可能是 cron 被节流或任务失败）")
+        return 0
+
+    rows.sort(key=lambda r: r["_ts"])
+    n = len(rows)
+    span_min = (rows[-1]["_ts"] - rows[0]["_ts"]).total_seconds() / 60
+    gaps = [(rows[i]["_ts"] - rows[i - 1]["_ts"]).total_seconds() / 60 for i in range(1, n)]
+
+    coarse = sum(r.get("coarse", 0) for r in rows)
+    trig = sum(r.get("triggered", 0) for r in rows)
+    anal = sum(r.get("analysed", 0) for r in rows)
+    gated = sum(r.get("gated", 0) for r in rows)
+    pushed = sum(r.get("pushed", 0) for r in rows)
+
+    cands = []
+    for r in rows:
+        for c in r.get("cands") or []:
+            if isinstance(c, dict) and isinstance(c.get("wr"), (int, float)):
+                cands.append(c)
+    wrs = [float(c["wr"]) for c in cands]
+    per_round_max = []
+    for r in rows:
+        w = [float(c["wr"]) for c in (r.get("cands") or []) if isinstance(c, dict) and isinstance(c.get("wr"), (int, float))]
+        if w:
+            per_round_max.append(max(w))
+
+    print(f"===== 最近 {hours} 小时运行汇总 =====")
+    print(f"轮次：{n} 轮，跨度 {span_min:.0f} 分钟")
+    if gaps:
+        print(f"间隔：中位 {_median(gaps):.1f} 分钟 / 平均 {_avg(gaps):.1f} 分钟 / 最长 {max(gaps):.0f} 分钟")
+        if _median(gaps) > 15:
+            print("  ⚠ 中位间隔远超 5 分钟 → GitHub Actions cron 被节流，需外部定时器调 workflow_dispatch")
+    print(f"粗筛池：{coarse} 次（均 {coarse / n:.0f}/轮）")
+    print(f"5m 触发：{trig} 次（{trig / n:.2f}/轮，触发率 {trig / coarse * 100 if coarse else 0:.1f}%）")
+    print(f"分析成立：{anal} 个（成立/触发 {anal / trig * 100 if trig else 0:.0f}%）")
+    print(f"胜率达标：{gated} 个（达标/成立 {gated / anal * 100 if anal else 0:.0f}%）")
+    print(f"实际推送：{pushed} 条（{pushed / max(1, hours) * 24:.1f} 条/天折算）")
+
+    mins = sorted({r.get("min_wr", 0) for r in rows})
+    print(f"门槛取值：{', '.join(str(m) for m in mins)}")
+
+    if wrs:
+        print("\n候选胜率："
+              f"n={len(wrs)} 最高 {max(wrs):.0f} / 中位 {_median(wrs):.0f} / 均值 {_avg(wrs):.1f} / 最低 {min(wrs):.0f}")
+        if per_round_max:
+            print(f"每轮最高分中位：{_median(per_round_max):.0f}")
+        buckets = [("<50", 0, 50), ("50-57", 50, 57), ("57-62", 57, 62), ("62-67", 62, 67), ("67-75", 67, 75), (">=75", 75, 999)]
+        dist = " ".join(f"{name}:{sum(1 for w in wrs if lo <= w < hi)}" for name, lo, hi in buckets)
+        print(f"分布：{dist}")
+        dirs = {}
+        for c in cands:
+            dirs[c.get("dir", "?")] = dirs.get(c.get("dir", "?"), 0) + 1
+        print("方向：" + " / ".join(f"{k} {v}" for k, v in sorted(dirs.items(), key=lambda x: -x[1])))
+
+    pushes = [p for r in rows for p in (r.get("push") or [])]
+    if pushes:
+        print("\n推送明细：")
+        for r in rows:
+            for p in r.get("push") or []:
+                if isinstance(p, dict):
+                    print(f"  {r['_ts'].strftime('%m-%d %H:%M')}  {p.get('sym')}  {p.get('dir')}  {p.get('wr')}%")
+    else:
+        print("\n推送明细：无")
+
+    # 结论提示
+    print("\n----- 判读 -----")
+    if coarse and trig / coarse < 0.03:
+        print("触发率 <3%：瓶颈在 5m 触发层，可下调 surge_5m_sigma（3.0→2.5）或 surge_5m_vol_mult（1.8→1.6）")
+    if per_round_max and _median(per_round_max) < rows[-1].get("min_wr", 62):
+        print("每轮最高分中位低于门槛：候选质量不够，降门槛只会放进弱单，优先放宽触发层扩样本")
+    if pushed == 0:
+        print("窗口内 0 推送：确认门槛、冷却期（cooldown）与深夜 +5 是否叠加过严")
+    return 0
+
+
 def analyse_symbol(t: dict, k15: list, k5: list, k4h: list, cfg: dict, mcap: float | None) -> dict | None:
     """多周期动态阈值判定：15m 异动 + 5m 放量 + 4h 右侧突破，并识别画门假放量。"""
     if not k15 or len(k15) < 30:
@@ -464,6 +566,15 @@ def analyse_symbol(t: dict, k15: list, k5: list, k4h: list, cfg: dict, mcap: flo
             upper_shadow = (hi5 - max(o5, c5)) / rng
             lower_shadow = (min(o5, c5) - lo5) / rng
             range_pct = rng / lo5 * 100 if lo5 > 0 else 0.0
+        # 回看补抓的信号可能已经过去半小时以上：现价偏离信号根收盘太多就算过期，不追
+        if _off > 3 and c5 > 0:
+            dev_pct = abs(last_price / c5 - 1) * 100
+            stale_max = float(f.get("stale_max_dev_pct", 1.2))
+            if dev_pct > stale_max:
+                print(f"  [skip] {sym} 异动在第 {_off} 根之前（{_off * 5} 分钟前），"
+                      f"现价已偏离 {dev_pct:.2f}% > {stale_max}%，视为过期不追")
+                return None
+        sig_age_min = _off * 5
         trs = [float(k[2]) - float(k[3]) for k in closed5[-14:]]
         atr5m = _avg(trs)
         closes5 = [float(k[4]) for k in closed5[-20:]]
@@ -1529,6 +1640,12 @@ def _stop_from_zone(z_low: float, z_high: float, direction: str, hit: dict, f: d
         stop = min(raw, mid * (1 + cap / 100))
     if mid <= 0:
         return stop, 0.0
+    # 结构止损太近时按噪音下限放宽：否则 0.4% 的止损在 5m 噪音里必被打掉
+    floor_pct = float(f.get("min_stop_pct", 0.8))
+    floor_atr = float(f.get("min_stop_atr_mult", 1.2)) * atr / mid * 100
+    min_pct = max(floor_pct, floor_atr)
+    if abs((stop / mid - 1) * 100) < min_pct:
+        stop = mid * (1 - min_pct / 100) if direction == "做多" else mid * (1 + min_pct / 100)
     return stop, (stop / mid - 1) * 100
 
 
@@ -2472,6 +2589,9 @@ def main() -> int:
     parser.add_argument("--add-to-extra", action="store_true", help="尝试把机器人拉进附加群")
     parser.add_argument("--list-chats", action="store_true", help="列出机器人所在的群及 chat_id")
     args = parser.parse_args()
+
+    if args.stats:
+        return show_stats(args.stats)
 
     cfg = load_config(args.config)
     if args.no_enrich:
