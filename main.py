@@ -22,6 +22,11 @@
 import argparse
 import atexit
 import base64
+import socket
+
+# 全局 socket 兜底超时：任何漏传 timeout 的 HTTP 请求最多卡 25 秒。
+# 不加这个，一次网络抖动就能让 Actions 的 job 挂几小时，把后续所有 cron 全堵在队列里。
+socket.setdefaulttimeout(25)
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import hmac
@@ -4021,6 +4026,10 @@ def sim_open(hit: dict, cfg: dict, led: dict) -> dict | None:
     lev = int(hit.get("plan_lev") or 2)
     gross_pct = float(hit.get("plan_total_pct") or 10.0)
     if not entry or not stop or not tp1 or not tp2:
+        return None
+    # 止损等于入场价说明计划没算出来（卡片会回落成现价），这种假单不能记
+    if abs(float(stop) - float(entry)) / max(1e-12, float(entry)) < 1e-4:
+        print(f"  [模拟] {hit['symbol']} 止损与入场价相同，计划无效，跳过记账")
         return None
     # 同一标的同方向已有未平仓单 → 不重复开
     for t in led["trades"]:

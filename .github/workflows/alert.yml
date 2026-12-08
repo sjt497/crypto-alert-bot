@@ -31,7 +31,7 @@ concurrency:
 jobs:
   alert:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 12
     env:
       # app 模式（默认）：自建应用机器人凭证 + 目标群 chat_id
       LARK_APP_ID: ${{ secrets.LARK_APP_ID }}
