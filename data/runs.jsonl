@@ -57,3 +57,4 @@
 {"ts": "2026-12-08T19:38:13Z", "coarse": 176, "triggered": 31, "analysed": 12, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "AZTECUSDT", "dir": "观望", "wr": 56}], "push": []}
 {"ts": "2026-12-08T19:48:50Z", "coarse": 176, "triggered": 31, "analysed": 18, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "AZTECUSDT", "dir": "观望", "wr": 56}], "push": []}
 {"ts": "2026-12-08T20:06:48Z", "coarse": 80, "triggered": 22, "analysed": 13, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "KAITOUSDT", "dir": "做空", "wr": 67}], "push": []}
+{"ts": "2026-12-08T21:32:19Z", "coarse": 174, "triggered": 8, "analysed": 6, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "APEUSDT", "dir": "做空", "wr": 67}], "push": []}
