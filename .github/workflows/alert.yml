@@ -23,10 +23,15 @@ on:
 permissions:
   contents: write         # 允许回写 state.json 用于跨次去重
 
+# 同一时间只跑一个：一轮约 3-6 分钟，cron 15 分钟，但排队延迟时会重叠
+concurrency:
+  group: crypto-alert
+  cancel-in-progress: false
+
 jobs:
   alert:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     env:
       # app 模式（默认）：自建应用机器人凭证 + 目标群 chat_id
       LARK_APP_ID: ${{ secrets.LARK_APP_ID }}

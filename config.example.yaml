@@ -38,14 +38,27 @@ market:
 filters:
   min_quote_volume_24h: 2000000    # 24h 最低成交额（USDT）：100 万 U 的盘子几百 U 就能拉飞
 
-  # --- 信号 1：急涨 ---
-  min_15m_change_pct: 2.5        # 15m 涨幅超过该值推送（原 5.0，已下调）
+  # ========== 妖币前置筛选器（最高优先级硬闸门）==========
+  # 这一层不过，后面的体检/消息/胜率全都不跑。想退回普通异动扫描就把 yao_enabled 设 false。
+  yao_enabled: true
+  control_min: 90.0              # 控盘率门槛 %（妖币核心特征）
+  vol_oi_min: 20.0               # Vol/OI 硬门槛：24h 成交额 / 持仓名义值 > 20 倍 = 庄家对倒刷量
+  yao_voi_gate: 10.0             # 妖币通道：Vol/OI 达该值即免 15m 异动门槛（潜伏期本就没异动）
+  control_top_share_ref: 0.35    # 控盘率算分：大户持仓集中度 35% 记满分
+  control_oi_mcap_ref: 0.20      # 控盘率算分：OI/流通市值 20% 记满分
+  # 阶段判定阈值
+  stage_fire_vol_ratio: 2.0      # 起爆期：15m 量比门槛
+  stage_fire_vol_oi: 15.0        # 起爆期：Vol/OI 门槛
+  stage_fire_funding: -0.0003    # 起爆期：费率极负门槛
+  stage_hide_vol_ratio: 1.3      # 潜伏期：缩量量比上限
 
+  # ========== 周期：15m 捕捉异动/起爆 + 1h 判断趋势/OI 背离（5m/4h 已废弃）==========
+  # --- 信号 1：急涨 ---
+  min_15m_change_pct: 2.5        # 15m 涨幅超过该值推送
   # --- 信号 2：缩量假跌 ---
   shrink_drop_min_pct: -3.0      # 15m 跌幅下限，跌得比这更狠不算假跌
   shrink_drop_max_pct: -1.0      # 15m 跌幅上限
   shrink_volume_ratio: 0.5       # 最近 15m 成交量 / 24h 均量 < 该值 视为缩量
-
   # --- 信号 3：换手率激增 ---
   turnover_pct: 15.0             # 24h 换手率 %，超过即推送（涨跌都推）
   turnover_min_abs_change_pct: 1.0   # 附加条件：15m 波动需 >= 该值，过滤单纯换手
@@ -55,61 +68,70 @@ filters:
   max_24h_change_pct: 200.0      # 排除已经爆拉的
   min_price: 0.0
   max_price: 1000000
-  candidate_limit: 0            # 0 = 不设上限，扫全域 USDT 永续
-  # --- 5m 动态放量（相对阈值，基准 = 前 5 根 5m 均量）---
-  surge_5m_pct: 0.8               # 5m 单根涨跌幅门槛 %
-  surge_5m_vol_mult: 1.8          # 当前 5m 量 ≥ 前 5 根均量的 1.8 倍
-  surge_5m_cum_bars: 3            # 连续 N 根 5m 累计放量也算触发（捕捉慢速爬升/阴跌）
+  candidate_limit: 0             # 0 = 不设上限，扫全域 USDT 永续
+
+  # --- 15m 动态放量（基准 = 前 5 根 15m 均量）---
+  surge_5m_pct: 1.5               # 15m 单根涨跌幅门槛 %（15m 振幅约为 5m 的 2 倍）
+  surge_5m_vol_mult: 2.0          # 当前 15m 量 ≥ 前 5 根均量的 2 倍
+  surge_5m_cum_bars: 3            # 连续 N 根累计放量也算触发（捕捉慢速爬升/阴跌）
   surge_5m_cum_vol_mult: 1.6      # 连续 N 根累计量 / 基准量 门槛
   surge_5m_cum_pct_mult: 1.5      # 连续 N 根累计涨跌幅 ≥ 单根门槛 × 该倍数
   surge_5m_lookback: 5
   stale_max_dev_pct: 1.2          # 回看信号现价偏离超过该值算过期，不追
-  trigger_scan_bars: 12           # 回看最近 N 根 5m：要覆盖 cron 实际间隔（实测 60-100 分钟/次）
-  surge_5m_sigma: 3.0             # 自适应：门槛 = 该币近 20 根 5m 平均振幅 × 该系数（下限 0.4%、上限 1.2%）
-  # --- 4h 右侧突破（基准 = 过去 20 根 4h）---
-  breakout_4h_lookback: 20
-  breakout_4h_vol_mult: 1.5
+  trigger_scan_bars: 10           # 回看最近 N 根 15m：覆盖 cron 实际间隔（实测 20-100 分钟/次）
+  surge_5m_sigma: 3.0             # 自适应：门槛 = 该币近 20 根 15m 平均振幅 × 该系数（下限 0.4%、上限 1.2%）
+
+  # --- 1h 右侧突破（基准 = 过去 20 根 1h）---
+  breakout_1h_lookback: 20
+  breakout_1h_vol_mult: 1.5
+
   # --- 画门 / 诱多识别 ---
   fake_volume_ratio: 1.2          # 涨了但量比低于此值 → 假放量
-  oi_spike_pct: 3.0               # 合约持仓量 5m 增幅门槛 %
+  oi_spike_pct: 4.0               # 合约持仓量 15m 增幅门槛 %
   oi_enabled: true
 
-  # --- 第一层漏斗：只放行 5m 放量 + 涨幅达标的真异动 ---
+  # --- 第一层漏斗：只放行 15m 放量 + 涨幅达标的真异动 ---
   funnel_enabled: true            # false = 老逻辑（每根 K 线全量分析，浪费请求）
   funnel_prefilter_limit: 0       # 0 = 用 candidate_limit；填数字可进一步限制第一层数量
-  funnel_workers: 16               # 第一层并发拉 5m K 线的线程数
+  funnel_workers: 16              # 第一层并发拉 15m K 线的线程数
 
   # --- 第三层漏斗：推送门槛 ---
-  push_min_winrate: 62            # 综合胜率低于该值不推送（实测候选集中在 57-68，设 65 会几乎不推）
-  push_only_long: false           # false = 多空都推（按事实判方向，推荐）；true = 只推做多
+  push_min_winrate: 65            # 综合胜率低于该值强制观望（妖币标准）
+  push_only_long: false           # false = 多空都推（按事实判方向）；true = 只推做多
 
   # --- 实战风控（山寨币踩过的坑）---
-  btc_filter_enabled: true        # BTC 1h 急跌时，山寨突破一律不推（假突破高发）
+  btc_filter_enabled: true        # BTC 1h 急跌时，山寨做多一律不推（假突破高发）
   btc_drop_1h_pct: -1.5           # BTC 1h 跌幅超过该值 → 关闭做多
-  max_chase_24h_pct: 40
-  max_dump_24h_pct: 20             # 24h 已跌超该值不追空（山寨跌多了赔率差）.0         # 24h 已涨超该值不追高，等回踩
-  max_5m_pump_pct: 5.0            # 单根 5m 涨超该值不追（插针/一根拉升）
-  min_stop_pct: 0.8               # 止损幅度下限：结构位太近时按 5m 噪音放宽
-  min_stop_atr_mult: 1.2          # 止损至少 1.2×ATR5m
+  max_chase_24h_pct: 60           # 24h 已涨超该值不追高（妖币起爆 24h 涨 50% 常见）
+  max_dump_24h_pct: 25            # 24h 已跌超该值不追空（山寨跌多了赔率差）
+  max_5m_pump_pct: 8.0            # 单根 15m 涨超该值不追（插针/一根拉升）
+  pin_range_pct: 8.0              # 15m 振幅超该值且收在低位 → 判插针
+
   # --- 多周期庄家行为（K线根数）---
-  tf_bars_5m: 3                   # 5m 维度：最近 3 根（15 分钟）
-  tf_bars_15m: 4                  # 15m 维度：最近 4 根（1 小时）
-  tf_bars_4h: 3                   # 4h 维度：最近 3 根（12 小时）
+  tf_bars_15m: 3                  # 15m 维度：最近 3 根（45 分钟）
+  tf_bars_1h: 3                   # 1h 维度：最近 3 根（3 小时）
   tf_bars_1d: 7                   # 1d 维度：最近 7 根（7 天）
-  entry_depth_atr: 1.2             # 挂单区最深回撤（ATR 倍数）
-  max_entry_gap_pct: 2.5           # 挂单区距现价超过该值就拉近（等太深的回踩基本等不到）
-  order_ttl_min: 60                # 挂单有效期（分钟），5m 信号过期快
-  max_stop_pct: 12.0               # 止损最远距离 %（硬上限）
-  max_stop_soft_pct: 5.0           # 止损软上限：结构位比这个还远就用 3×ATR 止损（短线不扛深止损）
-  lev_max: 10                     # 杠杆建议上限（逐仓，最高 10x）
-  lev_safety_mult: 3              # 爆仓距离 ≥ 该倍数 × 止损距离才算安全
-  pin_range_pct: 8.0              # 5m 振幅超该值且收在低位 → 判插针
+
+  # --- 挂单与止损（妖币大止损机制）---
+  entry_depth_atr: 1.2            # 挂单区最深回撤（ATR 倍数）
+  max_entry_gap_pct: 2.5          # 挂单区距现价超过该值就拉近（等太深的回踩基本等不到）
+  order_ttl_min: 60               # 挂单有效期（分钟），15m 信号过期快
+  min_stop_pct: 0.8               # 止损幅度下限：结构位太近时按噪音放宽
+  min_stop_atr_mult: 1.2          # 止损至少 1.2×ATR15m
+  max_stop_pct: 30.0              # 止损最远距离 %（硬上限）
+  max_stop_soft_pct: 30.0         # 大止损机制：结构位优先，只要幅度 <30% 就保留结构止损
+
+  # --- 全仓（Cross Margin）风控 ---
+  position_plan_enabled: true
+  position_max_risk_pct: 30.0     # 单笔最大亏损占总仓位（权益）%
+  lev_tiers: [[5, 5], [15, 3], [30, 2]]   # 动态杠杆：止损 <5%→5x，5-15%→3x，15-30%→2x
+  lev_max: 5                      # 杠杆硬上限（全仓模式）
   position_pct_of_volume: 0.005   # 建议单笔上限 = 24h 成交额 × 0.5%（控滑点）
   low_liquidity_utc_hours: [18, 19, 20, 21]   # 北京 2-6 点流动性最差
   low_liquidity_winrate_bump: 5   # 深夜时段胜率门槛 +5
 
 dedup:
-  cooldown_hours: 2              # 同一币种多久内不重复推送
+  cooldown_hours: 3              # 同一币种多久内不重复推送
 
 enrich:
   # 换手率与合约地址来源（CoinGecko 免费接口，无需 Key，约 30 次/分钟）

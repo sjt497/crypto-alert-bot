@@ -75,42 +75,42 @@ DEFAULTS: dict[str, Any] = {
         "candidate_limit": 0,             # 0 = 不设上限，扫全域 USDT 永续
         "funnel_workers": 16,               # 第一层并发拉 5m K 线的线程数            # 粗筛后最多拉多少个 K线
         # --- 5 分钟动态放量（相对阈值，不用固定成交额）---
-        "surge_5m_pct": 0.8,              # 5m 价格涨幅门槛 %
-        "surge_5m_vol_mult": 1.8,
+        "surge_5m_pct": 1.5,              # 15m 价格涨幅门槛 %（15m 振幅约为 5m 的 2 倍，门槛同步抬高）
+        "surge_5m_vol_mult": 2.0,
         "surge_5m_cum_bars": 3,            # 连续 N 根 5m 累计放量也算触发（捕捉慢速爬升/阴跌）
         "surge_5m_cum_vol_mult": 1.6,      # 累计量 / 基准量
         "surge_5m_cum_pct_mult": 1.5,      # 累计涨跌幅 ≥ 单根阈值 × 该倍数
-        "trigger_scan_bars": 12,           # 回看最近 N 根 5m：要覆盖 cron 实际间隔（实测 60-100 分钟/次）
+        "trigger_scan_bars": 10,           # 回看最近 N 根 15m：覆盖 cron 实际间隔（实测 20-100 分钟/次）
         "surge_5m_sigma": 3.0,             # 单根门槛 = 该币近 20 根 5m 平均振幅 × 该系数
         "stale_max_dev_pct": 1.2,          # 回看信号现价偏离超过该值算过期，不追
         "surge_5m_lookback": 5,
         # --- 4 小时趋势确认（右侧突破）---
-        "breakout_4h_lookback": 20,       # 突破过去 20 根 4h 最高价
-        "breakout_4h_vol_mult": 1.5,      # 4h 量 / 过去 20 根均量 的倍数
+        "breakout_1h_lookback": 20,       # 突破过去 20 根 4h 最高价
+        "breakout_1h_vol_mult": 1.5,      # 4h 量 / 过去 20 根均量 的倍数
         # --- 画门 / 诱多识别 ---
         "fake_volume_ratio": 1.2,         # 涨幅达标但量比低于此值 → 假放量嫌疑
-        "oi_spike_pct": 3.0,              # 合约持仓量 5m 增幅门槛 %
+        "oi_spike_pct": 4.0,              # 合约持仓量 15m 增幅门槛 %
         "oi_enabled": True,
         # --- 第一层漏斗（低成本拦截）---
         "funnel_enabled": True,           # 只放行「5m 放量 + 涨幅达标」的真异动
         "funnel_prefilter_limit": 0,      # 0 = 用 candidate_limit；大于 0 时第一层只拉这么多
         # --- 第三层漏斗（推送门槛）---
-        "push_min_winrate": 62,           # 综合胜率低于该值不推送（实测候选集中在 57-68，65 会几乎不推）
+        "push_min_winrate": 65,           # 综合胜率低于该值强制观望（妖币标准）
         "push_only_long": False,          # False = 多空都推（按事实判方向）；True = 只推做多
         # --- 实战风控 ---
         "btc_filter_enabled": True,       # BTC 1h 急跌时，山寨突破一律不推（假突破高发）
         "btc_drop_1h_pct": -1.5,          # BTC 1h 跌幅超过该值 → 风险关闭
-        "max_chase_24h_pct": 40.0,        # 24h 已涨超该值不追高
-        "max_dump_24h_pct": 20.0,         # 24h 已跌超该值不追空（山寨跌多了赔率差）
-        "max_5m_pump_pct": 5.0,           # 单根 5m 涨超该值不追，等回踩
+        "max_chase_24h_pct": 60.0,        # 24h 已涨超该值不追高（妖币起爆 24h 涨 50% 常见）
+        "max_dump_24h_pct": 25.0,         # 24h 已跌超该值不追空（山寨跌多了赔率差）
+        "max_5m_pump_pct": 8.0,           # 单根 15m 涨超该值不追，等回踩
         # --- 多周期庄家行为（K线根数）---
         "tf_bars_5m": 3,
-        "tf_bars_15m": 4,
-        "tf_bars_4h": 3,
+        "tf_bars_15m": 3,
+        "tf_bars_1h": 3,
         "tf_bars_1d": 7,
         "min_stop_pct": 0.8,              # 止损幅度下限（结构位太近时按噪音放宽）
         "min_stop_atr_mult": 1.2,         # 止损至少 1.2×ATR5m
-        "max_stop_pct": 12.0,             # 止损最远距离（防止止损位太远失去意义）
+        "max_stop_pct": 30.0,             # 止损最远距离（妖币大止损：结构位优先，允许到 30%）
         "entry_depth_atr": 1.2,           # 挂单区最深回撤（ATR 倍数）
         "order_ttl_min": 60,              # 挂单有效期（分钟），5m 信号过期快
         "pin_range_pct": 8.0,             # 5m 振幅超该值且收在低位 → 插针
@@ -121,13 +121,26 @@ DEFAULTS: dict[str, Any] = {
         "position_plan_enabled": True,
         # 胜率 → 总仓位占本金 %（从高到低匹配第一档）
         "position_tiers": [[90, 30], [85, 25], [80, 20], [75, 15], [70, 10], [65, 6]],
-        "position_max_risk_pct": 1.5,     # 满仓打止损时，最大亏损占本金 %
+        "position_max_risk_pct": 30.0,    # 全仓 Cross：单笔最大亏损占总仓位（权益）%
         "position_batches": [0.4, 0.35, 0.25],  # 建仓分批占比（越后面越轻）
-        "lev_max": 10,                    # 杠杆建议上限（逐仓）
+        "lev_tiers": [[5, 5], [15, 3], [30, 2]],  # 动态杠杆：止损 <5%→5x，5-15%→3x，15-30%→2x
+        "lev_max": 5,                     # 杠杆硬上限（全仓模式）
         "lev_safety_mult": 3,             # 爆仓距离 ≥ 该倍数 × 止损距离才算安全
+        "max_stop_soft_pct": 30.0,        # 大止损机制：结构位优先，允许幅度到 30%
+        # ---- 妖币前置筛选器（最高优先级硬闸门）----
+        "yao_enabled": True,              # 关掉就退回普通异动扫描
+        "control_min": 90.0,              # 控盘率门槛 %（妖币核心特征）
+        "vol_oi_min": 20.0,               # Vol/OI 硬门槛（>20 倍 = 庄家对倒刷量）
+        "yao_voi_gate": 10.0,             # 妖币通道：Vol/OI 达标即免 15m 异动门槛（潜伏期没异动是常态）
+        "control_top_share_ref": 0.35,    # 大户持仓集中度参考满值（35% 记满分）
+        "control_oi_mcap_ref": 0.05,      # 降级口径：OI/流通市值参考满值（5% 记满分）
+        "stage_fire_vol_ratio": 2.0,      # 起爆期：15m 量比门槛
+        "stage_fire_vol_oi": 15.0,        # 起爆期：Vol/OI 门槛
+        "stage_fire_funding": -0.0003,    # 起爆期：费率极负门槛
+        "stage_hide_vol_ratio": 1.3,      # 潜伏期：缩量量比上限
     },
     "dedup": {
-        "cooldown_hours": 2,              # 同一币种多久内不重复推送
+        "cooldown_hours": 3,              # 同一币种多久内不重复推送
     },
     "enrich": {
         # 换手率 / 合约地址来源（CoinGecko 免费接口，无需 Key）
@@ -204,8 +217,8 @@ MAJOR_BEAR_WORDS = ["下架", "delist", "黑客", "hack", "exploit", "被盗", "
 
 # 信号类型基础分（异动评分体系）
 TYPE_BASE_SCORE = {
-    "右侧突破（4h）": 50,
-    "短线异动（5m放量）": 45,
+    "右侧突破（1h）": 50,
+    "短线异动（15m放量）": 45,
     "底部放量": 40,
     "缩量假跌": 35,
     "换手率激增": 35,
@@ -372,7 +385,7 @@ def fetch_klines(cfg: dict, symbol: str, interval: str, limit: int) -> list:
             f"{_binance_fut_base(cfg)}/fapi/v1/klines",
             {"symbol": symbol, "interval": interval, "limit": limit},
         )
-    if _market_source(cfg) == "gate_futures":
+    if src == "gate_futures":   # 注意：必须用解析后的 src，不能再用 _market_source（multi 模式下会漏到币安现货）
         raw = _safe_get(
             f"{_gate_base(cfg)}/futures/usdt/candlesticks",
             {"contract": _gate_contract(symbol), "interval": interval, "limit": limit},
@@ -401,9 +414,9 @@ BYBIT_BASE = "https://api.bybit.com"
 BITGET_BASE = "https://api.bitget.com"
 
 _INTERVAL_MAP = {
-    "okx_swap": {"5m": "5m", "15m": "15m", "4h": "4H", "1d": "1D"},
-    "bybit_linear": {"5m": "5", "15m": "15", "4h": "240", "1d": "D"},
-    "bitget_usdt": {"5m": "5m", "15m": "15m", "4h": "4H", "1d": "1D"},
+    "okx_swap": {"5m": "5m", "15m": "15m", "1h": "1H", "4h": "4H", "1d": "1D"},
+    "bybit_linear": {"5m": "5", "15m": "15", "1h": "60", "4h": "240", "1d": "D"},
+    "bitget_usdt": {"5m": "5m", "15m": "15m", "1h": "1H", "4h": "4H", "1d": "1D"},
 }
 
 
@@ -420,6 +433,19 @@ def _fetch_gate_tickers(cfg: dict) -> list[dict]:
         if not c.endswith("_USDT"):
             continue
         qv = t.get("volume_24h_settle") or t.get("volume_24h_quote") or "0"
+        # ticker 自带持仓量：total_size 是「张」，volume_24h_base / volume_24h 就是每张的币数
+        # （quanto_multiplier）。乘现价即 OI 的 USDT 名义，和 contract_stats 实测完全一致，
+        # 零额外请求，粗筛阶段就能算 Vol/OI。
+        oi_usd = 0.0
+        try:
+            _ts = float(t.get("total_size") or 0)
+            _vc = float(t.get("volume_24h") or 0)
+            _vb = float(t.get("volume_24h_base") or 0)
+            _last = float(t.get("last") or 0)
+            if _ts > 0 and _vc > 0 and _last > 0:
+                oi_usd = _ts * (_vb / _vc) * _last
+        except (TypeError, ValueError):
+            oi_usd = 0.0
         out.append({
             "symbol": c[:-5] + "USDT",
             "lastPrice": t.get("last") or "0",
@@ -428,6 +454,7 @@ def _fetch_gate_tickers(cfg: dict) -> list[dict]:
             "highPrice": t.get("high_24h") or "0",
             "lowPrice": t.get("low_24h") or "0",
             "volume": t.get("volume_24h_base") or "0",
+            "openInterest": oi_usd,
         })
     print(f"行情源 Gate USDT 永续：{len(out)} 个合约")
     return out
@@ -563,7 +590,11 @@ def build_market_map(cfg: dict) -> dict[str, dict]:
             sym = (coin.get("symbol") or "").upper()
             if not sym or sym in out:
                 continue
-            out[sym] = {"id": coin.get("id"), "market_cap": coin.get("market_cap") or 0}
+            out[sym] = {
+                "id": coin.get("id"),
+                "name": coin.get("name") or "",
+                "market_cap": coin.get("market_cap") or 0,
+            }
         time.sleep(1.2)  # 免费额度约 30 次/分钟，稳一点
     return out
 
@@ -753,8 +784,13 @@ def show_stats(hours: int = 24) -> int:
     return 0
 
 
-def analyse_symbol(t: dict, k15: list, k5: list, k4h: list, cfg: dict, mcap: float | None) -> dict | None:
-    """多周期动态阈值判定：15m 异动 + 5m 放量 + 4h 右侧突破，并识别画门假放量。"""
+def analyse_symbol(t: dict, k15: list, k1h: list, cfg: dict, mcap: float | None,
+                    force: bool = False) -> dict | None:
+    """妖币专用多周期判定：15m 捕捉异动/起爆 + 1h 判断趋势与右侧突破。5m/4h 已废弃。
+
+    注：返回字段里 change_5m / vol_ratio_5m / atr5m / ma20_5m 是历史命名，实际口径全部是 15m，
+    保留旧键名是为了不动下游几十处引用；对外文案一律写 15m。
+    """
     if not k15 or len(k15) < 30:
         return None
 
@@ -767,86 +803,81 @@ def analyse_symbol(t: dict, k15: list, k5: list, k4h: list, cfg: dict, mcap: flo
     if quote_volume < f["min_quote_volume_24h"]:
         return None
 
-    # ---------- 15m 基准 ----------
-    prev_close = float(k15[-2][4])
+    closed = k15[:-1]
+    if len(closed) < 25:
+        return None
+
+    prev_close = float(closed[-2][4])
     if prev_close <= 0:
         return None
     change_15m = (last_price / prev_close - 1) * 100
 
-    vols = [float(k[5]) for k in k15[:-1]]
-    if len(vols) < 20:
-        return None
-    vol_last = vols[-1]
-    vol_avg = _avg(vols[-97:-1])
-    vol_ratio = (vol_last / vol_avg) if vol_avg > 0 else 0.0
-
+    vol_avg = _avg([float(k[5]) for k in closed[-21:-1]])
+    vol_ratio = (float(closed[-1][5]) / vol_avg) if vol_avg > 0 else 0.0
     turnover = (quote_volume / mcap * 100) if mcap else None
 
-    # ---------- 5m 动态放量 + K 线结构（上影 / 收盘位置 / 振幅 / ATR / MA20）----------
-    change_5m = 0.0
-    vol_ratio_5m = 0.0
-    upper_shadow = 0.0      # 上影线占整根振幅比例
-    lower_shadow = 0.0      # 下影线占整根振幅比例
-    close_pos = 0.5         # 收盘价在当根 K 线区间的位置（0=最低 1=最高）
-    range_pct = 0.0         # 当根振幅 %
-    atr5m = 0.0             # 14 根 5m 平均振幅（做止损用）
-    above_ma20_5m = False   # 价格是否站上 5m 20 均线
-    ma20_5m = 0.0           # 5m 20 均线数值（挂单回踩参照）
-    lookback5 = int(f["surge_5m_lookback"])
-    if k5 and len(k5) >= lookback5 + 3:
-        closed5 = k5[:-1]
-        cur5 = closed5[-1]
-        o5, c5, v5 = float(cur5[1]), float(cur5[4]), float(cur5[5])
-        hi5, lo5 = float(cur5[2]), float(cur5[3])
-        base5 = _avg([float(k[5]) for k in closed5[-(lookback5 + 1):-1]])
-        # cron 被节流时异动可能出现在几根之前，按回看窗口选最强那根
-        _off, _sc, _sr, _need = _pick_sig_bar(closed5, f)
-        if _off > 1:
-            cur5 = closed5[-_off]
-            o5, c5, v5 = float(cur5[1]), float(cur5[4]), float(cur5[5])
-            hi5, lo5 = float(cur5[2]), float(cur5[3])
-            base5 = _avg([float(k[5]) for k in closed5[-(_off + lookback5):-_off]])
-        change_5m = ((c5 / o5 - 1) * 100) if o5 > 0 else 0.0
-        vol_ratio_5m = (v5 / base5) if base5 > 0 else 0.0
-        rng = hi5 - lo5
-        if rng > 0:
-            close_pos = (c5 - lo5) / rng
-            upper_shadow = (hi5 - max(o5, c5)) / rng
-            lower_shadow = (min(o5, c5) - lo5) / rng
-            range_pct = rng / lo5 * 100 if lo5 > 0 else 0.0
-        # 回看补抓的信号可能已经过去半小时以上：现价偏离信号根收盘太多就算过期，不追
-        if _off > 3 and c5 > 0:
-            dev_pct = abs(last_price / c5 - 1) * 100
+    # ---------- 15m 当根结构（影线 / 收盘位置 / 振幅 / ATR / MA20）----------
+    cur = closed[-1]
+    o15, c15, v15 = float(cur[1]), float(cur[4]), float(cur[5])
+    hi15, lo15 = float(cur[2]), float(cur[3])
+    change_5m = ((c15 / o15 - 1) * 100) if o15 > 0 else 0.0
+    vol_ratio_5m = vol_ratio
+    sig_age_min = 0
+
+    lookback = int(f["surge_5m_lookback"])
+    # cron 被节流时异动可能出现在几根之前，按回看窗口选最强那根（15m 周期下 4 根 = 1 小时）
+    _off, _sc, _sr, _need = _pick_sig_bar(closed, f)
+    if _off > 1:
+        cur = closed[-_off]
+        o15, c15, v15 = float(cur[1]), float(cur[4]), float(cur[5])
+        hi15, lo15 = float(cur[2]), float(cur[3])
+        change_5m = ((c15 / o15 - 1) * 100) if o15 > 0 else 0.0
+        base_v = _avg([float(k[5]) for k in closed[-(_off + lookback):-_off]])
+        vol_ratio_5m = (v15 / base_v) if base_v > 0 else 0.0
+        # 回看补抓的信号可能已经过去一小时以上：现价偏离信号根收盘太多就算过期，不追
+        if _off > 2 and c15 > 0:
+            dev_pct = abs(last_price / c15 - 1) * 100
             stale_max = float(f.get("stale_max_dev_pct", 1.2))
             if dev_pct > stale_max:
-                print(f"  [skip] {sym} 异动在第 {_off} 根之前（{_off * 5} 分钟前），"
+                print(f"  [skip] {sym} 异动在第 {_off} 根之前（{_off * 15} 分钟前），"
                       f"现价已偏离 {dev_pct:.2f}% > {stale_max}%，视为过期不追")
                 return None
-        sig_age_min = _off * 5
-        trs = [float(k[2]) - float(k[3]) for k in closed5[-14:]]
-        atr5m = _avg(trs)
-        closes5 = [float(k[4]) for k in closed5[-20:]]
-        if closes5:
-            ma20_5m = _avg(closes5)
-            above_ma20_5m = c5 > ma20_5m
+        sig_age_min = _off * 15
 
-    # ---------- 4h 右侧突破：收盘破 20 根高点 + 放量 ----------
-    breakout_4h = False
-    breakdown_4h = False
-    vol_ratio_4h = 0.0
-    hi20_4h = 0.0
-    lo20_4h = 0.0
-    lookback4 = int(f["breakout_4h_lookback"])
-    if k4h and len(k4h) >= lookback4 + 2:
-        closed4 = k4h[:-1]
-        cur4 = closed4[-1]
-        prev4 = closed4[-(lookback4 + 1):-1]
-        hi20_4h = max(float(k[2]) for k in prev4)
-        lo20_4h = min(float(k[3]) for k in prev4)
-        base4 = _avg([float(k[5]) for k in prev4])
-        vol_ratio_4h = (float(cur4[5]) / base4) if base4 > 0 else 0.0
-        breakout_4h = float(cur4[4]) > hi20_4h and vol_ratio_4h >= f["breakout_4h_vol_mult"]
-        breakdown_4h = float(cur4[4]) < lo20_4h and vol_ratio_4h >= f["breakout_4h_vol_mult"]
+    upper_shadow = 0.0
+    lower_shadow = 0.0
+    close_pos = 0.5
+    range_pct = 0.0
+    rng = hi15 - lo15
+    if rng > 0:
+        close_pos = (c15 - lo15) / rng
+        upper_shadow = (hi15 - max(o15, c15)) / rng
+        lower_shadow = (min(o15, c15) - lo15) / rng
+        range_pct = rng / lo15 * 100 if lo15 > 0 else 0.0
+
+    trs = [float(k[2]) - float(k[3]) for k in closed[-14:]]
+    atr5m = _avg(trs)
+    closes15 = [float(k[4]) for k in closed[-20:]]
+    ma20_5m = _avg(closes15) if closes15 else 0.0
+    above_ma20_5m = c15 > ma20_5m if ma20_5m else False
+
+    # ---------- 1h 右侧突破：收盘破 20 根高点 + 放量 ----------
+    breakout_1h = False
+    breakdown_1h = False
+    vol_ratio_1h = 0.0
+    hi20_1h = 0.0
+    lo20_1h = 0.0
+    lookback1 = int(f["breakout_1h_lookback"])
+    if k1h and len(k1h) >= lookback1 + 2:
+        closed1 = k1h[:-1]
+        cur1 = closed1[-1]
+        prev1 = closed1[-(lookback1 + 1):-1]
+        hi20_1h = max(float(k[2]) for k in prev1)
+        lo20_1h = min(float(k[3]) for k in prev1)
+        base1 = _avg([float(k[5]) for k in prev1])
+        vol_ratio_1h = (float(cur1[5]) / base1) if base1 > 0 else 0.0
+        breakout_1h = float(cur1[4]) > hi20_1h and vol_ratio_1h >= f["breakout_1h_vol_mult"]
+        breakdown_1h = float(cur1[4]) < lo20_1h and vol_ratio_1h >= f["breakout_1h_vol_mult"]
 
     types: list[str] = []
     if change_15m >= f["min_15m_change_pct"]:
@@ -859,43 +890,42 @@ def analyse_symbol(t: dict, k15: list, k5: list, k4h: list, cfg: dict, mcap: flo
         and abs(change_15m) >= f.get("turnover_min_abs_change_pct", 1.0)
     ):
         types.append("换手率激增")
-    need_5m = _adaptive_pct(closed5, f) if k5 and len(k5) >= 5 else f["surge_5m_pct"]
-    if vol_ratio_5m >= f["surge_5m_vol_mult"] and abs(change_5m) >= need_5m:
-        types.append("短线异动（5m放量）" if change_5m >= 0 else "短线砸盘（5m放量）")
+    need_15m = _adaptive_pct(closed, f)
+    if vol_ratio_5m >= f["surge_5m_vol_mult"] and abs(change_5m) >= need_15m:
+        types.append("短线异动（15m放量）" if change_5m >= 0 else "短线砸盘（15m放量）")
 
-    # 连续 N 根 5m 累计放量同向推进（慢速行情的主触发）
+    # 连续 N 根 15m 累计放量同向推进（慢速行情的主触发）
     vol_ratio_5m_cum = 0.0
     cum_chg = 0.0
     cn = int(f.get("surge_5m_cum_bars", 3))
-    if k5 and len(k5) >= cn + 3:
-        _cl5 = k5[:-1]
-        _seg = _cl5[-cn:]
-        _base_cum = _avg([float(k[5]) for k in _cl5[-(int(f["surge_5m_lookback"]) + 1):-1]]) * cn
+    if len(closed) >= cn + 3:
+        _seg = closed[-cn:]
+        _base_cum = _avg([float(k[5]) for k in closed[-(lookback + 1):-1]]) * cn
         try:
             _cum_v = sum(float(x[5]) for x in _seg)
-            _so, _sc = float(_seg[0][1]), float(_seg[-1][4])
+            _so, _sc2 = float(_seg[0][1]), float(_seg[-1][4])
         except (TypeError, ValueError, IndexError):
-            _cum_v, _so, _sc = 0.0, 0.0, 0.0
+            _cum_v, _so, _sc2 = 0.0, 0.0, 0.0
         if _base_cum > 0 and _so > 0:
             vol_ratio_5m_cum = _cum_v / _base_cum
-            cum_chg = (_sc / _so - 1) * 100
+            cum_chg = (_sc2 / _so - 1) * 100
             if (
                 vol_ratio_5m_cum >= f.get("surge_5m_cum_vol_mult", 1.6)
-                and abs(cum_chg) >= need_5m * f.get("surge_5m_cum_pct_mult", 1.5)
+                and abs(cum_chg) >= need_15m * f.get("surge_5m_cum_pct_mult", 1.5)
             ):
-                types.append(f"连续放量{'拉升' if cum_chg > 0 else '下跌'}（5m×{cn}）")
+                types.append(f"连续放量{'拉升' if cum_chg > 0 else '下跌'}（15m×{cn}）")
     if change_15m <= -f["min_15m_change_pct"] and vol_ratio >= 1.5:
         types.append("放量下跌")
-    if breakout_4h:
-        types.append("右侧突破（4h）")
-    if breakdown_4h:
-        types.append("右侧破位（4h）")
+    if breakout_1h:
+        types.append("右侧突破（1h）")
+    if breakdown_1h:
+        types.append("右侧破位（1h）")
 
     # ---------- 画门 / 假放量识别（涨了但现货量没跟上）----------
     traps: list[str] = []
     fake = f["fake_volume_ratio"]
     if change_5m >= f["surge_5m_pct"] and vol_ratio_5m < fake:
-        traps.append(f"5m 涨 {change_5m:.1f}% 但现货量仅 {vol_ratio_5m:.1f} 倍，疑似画门")
+        traps.append(f"15m 涨 {change_5m:.1f}% 但现货量仅 {vol_ratio_5m:.1f} 倍，疑似画门")
     if change_15m >= f["min_15m_change_pct"] and vol_ratio < fake:
         traps.append(f"15m 涨 {change_15m:.1f}% 但量比 {vol_ratio:.1f}，量价背离")
     # 插针：长上影 + 收盘回落到区间下半部（庄家拉高派发）
@@ -903,21 +933,24 @@ def analyse_symbol(t: dict, k15: list, k5: list, k4h: list, cfg: dict, mcap: flo
         traps.append(f"长上影线，上影占 {upper_shadow*100:.0f}%、收盘只在区间 {close_pos*100:.0f}% 位置，疑似插针出货")
     # 巨振插针：单根振幅过大且收在低位
     if range_pct >= f.get("pin_range_pct", 8.0) and close_pos <= 0.4:
-        traps.append(f"5m 振幅 {range_pct:.1f}% 却收在区间 {close_pos*100:.0f}% 位置，插针风险")
-    # 下跌中继：放量但价格在 5m 20 均线下方 → 反抽诱多，不是右侧
+        traps.append(f"15m 振幅 {range_pct:.1f}% 却收在区间 {close_pos*100:.0f}% 位置，插针风险")
+    # 下跌中继：放量但价格在 15m 20 均线下方 → 反抽诱多，不是右侧
     if vol_ratio_5m >= f["surge_5m_vol_mult"] and change_5m >= f["surge_5m_pct"] and not above_ma20_5m:
-        traps.append("放量但价格仍在 5m 20 均线下方，属下跌反抽")
+        traps.append("放量但价格仍在 15m 20 均线下方，属下跌反抽")
     # 做空侧的对称陷阱：长下影 + 收盘回到区间上半部（空头被砸出后拉回，别追空）
     if change_5m <= -f["surge_5m_pct"] and lower_shadow >= 0.5 and close_pos >= 0.5:
         traps.append(f"长下影线，下影占 {lower_shadow*100:.0f}%、收盘回到区间 {close_pos*100:.0f}% 位置，砸盘被买回")
     # 均线上方放量砸盘 → 多头趋势中的洗盘，不追空
     if vol_ratio_5m >= f["surge_5m_vol_mult"] and change_5m <= -f["surge_5m_pct"] and above_ma20_5m:
-        traps.append("放量砸盘但价格仍在 5m 20 均线上方，属多头洗盘")
+        traps.append("放量砸盘但价格仍在 15m 20 均线上方，属多头洗盘")
 
     if not types:
-        return None
+        # 妖币通道进来的标的本来就在潜伏期，没有 15m 异动是常态，不能因此判死
+        if not force:
+            return None
+        types.append("妖币通道：15m 无异动，持仓结构异常")
 
-    recent = k15[-9:-1]
+    recent = closed[-8:]
     hi_2h = max(float(k[2]) for k in recent)
     lo_2h = min(float(k[3]) for k in recent)
 
@@ -933,29 +966,30 @@ def analyse_symbol(t: dict, k15: list, k5: list, k4h: list, cfg: dict, mcap: flo
         "vol_ratio_5m": vol_ratio_5m,
         "vol_ratio_5m_cum": vol_ratio_5m_cum,
         "cum_chg_5m": cum_chg,
-        "vol_ratio_4h": vol_ratio_4h,
-        "breakout_4h": breakout_4h,
-        "hi20_4h": hi20_4h,
+        "vol_ratio_1h": vol_ratio_1h,
+        "breakout_1h": breakout_1h,
+        "hi20_1h": hi20_1h,
         "turnover": turnover,
+        "mcap": mcap,
         "types": types,
         "traps": traps,
-        "candle_time": int(k15[-2][0]),
+        "candle_time": int(closed[-1][0]),
+        "sig_age_min": sig_age_min,
         "hi_24h": float(t["highPrice"]),
         "lo_24h": float(t["lowPrice"]),
         "hi_2h": hi_2h,
         "lo_2h": lo_2h,
         "upper_shadow": upper_shadow,
         "lower_shadow": lower_shadow,
-        "breakdown_4h": breakdown_4h,
-        "lo20_4h": lo20_4h,
+        "breakdown_1h": breakdown_1h,
+        "lo20_1h": lo20_1h,
         "close_pos": close_pos,
         "range_pct": range_pct,
         "atr5m": atr5m,
         "above_ma20_5m": above_ma20_5m,
         "ma20_5m": ma20_5m,
-        "_k5": k5,
         "_k15": k15,
-        "_k4h": k4h,
+        "_k1h": k1h,
     }
 
 
@@ -1081,13 +1115,15 @@ def _oi_delta(now: dict, prev: dict) -> dict:
     }
 
 
-def _oi_multi_tf(rows5m: list, rows1d: list, bars: dict) -> dict:
-    """把 5m / 1d 两条合约统计序列切成 5m-3根 / 15m-4根 / 4h-3根 / 1d-7根 四个维度。"""
+def _oi_multi_tf(rows15m: list, rows1d: list, bars: dict) -> dict:
+    """把 15m / 1d 两条合约统计序列切成 15m-N根 / 1h-N根 / 1d-N根 三个维度。
+
+    妖币逻辑废弃 5m/4h，只看 15m（起爆）和 1h（趋势/OI 背离）。
+    """
     out: dict = {}
     spans = (
-        ("m5", rows5m, bars["m5"]),
-        ("m15", rows5m, bars["m15"] * 3),    # 4 根 15m = 12 根 5m
-        ("h4", rows5m, bars["h4"] * 12),     # 3 根 4h = 36 根 5m
+        ("m15", rows15m, bars["m15"]),
+        ("h1", rows15m, bars["h1"] * 4),     # N 根 1h = 4N 根 15m
         ("d1", rows1d, bars["d1"]),
     )
     for key, rows, back in spans:
@@ -1098,16 +1134,18 @@ def _oi_multi_tf(rows5m: list, rows1d: list, bars: dict) -> dict:
 
 
 def _smart_money(hit: dict, cfg: dict) -> None:
-    """多周期庄家行为分析：5m/15m/4h/1d 量价 + 大户账户比/持仓比同维度变化。"""
+    """多周期庄家行为：15m（起爆动作）/ 1h（趋势与背离）/ 1d（大方向）+ 大户账户比/持仓比变化。
+
+    妖币逻辑废弃 5m/4h，所以这里只剩 15m / 1h / 1d 三个维度。
+    """
     f = cfg["filters"]
     bars = {
-        "m5": int(f.get("tf_bars_5m", 3)),
-        "m15": int(f.get("tf_bars_15m", 4)),
-        "h4": int(f.get("tf_bars_4h", 3)),
+        "m15": int(f.get("tf_bars_15m", 3)),
+        "h1": int(f.get("tf_bars_1h", 3)),
         "d1": int(f.get("tf_bars_1d", 7)),
     }
     tf: dict = {}
-    for key, kl in (("m5", hit.get("_k5")), ("m15", hit.get("_k15")), ("h4", hit.get("_k4h"))):
+    for key, kl in (("m15", hit.get("_k15")), ("h1", hit.get("_k1h"))):
         if not kl:
             continue
         st = _tf_kline_stats(kl, bars[key])
@@ -1124,15 +1162,16 @@ def _smart_money(hit: dict, cfg: dict) -> None:
         print(f"  [warn] {hit['symbol']} 1d K线失败：{err}")
     hit["tf"] = tf
 
-    names = {"m5": "5m", "m15": "15m", "h4": "4h", "d1": "1d"}
+    names = {"m15": "15m", "h1": "1h", "d1": "1d"}
+    order = ("m15", "h1", "d1")
     k_parts = [
         f"{names[k]} {tf[k]['verdict']} {tf[k]['chg']:+.1f}%（{tf[k]['bars']}根·量{tf[k]['vol']:.1f}×）"
-        for k in ("m5", "m15", "h4", "d1") if k in tf
+        for k in order if k in tf
     ]
 
     oi_tf = hit.get("oi_tf") or {}
     l_parts = []
-    for k in ("m5", "m15", "h4", "d1"):
+    for k in order:
         seg = oi_tf.get(k) or {}
         if seg.get("acct") is None and seg.get("size") is None:
             continue
@@ -1148,81 +1187,80 @@ def _smart_money(hit: dict, cfg: dict) -> None:
             txt += f"({size_d:+.2f})"
         l_parts.append(txt)
 
-    h4 = tf.get("h4") or {}
+    h1 = tf.get("h1") or {}
     d1 = tf.get("d1") or {}
-    m5 = tf.get("m5") or {}
     m15 = tf.get("m15") or {}
-    up_trend = (h4.get("chg", 0) > 0.5) and (d1.get("chg", 0) > 0.5)
-    down_trend = (h4.get("chg", 0) < -0.5) and (d1.get("chg", 0) < -0.5)
-    m5_chg = m5.get("chg", 0.0)
+    up_trend = (h1.get("chg", 0) > 0.5) and (d1.get("chg", 0) > 0.5)
+    down_trend = (h1.get("chg", 0) < -0.5) and (d1.get("chg", 0) < -0.5)
     m15_chg = m15.get("chg", 0.0)
 
     bias = 0
     tag = ""
-    if up_trend and m5_chg > 0:
-        bias, tag = 2, "多周期共振做多（4h/1d 上行 + 5m 顺势）"
-    elif down_trend and m5_chg < 0:
-        bias, tag = -2, "多周期共振做空（4h/1d 下行 + 5m 顺势）"
-    elif up_trend and m5_chg < 0:
-        bias, tag = 1, "上升趋势中的回调（4h/1d 仍上行，偏洗盘低吸）"
-    elif down_trend and m5_chg > 0:
-        bias, tag = -1, "下跌趋势中的反弹（4h/1d 仍下行，偏诱多）"
-    elif m5_chg > 0 and m15_chg > 0 and not down_trend:
-        bias, tag = 1, "短周期转强（5m/15m 同向上行）"
-    elif m5_chg < 0 and m15_chg < 0 and not up_trend:
-        bias, tag = -1, "短周期转弱（5m/15m 同向下行）"
+    if up_trend and m15_chg > 0:
+        bias, tag = 2, "多周期共振做多（1h/1d 上行 + 15m 顺势起爆）"
+    elif down_trend and m15_chg < 0:
+        bias, tag = -2, "多周期共振做空（1h/1d 下行 + 15m 顺势砸盘）"
+    elif up_trend and m15_chg < 0:
+        bias, tag = 1, "上升趋势中的回调（1h/1d 仍上行，偏洗盘低吸）"
+    elif down_trend and m15_chg > 0:
+        bias, tag = -1, "下跌趋势中的反弹（1h/1d 仍下行，偏诱多）"
+    elif m15_chg > 0 and not down_trend:
+        bias, tag = 1, "短周期转强（15m 放量上行）"
+    elif m15_chg < 0 and not up_trend:
+        bias, tag = -1, "短周期转弱（15m 放量下行）"
     else:
         tag = "多周期方向不一致，无明显庄家动作"
 
     # 大户账户数 vs 持仓量背离：人多钱少 = 散户接盘，人少钱多 = 大户集中
-    h4oi = oi_tf.get("h4") or {}
-    acct_d = h4oi.get("acct_d")
-    size_d = h4oi.get("size_d")
+    h1oi = oi_tf.get("h1") or {}
+    acct_d = h1oi.get("acct_d")
+    size_d = h1oi.get("size_d")
     diverge = ""
     if acct_d is not None and size_d is not None:
         if acct_d > 0.02 and size_d < -0.02:
             bias -= 1
-            diverge = "4h 大户账户数增、持仓量降 → 散户进场接盘、大户减仓，顶部特征"
+            diverge = "1h 大户账户数增、持仓量降 → 散户进场接盘、大户减仓，顶部特征"
         elif acct_d < -0.02 and size_d > 0.02:
             bias += 1
-            diverge = "4h 大户账户数降、持仓量增 → 大户集中加仓、散户离场，底部特征"
+            diverge = "1h 大户账户数降、持仓量增 → 大户集中加仓、散户离场，底部特征"
         elif acct_d > 0.02 and size_d > 0.02:
-            diverge = "4h 大户账户与持仓同步增 → 集体加仓"
+            diverge = "1h 大户账户与持仓同步增 → 集体加仓"
         elif acct_d < -0.02 and size_d < -0.02:
-            diverge = "4h 大户账户与持仓同步减 → 集体撤退"
+            diverge = "1h 大户账户与持仓同步减 → 集体撤退"
 
-    # 周期相位：1d 看大方向，4h 看当下动作，两者组合出庄家在哪个阶段
+    # 周期相位：1d 定大方向，1h 看当下动作
     d1_chg = d1.get("chg", 0.0)
-    h4_chg = h4.get("chg", 0.0)
+    h1_chg = h1.get("chg", 0.0)
+    h1_vol = h1.get("vol", 0.0)
     phase = ""
-    if d1_chg > 15 and h4_chg < -4:
-        phase = "高位派发（1d 已大涨，4h 放量下杀）"
+    if d1_chg > 15 and h1_chg < -4:
+        phase = "高位派发（1d 已大涨，1h 放量下杀）"
         bias -= 1
-    elif d1_chg < -15 and h4_chg > 4:
-        phase = "低位反抽（1d 深跌后 4h 放量拉起）"
+    elif d1_chg < -15 and h1_chg > 4:
+        phase = "低位反抽（1d 深跌后 1h 放量拉起）"
         bias += 1
-    elif d1_chg > 15 and h4_chg > 4:
-        phase = "主升加速（1d/4h 同向放量上行）"
-    elif d1_chg < -15 and h4_chg < -4:
-        phase = "下跌延续（1d/4h 同向放量下行）"
-    elif abs(d1_chg) < 8 and abs(h4_chg) < 2:
+    elif d1_chg > 15 and h1_chg > 4:
+        phase = "主升加速（1d/1h 同向放量上行）"
+    elif d1_chg < -15 and h1_chg < -4:
+        phase = "下跌延续（1d/1h 同向放量下行）"
+    elif abs(d1_chg) < 8 and abs(h1_chg) < 2:
         phase = "横盘蓄势"
 
-    # 卡片用的一行摘要（4 维 + 大户 4h + 阶段）
+    # 卡片用的一行摘要
     short_k = [
         f"{names[k]} {tf[k]['verdict']}{tf[k]['chg']:+.1f}%"
-        for k in ("m5", "m15", "h4", "d1") if k in tf
+        for k in order if k in tf
     ]
     short = "｜".join(short_k)
-    h4seg = oi_tf.get("h4") or {}
-    if h4seg.get("acct") is not None or h4seg.get("size") is not None:
-        seg = "大户4h "
-        seg += f"账户{h4seg['acct']:.2f}" if h4seg.get("acct") is not None else "账户-"
-        if h4seg.get("acct_d") is not None:
-            seg += f"({h4seg['acct_d']:+.2f})"
-        seg += f"/持仓{h4seg['size']:.2f}" if h4seg.get("size") is not None else "/持仓-"
-        if h4seg.get("size_d") is not None:
-            seg += f"({h4seg['size_d']:+.2f})"
+    h1seg = oi_tf.get("h1") or {}
+    if h1seg.get("acct") is not None or h1seg.get("size") is not None:
+        seg = "大户1h "
+        seg += f"账户{h1seg['acct']:.2f}" if h1seg.get("acct") is not None else "账户-"
+        if h1seg.get("acct_d") is not None:
+            seg += f"({h1seg['acct_d']:+.2f})"
+        seg += f"/持仓{h1seg['size']:.2f}" if h1seg.get("size") is not None else "/持仓-"
+        if h1seg.get("size_d") is not None:
+            seg += f"({h1seg['size_d']:+.2f})"
         short += ("｜" if short else "") + seg
     if phase:
         short += ("｜" if short else "") + f"阶段 {phase}"
@@ -1240,7 +1278,205 @@ def _smart_money(hit: dict, cfg: dict) -> None:
     if diverge:
         text += f"；{diverge}"
     hit["smart"] = {"bias": bias, "tag": tag, "phase": phase, "text": text or "数据不足",
-                    "short": hit.get("smart_short") or "", "tf": tf, "oi_tf": oi_tf}
+                    "short": hit.get("smart_short") or "", "tf": tf, "oi_tf": oi_tf,
+                    "h1_vol": h1_vol}
+
+
+# ---------------------------------------------------------------------------
+# 妖币前置筛选器（最高优先级）：控盘率 / Vol-OI / 叙事 / 阶段
+# 不过这一层，后面的体检、消息、胜率全都不跑——省算力，也避免垃圾信号进卡片。
+# ---------------------------------------------------------------------------
+MEME_WORDS = {
+    "DOGE", "SHIB", "PEPE", "WIF", "BONK", "FLOKI", "MEME", "MOG", "POPCAT", "BOME",
+    "ACT", "PNUT", "CHILLGUY", "GOAT", "FARTCOIN", "AI16Z", "MOODENG", "TRUMP", "MELANIA",
+    "BRETT", "TURBO", "LADYS", "AIDOGE", "PORK", "NEIRO", "HIPPO", "BAN", "SIGMA", "GIGA",
+}
+AI_WORDS = {
+    "AI", "AGIX", "FET", "RENDER", "TAO", "WLD", "GRT", "OCEAN", "NEAR", "ARKM", "AI16Z",
+    "VIRTUAL", "AIXBT", "GRIFFAIN", "SWARMS", "ELIZA", "ZEREBRO", "DOLOS", "AVA", "COOKIE",
+    "TAI", "OLAS", "NOS", "PHB", "AIOZ", "CGPT", "AGI", "NMR",
+}
+CELEB_WORDS = {
+    "TRUMP", "MELANIA", "BIDEN", "ELON", "MUSK", "KANYE", "JESUS", "BODEN", "TREMP",
+    "RFK", "VANCE", "MAGA", "DADDY", "TITCOIN", "JAIL", "FREE",
+}
+NARRATIVE_NEWS_KW = {
+    "AI": ["ai", "人工智能", "大模型", "agent", "gpt", "llm"],
+    "Meme": ["meme", "梗", "土狗", "meme币"],
+    "名人": ["trump", "特朗普", "马斯克", "musk", "elon", "喊单", "站台"],
+}
+
+
+def _vol_oi(hit: dict) -> float | None:
+    """Vol/OI = 24h 成交额 / 持仓名义价值。>20 倍是庄家对倒刷量的典型特征。"""
+    # 优先用 contract_stats 的精确 open_interest_usd；拿不到就退回 ticker 自带的 total_size 推算值
+    oi_usd = hit.get("oi_usd") or hit.get("oi_usd_ticker")
+    qv = hit.get("quote_volume_24h")
+    try:
+        if not oi_usd or float(oi_usd) <= 0 or not qv:
+            return None
+        return float(qv) / float(oi_usd)
+    except (TypeError, ValueError):
+        return None
+
+
+def _control_rate(hit: dict, cfg: dict) -> tuple[float | None, str]:
+    """控盘率（0-100）。
+
+    主口径：大户持仓占比 = (top_long_size + top_short_size) / open_interest，直接 ×100。
+    这是 Gate contract_stats 的真实字段，实测能清晰分层：BTC/DOGE/PEPE 只有 11-16%，
+    高控盘小币（如 WIF）能到 94%——正是妖币和大盘币的分水岭。
+
+    降级口径：拿不到大户持仓字段时，用「Vol/OI 对倒强度 60% + OI/流通市值 40%」代理。
+    """
+    f = cfg["filters"]
+    top_share = hit.get("top_share")
+    vol_oi = _vol_oi(hit)
+    oi_usd = hit.get("oi_usd")
+    mcap = hit.get("mcap")
+
+    if top_share is not None:
+        # top_long_size + top_short_size 是双向持仓，会超过总持仓（实测最高 107.8%），cap 到 100
+        cr = min(100.0, max(0.0, float(top_share) * 100))
+        parts = [f"大户持仓占比 {cr:.1f}%"]
+        if vol_oi is not None:
+            parts.append(f"Vol/OI {vol_oi:.1f}")
+        return cr, "；".join(parts)
+
+    score = 0.0
+    weight = 0.0
+    parts = []
+    if vol_oi is not None:
+        score += 0.60 * min(1.0, max(0.0, vol_oi / max(1e-9, float(f.get("vol_oi_min", 20.0)))))
+        weight += 0.60
+        parts.append(f"Vol/OI {vol_oi:.1f}")
+    if oi_usd and mcap:
+        ratio = float(oi_usd) / float(mcap)
+        score += 0.40 * min(1.0, max(0.0, ratio / max(1e-9, float(f.get("control_oi_mcap_ref", 0.05)))))
+        weight += 0.40
+        parts.append(f"OI/市值 {ratio * 100:.2f}%")
+    if weight <= 0:
+        return None, "控盘率数据缺失"
+    return score / weight * 100, "代理口径（无大户持仓字段）｜" + "；".join(parts)
+
+
+def _narrative(hit: dict, cfg: dict) -> tuple[list[str], int]:
+    """叙事标签与热度分：AI / Meme / 名人喊单，另看新闻标题命中。"""
+    base = str(hit.get("base") or "").upper()
+    tags: list[str] = []
+    if base in MEME_WORDS:
+        tags.append("Meme")
+    if base in AI_WORDS:
+        tags.append("AI")
+    if base in CELEB_WORDS:
+        tags.append("名人")
+
+    blob = " ".join(
+        str(x) for x in ([hit.get("news") or ""] + list(hit.get("news_titles") or []))
+    ).lower()
+    for tag, kws in NARRATIVE_NEWS_KW.items():
+        if tag not in tags and any(k in blob for k in kws):
+            tags.append(tag)
+
+    heat = 30
+    if "名人" in tags:
+        heat = 95
+    elif "Meme" in tags:
+        heat = 90
+    elif "AI" in tags:
+        heat = 85
+    if len(tags) >= 2:
+        heat = min(100, heat + 5)
+    return tags, heat
+
+
+def _stage(hit: dict, cfg: dict) -> tuple[str, str, str]:
+    """阶段判定：潜伏期 / 起爆期 / 派发期 / 观察期。返回 (阶段, emoji, 依据)。"""
+    f = cfg["filters"]
+    vol_ratio = float(hit.get("vol_ratio") or 0)
+    vol_oi = _vol_oi(hit)
+    ch24 = float(hit.get("change_24h") or 0)
+    ch15 = float(hit.get("change_15m") or 0)
+    fr = hit.get("funding_rate")
+    oi_tf = hit.get("oi_tf") or {}
+    h1oi = (oi_tf.get("h1") or {}).get("oi")
+    liq = (hit.get("liq_long_usd") or 0) + (hit.get("liq_short_usd") or 0)
+    qv = float(hit.get("quote_volume_24h") or 0)
+
+    # 派发期：价格高位但 1h 持仓量在掉，或出现巨量清算
+    if ch24 >= 25 and ((h1oi is not None and h1oi <= -2) or (qv > 0 and liq > qv * 0.01)):
+        why = []
+        if h1oi is not None and h1oi <= -2:
+            why.append(f"1h-OI {h1oi:+.1f}% 下降")
+        if qv > 0 and liq > qv * 0.01:
+            why.append(f"清算 ${human_amount(liq)}")
+        return "派发期", "⚠️", "；".join(why) or "高位滞涨"
+
+    # 起爆期：15m 暴力放量 / Vol-OI 飙升 / 费率极负
+    fire = []
+    if vol_ratio >= float(f.get("stage_fire_vol_ratio", 2.0)):
+        fire.append(f"15m 量比 {vol_ratio:.1f}×")
+    if vol_oi is not None and vol_oi >= float(f.get("stage_fire_vol_oi", 15.0)):
+        fire.append(f"Vol/OI {vol_oi:.1f}")
+    if fr is not None and fr <= float(f.get("stage_fire_funding", -0.0003)):
+        fire.append(f"费率 {fr * 100:.3f}% 极负")
+    if fire and (vol_ratio >= 1.8 or abs(ch15) >= 2.0 or (fr is not None and fr <= -0.0003)):
+        return "起爆期", "🔥", "；".join(fire)
+
+    # 潜伏期：缩量、影线乱飞、OI 缓增
+    if vol_ratio <= float(f.get("stage_hide_vol_ratio", 1.3)) and abs(ch24) <= 15:
+        h1o = (oi_tf.get("h1") or {}).get("oi")
+        if h1o is None or -3 <= h1o <= 10:
+            return "潜伏期", "🌙", f"缩量 {vol_ratio:.2f}×、24h {ch24:+.1f}%、OI 未大幅流出"
+
+    return "观察期", "👀", f"量比 {vol_ratio:.2f}×、24h {ch24:+.1f}%"
+
+
+def _yao_index(hit: dict, cfg: dict) -> int:
+    """妖指（0-100）= 控盘率 60% + 叙事热度 40%。"""
+    cr = hit.get("control_rate")
+    heat = hit.get("narrative_heat") or 30
+    if cr is None:
+        return int(round(heat * 0.6))
+    return int(round(float(cr) * 0.6 + heat * 0.4))
+
+
+def yao_prefilter(hit: dict, cfg: dict) -> tuple[bool, str]:
+    """妖币前置筛选器（硬性）：控盘率 / Vol-OI / 阶段。不过就淘汰，不进后续分析。"""
+    f = cfg["filters"]
+    if not f.get("yao_enabled", True):
+        return True, ""
+
+    vol_oi = _vol_oi(hit)
+    hit["vol_oi"] = vol_oi
+    cr, cr_txt = _control_rate(hit, cfg)
+    hit["control_rate"] = cr
+    hit["control_txt"] = cr_txt
+    tags, heat = _narrative(hit, cfg)
+    hit["narrative"] = tags
+    hit["narrative_heat"] = heat
+    stage, emoji, why = _stage(hit, cfg)
+    hit["stage"] = stage
+    hit["stage_emoji"] = emoji
+    hit["stage_why"] = why
+    hit["yao_index"] = _yao_index(hit, cfg)
+
+    min_voi = float(f.get("vol_oi_min", 20.0))
+    if vol_oi is None:
+        return False, "OI 数据缺失（拿不到持仓量，无法判断对倒强度）"
+    if vol_oi < min_voi:
+        return False, f"Vol/OI {vol_oi:.1f} < {min_voi:.0f}（对倒不够凶）"
+
+    min_ctrl = float(f.get("control_min", 90.0))
+    if cr is None:
+        return False, "控盘率数据缺失"
+    if cr < min_ctrl:
+        return False, f"控盘率 {cr:.0f}% < {min_ctrl:.0f}%（{cr_txt}）"
+
+    if stage == "派发期":
+        return False, f"派发期不追（{why}）"
+
+    return True, f"控盘 {cr:.0f}%｜Vol/OI {vol_oi:.1f}｜{stage}｜妖指 {hit['yao_index']}"
 
 
 def _adaptive_pct(closed: list, f: dict) -> float:
@@ -1260,8 +1496,11 @@ def _adaptive_pct(closed: list, f: dict) -> float:
     return max(base * 0.5, min(base * 1.5, need))
 
 
-def five_min_trigger(cfg: dict, k5: list) -> dict | None:
-    """第一层漏斗：只看 5m 量价，不达标直接丢，省掉后续所有请求与算力。"""
+def trigger_scan(cfg: dict, k5: list) -> dict | None:
+    """第一层漏斗：只看 15m 量价（妖币起爆周期），不达标直接丢，省掉后续所有请求与算力。
+
+    参数名 k5 是历史命名，实际传入的是 15m K 线。
+    """
     f = cfg["filters"]
     lookback = int(f["surge_5m_lookback"])
     if not k5 or len(k5) < lookback + 3:
@@ -1401,7 +1640,7 @@ def probe_sources(cfg: dict) -> int:
         c2["market"]["source"] = src
         try:
             tk = fetch_tickers(c2)
-            k5 = fetch_klines(c2, "BTCUSDT", "5m", 3)
+            k5 = fetch_klines(c2, "BTCUSDT", "15m", 3)
             print(f"  [{src}] OK · ticker {len(tk)} 个 · 5m K线 {len(k5)} 根"
                   + (f" · 最新 {k5[-1][4]}" if k5 else ""))
         except Exception as err:  # noqa: BLE001
@@ -1451,19 +1690,40 @@ def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[
             coarse = keep
     coarse.sort(key=lambda x: float(x["quoteVolume"]), reverse=True)
     limit = int(f.get("funnel_prefilter_limit") or 0) or int(f["candidate_limit"])
-    if limit > 0:
-        coarse = coarse[:limit]
+    if limit > 0 and len(coarse) > limit:
+        # 候选池按「妖币优先」入池：真妖币成交额小，纯按成交额降序会被 BTC/ETH 这类挤光，
+        # 15m 异动根本轮不到它们。改成 Vol/OI 高的先占 2/3 名额，成交额大的补 1/3。
+        _voi_min_oi = float(f.get("candidate_voi_min_oi_usd", 50_000))
+
+        def _voi(t: dict) -> float:
+            oi = float(t.get("openInterest") or 0)
+            qv = float(t.get("quoteVolume") or 0)
+            return qv / oi if oi >= _voi_min_oi else 0.0
+
+        _quota = int(f.get("candidate_voi_quota") or 0) or max(1, limit * 2 // 3)
+        by_voi = sorted(coarse, key=_voi, reverse=True)[:_quota]
+        merged: list[dict] = []
+        seen: set[str] = set()
+        for t in by_voi + coarse:
+            if t["symbol"] in seen:
+                continue
+            seen.add(t["symbol"])
+            merged.append(t)
+            if len(merged) >= limit:
+                break
+        coarse = merged
+        print(f"  候选池 {len(merged)} 个：Vol/OI 优先 {len(by_voi)} 个 + 成交额补足")
 
     funnel = bool(f.get("funnel_enabled", True))
     stats = {"coarse": len(coarse), "triggered": 0, "analysed": 0, "raw": raw_n}
     hits: list[dict] = []
 
-    # 第一层漏斗并发拉 5m K 线（顺序拉 100+ 个币太慢，会拖垮 5 分钟一轮的 cron）
+    # 第一层漏斗并发拉 15m K 线（顺序拉 100+ 个币太慢，会拖垮一轮 cron）
     def _pull(t: dict):
         try:
-            return t, fetch_klines(cfg, t["symbol"], "5m", 40)
+            return t, fetch_klines(cfg, t["symbol"], "15m", 120)
         except Exception as err:  # noqa: BLE001
-            print(f"  [warn] 拉取 {t['symbol']} 5m K线失败：{err}")
+            print(f"  [warn] 拉取 {t['symbol']} 15m K线失败：{err}")
             return t, None
 
     workers = max(1, int(f.get("funnel_workers", 8)))
@@ -1473,23 +1733,36 @@ def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[
     for t, k5 in prefetched:
         sym = t["symbol"]
         base = sym[: -len(cfg["market"]["quote_asset"])]
-        mcap = (market_map.get(base) or {}).get("market_cap") or None
+        _mi = market_map.get(base) or {}
+        mcap = _mi.get("market_cap") or None
         if not k5:
             continue
 
-        # 第一层：5m 量价不达标 → 直接跳过，不拉 15m/4h、不体检、不搜消息
-        if funnel and not five_min_trigger(cfg, k5):
+        # 妖币通道：Vol/OI 异常高说明庄家在疯狂对倒，这类币在潜伏期本来就没有 15m 异动，
+        # 用「有没有异动」卡它等于把真妖币全筛掉。对倒强度够的直接进分析，交给 _stage 判阶段。
+        _oi_t = float(t.get("openInterest") or 0)
+        _qv_t = float(t.get("quoteVolume") or 0)
+        _voi_t = (_qv_t / _oi_t) if _oi_t > 0 else 0.0
+        _yao_gate = float(f.get("yao_voi_gate", 10.0))
+        is_yao = _voi_t >= _yao_gate
+
+        # 第一层：15m 量价不达标且不是妖币通道 → 直接跳过，不拉 1h、不体检、不搜消息
+        if funnel and not is_yao and not trigger_scan(cfg, k5):
             continue
         stats["triggered"] += 1
 
         try:
-            k15 = fetch_klines(cfg, sym, "15m", 100)
-            k4h = fetch_klines(cfg, sym, "4h", 40)
+            k1h = fetch_klines(cfg, sym, "1h", 60)
         except Exception as err:  # noqa: BLE001
-            print(f"  [warn] 拉取 {sym} K线失败：{err}")
+            print(f"  [warn] 拉取 {sym} 1h K线失败：{err}")
             continue
-        hit = analyse_symbol(t, k15, k5, k4h, cfg, mcap)
+        hit = analyse_symbol(t, k5, k1h, cfg, mcap, force=is_yao)
         if hit:
+            hit["name"] = _mi.get("name") or base
+            hit["oi_usd_ticker"] = _oi_t
+            hit["yao_channel"] = is_yao
+            if is_yao:
+                print(f"  [妖币通道] {sym} Vol/OI {_voi_t:.1f}（无异动也进分析）")
             hits.append(hit)
             stats["analysed"] += 1
 
@@ -1497,7 +1770,7 @@ def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[
     RUN_STATS.update({"skip": False, "coarse": stats["coarse"], "triggered": stats["triggered"],
                       "analysed": stats["analysed"]})
     print(
-        f"漏斗：粗筛 {stats['coarse']}（原始 {stats.get('raw', stats['coarse'])}） → 5m 触发 {stats['triggered']}"
+        f"漏斗：粗筛 {stats['coarse']}（原始 {stats.get('raw', stats['coarse'])}） → 15m 触发 {stats['triggered']}"
         f" → 成立 {stats['analysed']}（拦截 {stats['coarse'] - stats['triggered']} 个）"
     )
     return hits
@@ -1869,7 +2142,7 @@ def fetch_open_interest(cfg: dict, symbol: str) -> dict | None:
     try:
         resp = SESSION.get(
             "https://api.gateio.ws/api/v4/futures/usdt/contract_stats",
-            params={"contract": f"{base}_USDT", "interval": "5m", "limit": 144},
+            params={"contract": f"{base}_USDT", "interval": "15m", "limit": 200},
             timeout=timeout,
         )
         if resp.status_code < 400:
@@ -1907,11 +2180,33 @@ def fetch_open_interest(cfg: dict, symbol: str) -> dict | None:
                             rows1d = sorted(r1, key=lambda r: int(r.get("time") or 0))
                 except Exception:  # noqa: BLE001
                     rows1d = []
+                def _num(row, key):
+                    try:
+                        val = row.get(key)
+                        return float(val) if val not in (None, "") else None
+                    except (TypeError, ValueError):
+                        return None
+
+                oi_now = _num(last, "open_interest")
+                oi_usd = _num(last, "open_interest_usd")
+                tl = _num(last, "top_long_size")
+                ts_ = _num(last, "top_short_size")
+                # 控盘率原料：前 N 名大户持仓 / 全市场持仓
+                top_share = None
+                if oi_now and oi_now > 0 and (tl is not None or ts_ is not None):
+                    top_share = ((tl or 0) + (ts_ or 0)) / oi_now
                 return {
                     "change_pct": (seq[-1] / seq[0] - 1) * 100,
                     "source": "Gate",
                     "rows5m": rows,
                     "rows1d": rows1d,
+                    "oi_usd": oi_usd,
+                    "oi": oi_now,
+                    "top_long_size": tl,
+                    "top_short_size": ts_,
+                    "top_share": top_share,
+                    "long_users": _num(last, "long_users"),
+                    "short_users": _num(last, "short_users"),
                     "short_liq": sum(float(r.get("short_liq_size") or 0) for r in rows),
                     "long_liq": sum(float(r.get("long_liq_size") or 0) for r in rows),
                     "top_lsr": _f(last, "top_lsr_account"),
@@ -1966,14 +2261,20 @@ def assess_oi(hit: dict, cfg: dict) -> None:
     hit["taker_ratio"] = oi.get("taker_ratio")
     if oi.get("rows5m"):
         bars = {
-            "m5": int(cfg["filters"].get("tf_bars_5m", 3)),
-            "m15": int(cfg["filters"].get("tf_bars_15m", 4)),
-            "h4": int(cfg["filters"].get("tf_bars_4h", 3)),
+            "m15": int(cfg["filters"].get("tf_bars_15m", 3)),
+            "h1": int(cfg["filters"].get("tf_bars_1h", 3)),
             "d1": int(cfg["filters"].get("tf_bars_1d", 7)),
         }
         hit["oi_tf"] = _oi_multi_tf(oi["rows5m"], oi.get("rows1d") or [], bars)
     hit["liq_long_usd"] = oi.get("long_liq_usd")
     hit["liq_short_usd"] = oi.get("short_liq_usd")
+    hit["oi_usd"] = oi.get("oi_usd")
+    hit["oi_raw"] = oi.get("oi")
+    hit["top_share"] = oi.get("top_share")
+    hit["top_long_size"] = oi.get("top_long_size")
+    hit["top_short_size"] = oi.get("top_short_size")
+    hit["long_users"] = oi.get("long_users")
+    hit["short_users"] = oi.get("short_users")
     if oi.get("funding") is not None:
         hit["funding_rate"] = oi["funding"]
     fake = f["fake_volume_ratio"]
@@ -2263,30 +2564,30 @@ def _key_levels(hit: dict, direction: str) -> tuple[float, float, str]:
     price = float(hit["price"])
     lo2, hi2 = float(hit["lo_2h"]), float(hit["hi_2h"])
     if direction == "做多":
-        sup = float(hit.get("hi20_4h") or 0.0) if hit.get("breakout_4h") else lo2
+        sup = float(hit.get("hi20_1h") or 0.0) if hit.get("breakout_1h") else lo2
         if sup <= 0 or sup > price:
             sup = lo2
         res = hi2 if hi2 > price else float(hit.get("hi_24h") or price * 1.02)
-        return sup, res, f"支撑 {fmt_price(sup)}（{'前高转支撑' if hit.get('breakout_4h') else '2h 低点'}）/ 阻力 {fmt_price(res)}"
-    res = float(hit.get("lo20_4h") or 0.0) if hit.get("breakdown_4h") else hi2
+        return sup, res, f"支撑 {fmt_price(sup)}（{'前高转支撑' if hit.get('breakout_1h') else '2h 低点'}）/ 阻力 {fmt_price(res)}"
+    res = float(hit.get("lo20_1h") or 0.0) if hit.get("breakdown_1h") else hi2
     if res <= 0 or res < price:
         res = hi2
     sup = lo2 if lo2 < price else float(hit.get("lo_24h") or price * 0.98)
-    return sup, res, f"阻力 {fmt_price(res)}（{'前低转阻力' if hit.get('breakdown_4h') else '2h 高点'}）/ 支撑 {fmt_price(sup)}"
+    return sup, res, f"阻力 {fmt_price(res)}（{'前低转阻力' if hit.get('breakdown_1h') else '2h 高点'}）/ 支撑 {fmt_price(sup)}"
 
 
 def _stop_from_zone(z_low: float, z_high: float, direction: str, hit: dict, f: dict) -> tuple[float, float]:
-    """止损放在挂单区外侧的结构位之后，再按 max_stop_pct 兜底。"""
+    """止损放在挂单区外侧的关键结构位之后。妖币模式：结构位优先，允许放宽到 30%。"""
     atr = float(hit.get("atr5m") or 0.0) or (z_low * 0.004)
-    cap = float(f.get("max_stop_pct", 12.0))
+    cap = float(f.get("max_stop_pct", 30.0))
     mid = (z_low + z_high) / 2
     if direction == "做多":
-        sup = float(hit.get("hi20_4h") or 0.0) if hit.get("breakout_4h") else float(hit["lo_2h"])
+        sup = float(hit.get("hi20_1h") or 0.0) if hit.get("breakout_1h") else float(hit["lo_2h"])
         sup = sup if 0 < sup < z_low else z_low
         raw = min(z_low - 0.5 * atr, sup - 1.0 * atr)
         stop = max(raw, mid * (1 - cap / 100))
     else:
-        res = float(hit.get("lo20_4h") or 0.0) if hit.get("breakdown_4h") else float(hit["hi_2h"])
+        res = float(hit.get("lo20_1h") or 0.0) if hit.get("breakdown_1h") else float(hit["hi_2h"])
         res = res if res > z_high else z_high
         raw = max(z_high + 0.5 * atr, res + 1.0 * atr)
         stop = min(raw, mid * (1 + cap / 100))
@@ -2298,13 +2599,12 @@ def _stop_from_zone(z_low: float, z_high: float, direction: str, hit: dict, f: d
     min_pct = max(floor_pct, floor_atr)
     if abs((stop / mid - 1) * 100) < min_pct:
         stop = mid * (1 - min_pct / 100) if direction == "做多" else mid * (1 + min_pct / 100)
-    # 结构止损太远时改用 ATR 基准：短线扛 10% 的止损没有意义，5m 级别 2-5% 才是合理量级
-    soft_cap = float(f.get("max_stop_soft_pct", 5.0))
-    atr_pct = atr / mid * 100 if mid > 0 else 1.0
+    # 妖币大止损机制：结构位优先，只要幅度 < soft_cap（默认 30%）就保留结构止损，
+    # 不再硬压到 3×ATR——庄家洗盘专挑结构位扫，止损放太近等于送人头。
+    soft_cap = float(f.get("max_stop_soft_pct", 30.0))
     dist_pct = abs((stop / mid - 1) * 100) if mid > 0 else 0.0
-    limit_pct = min(soft_cap, max(2.0, 3.0 * atr_pct))
-    if dist_pct > limit_pct:
-        stop = mid * (1 - limit_pct / 100) if direction == "做多" else mid * (1 + limit_pct / 100)
+    if dist_pct > soft_cap:
+        stop = mid * (1 - soft_cap / 100) if direction == "做多" else mid * (1 + soft_cap / 100)
     return stop, (stop / mid - 1) * 100
 
 
@@ -2330,19 +2630,23 @@ def _short_term(hit: dict, cfg: dict) -> tuple[str, str]:
             return "观望", f"不追高（24h 已涨 {hit['change_24h']:.0f}%），等回踩 {fmt_price(hit['lo_2h'])}"
         if hit["change_5m"] >= f["max_5m_pump_pct"]:
             return "观望", f"等回踩（单根 5m 已涨 {hit['change_5m']:.1f}%，追进去容易被套）"
-        if hit["change_24h"] <= -25 and not hit.get("breakout_4h"):
+        if hit["change_24h"] <= -25 and not hit.get("breakout_1h"):
             return "观望", f"不接刀（24h 跌 {abs(hit['change_24h']):.0f}%，缩量反抽不是右侧）"
-        if not hit.get("above_ma20_5m") and not hit.get("breakout_4h"):
-            return "观望", "价格仍在 5m 20 均线下方，右侧没成立"
+        if not hit.get("above_ma20_5m") and not hit.get("breakout_1h"):
+            # 妖币通道的潜伏/起爆期本来就在均线附近反复洗，不能要求右侧成立才给方向，
+            # 否则前置筛选过的真妖币永远被判观望，整条链路白做。
+            if not (hit.get("yao_channel") and hit.get("stage") in ("潜伏期", "起爆期")):
+                return "观望", "价格仍在 15m 20 均线下方，右侧没成立"
     else:  # 做空
         if hit["change_24h"] <= -f["max_dump_24h_pct"]:
             return "观望", f"不追杀（24h 已跌 {abs(hit['change_24h']):.0f}%，低位做空赔率差），等反抽 {fmt_price(hit['hi_2h'])}"
         if hit["change_5m"] <= -f["max_5m_pump_pct"]:
             return "观望", f"等反抽（单根 5m 已跌 {abs(hit['change_5m']):.1f}%，追空容易被打脸）"
-        if hit["change_24h"] >= 25 and not hit.get("breakdown_4h"):
+        if hit["change_24h"] >= 25 and not hit.get("breakdown_1h"):
             return "观望", f"不摸顶（24h 涨 {hit['change_24h']:.0f}%，没有 4h 破位不做空）"
-        if hit.get("above_ma20_5m") and not hit.get("breakdown_4h"):
-            return "观望", "价格还在 5m 20 均线上方，做空右侧没成立"
+        if hit.get("above_ma20_5m") and not hit.get("breakdown_1h"):
+            if not (hit.get("yao_channel") and hit.get("stage") in ("潜伏期", "起爆期")):
+                return "观望", "价格还在 15m 20 均线上方，做空右侧没成立"
 
     sup, res, level_txt = _key_levels(hit, direction)
     z_low, z_high, basis = _entry_zone(hit, direction, f, sup, res)
@@ -2377,10 +2681,10 @@ def _short_term(hit: dict, cfg: dict) -> tuple[str, str]:
 
 
 def _position_plan(hit: dict, cfg: dict) -> str:
-    """仓位计划：总仓位占本金多少 + 分几批 + 每批多少 + 止损/滑点 + 开几倍杠杆。
+    """全仓（Cross Margin）仓位计划：动态杠杆 + 单笔亏损上限 + 三周期分批止盈。
 
-    风控优先：先按胜率给基准仓位，再乘风险系数（振幅/流动性/深夜/逆势），
-    最后用"满仓打止损亏损不超过本金 X%"反推上限——仓位是风险算出来的，不是感觉出来的。
+    妖币逻辑：止损放关键结构位（允许到 30%），杠杆按止损距离分档（<5%→5x、5-15%→3x、15-30%→2x），
+    再用「满仓打止损亏损不超过总仓位 risk_cap%」反推名义仓位上限。
     """
     f = cfg["filters"]
     if not f.get("position_plan_enabled", True):
@@ -2390,20 +2694,24 @@ def _position_plan(hit: dict, cfg: dict) -> str:
         return ""
 
     wr = hit.get("winrate") or 0
-    tiers = f.get("position_tiers") or [[90, 30], [85, 25], [80, 20], [75, 15], [70, 10], [65, 6]]
-    base_pct = 0.0
-    for th, pct in tiers:
-        if wr >= th:
-            base_pct = float(pct)
-            break
-    if base_pct <= 0:
-        base_pct = max(3.0, round(wr / 10.0, 1))   # 未达最低档给个象征性小仓
+    sl_pct = abs(hit.get("plan_stop_pct") or 3.0)
+    risk_cap = float(f.get("position_max_risk_pct", 30.0))
 
-    # 风险系数
+    # 动态杠杆：止损越窄杠杆越高
+    lev_tiers = f.get("lev_tiers") or [[5, 5], [15, 3], [30, 2]]
+    lev = None
+    for max_sl, lv in lev_tiers:
+        if sl_pct < float(max_sl):
+            lev = int(lv)
+            break
+    if lev is None:
+        lev = 2   # 止损超 30%：按最低档 2x 并自动缩名义仓位，风险预算仍是 30%
+
+    # 风险系数（只影响名义仓位，不改杠杆档位）
     coefs: list[str] = []
     mult = 1.0
     amp = abs(hit.get("change_24h") or 0)
-    if amp > 35:
+    if amp > 60:
         mult *= 0.7
         coefs.append("振幅过大×0.7")
     qv = hit["quote_volume_24h"]
@@ -2414,62 +2722,59 @@ def _position_plan(hit: dict, cfg: dict) -> str:
     if datetime.now(timezone.utc).hour in night_hours:
         mult *= 0.7
         coefs.append("深夜薄盘×0.7")
-    lt_dir = hit.get("lt_dir")
-    if (lt_dir == "看多" and direction == "做空") or (lt_dir == "看空" and direction == "做多"):
+    if wr < float(f.get("push_min_winrate", 65)):
         mult *= 0.6
-        coefs.append("逆势短打×0.6")
+        coefs.append(f"胜率 {wr}% 偏低×0.6")
 
-    total_pct = base_pct * mult
-    sl_pct = abs(hit.get("plan_stop_pct") or 3.0)
-    risk_cap = float(f.get("position_max_risk_pct", 1.5))
-    capped = False
-    if sl_pct > 0 and total_pct * sl_pct / 100.0 > risk_cap:
-        total_pct = risk_cap / sl_pct * 100.0
-        capped = True
-    total_pct = max(1.0, round(total_pct, 1))
+    # 名义仓位（占权益 %）：满仓打止损亏 risk_cap% 权益 → gross = risk_cap/(lev×sl_pct)
+    gross_pct = 100.0
+    if lev > 0 and sl_pct > 0:
+        gross_pct = min(100.0, risk_cap / (lev * sl_pct) * 100.0)
+    gross_pct = max(1.0, round(gross_pct * mult, 1))
+    loss_pct = gross_pct * lev * sl_pct / 100.0
 
-    # 分 3 批：做多从区间上沿往下买，做空从区间下沿往上卖
+    # 推荐持仓周期：起爆期做日内、潜伏期做周线、其余做 3 天
+    stage = hit.get("stage") or "观察期"
+    if stage == "起爆期":
+        hold = "1D"
+    elif stage == "潜伏期":
+        hold = "1W"
+    else:
+        hold = "3D"
+    tp_plans = {
+        "1D": (30, 40, 30, "推保本"),
+        "3D": (20, 30, 50, "跌破 1h 10EMA 走"),
+        "1W": (10, 20, 70, "跌破 1h 20MA 走"),
+    }
+    p1, p2, p3, move_txt = tp_plans[hold]
+
     z_low = float(hit.get("plan_entry_low") or hit["price"])
     z_high = float(hit.get("plan_entry_high") or hit["price"])
-    mid = (z_low + z_high) / 2
-    batches = f.get("position_batches") or [0.4, 0.35, 0.25]
-    prices = [z_high, mid, z_low] if direction == "做多" else [z_low, mid, z_high]
-    parts = []
-    for i, w in enumerate(batches):
-        px = prices[i] if i < len(prices) else prices[-1]
-        parts.append(f"{w*100:.0f}%（本金 {total_pct*w:.1f}%）@{fmt_price(px)}")
-    batches_txt = f"分 {len(batches)} 批：" + "、".join(parts)
+    r1 = hit.get("plan_tp1")
+    r2 = hit.get("plan_tp2")
+    stop = float(hit.get("plan_stop") or hit["price"])
 
-    loss_pct = total_pct * sl_pct / 100.0
-    slip_cap = qv * float(f.get("position_pct_of_volume", 0.005))
-    head = (
-        f"总仓 {total_pct:.1f}% 本金（胜率 {wr}%→基准 {base_pct:.0f}%"
-        + (f"×{mult:.2f}" if coefs else "")
-        + "）"
-    )
+    head = f"全仓 Cross {lev}x｜名义仓位 {gross_pct:.0f}% 权益"
     if coefs:
         head += "｜" + "、".join(coefs)
-    if capped:
-        head += f"｜受单笔亏损 ≤{risk_cap}% 本金约束已压缩"
-
     body = (
-        f"{head}｜{batches_txt}"
-        f"｜止损 {sl_pct:.1f}% → 满仓打止损亏 {loss_pct:.2f}% 本金"
-        f"｜滑点上限 ${human_amount(slip_cap)}（24h 额×0.5%）"
+        f"{head}"
+        f"｜止损 {fmt_price(stop)}（{sl_pct:.1f}%）→ 打止损亏 {loss_pct:.1f}% 总仓位"
+        f"｜挂单 {fmt_price(z_low)}–{fmt_price(z_high)}"
     )
+    if r1 and r2:
+        body += (
+            f"｜{hold} 止盈：1R {fmt_price(r1)} 平 {p1}% / 2R {fmt_price(r2)} 平 {p2}%"
+            f" / 剩 {p3}% {move_txt}"
+        )
+    body += f"｜挂单 {int(f.get('order_ttl_min', 60))} 分钟不成交就撤"
 
-    # 杠杆建议：爆仓距离 ≥ 3× 止损距离才安全，实际取安全杠杆的 1/2，且不超过 10x（逐仓）
-    lev_safe = int(100 / max(0.1, sl_pct * float(f.get("lev_safety_mult", 3))))
-    lev = max(1, min(lev_safe // 2 if lev_safe >= 4 else lev_safe, int(f.get("lev_max", 10))))
-    liq_pct = 100.0 / lev
-    body += (
-        f"｜杠杆 {lev}x 逐仓（止损 {sl_pct:.1f}%，该杠杆爆仓距离约 {liq_pct:.1f}%，"
-        f"是止损的 {liq_pct / max(0.1, sl_pct):.1f} 倍；安全上限 {lev_safe}x，不要超过）"
-    )
-    hit["plan_total_pct"] = total_pct
+    hit["plan_total_pct"] = gross_pct
     hit["plan_lev"] = lev
-    hit["plan_lev_safe"] = lev_safe
-    return body
+    hit["plan_lev_safe"] = lev
+    hit["plan_loss_pct"] = loss_pct
+    hit["plan_hold"] = hold
+    hit["plan_tp_split"] = (p1, p2, p3, move_txt)
     return body
 
 
@@ -2479,9 +2784,9 @@ def _long_view(hit: dict, daily: dict | None) -> tuple[str, str]:
     if daily and daily["hi"] > daily["lo"]:
         pos = (hit["price"] - daily["lo"]) / (daily["hi"] - daily["lo"])
         hit["pos_20d"] = pos
-    if hit.get("breakout_4h"):
+    if hit.get("breakout_1h"):
         lt_dir, stage = "看多", "吸筹完成、右侧突破"
-    elif hit.get("breakdown_4h"):
+    elif hit.get("breakdown_1h"):
         lt_dir, stage = "看空", "派发完成、右侧破位"
     elif pos is not None:
         if pos >= 0.8 and hit["change_24h"] >= 15:
@@ -2493,20 +2798,20 @@ def _long_view(hit: dict, daily: dict | None) -> tuple[str, str]:
         else:
             lt_dir, stage = "看多", "吸筹 · 区间中部蓄势"
     elif hit["change_24h"] >= 0:
-        lt_dir, stage = "看多", "吸筹 · 4h 结构偏强，日线数据缺失"
+        lt_dir, stage = "看多", "吸筹 · 1h 结构偏强，日线数据缺失"
     else:
-        lt_dir, stage = "看空", "派发 · 4h 结构偏弱，日线数据缺失"
+        lt_dir, stage = "看空", "派发 · 1h 结构偏弱，日线数据缺失"
 
     # ---- 庄家行为加权（1d 放量方向 / 4h 当下动作 / 大户持仓趋势）----
     sm = hit.get("smart") or {}
     tf = sm.get("tf") or {}
     d1 = tf.get("d1") or {}
-    h4 = tf.get("h4") or {}
+    h4 = tf.get("h1") or {}
     d1_chg = float(d1.get("chg") or 0.0)
     d1_vol = float(d1.get("vol") or 0.0)
     h4_chg = float(h4.get("chg") or 0.0)
     h4_vol = float(h4.get("vol") or 0.0)
-    h4oi = (sm.get("oi_tf") or {}).get("h4") or {}
+    h4oi = (sm.get("oi_tf") or {}).get("h1") or {}
     acct_d = h4oi.get("acct_d")
     size_d = h4oi.get("size_d")
     notes: list[str] = []
@@ -2559,7 +2864,9 @@ def _insider_hint(hit: dict) -> str:
 
 
 def assess_guru(hit: dict, cfg: dict) -> None:
-    """胜率模型（0-100）：量价 35 + 合约 25 + 消息 20 + 位置风险 20。
+    """胜率模型（0-100）：量价 30 + 消息 30 + 合约 25 + 位置风险 15。
+
+    妖币实战权重：叙事/消息和量价同等重要（妖币靠故事起飞），合约结构次之，位置只做否决参考。
 
     数据缺失的维度从分母里剔除（重新归一化），避免"取不到消息就永远不及格"。
     """
@@ -2579,35 +2886,41 @@ def assess_guru(hit: dict, cfg: dict) -> None:
     missing = 0          # 缺失维度的满分之和
     parts: dict[str, str] = {}
 
-    # ---------- A 量价结构 35 = 量能 12 + 结构 13 + 5m 量能 5 + 换手 5 ----------
+    # ---------- A 量价结构 30 = 量能 10 + 结构 11 + 15m 量能 4 + 换手 5 ----------
     if daily and daily["vol_avg"] > 0:
         ratio = hit["quote_volume_24h"] / daily["vol_avg"]
         hit["vol_vs_20d"] = ratio
         if ratio >= 2:
-            vol_score = 12
-        elif ratio >= 1.5:
             vol_score = 10
+        elif ratio >= 1.5:
+            vol_score = 8
         elif ratio >= 1.0:
-            vol_score = 7
+            vol_score = 6
         elif ratio >= 0.7:
-            vol_score = 4
+            vol_score = 3
         else:
             vol_score = 2
         vol_txt = f"量能 {ratio:.2f}×20日均量"
         if ratio >= 10:
             vol_txt += "（当心刚上币/已爆量）"
+        # 妖币通道的标的在潜伏期/起爆前夜，日量能还没放大是正常的，
+        # 但 Vol/OI 高本身就是庄家对倒的硬证据，量能维度直接给满分。
+        _voi_a = hit.get("vol_oi") or 0
+        if hit.get("yao_channel") and _voi_a >= float(f.get("vol_oi_min", 20.0)) and vol_score < 10:
+            vol_score = 10
+            vol_txt = f"Vol/OI {_voi_a:.1f} 倍对倒（日量能仅 {ratio:.2f}×，妖币通道豁免）"
     else:
         hit["vol_vs_20d"] = None
         vol_score = 0
-        missing += 12
+        missing += 10
         vol_txt = "量能 数据缺失"
         notes.append("20 日均量数据缺失")
 
     align_raw, align_txt = _vp_align(hit, direction)
-    struct_score = {20: 13, 12: 8, 8: 5, 0: 0}.get(align_raw, 5)
+    struct_score = {20: 11, 12: 7, 8: 4, 0: 0}.get(align_raw, 4)
 
     vr5 = max(hit.get("vol_ratio_5m") or 0, (hit.get("vol_ratio_5m_cum") or 0) * 0.9)
-    v5_score = 5 if vr5 >= 3 else (4 if vr5 >= 2 else (3 if vr5 >= 1.5 else (2 if vr5 >= 1 else 1)))
+    v5_score = 4 if vr5 >= 3 else (3 if vr5 >= 2 else (2 if vr5 >= 1.5 else (2 if vr5 >= 1 else 1)))
 
     turnover = hit.get("turnover")
     if turnover:
@@ -2619,7 +2932,7 @@ def assess_guru(hit: dict, cfg: dict) -> None:
         turn_txt = "换手 数据缺失"
 
     score_vp = vol_score + struct_score + v5_score + turn_score
-    parts["量价"] = f"{score_vp}/35（{vol_txt} + {align_txt} + 5m量 {vr5:.1f}× + {turn_txt}）"
+    parts["量价"] = f"{score_vp}/30（{vol_txt} + {align_txt} + 15m量 {vr5:.1f}× + {turn_txt}）"
 
     # ---------- B 合约 25 = OI 8 + 大户多空比 8 + 主动买卖比 5 + 费率 4 ----------
     oi = hit.get("oi_change")
@@ -2689,64 +3002,71 @@ def assess_guru(hit: dict, cfg: dict) -> None:
     parts["合约"] = f"{score_oi}/25（{oi_txt}、{lsr_txt}、{taker_txt}、{fr_txt}）"
     hit["contract_detail"] = f"{oi_txt}；{lsr_txt}；{taker_txt}；{fr_txt}"
 
-    # ---------- C 消息 20 ----------
+    # ---------- C 消息 30 ----------
     level = hit.get("news_level") or "无"
     resonance = hit.get("resonance") or ""
     if not hit.get("news_ok"):
         news_score = 0
-        missing += 20
+        missing += 30
         news_txt = "消息 数据缺失"
         notes.append("消息源数据缺失")
     elif resonance in ("强烈做多", "强烈做空"):
         same = (resonance == "强烈做多" and direction == "做多") or (resonance == "强烈做空" and direction == "做空")
         if same:
-            news_score, news_txt = 20, f"消息 {level} 与方向共振"
+            news_score, news_txt = 30, f"消息 {level} 与方向共振"
         elif direction == "观望":
-            news_score, news_txt = 12, f"消息 {level}"
+            news_score, news_txt = 18, f"消息 {level}"
         else:
             news_score, news_txt = 0, f"消息 {level} 与方向相悖"
     elif resonance in ("诱多风险", "诱空风险"):
         news_score, news_txt = 0, f"消息 {resonance}"
     elif level in ("重大利好", "重大利空"):
         same = (level == "重大利好" and direction == "做多") or (level == "重大利空" and direction == "做空")
-        news_score, news_txt = (16, f"消息 {level} 顺向") if same else (0, f"消息 {level} 与方向相悖")
+        news_score, news_txt = (24, f"消息 {level} 顺向") if same else (0, f"消息 {level} 与方向相悖")
     elif level == "多空交织":
-        news_score, news_txt = 8, "消息 多空交织"
+        news_score, news_txt = 12, "消息 多空交织"
     elif level == "一般":
-        news_score, news_txt = 12, "消息 有相关报道"
+        news_score, news_txt = 18, "消息 有相关报道"
     else:
-        news_score, news_txt = 6, "消息 24h 内无对应快讯"
-    parts["消息"] = f"{news_score}/20（{news_txt}）"
+        news_score, news_txt = 9, "消息 24h 内无对应快讯"
+    parts["消息"] = f"{news_score}/30（{news_txt}）"
 
-    # ---------- D 位置与风险 20 = 位置 8 + 幅度 6 + 流动性 6 ----------
+    # ---------- D 位置与风险 15 = 位置 6 + 幅度 5 + 流动性 4 ----------
     if pos is None:
         pos_score = 0
-        missing += 8
+        missing += 6
         pos_txt = "20 日位置 数据缺失"
     elif direction == "做多":
-        pos_score = 8 if pos <= 0.3 else (7 if pos <= 0.5 else (5 if pos <= 0.7 else (3 if pos <= 0.85 else 1)))
+        pos_score = 6 if pos <= 0.3 else (5 if pos <= 0.5 else (4 if pos <= 0.7 else (2 if pos <= 0.85 else 1)))
         pos_txt = f"20 日位置 {pos*100:.0f}%"
     elif direction == "做空":
-        pos_score = 8 if pos >= 0.7 else (7 if pos >= 0.5 else (5 if pos >= 0.3 else (3 if pos >= 0.15 else 1)))
+        pos_score = 6 if pos >= 0.7 else (5 if pos >= 0.5 else (4 if pos >= 0.3 else (2 if pos >= 0.15 else 1)))
         pos_txt = f"20 日位置 {pos*100:.0f}%"
     else:
-        pos_score, pos_txt = 4, f"20 日位置 {pos*100:.0f}%"
+        pos_score, pos_txt = 3, f"20 日位置 {pos*100:.0f}%"
 
     ch24 = abs(hit.get("change_24h") or 0)
-    amp_score = 6 if ch24 <= 10 else (5 if ch24 <= 20 else (3 if ch24 <= 35 else (1 if ch24 <= 50 else 0)))
+    amp_score = 5 if ch24 <= 10 else (4 if ch24 <= 20 else (3 if ch24 <= 35 else (1 if ch24 <= 50 else 0)))
     amp_txt = f"24h 振幅 {ch24:.0f}%"
 
     qv = hit["quote_volume_24h"]
-    liq_score = 6 if qv >= 5e7 else (5 if qv >= 2e7 else (4 if qv >= 1e7 else (3 if qv >= 5e6 else 2)))
+    liq_score = 4 if qv >= 5e7 else (3 if qv >= 2e7 else (3 if qv >= 1e7 else (2 if qv >= 5e6 else 1)))
     liq_txt = f"24h 额 ${human_amount(qv)}"
 
     score_pos = pos_score + amp_score + liq_score
-    parts["位置"] = f"{score_pos}/20（{pos_txt}、{amp_txt}、{liq_txt}）"
+    parts["位置"] = f"{score_pos}/15（{pos_txt}、{amp_txt}、{liq_txt}）"
 
     # ---------- 汇总（缺失维度重新归一化）----------
     raw = score_vp + score_oi + news_score + score_pos
+    # 妖币溢价：过了前置筛选（控盘 >90%、Vol/OI >20、非派发期）本身就是极强的结构信号，
+    # 而这类币在潜伏期消息面往往一片空白，不加溢价会被「消息 9/30」直接拖死。
+    _yao_bonus = 0
+    if hit.get("yao_index") is not None and float(hit["yao_index"]) >= 70:
+        _yao_bonus = 8
+        raw += _yao_bonus
+        parts["妖币溢价"] = f"+{_yao_bonus}（妖指 {hit['yao_index']}%）"
     denom = max(1, 100 - missing)
-    hit["winrate"] = int(round(raw / denom * 100))
+    hit["winrate"] = int(round(min(100.0, raw / denom * 100)))
     hit["winrate_raw"] = raw
     hit["winrate_denom"] = denom
     hit["score_parts"] = parts
@@ -2755,7 +3075,7 @@ def assess_guru(hit: dict, cfg: dict) -> None:
         detail += f"（已剔除 {missing} 分缺失维度，按 {denom} 分制折算）"
     hit["winrate_detail"] = detail
     hit["winrate_brief"] = " · ".join(
-        f"{name} {v.split('/')[0]}/{v.split('/')[1].split('（')[0]}"
+        (f"{name} {v.split('/')[0]}/{v.split('/')[1].split('（')[0]}" if "/" in v else f"{name} {v}")
         for name, v in parts.items()
     ) + (f"（{denom} 分制折算）" if missing else "")
 
@@ -2771,21 +3091,40 @@ def assess_guru(hit: dict, cfg: dict) -> None:
     # 长周期
     hit["lt_dir"], hit["lt_stage"] = _long_view(hit, daily)
 
+    # 妖币铁律：长短期方向冲突（长吸筹短做空 / 长派发短做多）→ 强制观望
+    hit["conflict"] = ""
+    # 「长期下跌 + 短期做多」在起爆期不算冲突——妖币最典型的形态就是从长期下跌里暴力反转，
+    # 这种第一波恰恰是赔率最高的做多位置。真正要拦的是「长期吸筹/派发」与短期反向。
+    _yao_reversal = (
+        hit.get("stage") == "起爆期"
+        and hit["lt_dir"] == "看空"
+        and hit["st_dir"] == "做多"
+    )
+    if not _yao_reversal and (
+        (hit["lt_dir"] == "看多" and hit["st_dir"] == "做空")
+        or (hit["lt_dir"] == "看空" and hit["st_dir"] == "做多")
+    ):
+        hit["conflict"] = f"长期{hit['lt_dir']}（{hit['lt_stage']}）与短期{hit['st_dir']}方向冲突"
+        hit["st_dir"] = "观望"
+    if os.environ.get("ALERT_DEBUG"):
+        print(f"  [debug] {hit['symbol']} st={hit['st_dir']} lt={hit['lt_dir']}/{hit['lt_stage']} "
+              f"stage={hit.get('stage')} yao={hit.get('yao_index')} conflict={hit['conflict'] or '-'}")
+
     # 核心逻辑：一句话，只用已拿到的数据
     logic: list[str] = []
-    if hit.get("breakout_4h"):
-        logic.append(f"4h 放量突破 20 根高点（量 {hit['vol_ratio_4h']:.1f}×）")
-    elif hit.get("breakdown_4h"):
-        logic.append(f"4h 放量破 20 根低点（量 {hit['vol_ratio_4h']:.1f}×）")
+    if hit.get("breakout_1h"):
+        logic.append(f"1h 放量突破 20 根高点（量 {hit['vol_ratio_1h']:.1f}×）")
+    elif hit.get("breakdown_1h"):
+        logic.append(f"1h 放量破 20 根低点（量 {hit['vol_ratio_1h']:.1f}×）")
     elif any(str(t).startswith("连续放量") for t in hit["types"]):
         logic.append(
-            f"5m 连续 {int(f.get('surge_5m_cum_bars', 3))} 根累计放量 "
+            f"15m 连续 {int(f.get('surge_5m_cum_bars', 3))} 根累计放量 "
             f"{hit.get('vol_ratio_5m_cum', 0):.1f}×、累计 {hit.get('cum_chg_5m', 0):+.1f}%"
         )
     elif hit.get("vol_ratio_5m", 0) >= f["surge_5m_vol_mult"]:
         c5v = hit.get("change_5m", 0)
         word = "拉升" if c5v >= 0.5 else ("砸盘" if c5v <= -0.5 else "异动")
-        logic.append(f"5m 放量 {hit['vol_ratio_5m']:.1f}× {word} {c5v:+.1f}%")
+        logic.append(f"15m 放量 {hit['vol_ratio_5m']:.1f}× {word} {c5v:+.1f}%")
     elif "底部放量" in hit["types"]:
         logic.append(f"15m 放量 {hit['vol_ratio']:.1f}× 拉升")
     elif "缩量假跌" in hit["types"]:
@@ -2806,7 +3145,10 @@ def assess_guru(hit: dict, cfg: dict) -> None:
         logic.append("、".join(notes))
     stage_word = "吸筹" if hit["lt_dir"] == "看多" else "派发"
     if hit["st_dir"] == "观望":
-        logic.append(f"庄家{stage_word}迹象，但短期不满足入场条件，观望")
+        if hit.get("conflict"):
+            logic.append(f"{hit['conflict']}，强制观望")
+        else:
+            logic.append(f"庄家{stage_word}迹象，但短期不满足入场条件，观望")
     elif hit["lt_dir"] == "看多" and hit["st_dir"] == "做空":
         logic.append("低位吸筹阶段的砸盘洗盘，短线偏空但空间有限，轻仓快进快出")
     elif hit["lt_dir"] == "看空" and hit["st_dir"] == "做多":
@@ -2881,8 +3223,8 @@ def _contract_bias(hit: dict) -> tuple[int, int, list[str], list[str]]:
 def _vp_align(hit: dict, direction: str) -> tuple[int, str]:
     """量价结构是否配合方向（0-20 分）。做多要放量上行结构，做空要放量下行结构。"""
     types = hit["types"]
-    strong_l = any(t in types for t in ("右侧突破（4h）", "短线异动（5m放量）", "底部放量"))
-    strong_s = any(t in types for t in ("右侧破位（4h）", "短线砸盘（5m放量）", "放量下跌"))
+    strong_l = any(t in types for t in ("右侧突破（1h）", "短线异动（5m放量）", "底部放量"))
+    strong_s = any(t in types for t in ("右侧破位（1h）", "短线砸盘（15m放量）", "放量下跌"))
     weak_l = "缩量假跌" in types or ("换手率激增" in types and hit.get("change_15m", 0) > 0)
     weak_s = "换手率激增" in types and hit.get("change_15m", 0) < 0
 
@@ -2916,12 +3258,12 @@ def _score_sides(hit: dict) -> tuple[int, int, list[str], list[str]]:
     why_l: list[str] = []
     why_s: list[str] = []
 
-    if "右侧突破（4h）" in types:
+    if "右侧突破（1h）" in types:
         lp += 3
-        why_l.append(f"4h 突破 20 根高点（量 {hit.get('vol_ratio_4h', 0):.1f}×）")
-    if "右侧破位（4h）" in types:
+        why_l.append(f"4h 突破 20 根高点（量 {hit.get('vol_ratio_1h', 0):.1f}×）")
+    if "右侧破位（1h）" in types:
         sp += 3
-        why_s.append(f"4h 破 20 根低点（量 {hit.get('vol_ratio_4h', 0):.1f}×）")
+        why_s.append(f"4h 破 20 根低点（量 {hit.get('vol_ratio_1h', 0):.1f}×）")
     if "短线异动（5m放量）" in types:
         lp += 2
         why_l.append(f"5m 放量 {hit.get('vol_ratio_5m', 0):.1f}× 拉升 {hit.get('change_5m', 0):+.1f}%")
@@ -3099,75 +3441,118 @@ def _dir_html(direction: str) -> str:
     return "<font color='grey'>**观望**</font>"
 
 
+DIR_EMOJI = {"做多": "🟢", "做空": "🔴", "观望": "🟡"}
+STAGE_EMOJI = {"潜伏期": "🌙", "起爆期": "🔥", "派发期": "⚠️", "观察期": "👀"}
+SEP = "━━━━━━━━━━━━━━━━━━"
+
+
+def _fmt_signed(v: float | None, digits: int = 1) -> str:
+    if v is None:
+        return "—"
+    return f"{v:+.{digits}f}"
+
+
 def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> dict:
-    """飞书卡片：每个币 6 行以内，先给能直接下单的东西，再给依据。"""
+    """飞书卡片：严格按「妖币猎手」固定模板输出，一个币一块，符号不改。"""
     blocks: list[str] = []
     for h in hits:
-        risk_line = ""
-        if h.get("risk_high"):
-            risk_line = f"\n**【风控】**：<font color='red'>**{h.get('risk_level')}（高危，不参与）**</font>"
-        elif h.get("risk_level") == "警惕增发":
-            risk_line = f"\n**【风控】**：<font color='orange'>**警惕增发**</font>"
-
         d = h.get("st_dir") or "观望"
-        lt = h.get("lt_dir") or "-"
-        lt_stage = h.get("lt_stage") or ""
-        brief = "" if compact else f"（{h.get('winrate_brief') or ''}）"
-        head2 = (
-            f"**【方向】** {_dir_html(d)} · 胜率 {h.get('winrate', '-')}%{brief}"
-            f" · 长期 {lt}（{lt_stage}）"
-        )
+        emoji = DIR_EMOJI.get(d, "🟡")
+        stage = h.get("stage") or "观察期"
+        s_emoji = STAGE_EMOJI.get(stage, "👀")
+        name = h.get("name") or h.get("base") or ""
+        base = h.get("base") or ""
+        price = fmt_price(h["price"])
+        ch24 = _fmt_signed(h.get("change_24h"), 1)
+        wr = h.get("winrate", "—")
+        yao = h.get("yao_index", "—")
+
+        lines: list[str] = []
+        lines.append(f"🪙 币种：**{name} ({base})**　现价：**${price}**　(24h: {ch24}%)")
+        lines.append(SEP)
+        lines.append(f"{emoji} 方向：**{d}** ｜ 胜率：**{wr}%**")
+        lines.append(f"{s_emoji} 阶段：**{stage}** ｜ 妖指：**{yao}%**")
+        lines.append("周期：日内1D / 3天3D / 一周1W")
+        lines.append(SEP)
 
         if d in ("做多", "做空"):
-            plan_line = (
-                f"**【入场】** 限价 {fmt_price(h.get('plan_entry_low') or h['price'])}"
-                f"–{fmt_price(h.get('plan_entry_high') or h['price'])}"
-                f"（{h.get('plan_basis') or '关键位'}）"
-                f"｜**止损** {fmt_price(h.get('plan_stop') or h['price'])}"
-                f"（{h.get('plan_stop_pct', 0):+.1f}%）"
-                f"｜**目标** {fmt_price(h.get('plan_tp1') or h['price'])}"
-                f" / {fmt_price(h.get('plan_tp2') or h['price'])}（1R/2R）"
-            )
+            # 主限价与 1R/2R 的基准一致：做多用区间上沿（先成交先轻仓），做空用区间下沿
+            main_px = h.get("plan_entry_high") if d == "做多" else h.get("plan_entry_low")
+            entry = fmt_price(main_px or h["price"])
+            stop = fmt_price(h.get("plan_stop") or h["price"])
+            sl_pct = h.get("plan_stop_pct") or 0
+            p1, p2, p3, move_txt = h.get("plan_tp_split") or (30, 40, 30, "推保本")
+            r1 = fmt_price(h.get("plan_tp1") or h["price"])
+            r2 = fmt_price(h.get("plan_tp2") or h["price"])
             lev = h.get("plan_lev") or 1
-            tp = h.get("plan_total_pct") or 0
-            sl = abs(h.get("plan_stop_pct") or 0)
-            pos_line = (
-                f"**【仓位】** 总仓 {tp:.1f}% 本金 × {lev}x 逐仓"
-                f"｜单笔最大亏 {tp * sl / 100:.2f}% 本金"
-                f"｜挂单 {int(60)} 分钟不成交就撤"
+            loss = h.get("plan_loss_pct") or 0
+            lines.append(f"入场：限价 **${entry}**　止损：**${stop}** ({sl_pct:+.1f}%)")
+            lines.append(
+                f"止盈：1R(${r1})平{p1}% ｜ 2R(${r2})平{p2}% ｜ 剩余{p3}%{move_txt}"
             )
+            lines.append(f"仓位：全仓 **{lev}x** ｜ 最大亏损 **{loss:.1f}%** 总仓位")
         else:
-            plan_line = f"**【入场】** 观望：{h.get('st_plan', '')[:60]}"
-            pos_line = ""
+            why = h.get("conflict") or h.get("st_plan") or "短期不满足入场条件"
+            if len(why) > 46:
+                why = why[:46] + "…"
+            lines.append(f"入场：观望（{why}）")
+            lines.append("止盈：—")
+            lines.append("仓位：—")
+        lines.append(SEP)
 
-        sm = (h.get("smart") or {}).get("short") or h.get("smart_short") or ""
-        cseg = []
-        if h.get("oi_change") is not None:
-            cseg.append(f"OI {h['oi_change']:+.1f}%")
-        if h.get("funding_rate") is not None:
-            cseg.append(f"费率 {h['funding_rate'] * 100:.3f}%")
-        if h.get("top_lsr") is not None:
-            cseg.append(f"多空比 {h['top_lsr']:.2f}")
-        sm_line = ""
-        if sm or cseg:
-            sm_line = "\n**【庄家】**：" + sm + (("　" + "·".join(cseg)) if cseg else "")
+        # 核心数据
+        cr = h.get("control_rate")
+        voi = h.get("vol_oi")
+        h1oi = ((h.get("oi_tf") or {}).get("h1") or {}).get("oi")
+        arrow = "↑" if (h1oi or 0) > 0 else ("↓" if (h1oi or 0) < 0 else "→")
+        lsr = h.get("top_lsr")
+        if lsr is None:
+            big = "—"
+        elif float(lsr) >= 1.1:
+            big = "加仓↑"
+        elif float(lsr) <= 0.9:
+            big = "减仓↓"
+        else:
+            big = "持平"
+        tf = h.get("tf") or {}
+        v15 = (tf.get("m15") or {}).get("verdict") or "—"
+        v1h = (tf.get("h1") or {}).get("verdict") or "—"
+        lines.append("核心数据")
+        lines.append(
+            f"• 控盘率：**{cr:.0f}%** ｜ Vol/OI：**{voi:.1f}倍**" if cr is not None and voi is not None
+            else f"• 控盘率：**{cr:.0f}%** ｜ Vol/OI：—" if cr is not None
+            else f"• 控盘率：— ｜ Vol/OI：**{voi:.1f}倍**" if voi is not None
+            else "• 控盘率：— ｜ Vol/OI：—"
+        )
+        lines.append(f"• 1h-OI：{arrow} {_fmt_signed(h1oi, 1)}% ｜ 大户：{big}")
+        lines.append(f"• 15m庄家：{v15} ｜ 1h庄家：{v1h}")
+        lines.append(SEP)
 
-        logic = h.get("logic") or ""
-        if len(logic) > 110:
-            logic = logic[:110] + "…"
+        # 一句话：妖币特征 + 动作
+        bits: list[str] = []
+        if cr is not None:
+            bits.append(f"控盘 {cr:.0f}%")
+        if voi is not None:
+            bits.append(f"Vol/OI {voi:.1f} 倍")
+        tags = h.get("narrative") or []
+        if tags:
+            bits.append("+".join(tags) + " 叙事")
+        stage_phrase = {
+            "起爆期": "15m 暴力起爆",
+            "潜伏期": "缩量潜伏待启动",
+            "派发期": "高位派发警惕出货",
+            "观察期": "结构未明确",
+        }.get(stage, "结构未明确")
+        action = {"做多": "右侧追多", "做空": "反弹做空", "观望": "等结构确认再动手"}.get(d, "等结构确认")
+        one = "，".join(bits + [stage_phrase, action]) if bits else f"{stage_phrase}，{action}"
         btc = h.get("btc") or {}
         if btc.get("risk_off"):
-            logic = f"BTC 1h {btc.get('chg_1h', 0):+.1f}% 急跌，山寨做多假突破高发；" + logic
+            one = f"BTC 1h {btc.get('chg_1h', 0):+.1f}% 急跌，山寨假突破高发；" + one
+        if h.get("risk_high"):
+            one = f"{h.get('risk_level')}（高危，不参与）；" + one
+        lines.append(f"一句话：{one}")
 
-        blocks.append(
-            f"**{h['base']} / {h['symbol']}**　现价 `{fmt_price(h['price'])}`　24h {h.get('change_24h', 0):+.1f}%\n"
-            + head2
-            + "\n" + plan_line
-            + sm_line
-            + (("\n" + pos_line) if pos_line else "")
-            + f"\n**【一句话】**：{logic}"
-            + risk_line
-        )
+        blocks.append("\n".join(lines))
 
     now = datetime.now(TZ_CN).strftime("%Y-%m-%d %H:%M")
     elements: list[dict] = []
@@ -3187,7 +3572,7 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
         tpl = "blue"
     card = {
         "config": {"wide_screen_mode": True},
-        "header": {"template": tpl, "title": {"tag": "plain_text", "content": f"{keyword}｜庄家行为分析"}},
+        "header": {"template": tpl, "title": {"tag": "plain_text", "content": "异动｜妖币猎手监控"}},
         "elements": elements,
     }
     return card
@@ -3364,17 +3749,17 @@ def main() -> int:
         demo_long = {
             "symbol": "DEMOUSDT", "base": "DEMO", "price": 0.1234,
             "change_15m": 2.8, "change_5m": 1.4, "change_24h": 12.5,
-            "quote_volume_24h": 3_200_000, "vol_ratio": 2.1, "vol_ratio_5m": 2.6, "vol_ratio_4h": 1.7,
-            "turnover": 18.6, "types": ["底部放量", "右侧突破（4h）"], "traps": [],
+            "quote_volume_24h": 3_200_000, "vol_ratio": 2.1, "vol_ratio_5m": 2.6, "vol_ratio_1h": 1.7,
+            "turnover": 18.6, "types": ["底部放量", "右侧突破（1h）"], "traps": [],
             "hi_24h": 0.1350, "lo_24h": 0.1080, "hi_2h": 0.1260, "lo_2h": 0.1180,
-            "breakout_4h": True, "breakdown_4h": False, "hi20_4h": 0.1300,
+            "breakout_1h": True, "breakdown_1h": False, "hi20_1h": 0.1300,
             "risk_level": "安全", "risk_detail": "demo · 未发现高危项", "risk_high": False,
             "news": "这是通道测试消息，不是真实信号", "news_level": "重大利好",
             "news_source": "币安公告·新币上线", "news_ok": True, "resonance": "",
             "oi_change": 4.2, "funding_rate": 0.0001, "top_lsr": 1.62, "top_lsr_size": 1.55,
             "taker_ratio": 1.48, "short_liq": 0, "long_liq": 0,
             "above_ma20_5m": True, "atr5m": 0.0032, "upper_shadow": 0.12, "lower_shadow": 0.08,
-            "ma20_5m": 0.1215, "lo20_4h": 0.1080,
+            "ma20_5m": 0.1215, "lo20_1h": 0.1080,
             "close_pos": 0.82, "range_pct": 2.6, "position_cap": 16000,
             "btc": {"ok": True, "chg_1h": 0.4, "chg_4h": 1.2, "above_ma20": True, "risk_off": False, "bias": "偏多"},
             "event_time": now_str, "score": 78,
@@ -3392,7 +3777,15 @@ def main() -> int:
             "plan_entry_low": 0.3505, "plan_entry_high": 0.3530, "plan_basis": "关键支撑",
             "plan_stop": 0.3450, "plan_stop_pct": -2.0,
             "plan_tp1": 0.3575, "plan_tp2": 0.3620,
-            "plan_total_pct": 12.0, "plan_lev": 5, "plan_lev_safe": 11,
+            "plan_total_pct": 100.0, "plan_lev": 5, "plan_lev_safe": 5,
+            "plan_loss_pct": 10.0, "plan_hold": "1D", "plan_tp_split": (30, 40, 30, "推保本"),
+            "name": "Demo Token", "conflict": "",
+            "stage": "起爆期", "stage_emoji": "🔥", "stage_why": "15m 量比 2.1×；Vol/OI 26.4",
+            "yao_index": 88, "control_rate": 93.4, "vol_oi": 26.4,
+            "control_txt": "大户持仓 38%；Vol/OI 26.4；OI/市值 21%",
+            "narrative": ["Meme", "AI"], "narrative_heat": 95,
+            "oi_tf": {"m15": {"oi": 1.8}, "h1": {"oi": 3.2}},
+            "tf": {"m15": {"verdict": "放量拉升"}, "h1": {"verdict": "放量拉升"}, "d1": {"verdict": "放量拉升"}},
             "smart_short": "5m 放量拉升+2.1%｜15m 放量拉升+4.6%｜4h 放量拉升+7.2%｜1d 放量拉升+18.4%｜大户4h 账户1.62(+0.08)/持仓1.48(+0.11)｜阶段 主升加速（1d/4h 同向放量上行）",
             "logic": "4h 放量突破 20 根高点（量 1.7×），消息面利好（币安公告），OI +4.2%，庄家吸筹明显，短期顺势做多。",
         })
@@ -3401,9 +3794,9 @@ def main() -> int:
         demo_short.update({
             "symbol": "DEMOUSDT", "base": "DEMO", "price": 0.3521,
             "change_15m": -3.4, "change_5m": -2.2, "change_24h": -6.5,
-            "quote_volume_24h": 8_200_000, "vol_ratio_5m": 3.4, "vol_ratio_4h": 1.6,
-            "types": ["右侧破位（4h）", "短线砸盘（5m放量）"],
-            "breakout_4h": False, "breakdown_4h": True,
+            "quote_volume_24h": 8_200_000, "vol_ratio_5m": 3.4, "vol_ratio_1h": 1.6,
+            "types": ["右侧破位（1h）", "短线砸盘（5m放量）"],
+            "breakout_1h": False, "breakdown_1h": True,
             "hi_2h": 0.3720, "lo_2h": 0.3501, "above_ma20_5m": False,
             "atr5m": 0.0038, "close_pos": 0.2, "position_cap": 41000,
             "news_level": "无", "news_source": "", "resonance": "",
@@ -3420,7 +3813,15 @@ def main() -> int:
             "plan_entry_low": 0.3541, "plan_entry_high": 0.3550, "plan_basis": "关键阻力",
             "plan_stop": 0.3588, "plan_stop_pct": 1.2,
             "plan_tp1": 0.3501, "plan_tp2": 0.3462,
-            "plan_total_pct": 12.0, "plan_lev": 10, "plan_lev_safe": 27,
+            "plan_total_pct": 75.0, "plan_lev": 2, "plan_lev_safe": 2,
+            "plan_loss_pct": 30.0, "plan_hold": "3D", "plan_tp_split": (20, 30, 50, "跌破 1h 10EMA 走"),
+            "name": "Demo Token", "conflict": "",
+            "stage": "派发期", "stage_emoji": "⚠️", "stage_why": "1h-OI -2.6% 下降；清算 $210.00K",
+            "yao_index": 74, "control_rate": 91.2, "vol_oi": 22.8,
+            "control_txt": "大户持仓 33%；Vol/OI 22.8；OI/市值 19%",
+            "narrative": ["Meme"], "narrative_heat": 90,
+            "oi_tf": {"m15": {"oi": 2.4}, "h1": {"oi": -2.6}},
+            "tf": {"m15": {"verdict": "放量砸盘"}, "h1": {"verdict": "放量砸盘"}, "d1": {"verdict": "缩量反弹"}},
             "smart_short": "5m 放量砸盘-2.2%｜15m 放量砸盘-3.6%｜4h 放量砸盘-8.1%｜1d 缩量反弹+5.2%｜大户4h 账户0.72(-0.06)/持仓0.78(-0.09)｜阶段 高位派发（1d 已大涨，4h 放量下杀）",
             "logic": "5m 放量 3.4× 砸盘 -2.2%，OI +6.2%，庄家派发明显，短期顺势做空。",
         })
@@ -3461,14 +3862,32 @@ def main() -> int:
     else:
         print("大盘：BTC 数据缺失，不做大盘过滤")
 
+    kept: list[dict] = []
     for h in hits:
         h["btc"] = btc
         assess_security(h, cfg, market_map)
         assess_oi(h, cfg)
         _smart_money(h, cfg)
+        # 妖币前置筛选器（最高优先级）：控盘率 / Vol-OI / 阶段，不过就不搜消息、不算胜率
+        ok, why = yao_prefilter(h, cfg)
+        if not ok:
+            print(f"  [妖币筛选] 淘汰 {h['symbol']}：{why}")
+            continue
+        print(f"  [妖币筛选] 通过 {h['symbol']}：{why}")
         assess_news(h, cfg)
         assess_guru(h, cfg)
+        # 拿到消息后再刷新一次叙事（base 名单 + 新闻关键词），妖指同步更新
+        tags, heat = _narrative(h, cfg)
+        h["narrative"] = tags
+        h["narrative_heat"] = heat
+        h["yao_index"] = _yao_index(h, cfg)
+        kept.append(h)
         print(f"  {h['symbol']}: 风控={h['risk_level']} | {h.get('news', '')[:40]}")
+    hits = kept
+    if not hits:
+        print("妖币前置筛选后无标的，本轮不推送。")
+        RUN_STATS.update({"skip": True})
+        return 0
 
     RUN_STATS["cands"] = [
         {"sym": h["symbol"], "dir": h.get("st_dir"), "wr": h.get("winrate")} for h in hits
