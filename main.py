@@ -4110,6 +4110,25 @@ def sim_report(events: list[dict], led: dict) -> str:
     return "\n".join(lines)
 
 
+def sim_round(cfg: dict, dry_run: bool = False) -> str:
+    """每轮固定跑一次：结算历史单 → 落盘 → 打印 → 返回复盘文本。
+
+    必须放在任何「本轮没信号就 return」之前。否则妖币筛选把标的全淘汰时
+    （这是常态），历史单永远不会结算，群里永远收不到复盘——等于没做这个功能。
+    """
+    led = sim_load()
+    events = sim_settle(cfg, led)
+    if not dry_run:
+        sim_save(led)
+    _open_n = sum(1 for t in led["trades"] if t.get("status") == "open")
+    print(f"  [模拟] 总资金 {led['equity']:.2f}u ｜ 未平仓 {_open_n} 单 ｜ 本轮了结 {len(events)} 单")
+    rep = sim_report(events, led)
+    if rep:
+        for _ln in rep.split("\n"):
+            print("  " + _ln)
+    return rep
+
+
 def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> dict:
     """飞书卡片：严格按「妖币猎手」固定模板输出，一个币一块，符号不改。"""
     blocks: list[str] = []
@@ -4588,9 +4607,14 @@ def main() -> int:
             h["yao_index"] = _yao_index(h, cfg)
         kept.append(h)
         print(f"  {h['symbol']}: 风控={h['risk_level']} | {h.get('news', '')[:40]}")
+    # 模拟账本先结算：不管本轮有没有信号，历史单子都要按最新 K 线了结
+    rep = sim_round(cfg, args.dry_run)
     hits = kept
     if not hits:
         print("妖币前置筛选后无标的，本轮不推送。")
+        if rep and not args.dry_run:
+            push_text(rep, cfg)
+            print("已推送模拟交易复盘。")
         RUN_STATS.update({"skip": True})
         return 0
 
@@ -4631,17 +4655,7 @@ def main() -> int:
     dir_note = "只推做多" if only_long else "多空都推"
     print(f"第三层漏斗：{len(hits)} 个分析结果 → {len(gated)} 个达标（胜率 ≥{min_wr}% · {dir_note}）")
 
-    # 模拟账本：不管本轮有没有信号，历史单子都要按最新 K 线了结
-    led = sim_load()
-    events = sim_settle(cfg, led)
-    sim_save(led)
-    _open_n = sum(1 for t in led["trades"] if t.get("status") == "open")
-    print(f"  [模拟] 总资金 {led['equity']:.2f}u ｜ 未平仓 {_open_n} 单 ｜ 本轮了结 {len(events)} 单")
-    rep = sim_report(events, led)
-    if rep:
-        for _ln in rep.split("\n"):
-            print("  " + _ln)
-
+    # 模拟账本：已在漏斗前结算过，这里直接用
     if not gated:
         # 没有新信号但有单子了结 → 单独播报复盘，让群里看到结果
         if rep and not args.dry_run:
@@ -4677,10 +4691,11 @@ def main() -> int:
         push_text(rep, cfg)
         print("已推送模拟交易复盘。")
     push_feishu(fresh, cfg)
-    # 每个推送都落一笔模拟单，后续按 K 线自动结算
+    # 每个推送都落一笔模拟单，后续按 K 线自动结算（重新读一次，拿结算后的最新账本）
+    _led = sim_load()
     for _h in fresh:
-        sim_open(_h, cfg, led)
-    sim_save(led)
+        sim_open(_h, cfg, _led)
+    sim_save(_led)
     save_state(state)
     RUN_STATS["pushed"] = len(fresh)
     print(f"已推送 {len(fresh)} 个币种到飞书。")

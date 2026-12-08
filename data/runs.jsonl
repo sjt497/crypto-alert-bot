@@ -52,3 +52,5 @@
 {"ts": "2026-12-08T18:11:45Z", "coarse": 48, "triggered": 5, "analysed": 5, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "KAITOUSDT", "dir": "做空", "wr": 59}], "push": []}
 {"ts": "2026-12-08T18:23:42Z", "coarse": 177, "triggered": 40, "analysed": 22, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "COINUSDT", "dir": "做多", "wr": 63}, {"sym": "MSTRUSDT", "dir": "做多", "wr": 64}], "push": []}
 {"ts": "2026-12-08T18:54:13Z", "coarse": 176, "triggered": 30, "analysed": 21, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "CNPYUSDT", "dir": "观望", "wr": 64}], "push": []}
+{"ts": "2026-12-08T19:30:33Z", "coarse": 79, "triggered": 21, "analysed": 12, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "KAITOUSDT", "dir": "做空", "wr": 67}], "push": []}
+{"ts": "2026-12-08T19:32:31Z", "coarse": 79, "triggered": 20, "analysed": 10, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "KAITOUSDT", "dir": "做空", "wr": 67}], "push": []}
