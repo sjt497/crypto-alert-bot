@@ -1,3 +1,126 @@
 
 ===== run 48131159654 cancelled =====
 
+
+===== run 48132863930 success =====
+可下单白名单 · 币安现货：536 个 USDT 交易对
+可下单白名单 · 币安合约：0 个 USDT 交易对
+可下单白名单 · 欧易：544 个 USDT 交易对
+可下单白名单 · Bybit：0 个 USDT 交易对
+  白名单剔除 7 个（币安/欧易/Bybit 都没有）：EVAAUSDT、ANTUSDT、FIGHTUSDT、POWERUSDT、BANUSDT、GTUSDT、BLESSUSDT
+  [妖币通道] BBUSDT Vol/OI 12.8（无异动也进分析）
+漏斗：粗筛 175（原始 182） → 15m 触发 29 → 成立 22（拦截 146 个）
+命中 22 个：
+  BBUSDT         15m  -0.96%  24h   -5.08%  量比 0.10  5m 0.1×  类型 妖币通道：15m 无异动，持仓结构异常
+  [妖币筛选] 淘汰 ENAUSDT：Vol/OI 1.8 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 MSTUUSDT：Vol/OI 12.7 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 BBUSDT：Vol/OI 12.4 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 ADAUSDT：Vol/OI 0.6 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 WIFUSDT：Vol/OI 3.5 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 JUPUSDT：Vol/OI 4.9 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 PENGUUSDT：Vol/OI 0.6 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 DASHUSDT：Vol/OI 0.9 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 UNIUSDT：Vol/OI 0.9 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 ICPUSDT：Vol/OI 0.9 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 ONDOUSDT：Vol/OI 1.4 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 BCHUSDT：Vol/OI 1.8 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 ZECUSDT：Vol/OI 5.5 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 FILUSDT：Vol/OI 1.0 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 MINIMAXUSDT：Vol/OI 19.3 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 PUMPUSDT：Vol/OI 18.8 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 AVAXUSDT：Vol/OI 1.5 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 WLDUSDT：Vol/OI 0.8 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 ASTERUSDT：Vol/OI 0.2 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 HYPEUSDT：Vol/OI 0.6 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 OKBUSDT：Vol/OI 16.2 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 SOLUSDT：Vol/OI 1.6 < 20（对倒不够凶）
+妖币前置筛选后无标的，本轮不推送。
+
+===== run 48133499291 success =====
+可下单白名单 · 币安现货：536 个 USDT 交易对
+可下单白名单 · 币安合约：0 个 USDT 交易对
+可下单白名单 · 欧易：544 个 USDT 交易对
+可下单白名单 · Bybit：0 个 USDT 交易对
+  白名单剔除 7 个（币安/欧易/Bybit 都没有）：POWERUSDT、BLESSUSDT、BANUSDT、ANTUSDT、EVAAUSDT、FIGHTUSDT、GTUSDT
+  [妖币通道] BBUSDT Vol/OI 12.8（无异动也进分析）
+漏斗：粗筛 175（原始 182） → 15m 触发 29 → 成立 22（拦截 146 个）
+命中 22 个：
+  [妖币筛选] 淘汰 ENAUSDT：Vol/OI 1.8 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 MSTUUSDT：Vol/OI 12.9 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 BBUSDT：Vol/OI 12.4 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 ADAUSDT：Vol/OI 0.6 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 WIFUSDT：Vol/OI 3.5 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 UNIUSDT：Vol/OI 0.9 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 JUPUSDT：Vol/OI 4.9 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 HYPEUSDT：Vol/OI 0.6 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 ONDOUSDT：Vol/OI 1.4 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 BCHUSDT：Vol/OI 1.8 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 ICPUSDT：Vol/OI 0.9 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 MINIMAXUSDT：Vol/OI 19.3 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 PENGUUSDT：Vol/OI 0.6 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 DASHUSDT：Vol/OI 0.9 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 SOLUSDT：Vol/OI 1.6 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 OKBUSDT：Vol/OI 16.2 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 AVAXUSDT：Vol/OI 1.5 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 ZECUSDT：Vol/OI 5.5 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 PUMPUSDT：Vol/OI 18.9 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 FILUSDT：Vol/OI 1.0 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 ASTERUSDT：Vol/OI 0.2 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 WLDUSDT：Vol/OI 0.8 < 20（对倒不够凶）
+妖币前置筛选后无标的，本轮不推送。
+
+===== run 48136849431 success =====
+可下单白名单 · 币安现货：536 个 USDT 交易对
+可下单白名单 · 币安合约：0 个 USDT 交易对
+可下单白名单 · 欧易：544 个 USDT 交易对
+可下单白名单 · Bybit：0 个 USDT 交易对
+  白名单剔除 7 个（币安/欧易/Bybit 都没有）：POWERUSDT、EVAAUSDT、BLESSUSDT、FIGHTUSDT、BANUSDT、ANTUSDT、GTUSDT
+漏斗：粗筛 175（原始 182） → 15m 触发 28 → 成立 17（拦截 147 个）
+命中 17 个：
+  [妖币筛选] 淘汰 PUMPUSDT：Vol/OI 18.9 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 FILUSDT：Vol/OI 1.0 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 SOLUSDT：Vol/OI 1.5 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 WLDUSDT：Vol/OI 0.8 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 ICPUSDT：Vol/OI 0.9 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 AVAXUSDT：Vol/OI 1.4 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 DASHUSDT：Vol/OI 0.9 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 UNIUSDT：Vol/OI 0.9 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 ASTERUSDT：Vol/OI 0.2 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 OKBUSDT：Vol/OI 16.2 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 ONDOUSDT：Vol/OI 1.4 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 HYPEUSDT：Vol/OI 0.6 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 BCHUSDT：Vol/OI 1.7 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 LDOUSDT：Vol/OI 0.4 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 ZECUSDT：Vol/OI 5.2 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 MINIMAXUSDT：Vol/OI 19.4 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 PENGUUSDT：Vol/OI 0.7 < 20（对倒不够凶）
+妖币前置筛选后无标的，本轮不推送。
+
+===== run 48137884551 success =====
+可下单白名单 · 币安现货：536 个 USDT 交易对
+可下单白名单 · 币安合约：0 个 USDT 交易对
+可下单白名单 · 欧易：544 个 USDT 交易对
+可下单白名单 · Bybit：0 个 USDT 交易对
+  白名单剔除 7 个（币安/欧易/Bybit 都没有）：EVAAUSDT、GTUSDT、BANUSDT、FIGHTUSDT、POWERUSDT、ANTUSDT、BLESSUSDT
+漏斗：粗筛 175（原始 182） → 15m 触发 28 → 成立 19（拦截 147 个）
+命中 19 个：
+  [妖币筛选] 淘汰 PUMPUSDT：Vol/OI 19.1 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 SOLUSDT：Vol/OI 1.5 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 JUPUSDT：Vol/OI 4.9 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 WLDUSDT：Vol/OI 0.8 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 FILUSDT：Vol/OI 1.0 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 DASHUSDT：Vol/OI 0.9 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 UNIUSDT：Vol/OI 0.9 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 ICPUSDT：Vol/OI 0.9 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 PENGUUSDT：Vol/OI 0.7 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 OKBUSDT：Vol/OI 16.2 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 HYPEUSDT：Vol/OI 0.6 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 ASTERUSDT：Vol/OI 0.2 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 LDOUSDT：Vol/OI 0.4 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 BCHUSDT：Vol/OI 1.7 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 WIFUSDT：Vol/OI 3.6 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 ZECUSDT：Vol/OI 5.2 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 AVAXUSDT：Vol/OI 1.4 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 MINIMAXUSDT：Vol/OI 19.4 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 ONDOUSDT：Vol/OI 1.4 < 20（对倒不够凶）
+妖币前置筛选后无标的，本轮不推送。

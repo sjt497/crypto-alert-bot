@@ -81,6 +81,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir -p data
-          git add state.json data/runs.jsonl 2>/dev/null || git add state.json
+          # sim_trades.json 必须一起回写：Actions 每次都是全新 checkout，
+          # 不回写账本等于每轮都从 1000u 重开，历史模拟单全丢，复盘永远空白
+          git add state.json data/runs.jsonl data/sim_trades.json 2>/dev/null || git add state.json
           git commit -m "chore: update alert state + run log [skip ci]" || echo "no state change"
           git push || echo "push skipped"
