@@ -49,6 +49,9 @@ DEFAULTS: dict[str, Any] = {
         "binance_futures_base": "https://fapi.binance.com",   # 被 451 时填自建反代域名
         "base_url": "https://data-api.binance.vision",
         "quote_asset": "USDT",
+        "tradable_required": True,        # 只留币安/欧易/Bybit 真能交易的币
+        "cross_check_enabled": True,      # 主源涨幅 vs 币安现货交叉校验
+        "cross_check_max_diff_pct": 15,
         "exclude_symbols": [
             "USDCUSDT", "FDUSDUSDT", "TUSDUSDT", "BUSDUSDT",
             "DAIUSDT", "USDPUSDT", "USDUSDT", "EURIUSDT",
@@ -290,6 +293,10 @@ def _binance_fut_base(cfg: dict) -> str:
 def fetch_tickers(cfg: dict) -> list[dict]:
     """24h 行情。gate_futures = Gate USDT 永续（默认，只做合约）；binance_futures = 币安永续（需可访问域名）；binance_spot = 币安现货。"""
     src = _market_source(cfg)
+    if src == "okx_swap":
+        return _fetch_okx_tickers(cfg)
+    if src == "bybit_linear":
+        return _fetch_bybit_tickers(cfg)
     if src == "binance_futures":
         data = _get(f"{_binance_fut_base(cfg)}/fapi/v1/ticker/24hr")
         print(f"行情源 币安 USDT 永续：{len(data or [])} 个合约")
@@ -318,7 +325,12 @@ def fetch_tickers(cfg: dict) -> list[dict]:
 
 def fetch_klines(cfg: dict, symbol: str, interval: str, limit: int) -> list:
     """K 线统一成 Binance 数组格式 [开盘ms, 开, 高, 低, 收, 量]。"""
-    if _market_source(cfg) == "binance_futures":
+    src = _market_source(cfg)
+    if src == "okx_swap":
+        return _fetch_okx_klines(cfg, symbol, interval, limit)
+    if src == "bybit_linear":
+        return _fetch_bybit_klines(cfg, symbol, interval, limit)
+    if src == "binance_futures":
         return _get(
             f"{_binance_fut_base(cfg)}/fapi/v1/klines",
             {"symbol": symbol, "interval": interval, "limit": limit},
@@ -345,6 +357,102 @@ def fetch_klines(cfg: dict, symbol: str, interval: str, limit: int) -> list:
         f"{cfg['market']['base_url']}/api/v3/klines",
         {"symbol": symbol, "interval": interval, "limit": limit},
     )
+
+
+OKX_BASE = "https://www.okx.com"
+BYBIT_BASE = "https://api.bybit.com"
+BITGET_BASE = "https://api.bitget.com"
+
+_INTERVAL_MAP = {
+    "okx_swap": {"5m": "5m", "15m": "15m", "4h": "4H", "1d": "1D"},
+    "bybit_linear": {"5m": "5", "15m": "15", "4h": "240", "1d": "D"},
+    "bitget_usdt": {"5m": "5m", "15m": "15m", "4h": "4H", "1d": "1D"},
+}
+
+
+def _std_row(t_ms: int, o, h, l, c, v, quote="0") -> list:
+    """统一成币安 12 字段 K 线数组。"""
+    return [int(t_ms), o, h, l, c, v, int(t_ms) + 59999, quote or "0", 0, "0", "0", "0"]
+
+
+def _fetch_okx_tickers(cfg: dict) -> list[dict]:
+    data = _safe_get(f"{OKX_BASE}/api/v5/market/tickers", {"instType": "SWAP"}, timeout=20) or {}
+    out = []
+    for t in data.get("data") or []:
+        inst = str(t.get("instId") or "")
+        if not inst.endswith("-USDT-SWAP"):
+            continue
+        last = t.get("last")
+        open24 = t.get("open24h")
+        try:
+            chg = (float(last) / float(open24) - 1) * 100 if float(open24) else 0.0
+        except (TypeError, ValueError):
+            chg = 0.0
+        out.append({
+            "symbol": inst.replace("-USDT-SWAP", "") + "USDT",
+            "lastPrice": last or "0",
+            "priceChangePercent": chg,
+            "quoteVolume": t.get("volCcy24h") or "0",
+            "highPrice": t.get("high24h") or "0",
+            "lowPrice": t.get("low24h") or "0",
+            "volume": t.get("vol24h") or "0",
+        })
+    print(f"行情源 OKX USDT 永续：{len(out)} 个合约")
+    return out
+
+
+def _fetch_okx_klines(cfg: dict, symbol: str, interval: str, limit: int) -> list:
+    bar = _INTERVAL_MAP["okx_swap"].get(interval, interval)
+    data = _safe_get(
+        f"{OKX_BASE}/api/v5/market/candles",
+        {"instId": symbol[:-4] + "-USDT-SWAP", "bar": bar, "limit": min(limit, 300)},
+        timeout=20, quiet=True,
+    ) or {}
+    rows = []
+    for k in data.get("data") or []:
+        try:
+            rows.append(_std_row(int(k[0]), k[1], k[2], k[3], k[4], k[5], k[7]))
+        except (IndexError, TypeError, ValueError):
+            continue
+    rows.sort(key=lambda r: r[0])
+    return rows
+
+
+def _fetch_bybit_tickers(cfg: dict) -> list[dict]:
+    data = _safe_get(f"{BYBIT_BASE}/v5/market/tickers", {"category": "linear"}, timeout=20) or {}
+    out = []
+    for t in (data.get("result") or {}).get("list") or []:
+        sym = str(t.get("symbol") or "")
+        if not sym.endswith("USDT"):
+            continue
+        out.append({
+            "symbol": sym,
+            "lastPrice": t.get("lastPrice") or "0",
+            "priceChangePercent": t.get("price24hPcnt") and float(t["price24hPcnt"]) * 100 or 0.0,
+            "quoteVolume": t.get("turnover24h") or "0",
+            "highPrice": t.get("highPrice24h") or "0",
+            "lowPrice": t.get("lowPrice24h") or "0",
+            "volume": t.get("volume24h") or "0",
+        })
+    print(f"行情源 Bybit USDT 永续：{len(out)} 个合约")
+    return out
+
+
+def _fetch_bybit_klines(cfg: dict, symbol: str, interval: str, limit: int) -> list:
+    iv = _INTERVAL_MAP["bybit_linear"].get(interval, interval)
+    data = _safe_get(
+        f"{BYBIT_BASE}/v5/market/kline",
+        {"category": "linear", "symbol": symbol, "interval": iv, "limit": min(limit, 200)},
+        timeout=20, quiet=True,
+    ) or {}
+    rows = []
+    for k in (data.get("result") or {}).get("list") or []:
+        try:
+            rows.append(_std_row(int(k[0]), k[1], k[2], k[3], k[4], k[5], k[6]))
+        except (IndexError, TypeError, ValueError):
+            continue
+    rows.sort(key=lambda r: r[0])
+    return rows
 
 
 def fetch_15m_klines(cfg: dict, symbol: str, limit: int = 100) -> list:
@@ -1131,16 +1239,144 @@ def five_min_trigger(cfg: dict, k5: list) -> dict | None:
     return None
 
 
+# ---------------------------------------------------------------------------
+# 可下单白名单：只在币安 / 欧易 / Bybit 真能交易的币里选（避免小所独有币）
+# ---------------------------------------------------------------------------
+TRADABLE_CACHE = Path(__file__).with_name("data") / "tradable.json"
+
+
+def _binance_spot_symbols(cfg: dict) -> set[str]:
+    d = _safe_get(f"{cfg['market']['base_url']}/api/v3/exchangeInfo", timeout=60, quiet=True) or {}
+    return {
+        s.get("symbol") for s in (d.get("symbols") or [])
+        if s.get("status") == "TRADING" and str(s.get("symbol") or "").endswith("USDT")
+    }
+
+
+def _okx_swap_symbols(cfg: dict) -> set[str]:
+    d = _safe_get(f"{OKX_BASE}/api/v5/public/instruments", {"instType": "SWAP"}, timeout=20, quiet=True) or {}
+    return {
+        str(t["instId"]).replace("-USDT-SWAP", "") + "USDT"
+        for t in (d.get("data") or [])
+        if str(t.get("instId") or "").endswith("-USDT-SWAP") and t.get("state") == "live"
+    }
+
+
+def _bybit_linear_symbols(cfg: dict) -> set[str]:
+    d = _safe_get(f"{BYBIT_BASE}/v5/market/instruments-info",
+                  {"category": "linear", "limit": 1000}, timeout=20, quiet=True) or {}
+    return {
+        t.get("symbol") for t in ((d.get("result") or {}).get("list") or [])
+        if str(t.get("symbol") or "").endswith("USDT") and t.get("status") == "Trading"
+    }
+
+
+def fetch_tradable(cfg: dict) -> dict[str, list[str]]:
+    """{symbol: [能下单的交易所...]}。缓存一天，避免每轮拉 18MB 的 exchangeInfo。"""
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    cache: dict = {}
+    if TRADABLE_CACHE.exists():
+        try:
+            cache = json.loads(TRADABLE_CACHE.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            cache = {}
+    if cache.get("date") == today and cache.get("map"):
+        return cache["map"]
+
+    m: dict[str, list[str]] = {}
+    for name, fn in (("币安", _binance_spot_symbols), ("欧易", _okx_swap_symbols), ("Bybit", _bybit_linear_symbols)):
+        try:
+            got = fn(cfg)
+        except Exception as err:  # noqa: BLE001
+            print(f"  [warn] 拉 {name} 可交易列表失败：{err}")
+            got = set()
+        print(f"可下单白名单 · {name}：{len(got)} 个 USDT 交易对")
+        for sym in got:
+            m.setdefault(sym, []).append(name)
+    if m:
+        try:
+            TRADABLE_CACHE.parent.mkdir(parents=True, exist_ok=True)
+            TRADABLE_CACHE.write_text(
+                json.dumps({"date": today, "map": m}, ensure_ascii=False), encoding="utf-8")
+        except OSError:
+            pass
+    return m
+
+
+def _binance_spot_24h(cfg: dict) -> dict[str, float]:
+    """币安现货 24h 涨幅，用于和 Gate 交叉校验（单源数据错了不推）。"""
+    d = _safe_get(f"{cfg['market']['base_url']}/api/v3/ticker/24hr", timeout=25, quiet=True) or []
+    out: dict[str, float] = {}
+    for t in d:
+        try:
+            out[t["symbol"]] = float(t["priceChangePercent"])
+        except (KeyError, TypeError, ValueError):
+            continue
+    return out
+
+
+def probe_sources(cfg: dict) -> int:
+    """逐个源探活：能不能拉 ticker + K 线。用来在 GitHub Actions 上确认哪个源可用。"""
+    print("=" * 60)
+    for src in ("gate_futures", "binance_futures", "binance_spot", "okx_swap", "bybit_linear"):
+        c2 = json.loads(json.dumps(cfg))
+        c2["market"]["source"] = src
+        try:
+            tk = fetch_tickers(c2)
+            k5 = fetch_klines(c2, "BTCUSDT", "5m", 3)
+            print(f"  [{src}] OK · ticker {len(tk)} 个 · 5m K线 {len(k5)} 根"
+                  + (f" · 最新 {k5[-1][4]}" if k5 else ""))
+        except Exception as err:  # noqa: BLE001
+            print(f"  [{src}] FAIL · {str(err)[:160]}")
+    for name, fn in (("币安现货列表", _binance_spot_symbols), ("欧易永续列表", _okx_swap_symbols),
+                     ("Bybit 永续列表", _bybit_linear_symbols)):
+        try:
+            print(f"  [{name}] OK · {len(fn(cfg))} 个")
+        except Exception as err:  # noqa: BLE001
+            print(f"  [{name}] FAIL · {str(err)[:160]}")
+    print("=" * 60)
+    return 0
+
+
 def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[dict]:
     f = cfg["filters"]
     coarse = [t for t in tickers if passes_coarse_filter(t, cfg)]
+    raw_n = len(coarse)
+
+    # 可下单白名单：只留币安/欧易/Bybit 真能交易的币（小所独有币一律不推）
+    if f.get("tradable_required", True):
+        allowed = fetch_tradable(cfg)
+        if allowed:
+            dropped = [t["symbol"] for t in coarse if t["symbol"] not in allowed]
+            coarse = [t for t in coarse if t["symbol"] in allowed]
+            if dropped:
+                print(f"  白名单剔除 {len(dropped)} 个（币安/欧易/Bybit 都没有）："
+                      + "、".join(dropped[:8]) + ("…" if len(dropped) > 8 else ""))
+
+    # 交叉校验：主源涨幅和币安现货差太多 → 数据可疑，跳过
+    if f.get("cross_check_enabled", True) and coarse and _market_source(cfg) != "binance_spot":
+        ref = _binance_spot_24h(cfg)
+        if ref:
+            keep = []
+            for t in coarse:
+                r = ref.get(t["symbol"])
+                if r is None:
+                    keep.append(t)
+                    continue
+                diff = abs(float(t["priceChangePercent"]) - r)
+                if diff > float(f.get("cross_check_max_diff_pct", 15)):
+                    print(f"  [skip] {t['symbol']} 主源 24h {float(t['priceChangePercent']):+.1f}% "
+                          f"vs 币安现货 {r:+.1f}%，偏差 {diff:.1f}% 过大，疑似数据异常")
+                    continue
+                keep.append(t)
+            coarse = keep
     coarse.sort(key=lambda x: float(x["quoteVolume"]), reverse=True)
     limit = int(f.get("funnel_prefilter_limit") or 0) or int(f["candidate_limit"])
     if limit > 0:
         coarse = coarse[:limit]
 
     funnel = bool(f.get("funnel_enabled", True))
-    stats = {"coarse": len(coarse), "triggered": 0, "analysed": 0}
+    stats = {"coarse": len(coarse), "triggered": 0, "analysed": 0, "raw": raw_n}
     hits: list[dict] = []
 
     # 第一层漏斗并发拉 5m K 线（顺序拉 100+ 个币太慢，会拖垮 5 分钟一轮的 cron）
@@ -1182,7 +1418,7 @@ def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[
     RUN_STATS.update({"skip": False, "coarse": stats["coarse"], "triggered": stats["triggered"],
                       "analysed": stats["analysed"]})
     print(
-        f"漏斗：粗筛 {stats['coarse']} → 5m 触发 {stats['triggered']}"
+        f"漏斗：粗筛 {stats['coarse']}（原始 {stats.get('raw', stats['coarse'])}） → 5m 触发 {stats['triggered']}"
         f" → 成立 {stats['analysed']}（拦截 {stats['coarse'] - stats['triggered']} 个）"
     )
     return hits
@@ -2998,6 +3234,7 @@ def main() -> int:
     parser.add_argument("--stats", type=int, nargs="?", const=24, default=None,
                         help="汇总最近 N 小时（默认 24）的运行记录：轮次/触发率/推送数/胜率分布")
     parser.add_argument("--check-news", action="store_true", help="自检消息源连通性（公告/快讯/情绪）")
+    parser.add_argument("--probe-sources", action="store_true", help="逐个行情源探活（ticker + K线）")
     parser.add_argument("--add-to-extra", action="store_true", help="尝试把机器人拉进附加群")
     parser.add_argument("--list-chats", action="store_true", help="列出机器人所在的群及 chat_id")
     args = parser.parse_args()
@@ -3010,6 +3247,9 @@ def main() -> int:
         cfg["enrich"]["coingecko_enabled"] = False
         cfg["enrich"]["goplus_enabled"] = False
         cfg["enrich"]["news_enabled"] = False
+
+    if args.probe_sources:
+        return probe_sources(cfg)
 
     if args.list_chats:
         return list_bot_chats(cfg)
