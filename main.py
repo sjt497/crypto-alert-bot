@@ -97,6 +97,11 @@ DEFAULTS: dict[str, Any] = {
         "max_chase_24h_pct": 40.0,        # 24h 已涨超该值不追高
         "max_dump_24h_pct": 20.0,         # 24h 已跌超该值不追空（山寨跌多了赔率差）
         "max_5m_pump_pct": 5.0,           # 单根 5m 涨超该值不追，等回踩
+        # --- 多周期庄家行为（K线根数）---
+        "tf_bars_5m": 3,
+        "tf_bars_15m": 4,
+        "tf_bars_4h": 3,
+        "tf_bars_1d": 7,
         "min_stop_pct": 0.8,              # 止损幅度下限（结构位太近时按噪音放宽）
         "min_stop_atr_mult": 1.2,         # 止损至少 1.2×ATR5m
         "max_stop_pct": 12.0,             # 止损最远距离（防止止损位太远失去意义）
@@ -705,6 +710,9 @@ def analyse_symbol(t: dict, k15: list, k5: list, k4h: list, cfg: dict, mcap: flo
         "atr5m": atr5m,
         "above_ma20_5m": above_ma20_5m,
         "ma20_5m": ma20_5m,
+        "_k5": k5,
+        "_k15": k15,
+        "_k4h": k4h,
     }
 
 
@@ -769,6 +777,206 @@ def _pick_sig_bar(closed: list, f: dict) -> tuple[int, float, float, float]:
     if best:
         return best[1], best[2], best[3], best[4]
     return 1, 0.0, 0.0, _adaptive_pct(closed, f)
+
+
+def _tf_kline_stats(klines: list, bars: int) -> dict | None:
+    """某周期最近 N 根 K 线的累计涨跌、量比、阳线根数（用于多周期庄家行为判定）。"""
+    closed = klines[:-1] if klines else []
+    if len(closed) < bars + 2:
+        return None
+    seg = closed[-bars:]
+    try:
+        o = float(seg[0][1])
+        c = float(seg[-1][4])
+        seg_v = sum(float(x[5]) for x in seg)
+        base_v = _avg([float(x[5]) for x in closed[-(bars + 20):-bars]])
+    except (TypeError, ValueError, IndexError):
+        return None
+    if o <= 0 or base_v <= 0:
+        return None
+    ups = sum(1 for x in seg if float(x[4]) >= float(x[1]))
+    return {
+        "bars": bars,
+        "chg": (c / o - 1) * 100,
+        "vol": (seg_v / bars) / base_v,
+        "ups": ups,
+        "downs": bars - ups,
+        "close": c,
+    }
+
+
+def _tf_verdict(st: dict) -> str:
+    """量价配合定性：放量拉升 / 缩量反弹 / 放量砸盘 / 缩量回调 / 横盘。"""
+    chg, vol = st["chg"], st["vol"]
+    if abs(chg) < 0.2 and vol < 1.3:
+        return "横盘"
+    if chg >= 0.2:
+        return "放量拉升" if vol >= 1.3 else ("缩量反弹" if vol < 0.8 else "温和上行")
+    if chg <= -0.2:
+        return "放量砸盘" if vol >= 1.3 else ("缩量回调" if vol < 0.8 else "温和下行")
+    return "横盘"
+
+
+def _oi_delta(now: dict, prev: dict) -> dict:
+    """两个时点之间的 OI 与大户双多空比变化。"""
+    def g(row, key):
+        try:
+            val = row.get(key)
+            return float(val) if val not in (None, "") else None
+        except (TypeError, ValueError):
+            return None
+
+    oi_n, oi_p = g(now, "open_interest"), g(prev, "open_interest")
+    acct_n, acct_p = g(now, "top_lsr_account"), g(prev, "top_lsr_account")
+    size_n, size_p = g(now, "top_lsr_size"), g(prev, "top_lsr_size")
+    return {
+        "oi": (oi_n / oi_p - 1) * 100 if oi_n and oi_p else None,
+        "acct": acct_n,
+        "acct_d": (acct_n - acct_p) if acct_n is not None and acct_p is not None else None,
+        "size": size_n,
+        "size_d": (size_n - size_p) if size_n is not None and size_p is not None else None,
+    }
+
+
+def _oi_multi_tf(rows5m: list, rows1d: list, bars: dict) -> dict:
+    """把 5m / 1d 两条合约统计序列切成 5m-3根 / 15m-4根 / 4h-3根 / 1d-7根 四个维度。"""
+    out: dict = {}
+    spans = (
+        ("m5", rows5m, bars["m5"]),
+        ("m15", rows5m, bars["m15"] * 3),    # 4 根 15m = 12 根 5m
+        ("h4", rows5m, bars["h4"] * 12),     # 3 根 4h = 36 根 5m
+        ("d1", rows1d, bars["d1"]),
+    )
+    for key, rows, back in spans:
+        if not rows or len(rows) <= back:
+            continue
+        out[key] = _oi_delta(rows[-1], rows[-1 - back])
+    return out
+
+
+def _smart_money(hit: dict, cfg: dict) -> None:
+    """多周期庄家行为分析：5m/15m/4h/1d 量价 + 大户账户比/持仓比同维度变化。"""
+    f = cfg["filters"]
+    bars = {
+        "m5": int(f.get("tf_bars_5m", 3)),
+        "m15": int(f.get("tf_bars_15m", 4)),
+        "h4": int(f.get("tf_bars_4h", 3)),
+        "d1": int(f.get("tf_bars_1d", 7)),
+    }
+    tf: dict = {}
+    for key, kl in (("m5", hit.get("_k5")), ("m15", hit.get("_k15")), ("h4", hit.get("_k4h"))):
+        if not kl:
+            continue
+        st = _tf_kline_stats(kl, bars[key])
+        if st:
+            st["verdict"] = _tf_verdict(st)
+            tf[key] = st
+    try:
+        k1d = fetch_klines(cfg, hit["symbol"], "1d", bars["d1"] + 22)
+        st = _tf_kline_stats(k1d, bars["d1"])
+        if st:
+            st["verdict"] = _tf_verdict(st)
+            tf["d1"] = st
+    except Exception as err:  # noqa: BLE001
+        print(f"  [warn] {hit['symbol']} 1d K线失败：{err}")
+    hit["tf"] = tf
+
+    names = {"m5": "5m", "m15": "15m", "h4": "4h", "d1": "1d"}
+    k_parts = [
+        f"{names[k]} {tf[k]['verdict']} {tf[k]['chg']:+.1f}%（{tf[k]['bars']}根·量{tf[k]['vol']:.1f}×）"
+        for k in ("m5", "m15", "h4", "d1") if k in tf
+    ]
+
+    oi_tf = hit.get("oi_tf") or {}
+    l_parts = []
+    for k in ("m5", "m15", "h4", "d1"):
+        seg = oi_tf.get(k) or {}
+        if seg.get("acct") is None and seg.get("size") is None:
+            continue
+        acct = seg.get("acct")
+        size = seg.get("size")
+        acct_d = seg.get("acct_d")
+        size_d = seg.get("size_d")
+        txt = f"{names[k]} 账户{acct:.2f}" if acct is not None else f"{names[k]} 账户-"
+        if acct_d is not None:
+            txt += f"({acct_d:+.2f})"
+        txt += f"/持仓{size:.2f}" if size is not None else "/持仓-"
+        if size_d is not None:
+            txt += f"({size_d:+.2f})"
+        l_parts.append(txt)
+
+    h4 = tf.get("h4") or {}
+    d1 = tf.get("d1") or {}
+    m5 = tf.get("m5") or {}
+    m15 = tf.get("m15") or {}
+    up_trend = (h4.get("chg", 0) > 0.5) and (d1.get("chg", 0) > 0.5)
+    down_trend = (h4.get("chg", 0) < -0.5) and (d1.get("chg", 0) < -0.5)
+    m5_chg = m5.get("chg", 0.0)
+    m15_chg = m15.get("chg", 0.0)
+
+    bias = 0
+    tag = ""
+    if up_trend and m5_chg > 0:
+        bias, tag = 2, "多周期共振做多（4h/1d 上行 + 5m 顺势）"
+    elif down_trend and m5_chg < 0:
+        bias, tag = -2, "多周期共振做空（4h/1d 下行 + 5m 顺势）"
+    elif up_trend and m5_chg < 0:
+        bias, tag = 1, "上升趋势中的回调（4h/1d 仍上行，偏洗盘低吸）"
+    elif down_trend and m5_chg > 0:
+        bias, tag = -1, "下跌趋势中的反弹（4h/1d 仍下行，偏诱多）"
+    elif m5_chg > 0 and m15_chg > 0 and not down_trend:
+        bias, tag = 1, "短周期转强（5m/15m 同向上行）"
+    elif m5_chg < 0 and m15_chg < 0 and not up_trend:
+        bias, tag = -1, "短周期转弱（5m/15m 同向下行）"
+    else:
+        tag = "多周期方向不一致，无明显庄家动作"
+
+    # 大户账户数 vs 持仓量背离：人多钱少 = 散户接盘，人少钱多 = 大户集中
+    h4oi = oi_tf.get("h4") or {}
+    acct_d = h4oi.get("acct_d")
+    size_d = h4oi.get("size_d")
+    diverge = ""
+    if acct_d is not None and size_d is not None:
+        if acct_d > 0.02 and size_d < -0.02:
+            bias -= 1
+            diverge = "4h 大户账户数增、持仓量降 → 散户进场接盘、大户减仓，顶部特征"
+        elif acct_d < -0.02 and size_d > 0.02:
+            bias += 1
+            diverge = "4h 大户账户数降、持仓量增 → 大户集中加仓、散户离场，底部特征"
+        elif acct_d > 0.02 and size_d > 0.02:
+            diverge = "4h 大户账户与持仓同步增 → 集体加仓"
+        elif acct_d < -0.02 and size_d < -0.02:
+            diverge = "4h 大户账户与持仓同步减 → 集体撤退"
+
+    # 周期相位：1d 看大方向，4h 看当下动作，两者组合出庄家在哪个阶段
+    d1_chg = d1.get("chg", 0.0)
+    h4_chg = h4.get("chg", 0.0)
+    phase = ""
+    if d1_chg > 15 and h4_chg < -4:
+        phase = "高位派发（1d 已大涨，4h 放量下杀）"
+        bias -= 1
+    elif d1_chg < -15 and h4_chg > 4:
+        phase = "低位反抽（1d 深跌后 4h 放量拉起）"
+        bias += 1
+    elif d1_chg > 15 and h4_chg > 4:
+        phase = "主升加速（1d/4h 同向放量上行）"
+    elif d1_chg < -15 and h4_chg < -4:
+        phase = "下跌延续（1d/4h 同向放量下行）"
+    elif abs(d1_chg) < 8 and abs(h4_chg) < 2:
+        phase = "横盘蓄势"
+
+    text = ""
+    if k_parts:
+        text += "K线 " + "｜".join(k_parts)
+    if l_parts:
+        text += ("\n　大户 " if text else "大户 ") + "｜".join(l_parts)
+    if phase:
+        text += ("\n　阶段 " if text else "阶段 ") + phase
+    if tag:
+        text += ("\n　结论 " if text else "结论 ") + tag
+    if diverge:
+        text += f"；{diverge}"
+    hit["smart"] = {"bias": bias, "tag": tag, "phase": phase, "text": text or "数据不足", "tf": tf, "oi_tf": oi_tf}
 
 
 def _adaptive_pct(closed: list, f: dict) -> float:
@@ -1252,7 +1460,7 @@ def fetch_open_interest(cfg: dict, symbol: str) -> dict | None:
     try:
         resp = SESSION.get(
             "https://api.gateio.ws/api/v4/futures/usdt/contract_stats",
-            params={"contract": f"{base}_USDT", "interval": "5m", "limit": 6},
+            params={"contract": f"{base}_USDT", "interval": "5m", "limit": 144},
             timeout=timeout,
         )
         if resp.status_code < 400:
@@ -1276,13 +1484,29 @@ def fetch_open_interest(cfg: dict, symbol: str) -> dict | None:
                     except (TypeError, ValueError):
                         return None
 
+                # 再拉一条日线序列，用于 1d 维度的大户双多空比与 OI 变化
+                rows1d = []
+                try:
+                    resp1 = SESSION.get(
+                        "https://api.gateio.ws/api/v4/futures/usdt/contract_stats",
+                        params={"contract": f"{base}_USDT", "interval": "1d", "limit": 10},
+                        timeout=timeout,
+                    )
+                    if resp1.status_code < 400:
+                        r1 = resp1.json()
+                        if isinstance(r1, list):
+                            rows1d = sorted(r1, key=lambda r: int(r.get("time") or 0))
+                except Exception:  # noqa: BLE001
+                    rows1d = []
                 return {
                     "change_pct": (seq[-1] / seq[0] - 1) * 100,
                     "source": "Gate",
+                    "rows5m": rows,
+                    "rows1d": rows1d,
                     "short_liq": sum(float(r.get("short_liq_size") or 0) for r in rows),
                     "long_liq": sum(float(r.get("long_liq_size") or 0) for r in rows),
                     "top_lsr": _f(last, "top_lsr_account"),
-                    "top_lsr_prev": _f(first, "top_lsr_account"),
+                    "top_lsr_prev": _f(rows[-4] if len(rows) >= 4 else first, "top_lsr_account"),
                     "top_lsr_size": _f(last, "top_lsr_size"),
                     "taker_ratio": _median([x for x in (_f(r, "lsr_taker") for r in rows) if x and 0 < x <= 5]),
                     "funding": _f(last, "last_funding_rate"),
@@ -1331,6 +1555,14 @@ def assess_oi(hit: dict, cfg: dict) -> None:
     hit["top_lsr_prev"] = oi.get("top_lsr_prev")
     hit["top_lsr_size"] = oi.get("top_lsr_size")
     hit["taker_ratio"] = oi.get("taker_ratio")
+    if oi.get("rows5m"):
+        bars = {
+            "m5": int(cfg["filters"].get("tf_bars_5m", 3)),
+            "m15": int(cfg["filters"].get("tf_bars_15m", 4)),
+            "h4": int(cfg["filters"].get("tf_bars_4h", 3)),
+            "d1": int(cfg["filters"].get("tf_bars_1d", 7)),
+        }
+        hit["oi_tf"] = _oi_multi_tf(oi["rows5m"], oi.get("rows1d") or [], bars)
     hit["liq_long_usd"] = oi.get("long_liq_usd")
     hit["liq_short_usd"] = oi.get("short_liq_usd")
     if oi.get("funding") is not None:
@@ -2257,6 +2489,15 @@ def _score_sides(hit: dict) -> tuple[int, int, list[str], list[str]]:
     why_l.extend(cwl)
     why_s.extend(cws)
 
+    sm = hit.get("smart") or {}
+    bias = int(sm.get("bias") or 0)
+    if bias > 0:
+        lp += bias
+        why_l.append(sm.get("tag") or "庄家行为偏多")
+    elif bias < 0:
+        sp += -bias
+        why_s.append(sm.get("tag") or "庄家行为偏空")
+
     res = hit.get("resonance") or ""
     if res == "强烈做多":
         lp += 3
@@ -2429,6 +2670,7 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
         elif h.get("st_dir") in ("做多", "做空"):
             cap = h.get("position_cap") or h["quote_volume_24h"] * 0.005
             pos_line = f"\n**【仓位】**：建议单笔 ≤ ${human_amount(cap)}（24h 额 ${human_amount(h['quote_volume_24h'])} × 0.5%，控滑点）"
+        sm_line = f"\n**【庄家行为】**：{h['smart']['text']}" if (h.get("smart") or {}).get("text") else ""
         blocks.append(
             f"**{h['base']} / {h['symbol']}**　现价 `{fmt_price(h['price'])}`\n"
             f"**【异动时间】**：{h.get('event_time', '数据缺失')}\n"
@@ -2436,6 +2678,7 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
             f"**【短期策略】**：{_dir_html(h.get('st_dir', '观望'))} {h.get('st_plan', '')}\n"
             f"**【长期预判】**：{h.get('lt_dir', '数据缺失')}（庄家处于{h.get('lt_stage', '未知')}）\n"
             f"**【核心逻辑】**：{h.get('logic', '数据缺失')}"
+            + sm_line
             + btc_line
             + contract_line
             + pos_line
@@ -2723,6 +2966,7 @@ def main() -> int:
         h["btc"] = btc
         assess_security(h, cfg, market_map)
         assess_oi(h, cfg)
+        _smart_money(h, cfg)
         assess_news(h, cfg)
         assess_guru(h, cfg)
         print(f"  {h['symbol']}: 风控={h['risk_level']} | {h.get('news', '')[:40]}")

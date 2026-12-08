@@ -77,7 +77,14 @@ filters:
   max_chase_24h_pct: 40
   max_dump_24h_pct: 20             # 24h 已跌超该值不追空（山寨跌多了赔率差）.0         # 24h 已涨超该值不追高，等回踩
   max_5m_pump_pct: 5.0            # 单根 5m 涨超该值不追（插针/一根拉升）
+  min_stop_pct: 0.8               # 止损幅度下限：结构位太近时按 5m 噪音放宽
+  min_stop_atr_mult: 1.2          # 止损至少 1.2×ATR5m
   max_stop_pct: 12
+  # --- 多周期庄家行为（K线根数）---
+  tf_bars_5m: 3                   # 5m 维度：最近 3 根（15 分钟）
+  tf_bars_15m: 4                  # 15m 维度：最近 4 根（1 小时）
+  tf_bars_4h: 3                   # 4h 维度：最近 3 根（12 小时）
+  tf_bars_1d: 7                   # 1d 维度：最近 7 根（7 天）
   entry_depth_atr: 1.2             # 挂单区最深回撤（ATR 倍数）
   order_ttl_min: 60                # 挂单有效期（分钟），5m 信号过期快.0              # 止损最远距离 %
   pin_range_pct: 8.0              # 5m 振幅超该值且收在低位 → 判插针
