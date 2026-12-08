@@ -48,3 +48,5 @@
 {"ts": "2026-12-08T17:13:15Z", "coarse": 48, "triggered": 16, "analysed": 15, "min_wr": 65, "gated": 0, "pushed": 0, "cands": [{"sym": "KAITOUSDT", "dir": "观望", "wr": 59}], "push": []}
 {"ts": "2026-12-08T17:22:58Z", "coarse": 172, "triggered": 51, "analysed": 31, "min_wr": 65, "gated": 0, "pushed": 0, "cands": [{"sym": "ZHONGJIUSDT", "dir": "观望", "wr": 78}], "push": []}
 {"ts": "2026-12-08T17:26:37Z", "coarse": 48, "triggered": 16, "analysed": 13, "min_wr": 65, "gated": 0, "pushed": 0, "cands": [{"sym": "KAITOUSDT", "dir": "观望", "wr": 62}], "push": []}
+{"ts": "2026-12-08T18:01:16Z", "coarse": 49, "triggered": 5, "analysed": 5, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "KAITOUSDT", "dir": "做空", "wr": 59}], "push": []}
+{"ts": "2026-12-08T18:11:45Z", "coarse": 48, "triggered": 5, "analysed": 5, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "KAITOUSDT", "dir": "做空", "wr": 59}], "push": []}

@@ -66,9 +66,9 @@ DEFAULTS: dict[str, Any] = {
             "DAIUSDT", "USDPUSDT", "USDUSDT", "EURIUSDT",
             "USD1USDT", "USDSUSDT", "XUSDUSDT", "RWUSDUSDT",
         ],
-        # BTC/ETH/BNB 波动小不推；STOCK_BASES 是 Gate 的美股/指数永续代币（SPY/TSLA/NVDA 这类），
-        # 本质是券商凭证不是加密资产，混进妖币池会污染信号，直接剔除。
-        "exclude_base": ["BTC", "ETH", "BNB"] + sorted(STOCK_BASES),
+        # BTC/ETH/BNB 波动小不推。股票代币（SPY/TSLA/NVDA 这类）不剔除，
+        # 它们走独立的 stock_token 参数集和独立闸门，不和山寨币共用妖币指标。
+        "exclude_base": ["BTC", "ETH", "BNB"],
     },
     "filters": {
         "min_quote_volume_24h": 2_000_000,  # 24h 最低成交额（USDT）：100 万 U 的盘子几百 U 就能拉飞，抬到 300 万
@@ -143,6 +143,26 @@ DEFAULTS: dict[str, Any] = {
         "control_min": 90.0,              # 控盘率门槛 %（妖币核心特征）
         "vol_oi_min": 20.0,               # Vol/OI 硬门槛（>20 倍 = 庄家对倒刷量）
         "yao_voi_gate": 10.0,             # 妖币通道：Vol/OI 达标即免 15m 异动门槛（潜伏期没异动是常态）
+        # --- 股票/指数代币（Gate 的 SPY/TSLA/NVDA 等美股永续）---
+        # 实测：32 个股票代币 Vol/OI 中位数 1.8、振幅 5.3%，用妖币指标会全灭。
+        # 它们是做市商对冲盘，没有庄家控盘；真正决定盈亏的是美股时段和隔夜跳空。
+        "stock_token": {
+            "enabled": True,
+            "min_quote_volume_24h": 5_000_000,  # 额太小滑点吃掉全部利润
+            "vol_oi_min": 0.3,                 # 低于这个说明几乎没换手，死水
+            "vol_oi_max": 30.0,                # 高于这个通常是插针/清算，不是正常交易
+            "gap_block_pct": 8.0,              # 隔夜跳空超过 8% 不碰（开盘价失真）
+            "gap_chase_pct": 6.0,              # 跳空 6% 以上且回落 → 判派发
+            "fire_vol_ratio": 1.8,
+        "trigger_pct": 0.8,
+        "trigger_vol_ratio": 1.5,             # 盘中量比达此值算起爆
+            "premarket_vol_ratio": 1.0,        # 盘前量比达此值算潜伏
+            "stop_pct": 2.5,                   # 止损 2.5%（跟正股波动，不能放 30%）
+            "lev": 3,                          # 低杠杆：股票代币流动性薄，滑点大
+            "risk_pct": 15.0,                  # 单笔亏损上限 15%（比妖币的 30% 保守一半）
+            "tp_split": [30, 40, 30],
+            "hold": "1D",
+        },
         "control_top_share_ref": 0.35,    # 大户持仓集中度参考满值（35% 记满分）
         "control_oi_mcap_ref": 0.05,      # 降级口径：OI/流通市值参考满值（5% 记满分）
         "stage_fire_vol_ratio": 2.0,      # 起爆期：15m 量比门槛
@@ -961,6 +981,41 @@ def analyse_symbol(t: dict, k15: list, k1h: list, cfg: dict, mcap: float | None,
             return None
         types.append("妖币通道：15m 无异动，持仓结构异常")
 
+    # 隔夜跳空：1h K 线相邻两根的最大缺口，股票代币的主要风险源（也是主要机会）
+    gap_pct = 0.0
+    try:
+        for _i in range(max(1, len(k1h) - 24), len(k1h)):
+            _po = float(k1h[_i][1])
+            _pc = float(k1h[_i - 1][4])
+            if _pc > 0:
+                _g = (_po / _pc - 1) * 100
+                if abs(_g) > abs(gap_pct):
+                    gap_pct = _g
+    except (IndexError, TypeError, ValueError):
+        gap_pct = 0.0
+
+    # 1h 涨跌：最近一根已收盘 1h K 线的实体涨跌，股票代币判方向主要看这个
+    change_1h = 0.0
+    try:
+        _c1 = k1h[-2] if len(k1h) >= 2 else None
+        if _c1:
+            _o1, _cl1 = float(_c1[1]), float(_c1[4])
+            if _o1 > 0:
+                change_1h = (_cl1 / _o1 - 1) * 100
+    except (IndexError, TypeError, ValueError):
+        change_1h = 0.0
+
+    # 24h 振幅：股票代币正常只有 3-6%，超过 10% 说明当天有事件驱动
+    amplitude = 0.0
+    try:
+        _w = k1h[-24:]
+        _h = max(float(b[2]) for b in _w)
+        _l = min(float(b[3]) for b in _w)
+        if _l > 0:
+            amplitude = (_h - _l) / _l * 100
+    except (IndexError, TypeError, ValueError):
+        amplitude = 0.0
+
     recent = closed[-8:]
     hi_2h = max(float(k[2]) for k in recent)
     lo_2h = min(float(k[3]) for k in recent)
@@ -998,6 +1053,9 @@ def analyse_symbol(t: dict, k15: list, k1h: list, cfg: dict, mcap: float | None,
         "range_pct": range_pct,
         "atr5m": atr5m,
         "above_ma20_5m": above_ma20_5m,
+        "gap_pct": gap_pct,
+        "change_1h": round(change_1h, 3),
+        "amplitude": round(amplitude, 2),
         "ma20_5m": ma20_5m,
         "_k15": k15,
         "_k1h": k1h,
@@ -1452,9 +1510,143 @@ def _yao_index(hit: dict, cfg: dict) -> int:
     return int(round(float(cr) * 0.6 + heat * 0.4))
 
 
+# ---------------------------------------------------------------------------
+# 股票 / 指数代币（Gate 的 SPY/TSLA/NVDA 这类美股永续）
+#
+# 它们和山寨币是两个物种，用妖币那套指标必然全灭：
+#   · Vol/OI 中位数 1.8（做市商对冲，不是庄家对倒），全市场 32 个没有一个过 20
+#   · 振幅中位数 5.3%，比加密币的 8.0% 还小，没有"暴力起爆"
+#   · 有开收盘时间，周末休市，隔夜跳空是主要风险
+# 所以单独一套：看美股时段、看跳空、看相对量，不看控盘率。
+# ---------------------------------------------------------------------------
+def _is_stock(base: str) -> bool:
+    return str(base or "").upper() in STOCK_BASES
+
+
+def _us_dst(d) -> bool:
+    """美东是否处于夏令时：3 月第二个周日 ~ 11 月第一个周日。"""
+    from datetime import date as _date, timedelta as _td
+    mar1 = _date(d.year, 3, 1)
+    second_sun = mar1 + _td(days=(6 - mar1.weekday()) % 7 + 7)
+    nov1 = _date(d.year, 11, 1)
+    first_sun = nov1 + _td(days=(6 - nov1.weekday()) % 7)
+    return second_sun <= d < first_sun
+
+
+def _us_minutes() -> int:
+    """美东当前时间换算成当天第几分钟（0-1439），用于判断盘中流动性窗口。"""
+    from datetime import timedelta as _td
+    now_utc = datetime.now(timezone.utc)
+    off = 4 if _us_dst(now_utc.date()) else 5
+    et = now_utc - _td(hours=off)
+    return et.hour * 60 + et.minute
+
+
+def _us_session(cfg: dict | None = None) -> tuple[str, bool, str]:
+    """返回 (时段名, 能否新开仓, 说明)。全部按美东时间算，周末一律不新开。"""
+    from datetime import timedelta as _td
+    now_utc = datetime.now(timezone.utc)
+    off = 4 if _us_dst(now_utc.date()) else 5
+    et = now_utc - _td(hours=off)
+    hm = et.hour * 60 + et.minute
+    tag = "夏令时" if off == 4 else "冬令时"
+    bj = (et + _td(hours=13)).strftime("%H:%M")
+    if et.weekday() >= 5:
+        return "周末休市", False, f"美股周末休市（美东 {et.strftime('%a %H:%M')}）"
+    if 4 * 60 <= hm < 9 * 60 + 30:
+        return "盘前", True, f"美股盘前（美东 {et.strftime('%H:%M')} / 北京 {bj}）"
+    if 9 * 60 + 30 <= hm < 16 * 60:
+        return "盘中", True, f"美股盘中（美东 {et.strftime('%H:%M')} / 北京 {bj}，{tag}）"
+    if 16 * 60 <= hm < 20 * 60:
+        return "盘后", False, f"美股盘后（美东 {et.strftime('%H:%M')}），只管理已有仓位不新开"
+    return "休市", False, f"美股休市（美东 {et.strftime('%H:%M')}）"
+
+
+def _stock_stage(hit: dict, cfg: dict, session: str) -> tuple[str, str, str]:
+    """股票代币阶段：用相对量 + 跳空 + 时段判断，替代妖币的控盘/对倒逻辑。"""
+    f = cfg["filters"].get("stock_token") or {}
+    vol_ratio = float(hit.get("vol_ratio") or 0)
+    ch24 = float(hit.get("change_24h") or 0)
+    ch15 = float(hit.get("change_15m") or 0)
+    gap = float(hit.get("gap_pct") or 0)
+    fire_vr = float(f.get("fire_vol_ratio", 1.8))
+
+    # 派发：大幅跳空高开后回落（开盘冲高被卖）
+    if gap >= float(f.get("gap_chase_pct", 6.0)) and ch15 <= -0.5:
+        return "派发期", "⚠️", f"跳空 {gap:+.1f}% 后 15m 回落 {ch15:.1f}%，高开被卖"
+    # 起爆：盘中放量 + 突破（正股口径：15m 走 0.5% 或 1h 涨 0.8% 就算启动，
+    # 不能套山寨币的 1.0%——股票代币 15m 走 1% 基本只有财报日才有）
+    _ch1h = float(hit.get("change_1h") or 0)
+    if session in ("盘中", "盘前") and vol_ratio >= fire_vr and (
+        hit.get("breakout_1h") or abs(ch15) >= 0.5 or abs(_ch1h) >= 0.8
+    ):
+        bits = [f"{session}量比 {vol_ratio:.1f}×"]
+        if hit.get("breakout_1h"):
+            bits.append("突破 1h 20 根高点")
+        if abs(gap) >= 2:
+            bits.append(f"跳空 {gap:+.1f}%")
+        return "起爆期", "🔥", "；".join(bits)
+    # 潜伏：盘前有量但没突破
+    if session == "盘前" and vol_ratio >= float(f.get("premarket_vol_ratio", 1.0)):
+        return "潜伏期", "🌙", f"盘前量比 {vol_ratio:.1f}×，等开盘确认方向"
+    return "观察期", "👀", f"{session}量比 {vol_ratio:.1f}×、24h {ch24:+.1f}%"
+
+
+def stock_prefilter(hit: dict, cfg: dict) -> tuple[bool, str]:
+    """股票代币专用前置筛选。和妖币筛选并行，互不干扰。"""
+    f = cfg["filters"].get("stock_token") or {}
+    if not f.get("enabled", True):
+        return False, "股票代币推送已关闭"
+
+    qv = float(hit.get("quote_volume_24h") or 0)
+    min_qv = float(f.get("min_quote_volume_24h", 5_000_000))
+    if qv < min_qv:
+        return False, f"24h 额 ${human_amount(qv)} < ${human_amount(min_qv)}（流动性不够，滑点大）"
+
+    session, can_open, sess_txt = _us_session(cfg)
+    hit["us_session"] = session
+    hit["us_session_txt"] = sess_txt
+
+    # 隔夜跳空：今日开盘 vs 昨日收盘
+    gap = hit.get("gap_pct")
+    if gap is not None and abs(float(gap)) >= float(f.get("gap_block_pct", 8.0)):
+        return False, f"隔夜跳空 {float(gap):+.1f}% 超过 {f.get('gap_block_pct', 8.0):.0f}%，开盘价已失真"
+
+    vol_oi = _vol_oi(hit)
+    hit["vol_oi"] = vol_oi
+    if vol_oi is not None:
+        if vol_oi < float(f.get("vol_oi_min", 0.3)):
+            return False, f"Vol/OI {vol_oi:.1f} 过低（几乎没换手，死水）"
+        if vol_oi > float(f.get("vol_oi_max", 30.0)):
+            return False, f"Vol/OI {vol_oi:.1f} 异常偏高（疑似插针或清算）"
+
+    stage, emoji, why = _stock_stage(hit, cfg, session)
+    hit["stage"] = stage
+    hit["stage_emoji"] = emoji
+    hit["stage_why"] = why
+    # 股票代币没有"妖指"，改动能分：量比 + 相对强弱 + 跳空绝对值
+    ch24 = abs(float(hit.get("change_24h") or 0))
+    vr = float(hit.get("vol_ratio") or 0)
+    hit["yao_index"] = int(min(100, 40 + min(30, vr * 8) + min(20, ch24 * 2) + min(10, abs(float(gap or 0)) * 2)))
+    hit["control_rate"] = None
+    hit["control_txt"] = "不适用（做市商对冲，无庄家控盘）"
+    hit["narrative"] = ["股票代币"]
+    hit["narrative_heat"] = 50
+
+    if stage == "派发期":
+        return False, f"派发期不追（{why}）"
+    if not can_open:
+        return False, f"{sess_txt}，不新开仓"
+
+    return True, f"📈 {session}｜量比 {vr:.1f}×｜Vol/OI {vol_oi:.1f}｜{stage}｜动能 {hit['yao_index']}"
+
+
 def yao_prefilter(hit: dict, cfg: dict) -> tuple[bool, str]:
     """妖币前置筛选器（硬性）：控盘率 / Vol-OI / 阶段。不过就淘汰，不进后续分析。"""
     f = cfg["filters"]
+    # 股票代币和山寨币是两套物种，走各自的闸门
+    if hit.get("is_stock"):
+        return stock_prefilter(hit, cfg)
     if not f.get("yao_enabled", True):
         return True, ""
 
@@ -1673,11 +1865,15 @@ def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[
     raw_n = len(coarse)
 
     # 可下单白名单：只留币安/欧易/Bybit 真能交易的币（小所独有币一律不推）
+    # 股票代币豁免：它们本来就是 Gate 独有产品（币安/欧易没有美股永续），
+    # 按白名单剔等于把整个品类屏蔽掉，和「不屏蔽股票代币」的要求冲突。
     if f.get("tradable_required", True):
         allowed = fetch_tradable(cfg)
         if allowed:
-            dropped = [t["symbol"] for t in coarse if t["symbol"] not in allowed]
-            coarse = [t for t in coarse if t["symbol"] in allowed]
+            dropped = [t["symbol"] for t in coarse
+                       if t["symbol"] not in allowed and not _is_stock(t["symbol"][: -len(cfg["market"]["quote_asset"])])]
+            coarse = [t for t in coarse
+                      if t["symbol"] in allowed or _is_stock(t["symbol"][: -len(cfg["market"]["quote_asset"])])]
             if dropped:
                 print(f"  白名单剔除 {len(dropped)} 个（币安/欧易/Bybit 都没有）："
                       + "、".join(dropped[:8]) + ("…" if len(dropped) > 8 else ""))
@@ -1755,11 +1951,20 @@ def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[
         _qv_t = float(t.get("quoteVolume") or 0)
         _voi_t = (_qv_t / _oi_t) if _oi_t > 0 else 0.0
         _yao_gate = float(f.get("yao_voi_gate", 10.0))
-        is_yao = _voi_t >= _yao_gate
+        _is_stk = _is_stock(base)
+        # 股票代币不走妖币通道：它们的 Vol/OI 天然偏高（做市商对冲口径），
+        # 放进来等于绕过自己的量能门槛，缩量也会被硬拉进分析
+        is_yao = (_voi_t >= _yao_gate) and not _is_stk
 
         # 第一层：15m 量价不达标且不是妖币通道 → 直接跳过，不拉 1h、不体检、不搜消息
-        if funnel and not is_yao and not trigger_scan(cfg, k5):
-            continue
+        # 股票代币走自己的触发门槛（正股口径），不用山寨币的 2.5%
+        if funnel and not is_yao:
+            _trig = stock_trigger_scan(cfg, k5) if _is_stk else trigger_scan(cfg, k5)
+            if not _trig:
+                continue
+            if _is_stk:
+                print(f"  [股票通道] {sym} 15m {_trig['change_5m']:+.2f}% 量比 {_trig['vol_ratio_5m']:.1f}×"
+                      f"（{_trig['mode']}）")
         stats["triggered"] += 1
 
         try:
@@ -1770,6 +1975,7 @@ def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[
         hit = analyse_symbol(t, k5, k1h, cfg, mcap, force=is_yao)
         if hit:
             hit["name"] = _mi.get("name") or base
+            hit["is_stock"] = _is_stk
             hit["oi_usd_ticker"] = _oi_t
             hit["yao_channel"] = is_yao
             if is_yao:
@@ -1789,6 +1995,40 @@ def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[
 
 # ---------------------------------------------------------------------------
 # 合约安全体检（GoPlus）
+def stock_trigger_scan(cfg: dict, k15: list) -> dict | None:
+    """股票代币专用第一层：门槛按正股口径，不能套山寨币的 2.5%。
+
+    正股日内涨 2% 已经是异动级别，代币 15m 涨 2.5% 几乎只有财报日才有。
+    这里用「15m 涨跌 >= trigger_pct 且量比 >= trigger_vol_ratio」或「突破前 8 根区间 + 温和放量」。
+    """
+    f = cfg["filters"].get("stock_token") or {}
+    if not k15 or len(k15) < 12:
+        return None
+    closed = k15[:-1]
+    cur = closed[-1]
+    try:
+        o, c, v = float(cur[1]), float(cur[4]), float(cur[5])
+        base = _avg([float(k[5]) for k in closed[-9:-1]])
+        prev_hi = max(float(k[2]) for k in closed[-9:-1])
+        prev_lo = min(float(k[3]) for k in closed[-9:-1])
+    except (TypeError, ValueError, IndexError):
+        return None
+    if base <= 0 or o <= 0:
+        return None
+    chg = (c / o - 1) * 100
+    ratio = v / base
+    need_pct = float(f.get("trigger_pct", 0.8))
+    need_vr = float(f.get("trigger_vol_ratio", 1.5))
+    if abs(chg) >= need_pct and ratio >= need_vr:
+        return {"change_5m": chg, "vol_ratio_5m": ratio, "mode": "stock"}
+    # 突破区间：价格站上前 8 根高点（做多）或跌破低点（做空），量能只要不缩就认
+    if ratio >= 1.2 and c > prev_hi and prev_hi > 0:
+        return {"change_5m": chg, "vol_ratio_5m": ratio, "mode": "stock_break_up"}
+    if ratio >= 1.2 and c < prev_lo and prev_lo > 0:
+        return {"change_5m": chg, "vol_ratio_5m": ratio, "mode": "stock_break_down"}
+    return None
+
+
 # ---------------------------------------------------------------------------
 def coingecko_platforms(cfg: dict, coin_id: str) -> dict[str, str]:
     if not coin_id:
@@ -2590,7 +2830,11 @@ def _key_levels(hit: dict, direction: str) -> tuple[float, float, str]:
 def _stop_from_zone(z_low: float, z_high: float, direction: str, hit: dict, f: dict) -> tuple[float, float]:
     """止损放在挂单区外侧的关键结构位之后。妖币模式：结构位优先，允许放宽到 30%。"""
     atr = float(hit.get("atr5m") or 0.0) or (z_low * 0.004)
-    cap = float(f.get("max_stop_pct", 30.0))
+    # 股票代币跟正股走，止损必须窄（2.5%），放 30% 等于不止损
+    if hit.get("is_stock"):
+        cap = float((f.get("stock_token") or {}).get("stop_pct", 2.5))
+    else:
+        cap = float(f.get("max_stop_pct", 30.0))
     mid = (z_low + z_high) / 2
     if direction == "做多":
         sup = float(hit.get("hi20_1h") or 0.0) if hit.get("breakout_1h") else float(hit["lo_2h"])
@@ -2605,14 +2849,17 @@ def _stop_from_zone(z_low: float, z_high: float, direction: str, hit: dict, f: d
     if mid <= 0:
         return stop, 0.0
     # 结构止损太近时按噪音下限放宽：否则 0.4% 的止损在 5m 噪音里必被打掉
-    floor_pct = float(f.get("min_stop_pct", 0.8))
+    floor_pct = 1.0 if hit.get("is_stock") else float(f.get("min_stop_pct", 0.8))
     floor_atr = float(f.get("min_stop_atr_mult", 1.2)) * atr / mid * 100
     min_pct = max(floor_pct, floor_atr)
     if abs((stop / mid - 1) * 100) < min_pct:
         stop = mid * (1 - min_pct / 100) if direction == "做多" else mid * (1 + min_pct / 100)
     # 妖币大止损机制：结构位优先，只要幅度 < soft_cap（默认 30%）就保留结构止损，
     # 不再硬压到 3×ATR——庄家洗盘专挑结构位扫，止损放太近等于送人头。
-    soft_cap = float(f.get("max_stop_soft_pct", 30.0))
+    soft_cap = (
+        float((f.get("stock_token") or {}).get("stop_pct", 2.5))
+        if hit.get("is_stock") else float(f.get("max_stop_soft_pct", 30.0))
+    )
     dist_pct = abs((stop / mid - 1) * 100) if mid > 0 else 0.0
     if dist_pct > soft_cap:
         stop = mid * (1 - soft_cap / 100) if direction == "做多" else mid * (1 + soft_cap / 100)
@@ -2703,6 +2950,25 @@ def _position_plan(hit: dict, cfg: dict) -> str:
     direction = hit.get("st_dir")
     if direction not in ("做多", "做空"):
         return ""
+
+    # 股票代币：独立仓位规则（低杠杆、窄止损、小额风险），不走妖币的 30% 风险预算
+    if hit.get("is_stock"):
+        st = f.get("stock_token") or {}
+        lev = int(st.get("lev", 3))
+        sl_pct = abs(hit.get("plan_stop_pct") or float(st.get("stop_pct", 2.5)))
+        risk_cap = float(st.get("risk_pct", 15.0))
+        gross_pct = min(100.0, risk_cap / (lev * max(0.5, sl_pct)) * 100.0)
+        gross_pct = max(5.0, round(gross_pct, 1))
+        loss_pct = gross_pct * lev * sl_pct / 100.0
+        p1, p2, p3 = (st.get("tp_split") or [30, 40, 30])[:3]
+        hit["plan_total_pct"] = gross_pct
+        hit["plan_lev"] = lev
+        hit["plan_loss_pct"] = loss_pct
+        hit["plan_hold"] = st.get("hold", "1D")
+        hit["plan_tp_split"] = (p1, p2, p3, "推保本")
+        hit["position_kind"] = "stock"
+        return (f"全仓 {lev}x，名义 {gross_pct:.1f}% 总仓位，打止损亏 {loss_pct:.1f}%；"
+                f"股票代币按 {p1}/{p2}/{p3} 分批，剩余推保本（美股收盘前必须平掉或减半）")
 
     wr = hit.get("winrate") or 0
     sl_pct = abs(hit.get("plan_stop_pct") or 3.0)
@@ -2872,6 +3138,147 @@ def _insider_hint(hit: dict) -> str:
     if oi is not None and oi >= 5 and abs(c15) < 1:
         return "合约增仓但价格横盘，疑似提前埋伏建仓"
     return ""
+
+
+def _stock_assess(hit: dict, cfg: dict) -> None:
+    """股票代币独立胜率模型：量能 35 + 位置 30 + 时段 20 + 趋势 15。
+
+    股票代币没有庄家控盘、没有真实持仓量（做市商对冲出来的），妖币那套
+    「控盘率 + Vol/OI + 妖指」在这里全是噪声。正股口径真正决定胜率的是：
+    ① 当天有没有资金（量比）② 进的位置贵不贵（距日内高低点）③ 是不是美股
+    真正在交易的时段（盘后流动性断崖，隔夜跳空直接打穿止损）④ 1h 和 24h 同不同向。
+    """
+    f = cfg["filters"].get("stock_token") or {}
+    parts: dict[str, str] = {}
+    raw = 0
+    missing = 0
+
+    price = float(hit["price"])
+    vr = float(hit.get("vol_ratio") or 0)
+    ch15 = float(hit.get("change_15m") or 0)
+    ch1h = float(hit.get("change_1h") or 0)
+    ch24 = float(hit.get("change_24h") or 0)
+    gap = float(hit.get("gap_pct") or 0)
+    amp = float(hit.get("amplitude") or 0)
+    sess = hit.get("us_session") or ""
+    hi24 = hit.get("hi_24h")
+    lo24 = hit.get("lo_24h")
+
+    # ---------- 方向：1h 定趋势，15m 定扣动扳机 ----------
+    if ch1h >= 0.3 and ch15 >= -0.15:
+        d = "做多"
+    elif ch1h <= -0.3 and ch15 <= 0.15:
+        d = "做空"
+    else:
+        d = "观望"
+    # 没量就没有行情：量比不到 1.2 的股票代币，方向再漂亮也不做
+    _min_vr = float(f.get("min_vol_ratio", 1.2))
+    if vr < _min_vr:
+        d = "观望"
+    hit["st_dir"] = d
+    hit["lt_dir"] = "看多" if ch1h > 0 else ("看空" if ch1h < 0 else "中性")
+    hit["lt_stage"] = "上升趋势" if ch1h >= 0.8 else ("下降趋势" if ch1h <= -0.8 else "横盘")
+
+    # ---------- A 量能 35 ----------
+    if vr >= 3.0:
+        a = 35; a_txt = f"量比 {vr:.1f}× 爆量"
+    elif vr >= 2.2:
+        a = 28; a_txt = f"量比 {vr:.1f}× 显著放量"
+    elif vr >= 1.8:
+        a = 22; a_txt = f"量比 {vr:.1f}× 放量"
+    elif vr >= 1.3:
+        a = 15; a_txt = f"量比 {vr:.1f}× 温和放量"
+    elif vr >= 1.0:
+        a = 8; a_txt = f"量比 {vr:.1f}× 平量"
+    else:
+        a = 2; a_txt = f"量比 {vr:.1f}× 缩量（没人接）"
+    raw += a; parts["量能"] = f"{a}/35（{a_txt}）"
+
+    # ---------- B 位置 30：日内高低点位置 + 振幅 ----------
+    pos = None
+    if hi24 and lo24 and float(hi24) > float(lo24):
+        pos = (price - float(lo24)) / (float(hi24) - float(lo24))
+    if pos is None:
+        missing += 30
+        parts["位置"] = "缺失/30"
+    else:
+        if d == "做多":
+            # 做多要「不追在天花板」：0.45-0.70 是最舒服的区间（有回踩空间，又不算追高）
+            if 0.45 <= pos <= 0.70:
+                b = 30
+            elif 0.30 <= pos < 0.45:
+                b = 24          # 偏低，可能还在下跌中继
+            elif 0.70 < pos <= 0.85:
+                b = 14          # 追高，但没到极端
+            elif pos < 0.30:
+                b = 16          # 低位，趋势没走出来
+            else:
+                b = 4           # 贴着 24h 高点，回撤概率高
+        elif d == "做空":
+            if 0.30 <= pos <= 0.55:
+                b = 30
+            elif 0.55 < pos <= 0.70:
+                b = 24
+            elif 0.15 <= pos < 0.30:
+                b = 14
+            elif pos > 0.70:
+                b = 16
+            else:
+                b = 4           # 贴着 24h 低点做空，反弹风险大
+        else:
+            b = 15
+        raw += b
+        parts["位置"] = f"{b}/30（日内 {pos*100:.0f}% 位）"
+
+    # ---------- C 时段 20：盘后流动性断崖，直接不给分 ----------
+    # 美股日内流动性是 U 形：开盘 30 分钟和收盘 30 分钟最厚，午盘（美东 12-14 点）最薄
+    _c_txt = sess or "—"
+    if sess == "盘中":
+        _hm = _us_minutes()
+        if _hm is not None and (570 <= _hm <= 600 or 930 <= _hm <= 960):
+            c = 20; _c_txt = "盘中·开盘/收盘黄金窗口"
+        elif _hm is not None and 720 <= _hm <= 840:
+            c = 12; _c_txt = "盘中·午盘低流动性"
+        else:
+            c = 17; _c_txt = "盘中"
+    elif sess == "盘前":
+        c = 14
+    elif sess == "盘后":
+        c = 4
+    else:
+        c = 0
+    raw += c; parts["时段"] = f"{c}/20（{_c_txt}）"
+
+    # ---------- D 趋势 15：1h 与 24h 同向 ----------
+    same = (ch1h > 0 and ch24 > 0) or (ch1h < 0 and ch24 < 0)
+    dd = 15 if same else 7
+    raw += dd
+    parts["趋势"] = f"{dd}/15（1h {ch1h:+.2f}% / 24h {ch24:+.1f}%，{'同向' if same else '背离'}）"
+
+    # ---------- 扣分项 ----------
+    pen = 0
+    if abs(gap) >= 3.0:
+        pen += 10
+        parts["跳空"] = f"-10（隔夜跳空 {gap:+.1f}%）"
+    if amp >= 15:
+        pen += 6
+        parts["振幅"] = f"-6（24h 振幅 {amp:.1f}%，异常）"
+    if ch24 > 80:
+        pen += 12
+        parts["涨幅"] = f"-12（24h 已涨 {ch24:+.0f}%，追高即接盘）"
+    raw -= pen
+
+    denom = max(1, 100 - missing)
+    hit["winrate"] = int(round(max(0.0, min(100.0, raw / denom * 100))))
+    hit["winrate_brief"] = " · ".join(f"{k} {v}" for k, v in parts.items()) + (
+        f"（{denom} 分制折算）" if missing else ""
+    )
+    hit["conflict"] = ""
+    hit["st_plan"] = f"股票代币 {sess}｜量比 {vr:.1f}×｜日内 {('%.0f%%' % (pos*100)) if pos is not None else '—'} 位"
+    # 动能分：量比 + 15m 动能 + 振幅，不给到 100 是因为股票代币波动天花板低
+    hit["yao_index"] = int(min(100, 30 + min(30, vr * 9) + min(25, abs(ch15) * 12) + min(15, amp * 1.2)))
+    hit["control_rate"] = None
+    hit["control_txt"] = "不适用（做市商对冲，无庄家控盘）"
 
 
 def assess_guru(hit: dict, cfg: dict) -> None:
@@ -3117,6 +3524,10 @@ def assess_guru(hit: dict, cfg: dict) -> None:
     ):
         hit["conflict"] = f"长期{hit['lt_dir']}（{hit['lt_stage']}）与短期{hit['st_dir']}方向冲突"
         hit["st_dir"] = "观望"
+    # 股票代币整段重算：妖币那套控盘/对倒指标对它全是噪声
+    if _is_stock(hit.get("base") or ""):
+        _stock_assess(hit, cfg)
+
     if os.environ.get("ALERT_DEBUG"):
         print(f"  [debug] {hit['symbol']} st={hit['st_dir']} lt={hit['lt_dir']}/{hit['lt_stage']} "
               f"stage={hit.get('stage')} yao={hit.get('yao_index')} conflict={hit['conflict'] or '-'}")
@@ -3463,6 +3874,233 @@ def _fmt_signed(v: float | None, digits: int = 1) -> str:
     return f"{v:+.{digits}f}"
 
 
+# ---------------------------------------------------------------------------
+# 模拟交易账本（1000u 起步，亏完自动重置）
+#
+# 每轮扫描先把未平仓的单子按最新 K 线结算（止盈/止损/保本），再开新单。
+# 结算结果拼成一段复盘，随推送一起发出去——没有账本的信号是没有反馈的信号，
+# 永远不知道自己错在哪。
+# ---------------------------------------------------------------------------
+SIM_PATH = os.path.join(DATA_DIR, "sim_trades.json")
+SIM_START = 1000.0
+
+
+def sim_load() -> dict:
+    """读账本；不存在或损坏就按 1000u 重新开。"""
+    try:
+        with open(SIM_PATH, "r", encoding="utf-8") as fh:
+            led = json.load(fh)
+        if not isinstance(led, dict) or "equity" not in led:
+            raise ValueError("bad ledger")
+    except (OSError, ValueError, json.JSONDecodeError):
+        led = {}
+    led.setdefault("equity", SIM_START)
+    led.setdefault("start_equity", SIM_START)
+    led.setdefault("peak", led["equity"])
+    led.setdefault("resets", 0)
+    led.setdefault("trades", [])
+    led.setdefault("stats", {"n": 0, "win": 0, "loss": 0, "be": 0, "pnl": 0.0})
+    return led
+
+
+def sim_save(led: dict) -> None:
+    try:
+        os.makedirs(DATA_DIR, exist_ok=True)
+        tmp = SIM_PATH + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(led, fh, ensure_ascii=False, indent=1)
+        os.replace(tmp, SIM_PATH)
+    except OSError as err:  # noqa: BLE001
+        print(f"  [warn] 模拟账本写入失败：{err}")
+
+
+def _sim_close_leg(t: dict, pct: float, px: float, why: str) -> float:
+    """平掉 remaining 里的 pct%，返回本笔已实现盈亏（USDT）。"""
+    pct = max(0.0, min(pct, t.get("remaining", 0.0)))
+    if pct <= 0:
+        return 0.0
+    sign = 1.0 if t["dir"] == "做多" else -1.0
+    pnl = t["size"] * pct / 100.0 * (px - t["entry"]) * sign
+    t.setdefault("fills", []).append({"pct": round(pct, 1), "px": px, "why": why, "pnl": round(pnl, 2)})
+    t["remaining"] = round(t.get("remaining", 0.0) - pct, 1)
+    t["pnl"] = round(t.get("pnl", 0.0) + pnl, 2)
+    return pnl
+
+
+def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
+    """按 15m K 线结算所有未平仓单。返回本轮有变动的单子列表。"""
+    events: list[dict] = []
+    for t in led["trades"]:
+        if t.get("status") != "open":
+            continue
+        try:
+            bars = fetch_klines(cfg, t["symbol"], "15m", 300)
+        except Exception as err:  # noqa: BLE001
+            if verbose:
+                print(f"  [warn] 结算 {t['symbol']} 拉 K 线失败：{err}")
+            continue
+        if not bars:
+            continue
+        start_ts = int(t.get("opened_ts") or 0)
+        p1, p2, p3 = (t.get("tp_split") or [30, 40, 30])[:3]
+        before_pnl = t.get("pnl", 0.0)
+        sign = 1.0 if t["dir"] == "做多" else -1.0
+        for bar in bars:
+            if int(bar[0]) < start_ts:
+                continue
+            hi, lo = float(bar[2]), float(bar[3])
+            # 同一根 K 线内先判止损（最坏假设），避免高估胜率
+            hit_stop = (lo <= t["stop"]) if t["dir"] == "做多" else (hi >= t["stop"])
+            if hit_stop:
+                why = "止损" if t["stop"] == t.get("stop0") else "移动止盈"
+                _sim_close_leg(t, t.get("remaining", 0.0), t["stop"], why)
+                t["status"] = "closed_loss" if why == "止损" else "closed_win"
+                t["closed_at"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
+                break
+            if t.get("remaining", 0) > 0 and not t.get("tp1_done"):
+                reached = (hi >= t["tp1"]) if t["dir"] == "做多" else (lo <= t["tp1"])
+                if reached:
+                    _sim_close_leg(t, p1, t["tp1"], "1R 止盈")
+                    t["tp1_done"] = True
+            if t.get("remaining", 0) > 0 and not t.get("tp2_done"):
+                reached = (hi >= t["tp2"]) if t["dir"] == "做多" else (lo <= t["tp2"])
+                if reached:
+                    _sim_close_leg(t, p2, t["tp2"], "2R 止盈")
+                    t["tp2_done"] = True
+                    # 2R 之后剩余仓位推保本：止损移到入场价
+                    t["stop"] = t["entry"]
+                    if t.get("remaining", 0) <= 0:
+                        t["status"] = "closed_win"
+                        t["closed_at"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
+                        break
+            if t.get("remaining", 0) <= 0:
+                t["status"] = "closed_win"
+                t["closed_at"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
+                break
+        # 超过持有周期还没了结 → 按最后一根收盘强制平仓
+        if t.get("status") == "open" and bars:
+            age_h = (datetime.now(timezone.utc).timestamp() - start_ts / 1000) / 3600
+            hold_h = {"1D": 24, "3D": 72, "1W": 168}.get(t.get("hold", "1D"), 24)
+            if age_h >= hold_h:
+                last_px = float(bars[-1][4])
+                _sim_close_leg(t, t.get("remaining", 0.0), last_px, f"到期平仓（{t.get('hold')}）")
+                t["status"] = "closed_win" if t.get("pnl", 0) >= 0 else "closed_loss"
+                t["closed_at"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
+        delta = t.get("pnl", 0.0) - before_pnl
+        if abs(delta) > 1e-9 or t.get("status") != "open":
+            events.append(t)
+    # 账本更新：已实现盈亏（含未平仓单已经落袋的部分止盈）都计入净值
+    realized = sum(t.get("pnl", 0.0) for t in led["trades"])
+    led["equity"] = round(led["start_equity"] + realized, 2)
+    led["peak"] = max(led.get("peak", led["equity"]), led["equity"])
+    st = led["stats"]
+    done = [t for t in led["trades"] if t.get("status") != "open"]
+    st["n"] = len(done)
+    st["win"] = sum(1 for t in done if t.get("pnl", 0) > 0)
+    st["loss"] = sum(1 for t in done if t.get("pnl", 0) < 0)
+    st["be"] = sum(1 for t in done if abs(t.get("pnl", 0)) < 1e-9)
+    st["pnl"] = round(sum(t.get("pnl", 0.0) for t in done), 2)
+    # 亏完自动重置
+    if led["equity"] <= 0:
+        led["resets"] = int(led.get("resets", 0)) + 1
+        led["start_equity"] = SIM_START
+        led["equity"] = SIM_START
+        led["peak"] = SIM_START
+        print(f"  [模拟] 本金亏完，重置为 {SIM_START:.0f}u（第 {led['resets']} 次）")
+    return events
+
+
+def sim_open(hit: dict, cfg: dict, led: dict) -> dict | None:
+    """把一次推送落成模拟单。返回新开的单子。"""
+    d = hit.get("st_dir")
+    if d not in ("做多", "做空"):
+        return None
+    entry = hit.get("plan_entry_high") if d == "做多" else hit.get("plan_entry_low")
+    stop = hit.get("plan_stop")
+    tp1, tp2 = hit.get("plan_tp1"), hit.get("plan_tp2")
+    lev = int(hit.get("plan_lev") or 2)
+    gross_pct = float(hit.get("plan_total_pct") or 10.0)
+    if not entry or not stop or not tp1 or not tp2:
+        return None
+    # 同一标的同方向已有未平仓单 → 不重复开
+    for t in led["trades"]:
+        if t.get("status") == "open" and t["symbol"] == hit["symbol"] and t["dir"] == d:
+            return None
+    margin = round(led["equity"] * gross_pct / 100.0 / lev, 2)
+    if margin <= 0:
+        return None
+    size = margin * lev / float(entry)
+    t = {
+        "id": f"{hit['symbol']}-{datetime.now(TZ_CN).strftime('%Y%m%dT%H%M')}",
+        "symbol": hit["symbol"],
+        "base": hit.get("base"),
+        "name": hit.get("name"),
+        "is_stock": bool(hit.get("is_stock")),
+        "dir": d,
+        "entry": float(entry),
+        "stop": float(stop),
+        "stop0": float(stop),
+        "tp1": float(tp1),
+        "tp2": float(tp2),
+        "lev": lev,
+        "gross_pct": gross_pct,
+        "margin": margin,
+        "size": round(size, 8),
+        "tp_split": list(hit.get("plan_tp_split") or [30, 40, 30])[:3],
+        "remaining": 100.0,
+        "opened_at": datetime.now(TZ_CN).isoformat(timespec="seconds"),
+        "opened_ts": int(datetime.now(timezone.utc).timestamp() * 1000),
+        "status": "open",
+        "fills": [],
+        "pnl": 0.0,
+        "stage": hit.get("stage"),
+        "winrate": hit.get("winrate"),
+        "hold": hit.get("plan_hold", "1D"),
+    }
+    led["trades"].append(t)
+    print(f"  [模拟开仓] {t['symbol']} {d} {lev}x 入场 {fmt_price(entry)} 止损 {fmt_price(stop)} "
+          f"保证金 {margin:.1f}u 名义 {margin * lev:.0f}u")
+    return t
+
+
+def sim_report(events: list[dict], led: dict) -> str:
+    """本轮结算复盘文本（lark_md）。没有事件返回空串。"""
+    st = led.get("stats") or {}
+    eq = led.get("equity", SIM_START)
+    start = led.get("start_equity", SIM_START)
+    ret = (eq / start - 1) * 100 if start else 0.0
+    lines: list[str] = []
+    if events:
+        lines.append(f"📊 **模拟交易复盘**　总资金 **{eq:.2f}u**（{ret:+.1f}%）")
+        lines.append("━━━━━━━━━━━━━━━━━━")
+        for t in events:
+            pnl = t.get("pnl", 0.0)
+            still_open = t.get("status") == "open"
+            # 只走了一部分止盈的，还没落袋为安，不能算赢，标黄
+            if still_open:
+                icon = "🟡"
+            else:
+                icon = "✅" if pnl > 0 else ("❌" if pnl < 0 else "➖")
+            tag = "📈股票 " if t.get("is_stock") else ""
+            legs = "、".join(f"{f['why']}" for f in (t.get("fills") or [])[-2:])
+            tail = f"　剩余持仓 {t.get('remaining', 0):.0f}%（止损已推 {fmt_price(t['stop'])}）" if still_open else ""
+            lines.append(f"{icon} {tag}**{t['base']}** {t['dir']} {t['lev']}x ｜ {pnl:+.2f}u ｜ {legs}{tail}")
+    n_open = sum(1 for t in led.get("trades", []) if t.get("status") == "open")
+    if n_open:
+        lines.append(f"持仓中 **{n_open}** 单（未了结，按 K 线自动跟踪）")
+    n = st.get("n", 0)
+    if n:
+        wr = (st.get("win", 0) / n * 100) if n else 0
+        lines.append("━━━━━━━━━━━━━━━━━━")
+        lines.append(
+            f"累计 **{n}** 单：胜 {st.get('win', 0)} / 负 {st.get('loss', 0)} / 平 {st.get('be', 0)}"
+            f"　｜　胜率 **{wr:.1f}%**　｜　累计 **{st.get('pnl', 0.0):+.2f}u**"
+        )
+        if led.get("resets"):
+            lines.append(f"（本金已重置 {led['resets']} 次）")
+    return "\n".join(lines)
+
+
 def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> dict:
     """飞书卡片：严格按「妖币猎手」固定模板输出，一个币一块，符号不改。"""
     blocks: list[str] = []
@@ -3479,10 +4117,18 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
         yao = h.get("yao_index", "—")
 
         lines: list[str] = []
-        lines.append(f"🪙 币种：**{name} ({base})**　现价：**${price}**　(24h: {ch24}%)")
+        # 股票代币必须一眼看出来：它跟美股走、有收盘时间、隔夜会跳空，交易方式和山寨币完全不同
+        if h.get("is_stock"):
+            _sess = h.get("us_session") or ""
+            _tag = f"📈 **股票代币**" + (f"｜{_sess}" if _sess else "")
+            lines.append(f"{_tag}")
+            lines.append(f"🏛️ 标的：**{name} ({base})**　现价：**${price}**　(24h: {ch24}%)")
+        else:
+            lines.append(f"🪙 币种：**{name} ({base})**　现价：**${price}**　(24h: {ch24}%)")
         lines.append(SEP)
         lines.append(f"{emoji} 方向：**{d}** ｜ 胜率：**{wr}%**")
-        lines.append(f"{s_emoji} 阶段：**{stage}** ｜ 妖指：**{yao}%**")
+        _idx_label = "动能" if h.get("is_stock") else "妖指"
+        lines.append(f"{s_emoji} 阶段：**{stage}** ｜ {_idx_label}：**{yao}%**")
         lines.append("周期：日内1D / 3天3D / 一周1W")
         lines.append(SEP)
 
@@ -3497,7 +4143,8 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
             r2 = fmt_price(h.get("plan_tp2") or h["price"])
             lev = h.get("plan_lev") or 1
             loss = h.get("plan_loss_pct") or 0
-            lines.append(f"入场：限价 **${entry}**　止损：**${stop}** ({sl_pct:+.1f}%)")
+            _sl_signed = -abs(sl_pct) if d == "做多" else abs(sl_pct)
+            lines.append(f"入场：限价 **${entry}**　止损：**${stop}** ({_sl_signed:+.1f}%)")
             lines.append(
                 f"止盈：1R(${r1})平{p1}% ｜ 2R(${r2})平{p2}% ｜ 剩余{p3}%{move_txt}"
             )
@@ -3529,27 +4176,45 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
         v15 = (tf.get("m15") or {}).get("verdict") or "—"
         v1h = (tf.get("h1") or {}).get("verdict") or "—"
         lines.append("核心数据")
-        lines.append(
-            f"• 控盘率：**{cr:.0f}%** ｜ Vol/OI：**{voi:.1f}倍**" if cr is not None and voi is not None
-            else f"• 控盘率：**{cr:.0f}%** ｜ Vol/OI：—" if cr is not None
-            else f"• 控盘率：— ｜ Vol/OI：**{voi:.1f}倍**" if voi is not None
-            else "• 控盘率：— ｜ Vol/OI：—"
-        )
-        lines.append(f"• 1h-OI：{arrow} {_fmt_signed(h1oi, 1)}% ｜ 大户：{big}")
-        lines.append(f"• 15m庄家：{v15} ｜ 1h庄家：{v1h}")
+        if h.get("is_stock"):
+            # 股票代币没有庄家控盘和真实持仓量（做市商对冲出来的），换成正股口径的指标
+            _vr = float(h.get("vol_ratio") or 0)
+            _gap = h.get("gap_pct")
+            _amp = h.get("amplitude")
+            _amp_txt = f"{_amp:.1f}%" if _amp is not None else "—"
+            _gap_txt = f"{float(_gap):+.1f}%" if _gap is not None else "—"
+            _voi_txt = f"**{voi:.1f}倍**" if voi is not None else "—"
+            lines.append(f"• 量比：**{_vr:.1f}×** ｜ Vol/OI：{_voi_txt}")
+            lines.append(f"• 24h振幅：{_amp_txt} ｜ 隔夜跳空：{_gap_txt}")
+            lines.append(f"• 交易时段：{h.get('us_session') or '—'} ｜ 收盘前必须平仓")
+        else:
+            lines.append(
+                f"• 控盘率：**{cr:.0f}%** ｜ Vol/OI：**{voi:.1f}倍**" if cr is not None and voi is not None
+                else f"• 控盘率：**{cr:.0f}%** ｜ Vol/OI：—" if cr is not None
+                else f"• 控盘率：— ｜ Vol/OI：**{voi:.1f}倍**" if voi is not None
+                else "• 控盘率：— ｜ Vol/OI：—"
+            )
+            lines.append(f"• 1h-OI：{arrow} {_fmt_signed(h1oi, 1)}% ｜ 大户：{big}")
+            lines.append(f"• 15m庄家：{v15} ｜ 1h庄家：{v1h}")
         lines.append(SEP)
 
         # 一句话：妖币特征 + 动作
         bits: list[str] = []
-        if cr is not None:
-            bits.append(f"控盘 {cr:.0f}%")
-        if voi is not None:
-            bits.append(f"Vol/OI {voi:.1f} 倍")
-        tags = h.get("narrative") or []
-        if tags:
-            bits.append("+".join(tags) + " 叙事")
+        if h.get("is_stock"):
+            _vr2 = float(h.get("vol_ratio") or 0)
+            bits.append(f"量比 {_vr2:.1f}×")
+            if h.get("amplitude") is not None:
+                bits.append(f"振幅 {float(h['amplitude']):.1f}%")
+        else:
+            if cr is not None:
+                bits.append(f"控盘 {cr:.0f}%")
+            if voi is not None:
+                bits.append(f"Vol/OI {voi:.1f} 倍")
+            tags = h.get("narrative") or []
+            if tags:
+                bits.append("+".join(tags) + " 叙事")
         stage_phrase = {
-            "起爆期": "15m 暴力起爆",
+            "起爆期": "15m 暴力起爆" if not h.get("is_stock") else "正股放量启动",
             "潜伏期": "缩量潜伏待启动",
             "派发期": "高位派发警惕出货",
             "观察期": "结构未明确",
@@ -3656,6 +4321,24 @@ def push_via_webhook(card: dict, cfg: dict, webhook: str | None = None) -> None:
     data = resp.json()
     if data.get("code", 0) not in (0, None):
         raise RuntimeError(f"飞书返回错误: {data}")
+
+
+def push_text(md: str, cfg: dict, keyword: str | None = None) -> None:
+    """推一条纯文本卡片（用于持仓复盘这类没有信号的播报）。"""
+    kw = keyword or cfg["feishu"]["keyword"]
+    card = {
+        "config": {"wide_screen_mode": True},
+        "header": {"template": "blue", "title": {"tag": "plain_text", "content": "模拟交易复盘"}},
+        "elements": [
+            {"tag": "div", "text": {"tag": "lark_md", "content": md}},
+            {"tag": "note", "elements": [{"tag": "plain_text",
+                                          "content": f"{kw} · {datetime.now(TZ_CN).strftime('%Y-%m-%d %H:%M')} · 模拟盘，非投资建议"}]},
+        ],
+    }
+    if cfg["feishu"].get("mode", "app") == "webhook":
+        push_via_webhook(card, cfg)
+    else:
+        push_via_app(card, cfg)
 
 
 def push_feishu(hits: list[dict], cfg: dict, keyword_override: str | None = None) -> None:
@@ -3888,10 +4571,12 @@ def main() -> int:
         assess_news(h, cfg)
         assess_guru(h, cfg)
         # 拿到消息后再刷新一次叙事（base 名单 + 新闻关键词），妖指同步更新
-        tags, heat = _narrative(h, cfg)
-        h["narrative"] = tags
-        h["narrative_heat"] = heat
-        h["yao_index"] = _yao_index(h, cfg)
+        # 股票代币的叙事和动能分由 _stock_assess 定，不能被妖币口径覆盖
+        if not h.get("is_stock"):
+            tags, heat = _narrative(h, cfg)
+            h["narrative"] = tags
+            h["narrative_heat"] = heat
+            h["yao_index"] = _yao_index(h, cfg)
         kept.append(h)
         print(f"  {h['symbol']}: 风控={h['risk_level']} | {h.get('news', '')[:40]}")
     hits = kept
@@ -3936,7 +4621,23 @@ def main() -> int:
                       "push": [{"sym": h["symbol"], "dir": h.get("st_dir"), "wr": h.get("winrate")} for h in gated]})
     dir_note = "只推做多" if only_long else "多空都推"
     print(f"第三层漏斗：{len(hits)} 个分析结果 → {len(gated)} 个达标（胜率 ≥{min_wr}% · {dir_note}）")
+
+    # 模拟账本：不管本轮有没有信号，历史单子都要按最新 K 线了结
+    led = sim_load()
+    events = sim_settle(cfg, led)
+    sim_save(led)
+    _open_n = sum(1 for t in led["trades"] if t.get("status") == "open")
+    print(f"  [模拟] 总资金 {led['equity']:.2f}u ｜ 未平仓 {_open_n} 单 ｜ 本轮了结 {len(events)} 单")
+    rep = sim_report(events, led)
+    if rep:
+        for _ln in rep.split("\n"):
+            print("  " + _ln)
+
     if not gated:
+        # 没有新信号但有单子了结 → 单独播报复盘，让群里看到结果
+        if rep and not args.dry_run:
+            push_text(rep, cfg)
+            print("已推送模拟交易复盘。")
         return 0
     hits = gated
 
@@ -3962,7 +4663,15 @@ def main() -> int:
         print(f"命中 {len(fresh)} 个，卡片只展示前 {max_hits} 个")
         fresh = fresh[:max_hits]
 
+    # 先播复盘（有结果才发），再发信号卡片
+    if rep:
+        push_text(rep, cfg)
+        print("已推送模拟交易复盘。")
     push_feishu(fresh, cfg)
+    # 每个推送都落一笔模拟单，后续按 K 线自动结算
+    for _h in fresh:
+        sim_open(_h, cfg, led)
+    sim_save(led)
     save_state(state)
     RUN_STATS["pushed"] = len(fresh)
     print(f"已推送 {len(fresh)} 个币种到飞书。")
