@@ -1,7 +1,9 @@
 # 复制为 config.yaml 后按需调整；不复制也可直接用 main.py 内的默认值。
 
 market:
-  source: "gate_futures"                       # gate_futures = Gate USDT 永续（只做合约，全域山寨）
+  # multi = Gate ∪ OKX 永续合并（推荐）：币安/欧易有、Gate 没上的币也能扫到；单源可选
+  # gate_futures / okx_swap / binance_futures / binance_spot / bybit_linear
+  source: "multi"
   gate_base_url: "https://api.gateio.ws/api/v4"
   # source=binance_futures 时用：官方 fapi.binance.com 对美西 IP 返回 451（地域封锁，API Key 也救不了），
   # 有自建反代/可用镜像就填这里，比如 "https://your-worker.example.com"

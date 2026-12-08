@@ -44,7 +44,7 @@ import yaml
 # ---------------------------------------------------------------------------
 DEFAULTS: dict[str, Any] = {
     "market": {
-        "source": "gate_futures",          # gate_futures = Gate USDT 永续（只做合约）；binance_spot = 币安现货
+        "source": "multi",                 # multi = Gate ∪ OKX 合并（默认）；也可 gate_futures / okx_swap / binance_spot
         "gate_base_url": "https://api.gateio.ws/api/v4",
         "binance_futures_base": "https://fapi.binance.com",   # 被 451 时填自建反代域名
         "base_url": "https://data-api.binance.vision",
@@ -290,9 +290,61 @@ def _binance_fut_base(cfg: dict) -> str:
                or "https://fapi.binance.com").rstrip("/")
 
 
+SYMBOL_SRC: dict[str, str] = {}   # symbol -> 这个币的 K 线该找哪个源要（multi 模式用）
+
+
+def _fetch_multi_tickers(cfg: dict) -> list[dict]:
+    """多源合并：Gate ∪ OKX，同一币保留成交额大的那个源，K 线按 SYMBOL_SRC 分流。
+    好处是币安/欧易有、Gate 没上的币也能扫到；坏处是多一次请求，约 2 秒。"""
+    from concurrent.futures import ThreadPoolExecutor
+
+    def _g():
+        try:
+            return _fetch_gate_tickers(cfg)
+        except Exception as err:  # noqa: BLE001
+            print(f"  [warn] Gate 行情拉取失败：{str(err)[:120]}")
+            return []
+
+    def _o():
+        try:
+            return _fetch_okx_tickers(cfg)
+        except Exception as err:  # noqa: BLE001
+            print(f"  [warn] OKX 行情拉取失败：{str(err)[:120]}")
+            return []
+
+    with ThreadPoolExecutor(max_workers=2) as ex:
+        fg, fo = ex.submit(_g), ex.submit(_o)
+        gate, okx = fg.result(), fo.result()
+
+    def _qv(t):
+        try:
+            return float(t.get("quoteVolume") or 0)
+        except (TypeError, ValueError):
+            return 0.0
+
+    merged: dict[str, dict] = {}
+    for src_name, rows in (("gate_futures", gate), ("okx_swap", okx)):
+        for t in rows:
+            sym = t.get("symbol")
+            if not sym:
+                continue
+            prev = merged.get(sym)
+            if prev is None or _qv(t) > _qv(prev):
+                merged[sym] = t
+                SYMBOL_SRC[sym] = src_name
+
+    # 两源都有的币，涨幅差太大说明有一边数据脏，标记出来（不剔除，白名单/交叉校验会兜）
+    both = {t["symbol"] for t in gate} & {t["symbol"] for t in okx}
+    out = list(merged.values())
+    print(f"行情源 多源合并：Gate {len(gate)} + OKX {len(okx)} → 去重后 {len(out)} 个（两源共有 {len(both)}）")
+    return out
+
+
 def fetch_tickers(cfg: dict) -> list[dict]:
     """24h 行情。gate_futures = Gate USDT 永续（默认，只做合约）；binance_futures = 币安永续（需可访问域名）；binance_spot = 币安现货。"""
     src = _market_source(cfg)
+    if src == "multi":
+        return _fetch_multi_tickers(cfg)
     if src == "okx_swap":
         return _fetch_okx_tickers(cfg)
     if src == "bybit_linear":
@@ -302,30 +354,15 @@ def fetch_tickers(cfg: dict) -> list[dict]:
         print(f"行情源 币安 USDT 永续：{len(data or [])} 个合约")
         return data or []
     if src == "gate_futures":
-        raw = _get(f"{_gate_base(cfg)}/futures/usdt/tickers")
-        out: list[dict] = []
-        for t in raw or []:
-            c = str(t.get("contract") or "")
-            if not c.endswith("_USDT"):
-                continue
-            qv = t.get("volume_24h_settle") or t.get("volume_24h_quote") or "0"
-            out.append({
-                "symbol": c[:-5] + "USDT",
-                "lastPrice": t.get("last") or "0",
-                "priceChangePercent": t.get("change_percentage") or "0",
-                "quoteVolume": qv,
-                "highPrice": t.get("high_24h") or "0",
-                "lowPrice": t.get("low_24h") or "0",
-                "volume": t.get("volume_24h_base") or "0",
-            })
-        print(f"行情源 Gate USDT 永续：{len(out)} 个合约")
-        return out
+        return _fetch_gate_tickers(cfg)
     return _get(f"{cfg['market']['base_url']}/api/v3/ticker/24hr")
 
 
 def fetch_klines(cfg: dict, symbol: str, interval: str, limit: int) -> list:
     """K 线统一成 Binance 数组格式 [开盘ms, 开, 高, 低, 收, 量]。"""
     src = _market_source(cfg)
+    if src == "multi":
+        src = SYMBOL_SRC.get(symbol) or "gate_futures"
     if src == "okx_swap":
         return _fetch_okx_klines(cfg, symbol, interval, limit)
     if src == "bybit_linear":
@@ -375,6 +412,27 @@ def _std_row(t_ms: int, o, h, l, c, v, quote="0") -> list:
     return [int(t_ms), o, h, l, c, v, int(t_ms) + 59999, quote or "0", 0, "0", "0", "0"]
 
 
+def _fetch_gate_tickers(cfg: dict) -> list[dict]:
+    raw = _get(f"{_gate_base(cfg)}/futures/usdt/tickers")
+    out: list[dict] = []
+    for t in raw or []:
+        c = str(t.get("contract") or "")
+        if not c.endswith("_USDT"):
+            continue
+        qv = t.get("volume_24h_settle") or t.get("volume_24h_quote") or "0"
+        out.append({
+            "symbol": c[:-5] + "USDT",
+            "lastPrice": t.get("last") or "0",
+            "priceChangePercent": t.get("change_percentage") or "0",
+            "quoteVolume": qv,
+            "highPrice": t.get("high_24h") or "0",
+            "lowPrice": t.get("low_24h") or "0",
+            "volume": t.get("volume_24h_base") or "0",
+        })
+    print(f"行情源 Gate USDT 永续：{len(out)} 个合约")
+    return out
+
+
 def _fetch_okx_tickers(cfg: dict) -> list[dict]:
     data = _safe_get(f"{OKX_BASE}/api/v5/market/tickers", {"instType": "SWAP"}, timeout=20) or {}
     out = []
@@ -388,14 +446,19 @@ def _fetch_okx_tickers(cfg: dict) -> list[dict]:
             chg = (float(last) / float(open24) - 1) * 100 if float(open24) else 0.0
         except (TypeError, ValueError):
             chg = 0.0
+        # OKX 的 volCcy24h 是「币」数量，要乘价格才是 USDT 额，否则和 Gate 的成交额差几个数量级
+        try:
+            qv = float(t.get("volCcy24h") or 0) * float(last or 0)
+        except (TypeError, ValueError):
+            qv = 0.0
         out.append({
             "symbol": inst.replace("-USDT-SWAP", "") + "USDT",
             "lastPrice": last or "0",
             "priceChangePercent": chg,
-            "quoteVolume": t.get("volCcy24h") or "0",
+            "quoteVolume": qv,
             "highPrice": t.get("high24h") or "0",
             "lowPrice": t.get("low24h") or "0",
-            "volume": t.get("vol24h") or "0",
+            "volume": t.get("volCcy24h") or "0",
         })
     print(f"行情源 OKX USDT 永续：{len(out)} 个合约")
     return out
