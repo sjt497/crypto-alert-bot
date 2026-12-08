@@ -1,9 +1,10 @@
 name: crypto-alert
 
-# 每 5 分钟跑一次（UTC）。GitHub 定时任务高峰期可能有几分钟延迟，这是平台限制。
+# 每 15 分钟跑一次（UTC）。多源合并一轮约 3 分钟，5 分钟会叠跑。
+# GitHub 定时任务高峰期会有几分钟到几十分钟延迟，这是平台限制，不是配置问题。
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:      # 允许在 Actions 页面手动点 “Run workflow” 测试
     inputs:
       test_push:
