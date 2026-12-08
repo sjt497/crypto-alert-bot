@@ -42,6 +42,15 @@ import yaml
 # ---------------------------------------------------------------------------
 # 默认配置（config.yaml 可覆盖）
 # ---------------------------------------------------------------------------
+# Gate 的「股票永续」代币：锚定美股/指数价格，不是加密资产。
+# 它们 24h 额大、Vol/OI 天然不低，会挤占妖币候选池，必须在粗筛阶段就剔除。
+STOCK_BASES = {
+    "SPY", "QQQ", "TQQQ", "SOXL", "COIN", "MSTR", "HOOD", "PLTR", "CRCL",
+    "NVDA", "AMD", "INTC", "TSM", "AVGO", "MRVL", "AAOI", "NBIS", "DELL",
+    "TSLA", "AMZN", "MSFT", "AAPL", "GOOGL", "GOOG", "META", "ORCL", "IBM",
+    "ARM", "DRAM", "SNXX", "SPCX", "INTW", "MU", "BZ", "XAU", "XAG",
+}
+
 DEFAULTS: dict[str, Any] = {
     "market": {
         "source": "multi",                 # multi = Gate ∪ OKX 合并（默认）；也可 gate_futures / okx_swap / binance_spot
@@ -57,7 +66,9 @@ DEFAULTS: dict[str, Any] = {
             "DAIUSDT", "USDPUSDT", "USDUSDT", "EURIUSDT",
             "USD1USDT", "USDSUSDT", "XUSDUSDT", "RWUSDUSDT",
         ],
-        "exclude_base": ["BTC", "ETH", "BNB"],
+        # BTC/ETH/BNB 波动小不推；STOCK_BASES 是 Gate 的美股/指数永续代币（SPY/TSLA/NVDA 这类），
+        # 本质是券商凭证不是加密资产，混进妖币池会污染信号，直接剔除。
+        "exclude_base": ["BTC", "ETH", "BNB"] + sorted(STOCK_BASES),
     },
     "filters": {
         "min_quote_volume_24h": 2_000_000,  # 24h 最低成交额（USDT）：100 万 U 的盘子几百 U 就能拉飞，抬到 300 万
