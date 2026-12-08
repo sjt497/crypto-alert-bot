@@ -44,6 +44,8 @@ import yaml
 # ---------------------------------------------------------------------------
 DEFAULTS: dict[str, Any] = {
     "market": {
+        "source": "gate_futures",          # gate_futures = Gate USDT 永续（只做合约）；binance_spot = 币安现货
+        "gate_base_url": "https://api.gateio.ws/api/v4",
         "base_url": "https://data-api.binance.vision",
         "quote_asset": "USDT",
         "exclude_symbols": [
@@ -66,8 +68,8 @@ DEFAULTS: dict[str, Any] = {
         "max_24h_change_pct": 200.0,      # 24h 最大涨幅 %
         "min_price": 0.0,
         "max_price": 1_000_000,
-        "candidate_limit": 150,
-        "funnel_workers": 8,               # 第一层并发拉 5m K 线的线程数            # 粗筛后最多拉多少个 K线
+        "candidate_limit": 0,             # 0 = 不设上限，扫全域 USDT 永续
+        "funnel_workers": 16,               # 第一层并发拉 5m K 线的线程数            # 粗筛后最多拉多少个 K线
         # --- 5 分钟动态放量（相对阈值，不用固定成交额）---
         "surge_5m_pct": 0.8,              # 5m 价格涨幅门槛 %
         "surge_5m_vol_mult": 1.8,
@@ -117,10 +119,8 @@ DEFAULTS: dict[str, Any] = {
         "position_tiers": [[90, 30], [85, 25], [80, 20], [75, 15], [70, 10], [65, 6]],
         "position_max_risk_pct": 1.5,     # 满仓打止损时，最大亏损占本金 %
         "position_batches": [0.4, 0.35, 0.25],  # 建仓分批占比（越后面越轻）
-        "roll_winrate_min": 80,           # 允许滚仓的最低胜率
-        "roll_amp_max_pct": 20,           # 24h 振幅超过该值不允许滚仓
-        "roll_liq_min": 8000000,          # 24h 额低于该值不允许滚仓
-        "roll_max_expand": 1.5,           # 滚仓后总仓位最多放大到计划的几倍
+        "lev_max": 10,                    # 杠杆建议上限（逐仓）
+        "lev_safety_mult": 3,             # 爆仓距离 ≥ 该倍数 × 止损距离才算安全
     },
     "dedup": {
         "cooldown_hours": 2,              # 同一币种多久内不重复推送
@@ -264,11 +264,66 @@ def _safe_get(url: str, params: dict | None = None, timeout: int = 12, quiet: bo
 # ---------------------------------------------------------------------------
 # 行情抓取
 # ---------------------------------------------------------------------------
+def _market_source(cfg: dict) -> str:
+    return str((cfg.get("market") or {}).get("source") or "binance_spot")
+
+
+def _gate_base(cfg: dict) -> str:
+    return str((cfg.get("market") or {}).get("gate_base_url")
+               or "https://api.gateio.ws/api/v4").rstrip("/")
+
+
+def _gate_contract(symbol: str) -> str:
+    """BTCUSDT -> BTC_USDT（Gate 永续合约名）"""
+    if symbol.endswith("USDT"):
+        return symbol[:-4] + "_USDT"
+    return symbol
+
+
 def fetch_tickers(cfg: dict) -> list[dict]:
+    """24h 行情。gate_futures = Gate USDT 永续（只做合约）；binance_spot = 币安现货。"""
+    if _market_source(cfg) == "gate_futures":
+        raw = _get(f"{_gate_base(cfg)}/futures/usdt/tickers")
+        out: list[dict] = []
+        for t in raw or []:
+            c = str(t.get("contract") or "")
+            if not c.endswith("_USDT"):
+                continue
+            qv = t.get("volume_24h_settle") or t.get("volume_24h_quote") or "0"
+            out.append({
+                "symbol": c[:-5] + "USDT",
+                "lastPrice": t.get("last") or "0",
+                "priceChangePercent": t.get("change_percentage") or "0",
+                "quoteVolume": qv,
+                "highPrice": t.get("high_24h") or "0",
+                "lowPrice": t.get("low_24h") or "0",
+                "volume": t.get("volume_24h_base") or "0",
+            })
+        print(f"行情源 Gate USDT 永续：{len(out)} 个合约")
+        return out
     return _get(f"{cfg['market']['base_url']}/api/v3/ticker/24hr")
 
 
 def fetch_klines(cfg: dict, symbol: str, interval: str, limit: int) -> list:
+    """K 线统一成 Binance 数组格式 [开盘ms, 开, 高, 低, 收, 量]。"""
+    if _market_source(cfg) == "gate_futures":
+        raw = _safe_get(
+            f"{_gate_base(cfg)}/futures/usdt/candlesticks",
+            {"contract": _gate_contract(symbol), "interval": interval, "limit": limit},
+            quiet=True,
+        ) or []
+        rows: list[list] = []
+        for k in raw:
+            try:
+                t_ms = int(float(k["t"])) * 1000
+                rows.append([
+                    t_ms, k["o"], k["h"], k["l"], k["c"], k["v"],
+                    t_ms + 59999, k.get("sum") or "0", 0, "0", "0", "0",
+                ])
+            except (KeyError, TypeError, ValueError):
+                continue
+        rows.sort(key=lambda r: r[0])
+        return rows
     return _get(
         f"{cfg['market']['base_url']}/api/v3/klines",
         {"symbol": symbol, "interval": interval, "limit": limit},
@@ -965,6 +1020,26 @@ def _smart_money(hit: dict, cfg: dict) -> None:
     elif abs(d1_chg) < 8 and abs(h4_chg) < 2:
         phase = "横盘蓄势"
 
+    # 卡片用的一行摘要（4 维 + 大户 4h + 阶段）
+    short_k = [
+        f"{names[k]} {tf[k]['verdict']}{tf[k]['chg']:+.1f}%"
+        for k in ("m5", "m15", "h4", "d1") if k in tf
+    ]
+    short = "｜".join(short_k)
+    h4seg = oi_tf.get("h4") or {}
+    if h4seg.get("acct") is not None or h4seg.get("size") is not None:
+        seg = "大户4h "
+        seg += f"账户{h4seg['acct']:.2f}" if h4seg.get("acct") is not None else "账户-"
+        if h4seg.get("acct_d") is not None:
+            seg += f"({h4seg['acct_d']:+.2f})"
+        seg += f"/持仓{h4seg['size']:.2f}" if h4seg.get("size") is not None else "/持仓-"
+        if h4seg.get("size_d") is not None:
+            seg += f"({h4seg['size_d']:+.2f})"
+        short += ("｜" if short else "") + seg
+    if phase:
+        short += ("｜" if short else "") + f"阶段 {phase}"
+    hit["smart_short"] = short or "数据不足"
+
     text = ""
     if k_parts:
         text += "K线 " + "｜".join(k_parts)
@@ -976,7 +1051,8 @@ def _smart_money(hit: dict, cfg: dict) -> None:
         text += ("\n　结论 " if text else "结论 ") + tag
     if diverge:
         text += f"；{diverge}"
-    hit["smart"] = {"bias": bias, "tag": tag, "phase": phase, "text": text or "数据不足", "tf": tf, "oi_tf": oi_tf}
+    hit["smart"] = {"bias": bias, "tag": tag, "phase": phase, "text": text or "数据不足",
+                    "short": hit.get("smart_short") or "", "tf": tf, "oi_tf": oi_tf}
 
 
 def _adaptive_pct(closed: list, f: dict) -> float:
@@ -1043,7 +1119,8 @@ def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[
     coarse = [t for t in tickers if passes_coarse_filter(t, cfg)]
     coarse.sort(key=lambda x: float(x["quoteVolume"]), reverse=True)
     limit = int(f.get("funnel_prefilter_limit") or 0) or int(f["candidate_limit"])
-    coarse = coarse[:limit]
+    if limit > 0:
+        coarse = coarse[:limit]
 
     funnel = bool(f.get("funnel_enabled", True))
     stats = {"coarse": len(coarse), "triggered": 0, "analysed": 0}
@@ -1825,6 +1902,12 @@ def _entry_zone(hit: dict, direction: str, f: dict, sup: float = 0.0, res: float
         bottom = max(anchor - 0.4 * atr, price - depth * atr)
         if bottom >= top:
             bottom = top - 0.4 * atr
+        # 关键位离现价太远（等回踩等不到），把区间拉近到 max_entry_gap_pct 以内
+        gap_cap = float(f.get("max_entry_gap_pct", 2.5)) / 100.0
+        if price > 0 and (price - top) / price > gap_cap:
+            why = f"贴近现价（原{why}距 {(price - top) / price * 100:.1f}%，太远等不到）"
+            top = price * (1 - gap_cap * 0.4)
+            bottom = price * (1 - gap_cap)
         return bottom, top, why
 
     # 做空：锚点优先级 关键阻力 > 5m 20MA > 2h 高点；锚点必须在现价上方
@@ -1835,6 +1918,11 @@ def _entry_zone(hit: dict, direction: str, f: dict, sup: float = 0.0, res: float
     top = min(anchor, price + depth * atr)
     if top <= bottom:
         top = bottom + 0.4 * atr
+    gap_cap = float(f.get("max_entry_gap_pct", 2.5)) / 100.0
+    if price > 0 and (bottom - price) / price > gap_cap:
+        why = f"贴近现价（原{why}距 {(bottom - price) / price * 100:.1f}%，太远等不到）"
+        bottom = price * (1 + gap_cap * 0.4)
+        top = price * (1 + gap_cap)
     return bottom, top, why
 
 
@@ -1878,6 +1966,13 @@ def _stop_from_zone(z_low: float, z_high: float, direction: str, hit: dict, f: d
     min_pct = max(floor_pct, floor_atr)
     if abs((stop / mid - 1) * 100) < min_pct:
         stop = mid * (1 - min_pct / 100) if direction == "做多" else mid * (1 + min_pct / 100)
+    # 结构止损太远时改用 ATR 基准：短线扛 10% 的止损没有意义，5m 级别 2-5% 才是合理量级
+    soft_cap = float(f.get("max_stop_soft_pct", 5.0))
+    atr_pct = atr / mid * 100 if mid > 0 else 1.0
+    dist_pct = abs((stop / mid - 1) * 100) if mid > 0 else 0.0
+    limit_pct = min(soft_cap, max(2.0, 3.0 * atr_pct))
+    if dist_pct > limit_pct:
+        stop = mid * (1 - limit_pct / 100) if direction == "做多" else mid * (1 + limit_pct / 100)
     return stop, (stop / mid - 1) * 100
 
 
@@ -1927,6 +2022,15 @@ def _short_term(hit: dict, cfg: dict) -> tuple[str, str]:
     hit["plan_stop"] = stop
     hit["plan_stop_pct"] = sl_pct
     hit["plan_basis"] = basis
+    # 目标位：1R / 2R（R = 止损距离）
+    _risk = abs(z_high - stop) if direction == "做多" else abs(stop - z_low)
+    _base_px = z_high if direction == "做多" else z_low
+    if direction == "做多":
+        hit["plan_tp1"] = _base_px + _risk
+        hit["plan_tp2"] = _base_px + 2 * _risk
+    else:
+        hit["plan_tp1"] = _base_px - _risk
+        hit["plan_tp2"] = _base_px - 2 * _risk
     if direction == "做多":
         how = "现价已在区间，挂区间内限价" if inside else "等回踩挂单，不追现价"
         chase = f"放量站稳 {fmt_price(res)} 才算右侧确认，可直接追；跌破 {fmt_price(sup)} 结构走坏，撤单"
@@ -1941,7 +2045,7 @@ def _short_term(hit: dict, cfg: dict) -> tuple[str, str]:
 
 
 def _position_plan(hit: dict, cfg: dict) -> str:
-    """仓位计划：总仓位占本金多少 + 分几批 + 每批多少 + 能不能滚仓、怎么滚。
+    """仓位计划：总仓位占本金多少 + 分几批 + 每批多少 + 止损/滑点 + 开几倍杠杆。
 
     风控优先：先按胜率给基准仓位，再乘风险系数（振幅/流动性/深夜/逆势），
     最后用"满仓打止损亏损不超过本金 X%"反推上限——仓位是风险算出来的，不是感觉出来的。
@@ -2022,61 +2126,87 @@ def _position_plan(hit: dict, cfg: dict) -> str:
         f"｜滑点上限 ${human_amount(slip_cap)}（24h 额×0.5%）"
     )
 
-    # 滚仓资格
-    roll_min = float(f.get("roll_winrate_min", 80))
-    roll_amp = float(f.get("roll_amp_max_pct", 20))
-    roll_liq = float(f.get("roll_liq_min", 10000000))
-    roll_block: list[str] = []
-    if wr < roll_min:
-        roll_block.append(f"胜率 {wr}% < {roll_min:.0f}%")
-    if amp > roll_amp:
-        roll_block.append(f"24h 振幅 {amp:.0f}% 太大")
-    if qv < roll_liq:
-        roll_block.append(f"流动性 ${human_amount(qv)} 不足")
-    if (lt_dir == "看多" and direction == "做空") or (lt_dir == "看空" and direction == "做多"):
-        roll_block.append("逆势短打")
-    if hit.get("news_level") == "重大利空" and direction == "做多":
-        roll_block.append("消息面反向")
-
-    expand = float(f.get("roll_max_expand", 1.5))
-    if roll_block:
-        body += "｜滚仓：本轮不允许（" + "、".join(roll_block) + "），一笔一清，到止损或到目标就走"
-    else:
-        follow = "最近 2 根 5m 低点" if direction == "做多" else "最近 2 根 5m 高点"
-        cut = "跌破 5m 20MA" if direction == "做多" else "站上 5m 20MA"
-        body += (
-            f"｜滚仓：可以滚（胜率 {wr}%、顺势、振幅 {amp:.0f}%、额 ${human_amount(qv)}）"
-            f"→ 浮盈到 1R（=止损距离 {sl_pct:.1f}%）先把止损移到成本；"
-            f"到 2R 加原仓位 50%（总仓最多到计划 {expand:g} 倍 = {total_pct*expand:.1f}%），"
-            f"同时把止损提到 1R 位置锁住保本；此后每上一个 ATR 把止损跟到{follow}；"
-            f"{cut} 立刻减半，跌破成本价清仓"
-        )
+    # 杠杆建议：爆仓距离 ≥ 3× 止损距离才安全，实际取安全杠杆的 1/2，且不超过 10x（逐仓）
+    lev_safe = int(100 / max(0.1, sl_pct * float(f.get("lev_safety_mult", 3))))
+    lev = max(1, min(lev_safe // 2 if lev_safe >= 4 else lev_safe, int(f.get("lev_max", 10))))
+    liq_pct = 100.0 / lev
+    body += (
+        f"｜杠杆 {lev}x 逐仓（止损 {sl_pct:.1f}%，该杠杆爆仓距离约 {liq_pct:.1f}%，"
+        f"是止损的 {liq_pct / max(0.1, sl_pct):.1f} 倍；安全上限 {lev_safe}x，不要超过）"
+    )
     hit["plan_total_pct"] = total_pct
-    hit["plan_roll_ok"] = not roll_block
+    hit["plan_lev"] = lev
+    hit["plan_lev_safe"] = lev_safe
+    return body
     return body
 
 
 def _long_view(hit: dict, daily: dict | None) -> tuple[str, str]:
-    """长期（1-2 周）：吸筹 or 派发 → 明确看多/看空。"""
+    """长期（1-2 周）：先按位置/结构判吸筹 or 派发，再用多周期庄家行为加权修正。"""
     pos = None
     if daily and daily["hi"] > daily["lo"]:
         pos = (hit["price"] - daily["lo"]) / (daily["hi"] - daily["lo"])
         hit["pos_20d"] = pos
     if hit.get("breakout_4h"):
-        return "看多", "吸筹完成、右侧突破"
-    if hit.get("breakdown_4h"):
-        return "看空", "派发完成、右侧破位"
-    if pos is not None:
+        lt_dir, stage = "看多", "吸筹完成、右侧突破"
+    elif hit.get("breakdown_4h"):
+        lt_dir, stage = "看空", "派发完成、右侧破位"
+    elif pos is not None:
         if pos >= 0.8 and hit["change_24h"] >= 15:
-            return "看空", "派发 · 20 日高位 + 24h 大涨，警惕借利好出货"
-        if pos >= 0.7:
-            return "看空", "派发 · 20 日区间高位滞涨"
-        if pos <= 0.4:
-            return "看多", "吸筹 · 20 日区间低位"
-        return "看多", "吸筹 · 区间中部蓄势"
-    if hit["change_24h"] >= 0:
-        return "看多", "吸筹 · 4h 结构偏强，日线数据缺失"
-    return "看空", "派发 · 4h 结构偏弱，日线数据缺失"
+            lt_dir, stage = "看空", "派发 · 20 日高位 + 24h 大涨，警惕借利好出货"
+        elif pos >= 0.7:
+            lt_dir, stage = "看空", "派发 · 20 日区间高位滞涨"
+        elif pos <= 0.4:
+            lt_dir, stage = "看多", "吸筹 · 20 日区间低位"
+        else:
+            lt_dir, stage = "看多", "吸筹 · 区间中部蓄势"
+    elif hit["change_24h"] >= 0:
+        lt_dir, stage = "看多", "吸筹 · 4h 结构偏强，日线数据缺失"
+    else:
+        lt_dir, stage = "看空", "派发 · 4h 结构偏弱，日线数据缺失"
+
+    # ---- 庄家行为加权（1d 放量方向 / 4h 当下动作 / 大户持仓趋势）----
+    sm = hit.get("smart") or {}
+    tf = sm.get("tf") or {}
+    d1 = tf.get("d1") or {}
+    h4 = tf.get("h4") or {}
+    d1_chg = float(d1.get("chg") or 0.0)
+    d1_vol = float(d1.get("vol") or 0.0)
+    h4_chg = float(h4.get("chg") or 0.0)
+    h4_vol = float(h4.get("vol") or 0.0)
+    h4oi = (sm.get("oi_tf") or {}).get("h4") or {}
+    acct_d = h4oi.get("acct_d")
+    size_d = h4oi.get("size_d")
+    notes: list[str] = []
+    score = 0
+    if d1_chg > 8 and d1_vol >= 1.3:
+        score += 1
+        notes.append(f"1d 放量 {d1_vol:.1f}× 累涨 {d1_chg:+.1f}%（日线级别在收筹）")
+    elif d1_chg < -8 and d1_vol >= 1.3:
+        score -= 1
+        notes.append(f"1d 放量 {d1_vol:.1f}× 累跌 {d1_chg:+.1f}%（日线级别在出货）")
+    if h4_chg > 2.5 and h4_vol >= 1.1:
+        score += 1
+        notes.append(f"4h 放量 {h4_vol:.1f}× 累涨 {h4_chg:+.1f}%（当下仍在拉）")
+    elif h4_chg < -2.5 and h4_vol >= 1.1:
+        score -= 1
+        notes.append(f"4h 放量 {h4_vol:.1f}× 累跌 {h4_chg:+.1f}%（当下仍在砸）")
+    if size_d is not None:
+        if size_d > 0.02 and (acct_d is None or acct_d < 0.02):
+            score += 1
+            notes.append(f"大户持仓 {size_d:+.2f} 增、账户未同步增（筹码向少数人集中）")
+        elif size_d < -0.02:
+            score -= 1
+            notes.append(f"大户持仓 {size_d:+.2f} 减（长期筹码流出）")
+    if score >= 2:
+        lt_dir = "看多"
+        stage = f"{stage}｜庄家行为加持"
+    elif score <= -2:
+        lt_dir = "看空"
+        stage = f"{stage}｜庄家行为转弱"
+    hit["lt_smart_score"] = score
+    hit["lt_smart"] = "；".join(notes)
+    return lt_dir, stage
 
 
 def _insider_hint(hit: dict) -> str:
@@ -2638,6 +2768,7 @@ def _dir_html(direction: str) -> str:
 
 
 def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> dict:
+    """飞书卡片：每个币 6 行以内，先给能直接下单的东西，再给依据。"""
     blocks: list[str] = []
     for h in hits:
         risk_line = ""
@@ -2646,42 +2777,63 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
         elif h.get("risk_level") == "警惕增发":
             risk_line = f"\n**【风控】**：<font color='orange'>**警惕增发**</font>"
 
-        detail = "" if compact else f"（{h.get('winrate_brief') or h.get('winrate_detail', '')}）"
+        d = h.get("st_dir") or "观望"
+        lt = h.get("lt_dir") or "-"
+        lt_stage = h.get("lt_stage") or ""
+        brief = "" if compact else f"（{h.get('winrate_brief') or ''}）"
+        head2 = (
+            f"**【方向】** {_dir_html(d)} · 胜率 {h.get('winrate', '-')}%{brief}"
+            f" · 长期 {lt}（{lt_stage}）"
+        )
+
+        if d in ("做多", "做空"):
+            plan_line = (
+                f"**【入场】** 限价 {fmt_price(h.get('plan_entry_low') or h['price'])}"
+                f"–{fmt_price(h.get('plan_entry_high') or h['price'])}"
+                f"（{h.get('plan_basis') or '关键位'}）"
+                f"｜**止损** {fmt_price(h.get('plan_stop') or h['price'])}"
+                f"（{h.get('plan_stop_pct', 0):+.1f}%）"
+                f"｜**目标** {fmt_price(h.get('plan_tp1') or h['price'])}"
+                f" / {fmt_price(h.get('plan_tp2') or h['price'])}（1R/2R）"
+            )
+            lev = h.get("plan_lev") or 1
+            tp = h.get("plan_total_pct") or 0
+            sl = abs(h.get("plan_stop_pct") or 0)
+            pos_line = (
+                f"**【仓位】** 总仓 {tp:.1f}% 本金 × {lev}x 逐仓"
+                f"｜单笔最大亏 {tp * sl / 100:.2f}% 本金"
+                f"｜挂单 {int(60)} 分钟不成交就撤"
+            )
+        else:
+            plan_line = f"**【入场】** 观望：{h.get('st_plan', '')[:60]}"
+            pos_line = ""
+
+        sm = (h.get("smart") or {}).get("short") or ""
+        cseg = []
+        if h.get("oi_change") is not None:
+            cseg.append(f"OI {h['oi_change']:+.1f}%")
+        if h.get("funding_rate") is not None:
+            cseg.append(f"费率 {h['funding_rate'] * 100:.3f}%")
+        if h.get("top_lsr") is not None:
+            cseg.append(f"多空比 {h['top_lsr']:.2f}")
+        sm_line = ""
+        if sm or cseg:
+            sm_line = "\n**【庄家】**：" + sm + (("　" + "·".join(cseg)) if cseg else "")
+
+        logic = h.get("logic") or ""
+        if len(logic) > 110:
+            logic = logic[:110] + "…"
         btc = h.get("btc") or {}
-        btc_line = ""
-        if btc.get("ok"):
-            btc_line = f"\n**【大盘】**：BTC 1h {btc['chg_1h']:+.1f}% / 4h {btc['chg_4h']:+.1f}% · {btc['bias']}"
-        contract_line = ""
-        if h.get("oi_change") is not None or h.get("top_lsr") is not None or h.get("funding_rate") is not None:
-            seg = []
-            if h.get("oi_change") is not None:
-                seg.append(f"OI {h['oi_change']:+.1f}%")
-            if h.get("funding_rate") is not None:
-                seg.append(f"费率 {h['funding_rate']*100:.3f}%")
-            if h.get("top_lsr") is not None:
-                seg.append(f"大户多空比 {h['top_lsr']:.2f}")
-            if h.get("taker_ratio"):
-                seg.append(f"主动买卖比 {h['taker_ratio']:.2f}")
-            if seg:
-                contract_line = "\n**【合约】**：" + "｜".join(seg)
-        pos_line = ""
-        if h.get("plan"):
-            pos_line = f"\n**【仓位计划】**：{h['plan']}"
-        elif h.get("st_dir") in ("做多", "做空"):
-            cap = h.get("position_cap") or h["quote_volume_24h"] * 0.005
-            pos_line = f"\n**【仓位】**：建议单笔 ≤ ${human_amount(cap)}（24h 额 ${human_amount(h['quote_volume_24h'])} × 0.5%，控滑点）"
-        sm_line = f"\n**【庄家行为】**：{h['smart']['text']}" if (h.get("smart") or {}).get("text") else ""
+        if btc.get("risk_off"):
+            logic = f"BTC 1h {btc.get('chg_1h', 0):+.1f}% 急跌，山寨做多假突破高发；" + logic
+
         blocks.append(
-            f"**{h['base']} / {h['symbol']}**　现价 `{fmt_price(h['price'])}`\n"
-            f"**【异动时间】**：{h.get('event_time', '数据缺失')}\n"
-            f"**【综合胜率】**：{h.get('winrate', '-')}%{detail}\n"
-            f"**【短期策略】**：{_dir_html(h.get('st_dir', '观望'))} {h.get('st_plan', '')}\n"
-            f"**【长期预判】**：{h.get('lt_dir', '数据缺失')}（庄家处于{h.get('lt_stage', '未知')}）\n"
-            f"**【核心逻辑】**：{h.get('logic', '数据缺失')}"
+            f"**{h['base']} / {h['symbol']}**　现价 `{fmt_price(h['price'])}`　24h {h.get('change_24h', 0):+.1f}%\n"
+            + head2
+            + "\n" + plan_line
             + sm_line
-            + btc_line
-            + contract_line
-            + pos_line
+            + (("\n" + pos_line) if pos_line else "")
+            + f"\n**【一句话】**：{logic}"
             + risk_line
         )
 

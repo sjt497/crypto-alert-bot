@@ -1,7 +1,9 @@
 # 复制为 config.yaml 后按需调整；不复制也可直接用 main.py 内的默认值。
 
 market:
-  base_url: "https://data-api.binance.vision"   # Binance 公共只读行情域名
+  source: "gate_futures"                       # gate_futures = Gate USDT 永续（只做合约，全域山寨）
+  gate_base_url: "https://api.gateio.ws/api/v4"
+  base_url: "https://data-api.binance.vision"   # source=binance_spot 时才用（现货）
   quote_asset: "USDT"
   # 直接排除的稳定币/挂钩币交易对
   exclude_symbols:
@@ -43,7 +45,7 @@ filters:
   max_24h_change_pct: 200.0      # 排除已经爆拉的
   min_price: 0.0
   max_price: 1000000
-  candidate_limit: 150
+  candidate_limit: 0            # 0 = 不设上限，扫全域 USDT 永续
   # --- 5m 动态放量（相对阈值，基准 = 前 5 根 5m 均量）---
   surge_5m_pct: 0.8               # 5m 单根涨跌幅门槛 %
   surge_5m_vol_mult: 1.8          # 当前 5m 量 ≥ 前 5 根均量的 1.8 倍
@@ -65,7 +67,7 @@ filters:
   # --- 第一层漏斗：只放行 5m 放量 + 涨幅达标的真异动 ---
   funnel_enabled: true            # false = 老逻辑（每根 K 线全量分析，浪费请求）
   funnel_prefilter_limit: 0       # 0 = 用 candidate_limit；填数字可进一步限制第一层数量
-  funnel_workers: 8               # 第一层并发拉 5m K 线的线程数
+  funnel_workers: 16               # 第一层并发拉 5m K 线的线程数
 
   # --- 第三层漏斗：推送门槛 ---
   push_min_winrate: 62            # 综合胜率低于该值不推送（实测候选集中在 57-68，设 65 会几乎不推）
@@ -79,14 +81,18 @@ filters:
   max_5m_pump_pct: 5.0            # 单根 5m 涨超该值不追（插针/一根拉升）
   min_stop_pct: 0.8               # 止损幅度下限：结构位太近时按 5m 噪音放宽
   min_stop_atr_mult: 1.2          # 止损至少 1.2×ATR5m
-  max_stop_pct: 12
   # --- 多周期庄家行为（K线根数）---
   tf_bars_5m: 3                   # 5m 维度：最近 3 根（15 分钟）
   tf_bars_15m: 4                  # 15m 维度：最近 4 根（1 小时）
   tf_bars_4h: 3                   # 4h 维度：最近 3 根（12 小时）
   tf_bars_1d: 7                   # 1d 维度：最近 7 根（7 天）
   entry_depth_atr: 1.2             # 挂单区最深回撤（ATR 倍数）
-  order_ttl_min: 60                # 挂单有效期（分钟），5m 信号过期快.0              # 止损最远距离 %
+  max_entry_gap_pct: 2.5           # 挂单区距现价超过该值就拉近（等太深的回踩基本等不到）
+  order_ttl_min: 60                # 挂单有效期（分钟），5m 信号过期快
+  max_stop_pct: 12.0               # 止损最远距离 %（硬上限）
+  max_stop_soft_pct: 5.0           # 止损软上限：结构位比这个还远就用 3×ATR 止损（短线不扛深止损）
+  lev_max: 10                     # 杠杆建议上限（逐仓，最高 10x）
+  lev_safety_mult: 3              # 爆仓距离 ≥ 该倍数 × 止损距离才算安全
   pin_range_pct: 8.0              # 5m 振幅超该值且收在低位 → 判插针
   position_pct_of_volume: 0.005   # 建议单笔上限 = 24h 成交额 × 0.5%（控滑点）
   low_liquidity_utc_hours: [18, 19, 20, 21]   # 北京 2-6 点流动性最差
