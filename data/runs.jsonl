@@ -93,3 +93,4 @@
 {"ts": "2026-12-09T20:10:39Z", "coarse": 188, "triggered": 72, "analysed": 14, "min_wr": 75, "gated": 0, "pushed": 0, "cands": [{"sym": "SNXXUSDT", "dir": "观望", "wr": 41}], "push": []}
 {"ts": "2026-12-09T20:27:22Z", "coarse": 186, "triggered": 63, "analysed": 52, "min_wr": 75, "gated": 0, "pushed": 0, "cands": [{"sym": "RIVERUSDT", "dir": "观望", "wr": 56}], "push": []}
 {"ts": "2026-12-09T20:41:10Z", "coarse": 187, "triggered": 70, "analysed": 53, "min_wr": 75, "gated": 1, "pushed": 1, "cands": [{"sym": "TQQQUSDT", "dir": "做空", "wr": 84}, {"sym": "QQQUSDT", "dir": "观望", "wr": 72}, {"sym": "TSLAUSDT", "dir": "观望", "wr": 66}, {"sym": "RIVERUSDT", "dir": "观望", "wr": 48}], "push": [{"sym": "TQQQUSDT", "dir": "做空", "wr": 84}]}
+{"ts": "2026-12-09T20:52:31Z", "coarse": 187, "triggered": 64, "analysed": 33, "min_wr": 75, "gated": 0, "pushed": 0, "cands": [{"sym": "RIVERUSDT", "dir": "观望", "wr": 48}], "push": []}

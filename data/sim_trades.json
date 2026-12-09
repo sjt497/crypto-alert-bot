@@ -1,7 +1,7 @@
 {
- "equity": 1044.52,
+ "equity": 1046.16,
  "start_equity": 1000.0,
- "peak": 1044.52,
+ "peak": 1046.16,
  "resets": 0,
  "trades": [
   {
@@ -287,18 +287,26 @@
     40,
     30
    ],
-   "remaining": 100.0,
+   "remaining": 70.0,
    "opened_at": "2026-12-09T23:28:54+08:00",
    "opened_ts": 1796830134891,
    "status": "open",
    "filled": true,
-   "fills": [],
-   "pnl": 0.0,
+   "fills": [
+    {
+     "pct": 30,
+     "px": 3835.2695955,
+     "why": "止盈1",
+     "pnl": 1.64
+    }
+   ],
+   "pnl": 1.64,
    "stage": "起爆期",
    "winrate": 74,
    "hold": "1D",
    "filled_at": 1796830200000,
-   "last_px": 3792.7
+   "last_px": 3843.0,
+   "tp1_done": true
   },
   {
    "id": "TQQQUSDT-20261210T0441",
@@ -325,12 +333,14 @@
    "opened_at": "2026-12-10T04:41:10+08:00",
    "opened_ts": 1796848870719,
    "status": "open",
-   "filled": false,
+   "filled": true,
    "fills": [],
    "pnl": 0.0,
    "stage": "起爆期",
    "winrate": 84,
-   "hold": "1D"
+   "hold": "1D",
+   "filled_at": 1796849100000,
+   "last_px": 48.24
   }
  ],
  "stats": {
