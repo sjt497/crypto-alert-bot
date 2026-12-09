@@ -298,7 +298,39 @@
    "winrate": 74,
    "hold": "1D",
    "filled_at": 1796830200000,
-   "last_px": 3769.7
+   "last_px": 3792.7
+  },
+  {
+   "id": "TQQQUSDT-20261210T0441",
+   "symbol": "TQQQUSDT",
+   "base": "TQQQ",
+   "name": "TQQQ",
+   "is_stock": true,
+   "dir": "做空",
+   "entry": 48.21842857142857,
+   "stop": 53.168814285714284,
+   "stop0": 53.168814285714284,
+   "tp1": 46.60311121428571,
+   "tp2": 44.987793857142854,
+   "lev": 4,
+   "gross_pct": 40.0,
+   "margin": 104.5,
+   "size": 8.66888475,
+   "tp_split": [
+    30,
+    40,
+    30
+   ],
+   "remaining": 100.0,
+   "opened_at": "2026-12-10T04:41:10+08:00",
+   "opened_ts": 1796848870719,
+   "status": "open",
+   "filled": false,
+   "fills": [],
+   "pnl": 0.0,
+   "stage": "起爆期",
+   "winrate": 84,
+   "hold": "1D"
   }
  ],
  "stats": {
