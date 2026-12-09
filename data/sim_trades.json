@@ -3,7 +3,40 @@
  "start_equity": 1000.0,
  "peak": 1000.0,
  "resets": 0,
- "trades": [],
+ "trades": [
+  {
+   "id": "LINEAUSDT-20261209T1009",
+   "symbol": "LINEAUSDT",
+   "base": "LINEA",
+   "name": "Linea",
+   "is_stock": false,
+   "dir": "做空",
+   "entry": 0.0018212535714285715,
+   "stop": 0.001968785714285714,
+   "stop0": 0.001968785714285714,
+   "tp1": 0.0016737214285714288,
+   "tp2": 0.001526189285714286,
+   "lev": 3,
+   "gross_pct": 60.0,
+   "margin": 200.0,
+   "size": 329443.41711262,
+   "tp_split": [
+    30,
+    40,
+    30
+   ],
+   "remaining": 100.0,
+   "opened_at": "2026-12-09T10:09:08+08:00",
+   "opened_ts": 1796782148838,
+   "status": "open",
+   "filled": false,
+   "fills": [],
+   "pnl": 0.0,
+   "stage": "起爆期",
+   "winrate": 72,
+   "hold": "1D"
+  }
+ ],
  "stats": {
   "n": 0,
   "win": 0,
