@@ -78,3 +78,4 @@
 {"ts": "2026-12-09T09:41:43Z", "coarse": 175, "triggered": 65, "analysed": 42, "min_wr": 65, "gated": 0, "pushed": 0, "cands": [{"sym": "SNXXUSDT", "dir": "做空", "wr": 62}, {"sym": "NBISUSDT", "dir": "做空", "wr": 61}], "push": []}
 {"ts": "2026-12-09T10:53:46Z", "coarse": 174, "triggered": 17, "analysed": 9, "min_wr": 65, "gated": 0, "pushed": 0, "cands": [{"sym": "RIVERUSDT", "dir": "观望", "wr": 56}, {"sym": "OKBUSDT", "dir": "观望", "wr": 59}, {"sym": "GRVTUSDT", "dir": "观望", "wr": 56}], "push": []}
 {"ts": "2026-12-09T11:05:56Z", "coarse": 174, "triggered": 21, "analysed": 7, "min_wr": 65, "gated": 0, "pushed": 0, "cands": [{"sym": "OKBUSDT", "dir": "观望", "wr": 61}, {"sym": "GRVTUSDT", "dir": "做多", "wr": 52}], "push": []}
+{"ts": "2026-12-09T11:21:27Z", "coarse": 176, "triggered": 19, "analysed": 10, "min_wr": 65, "gated": 0, "pushed": 0, "cands": [{"sym": "GRVTUSDT", "dir": "做多", "wr": 52}, {"sym": "OKBUSDT", "dir": "观望", "wr": 60}], "push": []}
