@@ -36,7 +36,7 @@
    "winrate": 72,
    "hold": "1D",
    "filled_at": 1796785200000,
-   "last_px": 0.001717
+   "last_px": 0.001727
   },
   {
    "id": "HOODUSDT-20261209T1727",
@@ -78,7 +78,7 @@
    "hold": "1D",
    "filled_at": 1796809500000,
    "tp1_done": true,
-   "last_px": 69.25
+   "last_px": 70.45
   },
   {
    "id": "CRCLUSDT-20261209T1727",
