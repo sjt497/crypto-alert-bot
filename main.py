@@ -131,7 +131,11 @@ DEFAULTS: dict[str, Any] = {
         "tf_bars_1d": 7,
         "min_stop_pct": 0.8,              # 止损幅度下限（结构位太近时按噪音放宽）
         "min_stop_atr_mult": 1.2,         # 止损至少 1.2×ATR5m
-        "max_stop_pct": 30.0,             # 止损最远距离（妖币大止损：结构位优先，允许到 30%）
+        # 止损距离上限分三档：按「最近 2 小时振幅」判档，平静 10% / 正常 20% / 妖币 30%。
+        # 单一 30% 的毛病：平静币也能把止损挂到 30%（等于没止损），妖币只给 10% 又会被洗盘扫掉。
+        # 结构止损本来就基于 2h 高低点，所以用 2h 振幅当波动尺子最自洽。
+        "stop_tiers": [[1.5, 10.0], [4.0, 20.0], [999.0, 30.0]],
+        "max_stop_pct": 30.0,             # 兜底：stop_tiers 都没匹配上时用这个
         "entry_depth_atr": 1.2,           # 挂单区最深回撤（ATR 倍数）
         "order_ttl_min": 60,              # 挂单有效期（分钟），5m 信号过期快
         "pin_range_pct": 8.0,             # 5m 振幅超该值且收在低位 → 插针
@@ -147,7 +151,7 @@ DEFAULTS: dict[str, Any] = {
         "lev_tiers": [[5, 5], [15, 3], [30, 2]],  # 动态杠杆：止损 <5%→5x，5-15%→3x，15-30%→2x
         "lev_max": 5,                     # 杠杆硬上限（全仓模式）
         "lev_safety_mult": 3,             # 爆仓距离 ≥ 该倍数 × 止损距离才算安全
-        "max_stop_soft_pct": 30.0,        # 大止损机制：结构位优先，允许幅度到 30%
+        "max_stop_soft_pct": 30.0,        # 已废弃：止损上限改由 stop_tiers 分档，保留只为兼容旧 config
         # ---- 妖币前置筛选器（最高优先级硬闸门）----
         "yao_enabled": True,              # 关掉就退回普通异动扫描
         "control_min": 90.0,              # 控盘率门槛 %（妖币核心特征）
@@ -2806,10 +2810,38 @@ def fetch_funding_rate(cfg: dict, base: str) -> float | None:
     return None
 
 
+def _stop_cap_pct(hit: dict, f: dict) -> float:
+    """止损距离上限分三档（10% / 20% / 30%），按「最近 2 小时振幅」判档。
+
+    为什么要分档：单一 30% 上限对平静币等于没有止损（2h 只波动 1% 的币，
+    挂 30% 止损永远不会触发，等于裸奔）；反过来给妖币 10% 又会被庄家洗盘扫掉。
+    结构止损本来就取 2h 高低点，用 2h 振幅当波动尺子和它同源，最自洽。
+
+    档位（可在 config 的 stop_tiers 改）：
+      2h 振幅 < 1.5%  → 10%（平静盘，10% 已远超噪音）
+      1.5% – 4%       → 20%（正常波动）
+      ≥ 4%            → 30%（妖币洗盘，留足空间）
+    """
+    if hit.get("is_stock"):
+        return float((f.get("stock_token") or {}).get("stop_pct", 2.5))
+    lo2 = float(hit.get("lo_2h") or 0.0)
+    hi2 = float(hit.get("hi_2h") or 0.0)
+    mid = (lo2 + hi2) / 2.0 if lo2 > 0 and hi2 > 0 else 0.0
+    if mid > 0:
+        vol_pct = (hi2 - lo2) / mid * 100.0
+    else:
+        # 没有 2h 高低点时退到 24h 涨跌幅（振幅大致是它的 3 倍，这里取 1/3）
+        vol_pct = abs(float(hit.get("change_24h") or 0.0)) / 3.0
+    for vol_max, cap in (f.get("stop_tiers") or [[1.5, 10.0], [4.0, 20.0], [999.0, 30.0]]):
+        if vol_pct < float(vol_max):
+            return float(cap)
+    return float(f.get("max_stop_pct", 30.0))
+
+
 def _stop_price(entry: float, direction: str, hit: dict, f: dict) -> tuple[float, float]:
-    """止损：结构位（2h 高低点）与 1.2×ATR 取更宽的一侧，再按 max_stop_pct 兜底。"""
+    """止损：结构位（2h 高低点）与 1.2×ATR 取更宽的一侧，再按分档上限兜底。"""
     atr = float(hit.get("atr5m") or 0.0)
-    cap = float(f.get("max_stop_pct", 12.0))
+    cap = _stop_cap_pct(hit, f)
     if direction == "做多":
         stop = min(entry - 1.2 * atr, hit["lo_2h"]) if atr > 0 else hit["lo_2h"]
         stop = max(stop, entry * (1 - cap / 100))
@@ -2880,13 +2912,10 @@ def _key_levels(hit: dict, direction: str) -> tuple[float, float, str]:
 
 
 def _stop_from_zone(z_low: float, z_high: float, direction: str, hit: dict, f: dict) -> tuple[float, float]:
-    """止损放在挂单区外侧的关键结构位之后。妖币模式：结构位优先，允许放宽到 30%。"""
+    """止损放在挂单区外侧的关键结构位之后。上限按波动分三档（10% / 20% / 30%）。"""
     atr = float(hit.get("atr5m") or 0.0) or (z_low * 0.004)
-    # 股票代币跟正股走，止损必须窄（2.5%），放 30% 等于不止损
-    if hit.get("is_stock"):
-        cap = float((f.get("stock_token") or {}).get("stop_pct", 2.5))
-    else:
-        cap = float(f.get("max_stop_pct", 30.0))
+    # 分档上限：股票代币固定 2.5%，其余按 2h 振幅落 10/20/30 三档
+    cap = _stop_cap_pct(hit, f)
     mid = (z_low + z_high) / 2
     if direction == "做多":
         sup = float(hit.get("hi20_1h") or 0.0) if hit.get("breakout_1h") else float(hit["lo_2h"])
@@ -2906,12 +2935,9 @@ def _stop_from_zone(z_low: float, z_high: float, direction: str, hit: dict, f: d
     min_pct = max(floor_pct, floor_atr)
     if abs((stop / mid - 1) * 100) < min_pct:
         stop = mid * (1 - min_pct / 100) if direction == "做多" else mid * (1 + min_pct / 100)
-    # 妖币大止损机制：结构位优先，只要幅度 < soft_cap（默认 30%）就保留结构止损，
+    # 大止损机制：结构位优先，只要幅度 < soft_cap（同样按波动分档）就保留结构止损，
     # 不再硬压到 3×ATR——庄家洗盘专挑结构位扫，止损放太近等于送人头。
-    soft_cap = (
-        float((f.get("stock_token") or {}).get("stop_pct", 2.5))
-        if hit.get("is_stock") else float(f.get("max_stop_soft_pct", 30.0))
-    )
+    soft_cap = _stop_cap_pct(hit, f)
     dist_pct = abs((stop / mid - 1) * 100) if mid > 0 else 0.0
     if dist_pct > soft_cap:
         stop = mid * (1 - soft_cap / 100) if direction == "做多" else mid * (1 + soft_cap / 100)
