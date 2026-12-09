@@ -1,7 +1,7 @@
 {
- "equity": 1003.24,
+ "equity": 1011.89,
  "start_equity": 1000.0,
- "peak": 1003.24,
+ "peak": 1011.89,
  "resets": 0,
  "trades": [
   {
@@ -36,7 +36,7 @@
    "winrate": 72,
    "hold": "1D",
    "filled_at": 1796785200000,
-   "last_px": 0.001727
+   "last_px": 0.001764
   },
   {
    "id": "HOODUSDT-20261209T1727",
@@ -46,7 +46,7 @@
    "is_stock": true,
    "dir": "做多",
    "entry": 68.98071428571428,
-   "stop": 68.23490142857142,
+   "stop": 68.98071428571428,
    "stop0": 68.23490142857142,
    "tp1": 69.72652714285715,
    "tp2": 70.47234000000002,
@@ -59,7 +59,7 @@
     40,
     30
    ],
-   "remaining": 70.0,
+   "remaining": 30.0,
    "opened_at": "2026-12-09T17:27:41+08:00",
    "opened_ts": 1796808461227,
    "status": "open",
@@ -70,15 +70,22 @@
      "px": 69.72652714285715,
      "why": "1R 止盈",
      "pnl": 3.24
+    },
+    {
+     "pct": 40,
+     "px": 70.47234000000002,
+     "why": "止盈2",
+     "pnl": 8.65
     }
    ],
-   "pnl": 3.24,
+   "pnl": 11.89,
    "stage": "潜伏期",
    "winrate": 73,
    "hold": "1D",
    "filled_at": 1796809500000,
    "tp1_done": true,
-   "last_px": 70.45
+   "last_px": 71.1,
+   "tp2_done": true
   },
   {
    "id": "CRCLUSDT-20261209T1727",
@@ -138,12 +145,78 @@
    "opened_at": "2026-12-09T20:03:06+08:00",
    "opened_ts": 1796817786645,
    "status": "open",
-   "filled": false,
+   "filled": true,
    "fills": [],
    "pnl": 0.0,
    "stage": "观察期",
    "winrate": 73,
-   "hold": "3D"
+   "hold": "3D",
+   "filled_at": 1796821200000,
+   "last_px": 360.95
+  },
+  {
+   "id": "SNXXUSDT-20261209T2115",
+   "symbol": "SNXXUSDT",
+   "base": "SNXX",
+   "name": "SNXX",
+   "is_stock": true,
+   "dir": "做多",
+   "entry": 15.36381,
+   "stop": 10.67319225,
+   "stop0": 10.67319225,
+   "tp1": 16.768062234000002,
+   "tp2": 18.172314468000003,
+   "lev": 3,
+   "gross_pct": 16.7,
+   "margin": 56.33,
+   "size": 10.9992248,
+   "tp_split": [
+    30,
+    40,
+    30
+   ],
+   "remaining": 100.0,
+   "opened_at": "2026-12-09T21:15:58+08:00",
+   "opened_ts": 1796822158613,
+   "status": "open",
+   "filled": false,
+   "fills": [],
+   "pnl": 0.0,
+   "stage": "起爆期",
+   "winrate": 74,
+   "hold": "1D"
+  },
+  {
+   "id": "MSTRUSDT-20261209T2115",
+   "symbol": "MSTRUSDT",
+   "base": "MSTR",
+   "name": "MSTR",
+   "is_stock": true,
+   "dir": "做多",
+   "entry": 67.16964285714285,
+   "stop": 53.63994285714284,
+   "stop0": 53.63994285714284,
+   "tp1": 71.01510491071427,
+   "tp2": 74.86056696428571,
+   "lev": 3,
+   "gross_pct": 25.0,
+   "margin": 84.32,
+   "size": 3.76598697,
+   "tp_split": [
+    30,
+    40,
+    30
+   ],
+   "remaining": 100.0,
+   "opened_at": "2026-12-09T21:15:58+08:00",
+   "opened_ts": 1796822158613,
+   "status": "open",
+   "filled": false,
+   "fills": [],
+   "pnl": 0.0,
+   "stage": "起爆期",
+   "winrate": 68,
+   "hold": "1D"
   }
  ],
  "stats": {
