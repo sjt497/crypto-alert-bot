@@ -116,6 +116,12 @@ DEFAULTS: dict[str, Any] = {
         # 执行不了，而且一根大阳线会同时打掉全部止损。同方向最多挂 3 个，其余排队等位。
         "max_same_dir_open": 3,           # 同方向最多几个未平仓（账本口径）
         "max_new_per_round": 2,           # 单轮最多新开几个，宁可排队也别一次灌满
+        # 每日做单总量：一天最多 5 单，用完就停，不看信号多少。
+        # 胜率不变时，交易次数翻倍只会让手续费、滑点和情绪成本翻倍。
+        "max_trades_per_day": 5,
+        # 单日亏损熔断：当日已了结的单子亏到该比例（相对当日起始权益）就停手。
+        # 5 单 × 单笔允许亏 30% 权益 = 一天最坏 -150%，必须有一条日内刹车。
+        "max_daily_loss_pct": 30.0,
         "queue_ttl_hours": 4,             # 排队超过这么久没等到位置就作废（价格早就跑了）
         # 模拟复盘推送节奏：有了结事件才推；没事件只在每日这个整点（北京时间）后首轮推一次战报。
         # 旧行为是「本轮没信号就推一条」，实测一天 12 轮推 7 条复盘对 1 条信号，信号被刷掉了。
@@ -139,12 +145,18 @@ DEFAULTS: dict[str, Any] = {
         "tf_bars_15m": 3,
         "tf_bars_1h": 3,
         "tf_bars_1d": 7,
-        "min_stop_pct": 0.8,              # 止损幅度下限（结构位太近时按噪音放宽）
-        "min_stop_atr_mult": 1.2,         # 止损至少 1.2×ATR5m
-        # 止损距离上限分三档：按「最近 2 小时振幅」判档，平静 10% / 正常 20% / 妖币 30%。
+        "min_stop_pct": 0.8,              # 已废弃：止损改为直接取下单金额回撤档位，不再贴结构位
+        "min_stop_atr_mult": 1.2,         # 已废弃：同上
+        # 止损距离 = 下单金额（名义仓位）回撤档位，三个品类（妖币/山寨币/股票代币）统一，
+        # 按「最近 2 小时振幅」判档：平静 10% / 正常 20% / 高波动 30%。
+        # 口径是「下单金额回撤」不是「保证金回撤」：线性合约盈亏 = 名义 × 价格变动，
+        # 所以下单金额回撤 10% 就等于价格反向走 10%（3x 下是 30% 保证金）。
         # 单一 30% 的毛病：平静币也能把止损挂到 30%（等于没止损），妖币只给 10% 又会被洗盘扫掉。
-        # 结构止损本来就基于 2h 高低点，所以用 2h 振幅当波动尺子最自洽。
         "stop_tiers": [[1.5, 10.0], [4.0, 20.0], [999.0, 30.0]],
+        # 止盈距离按标的 24h 振幅取：TP1 = 振幅 × tp_amp_mult（默认半天波动），TP2 = 2×TP1。
+        # 不按止损的 R 倍数：止损放宽到 10-30% 后，1R 目标是主流币日振幅的 4 倍，1D 内到不了。
+        "tp_amp_mult": 0.5,
+        "tp_min_pct": 0.8,                # 止盈距离下限（太近会被噪音扫掉，白交手续费）
         "max_stop_pct": 30.0,             # 兜底：stop_tiers 都没匹配上时用这个
         "entry_depth_atr": 1.2,           # 挂单区最深回撤（ATR 倍数）
         "order_ttl_min": 60,              # 挂单有效期（分钟），5m 信号过期快
@@ -2824,23 +2836,18 @@ def fetch_funding_rate(cfg: dict, base: str) -> float | None:
 
 
 def _stop_cap_pct(hit: dict, f: dict) -> float:
-    """止损距离上限分三档（10% / 20% / 30%），按「最近 2 小时振幅」判档。
+    """止损距离（= 下单金额回撤档位）：按「最近 2 小时振幅」判 10% / 20% / 30%。
 
-    为什么要分档：单一 30% 上限对平静币等于没有止损（2h 只波动 1% 的币，
-    挂 30% 止损永远不会触发，等于裸奔）；反过来给妖币 10% 又会被庄家洗盘扫掉。
-    结构止损本来就取 2h 高低点，用 2h 振幅当波动尺子和它同源，最自洽。
+    三个品类统一口径，妖币 / 山寨币 / 股票代币都用这一套，止损距离就是档位本身。
+    判档用 2h 振幅当尺子：它是价格自己的波动量级，比 24h 涨跌幅稳（不被一根大阳线带偏）。
 
-    股票代币用**同一套三档**，不再固定 2.5%。原因：2.5% 上限会盖住结构止损，
-    正股代币隔夜跳空 3-8% 很常见，2.5% 等于开盘就被扫、结构位形同虚设。
-    实测 34 个股票代币的 2h 振幅：p50=0.87% / p75=1.58% / p90=2.08% / max=5.11%，
-    按同一组阈值落档是 10% 档 25 个、20% 档 8 个、30% 档 1 个——三档都能用上，
-    不是形同虚设。风险预算仍由 stock_token.risk_pct（15%）单独兜，止损放宽
-    会自动缩小名义仓位，单笔亏损不会变大。
+    为什么要分档：给平静币挂 30% 止损等于没止损（2h 只波动 1% 的币永远碰不到），
+    反过来给妖币 10% 又会被庄家洗盘扫掉。分档后每档都贴着该标的自己的噪音量级。
 
     档位（可在 config 的 stop_tiers 改）：
-      2h 振幅 < 1.5%  → 10%（平静盘，10% 已远超噪音）
+      2h 振幅 < 1.5%  → 10%（平静盘 / 大盘股代币）
       1.5% – 4%       → 20%（正常波动）
-      ≥ 4%            → 30%（妖币洗盘 / 高波动正股，留足空间）
+      ≥ 4%            → 30%（妖币洗盘 / 高波动正股）
     """
     lo2 = float(hit.get("lo_2h") or 0.0)
     hi2 = float(hit.get("hi_2h") or 0.0)
@@ -2854,21 +2861,6 @@ def _stop_cap_pct(hit: dict, f: dict) -> float:
         if vol_pct < float(vol_max):
             return float(cap)
     return float(f.get("max_stop_pct", 30.0))
-
-
-def _stop_price(entry: float, direction: str, hit: dict, f: dict) -> tuple[float, float]:
-    """止损：结构位（2h 高低点）与 1.2×ATR 取更宽的一侧，再按分档上限兜底。"""
-    atr = float(hit.get("atr5m") or 0.0)
-    cap = _stop_cap_pct(hit, f)
-    if direction == "做多":
-        stop = min(entry - 1.2 * atr, hit["lo_2h"]) if atr > 0 else hit["lo_2h"]
-        stop = max(stop, entry * (1 - cap / 100))
-    else:
-        stop = max(entry + 1.2 * atr, hit["hi_2h"]) if atr > 0 else hit["hi_2h"]
-        stop = min(stop, entry * (1 + cap / 100))
-    if entry <= 0:
-        return stop, 0.0
-    return stop, (stop / entry - 1) * 100
 
 
 def _entry_zone(hit: dict, direction: str, f: dict, sup: float = 0.0, res: float = 0.0) -> tuple[float, float, str]:
@@ -2930,47 +2922,24 @@ def _key_levels(hit: dict, direction: str) -> tuple[float, float, str]:
 
 
 def _stop_from_zone(z_low: float, z_high: float, direction: str, hit: dict, f: dict) -> tuple[float, float]:
-    """止损放在挂单区外侧的关键结构位之后。上限按波动分三档（10% / 20% / 30%）。"""
-    atr = float(hit.get("atr5m") or 0.0) or (z_low * 0.004)
-    # 分档上限：股票代币和山寨币同一套，按 2h 振幅落 10/20/30 三档
+    """止损 = 挂单区中值 ± 档位%（下单金额回撤 10% / 20% / 30%）。
+
+    三个品类（妖币 / 山寨币 / 股票代币）统一口径：止损距离**就是**档位本身，
+    不再贴结构位、也不再拿档位当上限。
+
+    为什么不再贴结构位：结构位算出来的止损通常只有 1-8%，跟档位不在一个量级
+    （股票代币实测只有 1.1%），档位等于被架空；而仓位是按「打止损亏掉权益的
+    risk_cap%」反推的，止损放宽 → 名义仓位自动缩小 → 单笔风险不变。所以宽止损
+    不增加亏损，只是减少被噪音扫掉的次数。
+
+    注意口径：这里的 10/20/30% 是**下单金额**（名义仓位）的回撤，不是保证金回撤。
+    线性合约的盈亏 = 名义 × 价格变动，所以下单金额回撤 10% 就等于价格反向走 10%。
+    """
     cap = _stop_cap_pct(hit, f)
     mid = (z_low + z_high) / 2
-    if hit.get("is_stock"):
-        # 股票代币：止损距离**直接按波动档位取**（10% / 20% / 30%），不贴结构位。
-        # 之前是贴结构位 + 1 ATR 再套 2.5% 上限，实际算出来只有 1% 上下
-        # （实测 HOOD -1.08%、CRCL -1.11%），3x 下就是 3% 保证金回撤，
-        # 盘前盘后的正常抖动就能扫掉，结构位等于没放。正股代币 2h 振幅只有
-        # 0.2-2%，用 ATR 贴结构位永远算不出能扛住隔夜跳空的止损。
-        stop = mid * (1 - cap / 100) if direction == "做多" else mid * (1 + cap / 100)
-        return stop, (stop / mid - 1) * 100
-    if direction == "做多":
-        sup = float(hit.get("hi20_1h") or 0.0) if hit.get("breakout_1h") else float(hit["lo_2h"])
-        sup = sup if 0 < sup < z_low else z_low
-        raw = min(z_low - 0.5 * atr, sup - 1.0 * atr)
-        stop = max(raw, mid * (1 - cap / 100))
-    else:
-        res = float(hit.get("lo20_1h") or 0.0) if hit.get("breakdown_1h") else float(hit["hi_2h"])
-        res = res if res > z_high else z_high
-        raw = max(z_high + 0.5 * atr, res + 1.0 * atr)
-        stop = min(raw, mid * (1 + cap / 100))
     if mid <= 0:
-        return stop, 0.0
-    # 结构止损太近时按噪音下限放宽：否则 0.4% 的止损在 5m 噪音里必被打掉
-    floor_pct = 1.0 if hit.get("is_stock") else float(f.get("min_stop_pct", 0.8))
-    floor_atr = float(f.get("min_stop_atr_mult", 1.2)) * atr / mid * 100
-    min_pct = max(floor_pct, floor_atr)
-    if abs((stop / mid - 1) * 100) < min_pct:
-        stop = mid * (1 - min_pct / 100) if direction == "做多" else mid * (1 + min_pct / 100)
-    # 大止损机制：结构位优先，只要幅度 < soft_cap（同样按波动分档）就保留结构止损，
-    # 不再硬压到 3×ATR——庄家洗盘专挑结构位扫，止损放太近等于送人头。
-    soft_cap = _stop_cap_pct(hit, f)
-    dist_pct = abs((stop / mid - 1) * 100) if mid > 0 else 0.0
-    if dist_pct > soft_cap:
-        stop = mid * (1 - soft_cap / 100) if direction == "做多" else mid * (1 + soft_cap / 100)
-        # 打一行日志：这是「档位真的咬住了」的唯一证据——结构位要求更远，但波动档位不允许。
-        # 结构止损本身取 2h 高低点，和判档用的 2h 振幅同源，所以多数时候两者自洽、不截断；
-        # 真正会被截的是「1h 20MA 参考位离得远」（突破/破位）和股票代币。靠这行统计真实咬合率。
-        print(f"  [止损截断] {hit.get('symbol') or ''} 结构位要 {dist_pct:.1f}% → 按波动档位压到 {soft_cap:.0f}%")
+        return 0.0, 0.0
+    stop = mid * (1 - cap / 100) if direction == "做多" else mid * (1 + cap / 100)
     return stop, (stop / mid - 1) * 100
 
 
@@ -3024,19 +2993,20 @@ def _short_term(hit: dict, cfg: dict) -> tuple[str, str]:
     hit["plan_stop"] = stop
     hit["plan_stop_pct"] = sl_pct
     hit["plan_basis"] = basis
-    # 目标位：1R / 2R（R = 止损距离）
-    _risk = abs(z_high - stop) if direction == "做多" else abs(stop - z_low)
+    # 目标位：按标的自己的波动定距离，不按止损距离的倍数。
+    # 止损现在是 10/20/30% 的灾难线，目标若还用 1R/2R 就会跟着变成 10-60%。
+    # 实测 32 个主流币 24h 振幅中位数 5.05%，只有止损档位的 0.27 倍 —— 也就是
+    # 1R 目标要 4 天才能走到，1D 持有期内永远不触发，等于没有止盈，只能干等收盘。
+    # 所以目标改用标的自己的 24h 振幅当尺子：TP1 半天波动、TP2 一天波动，
+    # 上下夹在 [0.8%, 0.4×止损档位] 之间，既不设成永远够不到的 20%，也不设成噪音。
+    # 三个品类（妖币 / 山寨币 / 股票代币）统一这一套。
     _base_px = z_high if direction == "做多" else z_low
-    if hit.get("is_stock"):
-        # 股票代币的止损是 10/20/30% 的灾难线，1R 目标会跟着变成 10/20/30%——
-        # 正股代币一天根本走不到，等于没有止盈，只能干等收盘。所以目标位改用
-        # 正股自己的 24h 振幅当尺子：TP1 半天波动、TP2 一天波动，上下夹在
-        # [0.8%, 0.4×止损档位] 之间，既不设成永远够不到的 20%，也不设成噪音。
-        _cap2 = _stop_cap_pct(hit, f)
-        _amp24 = float(hit.get("amplitude") or 0.0)
-        _unit_pct = _amp24 * 0.5 if _amp24 > 0 else 1.5
-        _unit_pct = max(0.8, min(_cap2 * 0.4, _unit_pct))
-        _risk = _base_px * _unit_pct / 100.0
+    _cap2 = _stop_cap_pct(hit, f)
+    _amp24 = float(hit.get("amplitude") or 0.0)
+    _unit_pct = _amp24 * float(f.get("tp_amp_mult", 0.5)) if _amp24 > 0 else _cap2 * 0.2
+    _unit_pct = max(float(f.get("tp_min_pct", 0.8)), min(_cap2 * 0.4, _unit_pct))
+    _risk = _base_px * _unit_pct / 100.0
+    hit["plan_tp_unit_pct"] = _unit_pct
     if direction == "做多":
         hit["plan_tp1"] = _base_px + _risk
         hit["plan_tp2"] = _base_px + 2 * _risk
@@ -3160,7 +3130,7 @@ def _position_plan(hit: dict, cfg: dict) -> str:
     )
     if r1 and r2:
         body += (
-            f"｜{hold} 止盈：1R {fmt_price(r1)} 平 {p1}% / 2R {fmt_price(r2)} 平 {p2}%"
+            f"｜{hold} 止盈：止盈1 {fmt_price(r1)} 平 {p1}% / 止盈2 {fmt_price(r2)} 平 {p2}%"
             f" / 剩 {p3}% {move_txt}"
         )
     body += f"｜挂单 {int(f.get('order_ttl_min', 60))} 分钟不成交就撤"
@@ -3979,10 +3949,12 @@ def select_push(fresh: list[dict], cfg: dict, led: dict, state: dict,
                 dir_cap: int | None = None, min_wr: float | None = None) -> tuple[list[dict], list[dict]]:
     """从候选里挑出本轮真正要推的，其余进排队池。
 
-    三道闸门：
+    四道闸门（按顺序卡）：
       0) min_wr —— 账户回撤时抬高的胜率门槛（回撤二档用）
-      1) max_new_per_round —— 单轮上限，宁可排队也别一次灌满
-      2) max_same_dir_open —— 同方向未平仓上限。多个同方向的币是同一个赌注，
+      1) max_trades_per_day —— 每日做单总量。一天最多 5 单，用完就停，
+         不看信号多少。高频交易在胜率不变时只会放大手续费和情绪成本。
+      2) max_new_per_round —— 单轮上限，宁可排队也别一次灌满
+      3) max_same_dir_open —— 同方向未平仓上限。多个同方向的币是同一个赌注，
          不是多个独立机会；组合层面的相关性风险必须在这里卡住。
          dir_cap=0 表示回撤三档，本轮全部不开。
     fresh 必须已按胜率降序排好。
@@ -3990,6 +3962,23 @@ def select_push(fresh: list[dict], cfg: dict, led: dict, state: dict,
     cap = int(cfg["filters"].get("max_same_dir_open", 3)) if dir_cap is None else int(dir_cap)
     wr_floor = float(cfg["filters"].get("push_min_winrate", 65)) if min_wr is None else float(min_wr)
     round_cap = int(cfg["filters"].get("max_new_per_round", 2))
+    day_cap = int(cfg["filters"].get("max_trades_per_day", 5))
+    day_used = trades_today(led)
+    day_quota = max(0, day_cap - day_used)
+    # 单日亏损熔断：每日 5 单 × 单笔亏 30% 权益 = 一天能把账户打穿 150%。
+    # 每日单量限制了次数，但没限制「最坏一天亏多少」，这条补上。
+    loss_cap = float(cfg["filters"].get("max_daily_loss_pct", 30.0))
+    day_pnl = daily_realized_pnl(led)
+    eq_now = float(led.get("equity") or 0.0)
+    day_start_eq = eq_now - day_pnl
+    day_loss_pct = (-day_pnl / day_start_eq * 100.0) if (day_pnl < 0 and day_start_eq > 0) else 0.0
+    day_block = ""
+    if day_loss_pct >= loss_cap:
+        day_quota = 0
+        day_block = f"今日已亏 {day_loss_pct:.1f}% 触及单日上限 {loss_cap:.0f}%"
+        print(f"  ⚠️ {day_block}，今天不再开新仓")
+    elif day_quota <= 0:
+        day_block = f"今日已做 {day_used}/{day_cap} 单，额度用完"
     have = open_by_dir(led)
     picked: list[dict] = []
     queued: list[dict] = []
@@ -3999,6 +3988,11 @@ def select_push(fresh: list[dict], cfg: dict, led: dict, state: dict,
         if float(h.get("winrate") or 0) < wr_floor:
             queued.append(h)
             print(f"  排队待入 {h['symbol']}（{d} 胜率 {h.get('winrate', 0)}%）：低于回撤档门槛 {wr_floor:.0f}%")
+            continue
+        if len(picked) >= day_quota:
+            queued.append(h)
+            _why = day_block or f"今日已做 {day_used}/{day_cap} 单，额度用完"
+            print(f"  排队待入 {h['symbol']}（{d} 胜率 {h.get('winrate', 0)}%）：{_why}")
             continue
         if len(picked) >= round_cap:
             queued.append(h)
@@ -4016,6 +4010,35 @@ def select_push(fresh: list[dict], cfg: dict, led: dict, state: dict,
         picked.append(h)
         new_by_dir[d] = new_by_dir.get(d, 0) + 1
     return picked, queued
+
+
+def trades_today(led: dict) -> int:
+    """今天（北京时间）已经下了几单。
+
+    口径：只要挂出去就算一单，包括还没成交的挂单——挂单本身已经占用了当天的
+    交易机会，价格回来就成交了。只有「挂满 60 分钟没成交、被系统撤掉」的不算，
+    因为它从来没变成过仓位。
+    """
+    today = datetime.now(TZ_CN).strftime("%Y-%m-%d")
+    n = 0
+    for t in led.get("trades") or []:
+        if t.get("status") == "unfilled":
+            continue
+        if str(t.get("opened_at") or "")[:10] == today:
+            n += 1
+    return n
+
+
+def daily_realized_pnl(led: dict) -> float:
+    """今天（北京时间）已经了结的单子净盈亏，单位 u。"""
+    today = datetime.now(TZ_CN).strftime("%Y-%m-%d")
+    total = 0.0
+    for t in led.get("trades") or []:
+        if t.get("status") not in ("closed_win", "closed_loss"):
+            continue
+        if str(t.get("closed_at") or "")[:10] == today:
+            total += float(t.get("pnl") or 0.0)
+    return total
 
 
 def open_by_dir(led: dict) -> dict:
@@ -4192,12 +4215,12 @@ def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
             if t.get("remaining", 0) > 0 and not t.get("tp1_done"):
                 reached = (hi >= t["tp1"]) if _is_long else (lo <= t["tp1"])
                 if reached:
-                    _sim_close_leg(t, p1, t["tp1"], "止盈1" if t.get("is_stock") else "1R 止盈")
+                    _sim_close_leg(t, p1, t["tp1"], "止盈1")
                     t["tp1_done"] = True
             if t.get("remaining", 0) > 0 and not t.get("tp2_done"):
                 reached = (hi >= t["tp2"]) if _is_long else (lo <= t["tp2"])
                 if reached:
-                    _sim_close_leg(t, p2, t["tp2"], "止盈2" if t.get("is_stock") else "2R 止盈")
+                    _sim_close_leg(t, p2, t["tp2"], "止盈2")
                     t["tp2_done"] = True
                     # 2R 之后剩余仓位推保本：止损移到入场价
                     t["stop"] = t["entry"]
@@ -4451,7 +4474,7 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
             lines.append(f"入场：限价 **${entry}**　止损：**${stop}** ({_sl_signed:+.1f}%)")
             # 股票代币的目标位不是止损的 R 倍数（止损 10-30%，目标按正股日振幅定），
             # 写 1R/2R 会让人按止损距离去反推，所以换成止盈1/止盈2。山寨币模板不动。
-            _lb1, _lb2 = ("止盈1", "止盈2") if h.get("is_stock") else ("1R", "2R")
+            _lb1, _lb2 = "止盈1", "止盈2"
             lines.append(
                 f"止盈：{_lb1}(${r1})平{p1}% ｜ {_lb2}(${r2})平{p2}% ｜ 剩余{p3}%{move_txt}"
             )
@@ -4977,9 +5000,17 @@ def main() -> int:
     _led0 = sim_load()
     _have = open_by_dir(_led0)
     _dd, _dcap, _dwr, _dlabel = _drawdown_tier(_led0, cfg)
+    _day_cap = int(cfg["filters"].get("max_trades_per_day", 5))
+    _day_used = trades_today(_led0)
     print(f"  未平仓：做多 {_have.get('做多', 0)} 个 / 做空 {_have.get('做空', 0)} 个"
-          f"（同方向上限 {_dcap}，单轮上限 {cfg['filters'].get('max_new_per_round', 2)}）"
+          f"（同方向上限 {_dcap}，单轮上限 {cfg['filters'].get('max_new_per_round', 2)}，"
+          f"今日已做 {_day_used}/{_day_cap} 单）"
           f"｜账户回撤 {_dd:.1f}%")
+    if _day_used >= _day_cap:
+        print(f"  ⚠️ 今日 {_day_used} 单已到上限 {_day_cap}，本轮不再开新仓")
+    _day_pnl = daily_realized_pnl(_led0)
+    if _day_pnl:
+        print(f"  今日已了结盈亏 {_day_pnl:+.2f}u")
     if _dlabel:
         print(f"  ⚠️ {_dlabel}（生效上限 {_dcap}，门槛 {_dwr:.0f}%）")
     picked, queued = select_push(fresh, cfg, _led0, state, dir_cap=_dcap, min_wr=_dwr)
