@@ -36,7 +36,7 @@
    "winrate": 72,
    "hold": "1D",
    "filled_at": 1796785200000,
-   "last_px": 0.001723
+   "last_px": 0.001729
   },
   {
    "id": "HOODUSDT-20261209T1727",
@@ -215,7 +215,7 @@
    "winrate": 74,
    "hold": "1D",
    "filled_at": 1796823000000,
-   "last_px": 17.016,
+   "last_px": 16.932,
    "tp1_done": true
   },
   {
@@ -283,7 +283,7 @@
    "winrate": 74,
    "hold": "1D",
    "filled_at": 1796830200000,
-   "last_px": 3787.09
+   "last_px": 3786.92
   }
  ],
  "stats": {
