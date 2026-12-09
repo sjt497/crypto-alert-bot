@@ -1701,7 +1701,11 @@ def stock_prefilter(hit: dict, cfg: dict) -> tuple[bool, str]:
     if not can_open:
         return False, f"{sess_txt}，不新开仓"
 
-    return True, f"📈 {session}｜量比 {vr:.1f}×｜Vol/OI {vol_oi:.1f}｜{stage}｜动能 {hit['yao_index']}"
+    # Vol/OI 可能拿不到（OI 数据缺失），不能直接 :.1f，否则整轮扫描崩在这里
+    _voi_txt = f"{vol_oi:.1f}" if vol_oi is not None else "—"
+    _yi = hit.get("yao_index")
+    _yi_txt = f"{int(_yi)}" if _yi is not None else "—"
+    return True, f"📈 {session}｜量比 {vr:.1f}×｜Vol/OI {_voi_txt}｜{stage}｜动能 {_yi_txt}"
 
 
 def yao_prefilter(hit: dict, cfg: dict) -> tuple[bool, str]:
