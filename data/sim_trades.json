@@ -35,7 +35,8 @@
    "stage": "起爆期",
    "winrate": 72,
    "hold": "1D",
-   "filled_at": 1796785200000
+   "filled_at": 1796785200000,
+   "last_px": 0.001743
   }
  ],
  "stats": {
