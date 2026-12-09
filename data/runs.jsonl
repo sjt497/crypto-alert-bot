@@ -75,3 +75,4 @@
 {"ts": "2026-12-09T07:53:33Z", "coarse": 175, "triggered": 48, "analysed": 38, "min_wr": 65, "gated": 0, "pushed": 0, "cands": [{"sym": "KAITOUSDT", "dir": "观望", "wr": 73}], "push": []}
 {"ts": "2026-12-09T09:13:03Z", "coarse": 176, "triggered": 54, "analysed": 39, "min_wr": 65, "gated": 0, "pushed": 0, "cands": [{"sym": "KAITOUSDT", "dir": "观望", "wr": 73}], "push": []}
 {"ts": "2026-12-09T09:27:41Z", "coarse": 175, "triggered": 56, "analysed": 40, "min_wr": 65, "gated": 2, "pushed": 2, "cands": [{"sym": "COINUSDT", "dir": "做多", "wr": 55}, {"sym": "CRCLUSDT", "dir": "做多", "wr": 71}, {"sym": "HOODUSDT", "dir": "做多", "wr": 73}], "push": [{"sym": "CRCLUSDT", "dir": "做多", "wr": 71}, {"sym": "HOODUSDT", "dir": "做多", "wr": 73}]}
+{"ts": "2026-12-09T09:41:43Z", "coarse": 175, "triggered": 65, "analysed": 42, "min_wr": 65, "gated": 0, "pushed": 0, "cands": [{"sym": "SNXXUSDT", "dir": "做空", "wr": 62}, {"sym": "NBISUSDT", "dir": "做空", "wr": 61}], "push": []}
