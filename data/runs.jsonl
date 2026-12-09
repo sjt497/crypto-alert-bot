@@ -89,3 +89,4 @@
 {"ts": "2026-12-09T17:29:24Z", "coarse": 180, "triggered": 10, "analysed": 5, "min_wr": 65, "gated": 0, "pushed": 0, "cands": [{"sym": "CHIPUSDT", "dir": "做多", "wr": 61}], "push": []}
 {"ts": "2026-12-09T18:20:59Z", "coarse": 181, "triggered": 15, "analysed": 7, "min_wr": 75, "gated": 0, "pushed": 0, "cands": [{"sym": "CPUSDT", "dir": "观望", "wr": 56}], "push": []}
 {"ts": "2026-12-09T18:28:06Z", "coarse": 181, "triggered": 15, "analysed": 7, "min_wr": 75, "gated": 0, "pushed": 0, "cands": [{"sym": "CPUSDT", "dir": "观望", "wr": 56}], "push": []}
+{"ts": "2026-12-09T18:35:33Z", "coarse": 181, "triggered": 14, "analysed": 7, "min_wr": 75, "gated": 0, "pushed": 0, "cands": [{"sym": "CHIPUSDT", "dir": "观望", "wr": 61}], "push": []}
