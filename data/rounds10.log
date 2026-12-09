@@ -186,3 +186,34 @@
   漏斗拦下 AZTECUSDT：短期观望（放弃（费率 -0.609% 空头极度拥挤，做空易被轧空））
 第三层漏斗：1 个分析结果 → 0 个达标（胜率 ≥70% · 多空都推）
 [36;1m# 不回写账本等于每轮都从 1000u 重开，历史模拟单全丢，复盘永远空白[0m
+
+===== run 48151768899 success =====
+可下单白名单 · 币安现货：536 个 USDT 交易对
+可下单白名单 · 币安合约：0 个 USDT 交易对
+可下单白名单 · 欧易：544 个 USDT 交易对
+可下单白名单 · Bybit：0 个 USDT 交易对
+  白名单剔除 7 个（币安/欧易/Bybit 都没有）：BANUSDT、POWERUSDT、EVAAUSDT、FIGHTUSDT、GTUSDT、BLESSUSDT、ANTUSDT
+  [股票通道] SPYUSDT 15m +0.06% 量比 1.7×（stock_break_up）
+  [股票通道] GOOGLUSDT 15m -0.03% 量比 2.3×（stock_break_down）
+  [股票通道] AVGOUSDT 15m +0.55% 量比 1.5×（stock_break_up）
+漏斗：粗筛 177（原始 184） → 15m 触发 29 → 成立 16（拦截 148 个）
+命中 16 个：
+  [妖币筛选] 淘汰 OUSDT：Vol/OI 0.6 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 PENGUUSDT：Vol/OI 0.7 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 WIFUSDT：Vol/OI 3.5 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 ICPUSDT：Vol/OI 0.9 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 BMNRUSDT：Vol/OI 0.9 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 BCHUSDT：Vol/OI 1.7 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 ONDOUSDT：Vol/OI 1.4 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 HYPEUSDT：Vol/OI 0.6 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 OKBUSDT：Vol/OI 16.2 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 WLDUSDT：Vol/OI 0.8 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 SOLUSDT：Vol/OI 1.6 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 AVAXUSDT：Vol/OI 1.4 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 FILUSDT：Vol/OI 1.0 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 ASTERUSDT：Vol/OI 0.2 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 DASHUSDT：Vol/OI 0.9 < 20（对倒不够凶）
+  [妖币筛选] 淘汰 JUPUSDT：Vol/OI 4.8 < 20（对倒不够凶）
+  [模拟] 总资金 1000.00u ｜ 未平仓 0 单 ｜ 本轮了结 0 单
+妖币前置筛选后无标的，本轮不推送。
+[36;1m# 不回写账本等于每轮都从 1000u 重开，历史模拟单全丢，复盘永远空白[0m
