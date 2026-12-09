@@ -117,6 +117,13 @@ DEFAULTS: dict[str, Any] = {
         "max_same_dir_open": 3,           # 同方向最多几个未平仓（账本口径）
         "max_new_per_round": 2,           # 单轮最多新开几个，宁可排队也别一次灌满
         "queue_ttl_hours": 4,             # 排队超过这么久没等到位置就作废（价格早就跑了）
+        # 账户回撤分三档：越亏越收紧，第三档停手。同方向 3 个 × 单笔亏到 30% 权益，
+        # 连续三笔同向止损就是 -90%，账本里「亏完自动重置」的兜底说明这事真会发生。
+        "drawdown_tiers": [
+            [10.0, 2, 0.0, "回撤一档：同方向降到 2 个"],
+            [20.0, 1, 72.0, "回撤二档：同方向 1 个 + 门槛 72%"],
+            [30.0, 0, 0.0, "回撤三档：停止开新仓"],
+        ],
         "push_only_long": False,          # False = 多空都推（按事实判方向）；True = 只推做多
         # --- 实战风控 ---
         "btc_filter_enabled": True,       # BTC 1h 急跌时，山寨突破一律不推（假突破高发）
@@ -2941,6 +2948,10 @@ def _stop_from_zone(z_low: float, z_high: float, direction: str, hit: dict, f: d
     dist_pct = abs((stop / mid - 1) * 100) if mid > 0 else 0.0
     if dist_pct > soft_cap:
         stop = mid * (1 - soft_cap / 100) if direction == "做多" else mid * (1 + soft_cap / 100)
+        # 打一行日志：这是「档位真的咬住了」的唯一证据——结构位要求更远，但波动档位不允许。
+        # 结构止损本身取 2h 高低点，和判档用的 2h 振幅同源，所以多数时候两者自洽、不截断；
+        # 真正会被截的是「1h 20MA 参考位离得远」（突破/破位）和股票代币。靠这行统计真实咬合率。
+        print(f"  [止损截断] {hit.get('symbol') or ''} 结构位要 {dist_pct:.1f}% → 按波动档位压到 {soft_cap:.0f}%")
     return stop, (stop / mid - 1) * 100
 
 
@@ -3901,16 +3912,53 @@ def mark_pushed(hits: list[dict], state: dict) -> None:
         pushed[h["symbol"]] = now
 
 
-def select_push(fresh: list[dict], cfg: dict, led: dict, state: dict) -> tuple[list[dict], list[dict]]:
+def _drawdown_tier(led: dict, cfg: dict) -> tuple[float, int, float, str]:
+    """账户回撤分三档，越亏越收紧，第三档停手。
+
+    为什么必须有这个：同方向最多 3 个、每个打止损亏到 30% 权益，连续三笔同向止损
+    就是 -90%。账本里那句「本金亏完自动重置为 1000u」的兜底本身就说明这事真会发生。
+    回撤阶梯不改胜率，它防的是「一次相关性连锁止损把账户打穿」——单笔风控做了，
+    账户级风控也得做，否则前面所有筛选都白搭。
+
+    档位（config 的 drawdown_tiers，按回撤从浅到深，命中取最深那档）：
+      ≥10% → 同方向上限 2 个（收紧）
+      ≥20% → 同方向 1 个 + 胜率门槛抬到 72%
+      ≥30% → 停止开新仓（只结算、只复盘），等回撤收回来再恢复
+    """
+    eq = float(led.get("equity") or 0.0)
+    peak = float(led.get("peak") or eq or 0.0)
+    dd = (peak - eq) / peak * 100.0 if peak > 0 else 0.0
+    f = cfg["filters"]
+    base_cap = int(f.get("max_same_dir_open", 3))
+    base_wr = float(f.get("push_min_winrate", 65))
+    tiers = f.get("drawdown_tiers") or [
+        [10.0, 2, 0.0, "回撤一档：同方向降到 2 个"],
+        [20.0, 1, 72.0, "回撤二档：同方向 1 个 + 门槛 72%"],
+        [30.0, 0, 0.0, "回撤三档：停止开新仓"],
+    ]
+    cap, wr, label = base_cap, base_wr, ""
+    for t in tiers:
+        if dd >= float(t[0]):
+            cap = int(t[1])
+            wr = max(base_wr, float(t[2] or 0))
+            label = str(t[3]) if len(t) > 3 else f"回撤 {float(t[0]):.0f}% 档"
+    return dd, cap, wr, label
+
+
+def select_push(fresh: list[dict], cfg: dict, led: dict, state: dict,
+                dir_cap: int | None = None, min_wr: float | None = None) -> tuple[list[dict], list[dict]]:
     """从候选里挑出本轮真正要推的，其余进排队池。
 
-    两道闸门：
+    三道闸门：
+      0) min_wr —— 账户回撤时抬高的胜率门槛（回撤二档用）
       1) max_new_per_round —— 单轮上限，宁可排队也别一次灌满
       2) max_same_dir_open —— 同方向未平仓上限。多个同方向的币是同一个赌注，
          不是多个独立机会；组合层面的相关性风险必须在这里卡住。
+         dir_cap=0 表示回撤三档，本轮全部不开。
     fresh 必须已按胜率降序排好。
     """
-    cap = int(cfg["filters"].get("max_same_dir_open", 3))
+    cap = int(cfg["filters"].get("max_same_dir_open", 3)) if dir_cap is None else int(dir_cap)
+    wr_floor = float(cfg["filters"].get("push_min_winrate", 65)) if min_wr is None else float(min_wr)
     round_cap = int(cfg["filters"].get("max_new_per_round", 2))
     have = open_by_dir(led)
     picked: list[dict] = []
@@ -3918,9 +3966,17 @@ def select_push(fresh: list[dict], cfg: dict, led: dict, state: dict) -> tuple[l
     new_by_dir = {"做多": 0, "做空": 0}
     for h in fresh:
         d = h.get("st_dir") or "做多"
+        if float(h.get("winrate") or 0) < wr_floor:
+            queued.append(h)
+            print(f"  排队待入 {h['symbol']}（{d} 胜率 {h.get('winrate', 0)}%）：低于回撤档门槛 {wr_floor:.0f}%")
+            continue
         if len(picked) >= round_cap:
             queued.append(h)
             print(f"  排队待入 {h['symbol']}（{d} 胜率 {h.get('winrate', 0)}%）：本轮已满 {round_cap} 个")
+            continue
+        if cap <= 0:
+            queued.append(h)
+            print(f"  排队待入 {h['symbol']}（{d} 胜率 {h.get('winrate', 0)}%）：账户回撤三档，停止开新仓")
             continue
         if have.get(d, 0) + new_by_dir.get(d, 0) >= cap:
             queued.append(h)
@@ -4837,13 +4893,16 @@ def main() -> int:
 
     fresh.sort(key=lambda x: x.get("winrate", 0), reverse=True)
 
-    # ---- 同方向并发上限 + 单轮上限 ----
+    # ---- 同方向并发上限 + 单轮上限 + 账户回撤三档 ----
     _led0 = sim_load()
     _have = open_by_dir(_led0)
+    _dd, _dcap, _dwr, _dlabel = _drawdown_tier(_led0, cfg)
     print(f"  未平仓：做多 {_have.get('做多', 0)} 个 / 做空 {_have.get('做空', 0)} 个"
-          f"（同方向上限 {cfg['filters'].get('max_same_dir_open', 3)}，"
-          f"单轮上限 {cfg['filters'].get('max_new_per_round', 2)}）")
-    picked, queued = select_push(fresh, cfg, _led0, state)
+          f"（同方向上限 {_dcap}，单轮上限 {cfg['filters'].get('max_new_per_round', 2)}）"
+          f"｜账户回撤 {_dd:.1f}%")
+    if _dlabel:
+        print(f"  ⚠️ {_dlabel}（生效上限 {_dcap}，门槛 {_dwr:.0f}%）")
+    picked, queued = select_push(fresh, cfg, _led0, state, dir_cap=_dcap, min_wr=_dwr)
 
     # 排队池落盘：下一轮若仍达标会重新参与竞争（因为没打冷却戳），
     # 超过 TTL 的价格早就跑掉了，直接作废
