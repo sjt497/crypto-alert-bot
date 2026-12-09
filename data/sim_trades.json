@@ -36,7 +36,7 @@
    "winrate": 72,
    "hold": "1D",
    "filled_at": 1796785200000,
-   "last_px": 0.001763
+   "last_px": 0.00176
   },
   {
    "id": "HOODUSDT-20261209T1727",
@@ -215,7 +215,7 @@
    "winrate": 74,
    "hold": "1D",
    "filled_at": 1796823000000,
-   "last_px": 16.99,
+   "last_px": 17.7,
    "tp1_done": true
   },
   {
@@ -276,12 +276,14 @@
    "opened_at": "2026-12-09T23:28:54+08:00",
    "opened_ts": 1796830134891,
    "status": "open",
-   "filled": false,
+   "filled": true,
    "fills": [],
    "pnl": 0.0,
    "stage": "起爆期",
    "winrate": 74,
-   "hold": "1D"
+   "hold": "1D",
+   "filled_at": 1796830200000,
+   "last_px": 3795.43
   }
  ],
  "stats": {
