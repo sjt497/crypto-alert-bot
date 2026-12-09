@@ -36,7 +36,7 @@
    "winrate": 72,
    "hold": "1D",
    "filled_at": 1796785200000,
-   "last_px": 0.001726
+   "last_px": 0.001717
   },
   {
    "id": "HOODUSDT-20261209T1727",
@@ -78,7 +78,7 @@
    "hold": "1D",
    "filled_at": 1796809500000,
    "tp1_done": true,
-   "last_px": 69.75
+   "last_px": 69.25
   },
   {
    "id": "CRCLUSDT-20261209T1727",
@@ -112,6 +112,38 @@
    "winrate": 71,
    "hold": "1D",
    "closed_at": "2026-12-09T18:53:45+08:00"
+  },
+  {
+   "id": "NETUSDT-20261209T2003",
+   "symbol": "NETUSDT",
+   "base": "NET",
+   "name": "NET",
+   "is_stock": false,
+   "dir": "做空",
+   "entry": 360.62192857142855,
+   "stop": 365.75428571428574,
+   "stop0": 365.75428571428574,
+   "tp1": 355.48957142857137,
+   "tp2": 350.3572142857142,
+   "lev": 5,
+   "gross_pct": 60.0,
+   "margin": 120.39,
+   "size": 1.66919966,
+   "tp_split": [
+    20,
+    30,
+    50
+   ],
+   "remaining": 100.0,
+   "opened_at": "2026-12-09T20:03:06+08:00",
+   "opened_ts": 1796817786645,
+   "status": "open",
+   "filled": false,
+   "fills": [],
+   "pnl": 0.0,
+   "stage": "观察期",
+   "winrate": 73,
+   "hold": "3D"
   }
  ],
  "stats": {
