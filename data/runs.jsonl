@@ -98,3 +98,4 @@
 {"ts": "2026-12-09T22:40:58Z", "coarse": 191, "triggered": 14, "analysed": 10, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "STRNUSDT", "dir": "观望", "wr": 61}, {"sym": "KATUSDT", "dir": "观望", "wr": 55}, {"sym": "AUCTIONUSDT", "dir": "观望", "wr": 69}], "push": []}
 {"ts": "2026-12-09T22:55:28Z", "coarse": 192, "triggered": 15, "analysed": 10, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "STRNUSDT", "dir": "观望", "wr": 61}, {"sym": "AUCTIONUSDT", "dir": "观望", "wr": 70}], "push": []}
 {"ts": "2026-12-09T22:57:42Z", "coarse": 191, "triggered": 15, "analysed": 10, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "STRNUSDT", "dir": "观望", "wr": 61}], "push": []}
+{"ts": "2026-12-09T23:54:07Z", "coarse": 190, "triggered": 19, "analysed": 12, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "AUCTIONUSDT", "dir": "观望", "wr": 70}, {"sym": "TRUSTUSDT", "dir": "观望", "wr": 51}], "push": []}
