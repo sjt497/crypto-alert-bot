@@ -305,7 +305,7 @@
    "winrate": 74,
    "hold": "1D",
    "filled_at": 1796830200000,
-   "last_px": 3835.7,
+   "last_px": 3836.9,
    "tp1_done": true
   },
   {
@@ -340,7 +340,7 @@
    "winrate": 84,
    "hold": "1D",
    "filled_at": 1796849100000,
-   "last_px": 49.09
+   "last_px": 49.66
   }
  ],
  "stats": {
