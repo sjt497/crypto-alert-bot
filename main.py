@@ -4449,8 +4449,11 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
             loss = h.get("plan_loss_pct") or 0
             _sl_signed = -abs(sl_pct) if d == "做多" else abs(sl_pct)
             lines.append(f"入场：限价 **${entry}**　止损：**${stop}** ({_sl_signed:+.1f}%)")
+            # 股票代币的目标位不是止损的 R 倍数（止损 10-30%，目标按正股日振幅定），
+            # 写 1R/2R 会让人按止损距离去反推，所以换成止盈1/止盈2。山寨币模板不动。
+            _lb1, _lb2 = ("止盈1", "止盈2") if h.get("is_stock") else ("1R", "2R")
             lines.append(
-                f"止盈：1R(${r1})平{p1}% ｜ 2R(${r2})平{p2}% ｜ 剩余{p3}%{move_txt}"
+                f"止盈：{_lb1}(${r1})平{p1}% ｜ {_lb2}(${r2})平{p2}% ｜ 剩余{p3}%{move_txt}"
             )
             lines.append(f"仓位：全仓 **{lev}x** ｜ 最大亏损 **{loss:.1f}%** 总仓位")
         else:
