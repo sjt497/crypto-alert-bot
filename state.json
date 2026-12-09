@@ -1,6 +1,8 @@
 {
   "pushed": {
-    "LINEAUSDT": 1796782147.28513
+    "HOODUSDT": 1796808461.2284296,
+    "CRCLUSDT": 1796808461.2284296
   },
-  "sim_daily_date": "2026-12-09"
+  "sim_daily_date": "2026-12-09",
+  "queue": {}
 }
