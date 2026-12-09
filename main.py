@@ -120,15 +120,15 @@ DEFAULTS: dict[str, Any] = {
         # 胜率不变时，交易次数翻倍只会让手续费、滑点和情绪成本翻倍。
         "max_trades_per_day": 5,
         # 单日亏损熔断：当日已了结的单子亏到该比例（相对当日起始权益）就停手。
-        # 单笔下单 100u（权益 10%）、最多亏 30u = 3% 权益，5 单全错最坏 -15% 权益。
-        # 所以熔断线设 10%（约连错 3-4 单），30% 那个老值在新口径下永远触发不了。
+        # 价格止损 10-30% × 杠杆 3-5x → 单笔亏 5%~9% 权益（权益 1000u 下 50~90u）。
+        # 所以熔断线设 10%：连错 1-2 单就停手，别把一天做成一场赌博。
         "max_daily_loss_pct": 10.0,
         "queue_ttl_hours": 4,             # 排队超过这么久没等到位置就作废（价格早就跑了）
         # 模拟复盘推送节奏：有了结事件才推；没事件只在每日这个整点（北京时间）后首轮推一次战报。
         # 旧行为是「本轮没信号就推一条」，实测一天 12 轮推 7 条复盘对 1 条信号，信号被刷掉了。
         "sim_daily_report_hour": 8,
-        # 账户回撤分三档：越亏越收紧，第三档停手。同方向 3 个 × 单笔亏 3% 权益 = -9%，
-        # 连续几轮同向止损就能吃掉 20-30%，所以账户级阶梯仍然要有。
+        # 账户回撤分三档：越亏越收紧，第三档停手。同方向 3 个 × 单笔亏 6%~9% 权益 = -18%~-27%，
+        # 一轮全错就能打到二档，所以账户级阶梯必须留着。
         "drawdown_tiers": [
             [10.0, 2, 0.0, "回撤一档：同方向降到 2 个"],
             [20.0, 1, 77.0, "回撤二档：同方向 1 个 + 门槛 77%"],
@@ -146,31 +146,34 @@ DEFAULTS: dict[str, Any] = {
         "tf_bars_15m": 3,
         "tf_bars_1h": 3,
         "tf_bars_1d": 7,
-        "min_stop_pct": 0.8,              # 已废弃：止损改为胜率档位 ÷ 杠杆，不再贴结构位
+        "min_stop_pct": 0.8,              # 已废弃：止损改为价格百分比（10-30%），不再贴结构位
         "min_stop_atr_mult": 1.2,         # 已废弃：同上
-        # ===== 下单金额 + 亏损三档（2026-12-10 改：档位由胜率决定，不再看 2h 振幅）=====
-        # 口径：1000u 本金 → 单笔下单 100u（权益 10%），这笔最多亏 10u / 20u / 30u。
-        # 亏的是「下单金额」的比例，不是保证金比例：
-        #   价格止损距离 = 亏损% ÷ 杠杆（3x 下亏 30u → 价格反向走 10%）
-        "order_margin_pct": 10.0,         # 单笔下单金额（保证金）占权益 %
-        "order_base_u": 1000.0,           # 文案展示用的本金基准（模拟账本起始 1000u）
-        # 胜率 → 亏损档：70-80% 亏 30u、80-90% 亏 20u、≥90% 亏 10u。
-        # 胜率越高越敢下重注，止损给得越紧（对自己的判断更有信心，容错空间可以更小）。
-        "loss_tiers": [[90.0, 10.0], [80.0, 20.0], [70.0, 30.0]],
-        # 胜率 → 杠杆：取该币最大杠杆的 30% / 40% / 50%。
-        # 10x 的币：70-80% → 3x，80-90% → 4x，≥90% → 5x。
+        # ===== 价格止损（2026-12-10 二次改：以「价格百分比」为唯一指标，不再以亏多少 u 为输入）=====
+        # 止损% = clamp(100 - 胜率, 10, 30)：
+        #   70% → 30%（刚过门槛，判断最没把握，给最宽容错）
+        #   80% → 20%
+        #   90% 及以上 → 10%（封底：再紧一根 15m 噪音就扫掉）
+        # 连续插值而不是硬三档：胜率被庄家意图修正 ±8 分时，止损跟着动 8 个点，
+        # 不会出现「30% 一刀跳到 20%」的断档。与杠杆完全解耦——不管开几倍，价格止损都在 10-30%。
+        "stop_pct_min": 10.0,
+        "stop_pct_max": 30.0,
+        # 下单金额随权益浮动：当前权益 × 10%（1000u → 100u，2000u → 200u，500u → 50u）。
+        "order_margin_pct": 10.0,
+        "order_base_u": 1000.0,           # 拿不到实时权益时的兜底本金
+        # 胜率 → 杠杆：取该币最大杠杆的 30% / 40% / 50%（70-80 / 80-90 / ≥90）。
         "lev_ratio_tiers": [[90.0, 0.5], [80.0, 0.4], [70.0, 0.3]],
         "max_lev_default": 10.0,          # 查不到该币最大杠杆时兜底
-        # 止损距离下限：50x 的币 × 50% = 25x，10u 亏损对应的止损只有 0.4%，一根 15m 噪音就扫掉。
-        # 低于这个值时**降杠杆**（亏得更少，不超档位），不放大亏损。
-        "min_stop_price_pct": 2.0,
-        # 分批止盈：浮盈达到下单金额 50% / 100% 各平一批，第三批让利润奔跑。
-        # 价格距离 = 50% ÷ 杠杆、100% ÷ 杠杆（3x → +16.7% / +33.3%）。
-        "tp_u_pcts": [50.0, 100.0],
-        # 股票代币的止盈天花板：正股一天走不到 16.7%，按 24h 振幅夹住（1.2% 的正股 → 0.6%）。
+        # 止盈 = 止损的 R 倍数：止盈1 = 1R、止盈2 = 2R（R = 价格止损%），盈亏比 1:1 / 1:2。
+        "tp_r_multiples": [1.0, 2.0],
+        # 目标可达性：止盈1 不超过 24h 振幅 × 2.5
+        "tp_amp_cap_mult": 2.5,
+        # 股票代币天花板：正股一天走不到 20%+，按 24h 振幅夹住。
         "tp_amp_mult": 0.5,
-        "tp_min_pct": 0.8,                # 止盈距离下限（太近会被噪音扫掉，白交手续费）
-        # 已废弃：止损档位改为胜率决定，不再按 2h 振幅判档，保留只为兼容旧 config
+        "tp_min_pct": 0.8,
+        # 已废弃：亏损 u 三档 / 止损下限 / 止损按振幅判档，保留只为兼容旧 config
+        "loss_tiers": [],
+        "min_stop_price_pct": 0.0,
+        "tp_u_pcts": [],
         "stop_tiers": [[1.5, 10.0], [4.0, 20.0], [999.0, 30.0]],
         "max_stop_pct": 30.0,
         "entry_depth_atr": 1.2,           # 挂单区最深回撤（ATR 倍数）
@@ -2872,19 +2875,19 @@ def fetch_max_lev(cfg: dict | None, base: str) -> float | None:
     return None
 
 
-def _loss_pct_by_wr(winrate: float, f: dict) -> float:
-    """胜率 → 这笔最多亏下单金额的百分之几（100u 下单：30u / 20u / 10u）。
+def _stop_pct_by_wr(winrate: float, f: dict) -> float:
+    """胜率 → 价格止损百分比（10%~30%），与杠杆完全无关。
 
-    70-80%（不含 80）→ 30%，80-90%（不含 90）→ 20%，≥90% → 10%。
-    低于 70% 返回 0：没有档位，不允许下单。
+    止损% = clamp(100 - 胜率, 10, 30)：70% → 30%、80% → 20%、90% 及以上 → 10%。
+    连续插值，胜率浮动多少，止损就浮动多少，不会硬跳档。
+    低于 70% 返回 0：没有资格下单（推送门槛也是 70%）。
     """
     wr = float(winrate or 0)
-    for wr_min, loss_pct in (f.get("loss_tiers") or [[90.0, 10.0], [80.0, 20.0], [70.0, 30.0]]):
-        if wr >= float(wr_min):
-            return float(loss_pct)
-    return 0.0
-
-
+    if wr < 70.0:
+        return 0.0
+    lo = float(f.get("stop_pct_min", 10.0))
+    hi = float(f.get("stop_pct_max", 30.0))
+    return float(min(hi, max(lo, 100.0 - wr)))
 def _lev_ratio_by_wr(winrate: float, f: dict) -> float:
     """胜率 → 杠杆比例（占该币最大杠杆）：70-80% → 30%，80-90% → 40%，≥90% → 50%。"""
     wr = float(winrate or 0)
@@ -2895,18 +2898,17 @@ def _lev_ratio_by_wr(winrate: float, f: dict) -> float:
 
 
 def _plan_lev(hit: dict, f: dict, cfg: dict | None = None) -> int:
-    """这笔该开几倍杠杆 = 该币最大杠杆 × 胜率档比例，再受止损距离下限和硬上限约束。
+    """这笔该开几倍杠杆 = 该币最大杠杆 × 胜率档比例，再受硬上限约束。
 
-    三道约束（取最小）：
-      1. 该币 max_lev × 30% / 40% / 50%（胜率越高越敢用）
-      2. 亏损档 ÷ 止损距离下限（如 10u 档配 2% 止损 → 最多 5x，否则止损 0.4% 会被噪音扫掉）
-      3. lev_hard_cap（默认 10x）
-    第 2 条触发时杠杆变小，这笔实际亏损会比档位更少 —— 宁少亏，不多亏。
+    两道约束（取最小）：
+      1. max_lev × 30%/40%/50%（胜率越高越敢用）
+      2. lev_hard_cap（默认 10x）
+    杠杆和止损距离已经解耦：止损由胜率直接给 10-30% 的价格百分比，
+    不会再出现「10u 档配 25x → 止损 0.4% 被噪音扫掉」这种事。
     """
     wr = float(hit.get("winrate") or 0.0)
     ratio = _lev_ratio_by_wr(wr, f)
-    loss_pct = _loss_pct_by_wr(wr, f)
-    if ratio <= 0 or loss_pct <= 0:
+    if ratio <= 0:
         return 0
     max_lev = hit.get("max_lev")
     if not max_lev:
@@ -2915,14 +2917,7 @@ def _plan_lev(hit: dict, f: dict, cfg: dict | None = None) -> int:
             hit["max_lev"] = max_lev
     max_lev = float(max_lev or f.get("max_lev_default", 10.0))
     lev = max(1, int(round(max_lev * ratio)))
-    cap = int(f.get("lev_hard_cap", 10))
-    lev = min(lev, max(1, cap))
-    floor_d = float(f.get("min_stop_price_pct", 2.0))
-    while lev > 1 and loss_pct / lev < floor_d:
-        lev -= 1
-    return lev
-
-
+    return min(lev, max(1, int(f.get("lev_hard_cap", 10))))
 def _entry_zone(hit: dict, direction: str, f: dict, sup: float = 0.0, res: float = 0.0) -> tuple[float, float, str]:
     """限价挂单区间：永远不追现价，只在关键位（支撑/阻力/均线）上挂。返回 (下沿, 上沿, 依据)。"""
     price = float(hit["price"])
@@ -2982,29 +2977,24 @@ def _key_levels(hit: dict, direction: str) -> tuple[float, float, str]:
 
 
 def _stop_from_zone(z_low: float, z_high: float, direction: str, hit: dict, f: dict) -> tuple[float, float]:
-    """止损 = 挂单区中值 ± 价格距离（= 亏损档 ÷ 杠杆）。
+    """止损 = 挂单区中值 ± 价格止损百分比（10%~30%，由胜率直接决定，与杠杆无关）。
 
-    口径（2026-12-10 改）：1000u 本金拿 100u 下单，这笔最多亏 10u / 20u / 30u，
-    亏的是**下单金额**的比例，不是保证金比例。杠杆负责把「亏多少钱」换成「价格走多少」：
-        价格止损距离 = 亏损% ÷ 杠杆
-    3x 下亏 30u（下单金额 30%）→ 价格反向走 10%；5x 下亏 10u（10%）→ 价格走 2%。
-    杠杆由胜率定（该币最大杠杆的 30% / 40% / 50%），所以胜率越高，杠杆越大、止损越紧。
-
-    为什么不再贴结构位：结构位算出来的止损通常只有 1-8%，和「胜率决定亏多少钱」
-    这套逻辑不在一个量级，会把档位架空。止损距离就是档位换算值，一分不差。
+    口径（2026-12-10 二次改）：价格止损% = clamp(100 - 胜率, 10, 30)。
+    70% 胜率给 30% 容错，90% 胜率给 10%。不再用「亏多少钱 ÷ 杠杆」反推，
+    因为那样 25x 的币会算出 0.4% 的止损，一根 15m 噪音就扫掉。
+    亏损 u 只是派生展示：亏 u = 下单金额 × 杠杆 × 止损%。
     """
     lev = int(hit.get("plan_lev") or 0)
-    loss_pct = _loss_pct_by_wr(float(hit.get("winrate") or 0), f)
-    if lev <= 0 or loss_pct <= 0:
+    # 优先用外部已定好的止损%（盈亏比护栏可能把止损收到止盈1 的距离）
+    stop_pct = float(hit.get("plan_stop_price_pct") or 0.0) or _stop_pct_by_wr(float(hit.get("winrate") or 0), f)
+    if lev <= 0 or stop_pct <= 0:
         return 0.0, 0.0
-    price_pct = loss_pct / lev
+    price_pct = stop_pct
     mid = (z_low + z_high) / 2
     if mid <= 0:
         return 0.0, 0.0
     stop = mid * (1 - price_pct / 100) if direction == "做多" else mid * (1 + price_pct / 100)
     return stop, (stop / mid - 1) * 100
-
-
 def _short_term(hit: dict, cfg: dict) -> tuple[str, str]:
     """短期（1 日内）：依据事实判做多/做空，给入场价 + ATR 止损 + 能不能现在进。"""
     f = cfg["filters"]
@@ -3069,11 +3059,14 @@ def _short_term(hit: dict, cfg: dict) -> tuple[str, str]:
 
 
 def _finalize_plan(hit: dict, cfg: dict) -> None:
-    """胜率算完之后才定杠杆 / 止损 / 止盈，并拼出完整的 st_plan。
+    """胜率算完之后才定止损 / 止盈 / 杠杆，并拼出完整的 st_plan。
 
-    为什么必须放最后：杠杆 = 该币最大杠杆 × 胜率档比例（30%/40%/50%），
-    止损距离 = 亏损档 ÷ 杠杆（70-80% 亏 30u、80-90% 亏 20u、≥90% 亏 10u），
-    止盈距离 = 浮盈 50u/100u ÷ 杠杆 —— 三个数全部依赖胜率，而胜率是 assess 的最后一步。
+    2026-12-10 二次改（用户口径）：全部以**价格百分比**为指标，不再用「亏多少 u」当输入。
+      止损% = clamp(100 - 胜率, 10, 30)        —— 与杠杆无关，永远落在 10%~30%
+      止盈1 = 1R、止盈2 = 2R（R = 止损%）       —— 另受日振幅可达性约束
+      杠杆  = 该币最大杠杆 × 30% / 40% / 50%    —— 硬上限 10x
+      下单  = 当前权益 × 10%                    —— 随权益浮动
+    亏损 u 只是派生展示：亏 u = 下单 × 杠杆 × 止损%。
     """
     f = cfg["filters"]
     direction = hit.get("st_dir")
@@ -3084,13 +3077,47 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
         hit["st_dir"] = "观望"
         hit["st_plan"] = f"放弃（{hit['sm_block']}）"
         return
+    wr = float(hit.get("winrate") or 0)
+    stop_pct = _stop_pct_by_wr(wr, f)
     lev = _plan_lev(hit, f, cfg)
-    loss_pct = _loss_pct_by_wr(float(hit.get("winrate") or 0), f)
-    if lev <= 0 or loss_pct <= 0:
+    if lev <= 0 or stop_pct <= 0:
         hit["st_dir"] = "观望"
-        hit["st_plan"] = f"胜率 {hit.get('winrate', 0)}% 不到 70%，没有亏损档，不做"
+        hit["st_plan"] = f"胜率 {hit.get('winrate', 0)}% 不到 70%，没有止损档，不做"
         return
     hit["plan_lev"] = lev
+
+    # 止盈：1R / 2R，再受日振幅可达性约束（写一个永远走不到的目标等于没有止盈）
+    r_mul = f.get("tp_r_multiples") or [1.0, 2.0]
+    tp1_pct = stop_pct * float(r_mul[0])
+    tp2_pct = stop_pct * float(r_mul[1])
+    amp24 = float(hit.get("amplitude") or 0.0)
+    cap_note = ""
+    if hit.get("is_stock"):
+        if amp24 > 0:
+            ceil = max(float(f.get("tp_min_pct", 0.8)), amp24 * float(f.get("tp_amp_mult", 0.5)))
+            if tp1_pct > ceil + 1e-9:
+                tp1_pct = ceil
+                cap_note = "（受正股振幅限制）"
+            tp2_pct = min(tp2_pct, ceil * 2)
+    elif amp24 > 0:
+        cap1 = amp24 * float(f.get("tp_amp_cap_mult", 2.5))
+        if tp1_pct > cap1 + 1e-9:
+            tp1_pct = cap1
+            tp2_pct = min(tp2_pct, cap1 * 2)
+            cap_note = "（受日振幅限制）"
+    floor_pct = float(f.get("tp_min_pct", 0.8))
+    tp1_pct = max(floor_pct, tp1_pct)
+    tp2_pct = max(tp1_pct * 1.2, tp2_pct)
+    hit["plan_tp_cap_note"] = cap_note
+
+    # 盈亏比护栏：止盈1 被振幅压到比止损还近时（目标当天根本走不到 1R），
+    # 把止损一起收到止盈1 的距离，保证至少 1:1；下限仍是 stop_pct_min（10%）。
+    if tp1_pct + 1e-9 < stop_pct:
+        stop_pct = max(float(f.get("stop_pct_min", 10.0)), tp1_pct)
+        cap_note = cap_note or "（止损同步收到目标距离，保证 1:1）"
+        hit["plan_tp_cap_note"] = cap_note
+
+    hit["plan_stop_price_pct"] = round(stop_pct, 1)
     stop, sl_pct = _stop_from_zone(
         float(hit["plan_entry_low"]), float(hit["plan_entry_high"]), direction, hit, f
     )
@@ -3098,21 +3125,17 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
         return
     hit["plan_stop"] = stop
     hit["plan_stop_pct"] = sl_pct
-    margin_u = float(f.get("order_base_u", 1000.0)) * float(f.get("order_margin_pct", 10.0)) / 100.0
-    hit["plan_margin_u"] = round(margin_u, 1)
-    hit["plan_loss_u"] = round(margin_u * loss_pct / 100.0, 1)
 
-    # 止盈：浮盈 50u / 100u 反推价格距离（50% ÷ 杠杆、100% ÷ 杠杆）
-    tp_u = f.get("tp_u_pcts") or [50.0, 100.0]
-    tp1_pct = float(tp_u[0]) / lev
-    tp2_pct = float(tp_u[1]) / lev
-    # 股票代币天花板：正股一天走不到 16.7%，按 24h 振幅夹住（赚不到 50u 就如实显示）
-    if hit.get("is_stock"):
-        amp24 = float(hit.get("amplitude") or 0.0)
-        if amp24 > 0:
-            ceil = max(float(f.get("tp_min_pct", 0.8)), amp24 * float(f.get("tp_amp_mult", 0.5)))
-            tp1_pct = min(tp1_pct, ceil)
-            tp2_pct = min(tp2_pct, ceil * 2)
+    # 下单金额随权益浮动（权益 1000u → 100u；2000u → 200u）
+    eq_now = float(f.get("_equity_now") or 0.0) or float(f.get("order_base_u", 1000.0))
+    margin_pct = float(f.get("order_margin_pct", 10.0))
+    margin_u = round(eq_now * margin_pct / 100.0, 1)
+    hit["plan_equity_u"] = round(eq_now, 1)
+    hit["plan_margin_u"] = margin_u
+    # 亏损 u 是派生值：名义 = 下单 × 杠杆，价格走 stop_pct% 就亏 名义 × stop_pct%
+    hit["plan_loss_u"] = round(margin_u * lev * stop_pct / 100.0, 1)
+    hit["plan_loss_pct"] = round(stop_pct, 1)
+
     base_px = float(hit["plan_entry_high"] if direction == "做多" else hit["plan_entry_low"])
     if direction == "做多":
         hit["plan_tp1"] = base_px * (1 + tp1_pct / 100)
@@ -3122,11 +3145,10 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
         hit["plan_tp2"] = base_px * (1 - tp2_pct / 100)
     hit["plan_tp1_pct"] = round(tp1_pct, 2)
     hit["plan_tp2_pct"] = round(tp2_pct, 2)
-    hit["plan_tp1_u"] = round(tp1_pct * lev * margin_u / 100.0, 1)
-    hit["plan_tp2_u"] = round(tp2_pct * lev * margin_u / 100.0, 1)
+    hit["plan_tp1_u"] = round(margin_u * lev * tp1_pct / 100.0, 1)
+    hit["plan_tp2_u"] = round(margin_u * lev * tp2_pct / 100.0, 1)
 
-    # 持有周期：目标价 ÷ 日振幅估几天能到（1.5 天内 1D、5 天内 3D、更久 1W）
-    amp24 = float(hit.get("amplitude") or 0.0)
+    # 持有周期：止盈1 距离 ÷ 日振幅估几天能到（1.5 天内 1D、5 天内 3D、更久 1W）
     days = (tp1_pct / (amp24 * 0.6)) if amp24 > 0 else 3.0
     stage = hit.get("stage") or "观察期"
     if hit.get("is_stock"):
@@ -3281,14 +3303,13 @@ def _apply_smart_money(hit: dict, f: dict) -> None:
 
 
 def _position_plan(hit: dict, cfg: dict) -> str:
-    """全仓（Cross Margin）仓位计划：固定下单金额 + 胜率定亏损档 + 分批止盈。
+    """仓位 / 止损 / 止盈的完整一句话（三个品类统一）。
 
-    口径（2026-12-10 改）：
-      1000u 本金 → 单笔下单 100u（权益 10%），这笔最多亏 10u / 20u / 30u；
-      亏损档看胜率：70-80% 亏 30u、80-90% 亏 20u、≥90% 亏 10u；
-      杠杆 = 该币最大杠杆 × 30% / 40% / 50%；
-      止盈按浮盈 50u / 100u 分批，第三批让利润奔跑。
-    价格换算：价格止损距离 = 亏损% ÷ 杠杆，止盈距离 = 浮盈% ÷ 杠杆。
+    2026-12-10 二次改：全部以价格百分比为指标
+      价格止损% = clamp(100 - 胜率, 10, 30)   与杠杆无关
+      杠杆      = 该币最大杠杆 × 30/40/50%（硬上限 10x）
+      下单      = 当前权益 × 10%（随权益浮动）
+      止盈1/2   = 1R / 2R（R = 价格止损%），受日振幅可达性约束
     """
     f = cfg["filters"]
     if not f.get("position_plan_enabled", True):
@@ -3298,20 +3319,23 @@ def _position_plan(hit: dict, cfg: dict) -> str:
         return ""
 
     wr = float(hit.get("winrate") or 0)
-    loss_pct = _loss_pct_by_wr(wr, f)
+    stop_pct = _stop_pct_by_wr(wr, f)
     lev = int(hit.get("plan_lev") or 0) or _plan_lev(hit, f, cfg)
-    if lev <= 0 or loss_pct <= 0:
+    if lev <= 0 or stop_pct <= 0:
         return ""
     ratio = _lev_ratio_by_wr(wr, f)
     max_lev = float(hit.get("max_lev") or f.get("max_lev_default", 10.0))
     margin_pct = float(f.get("order_margin_pct", 10.0))
     gross_pct = round(margin_pct * lev, 1)
-    sl_pct = abs(hit.get("plan_stop_pct") or (loss_pct / lev))
-    eq0 = float(f.get("order_base_u", 1000.0))
-    margin_u = float(hit.get("plan_margin_u") or eq0 * margin_pct / 100.0)
-    loss_u = float(hit.get("plan_loss_u") or margin_u * loss_pct / 100.0)
+    sl_pct = abs(hit.get("plan_stop_pct") or stop_pct)
+    eq_now = float(hit.get("plan_equity_u") or f.get("_equity_now") or f.get("order_base_u", 1000.0))
+    margin_u = float(hit.get("plan_margin_u") or eq_now * margin_pct / 100.0)
+    loss_u = float(hit.get("plan_loss_u") or margin_u * lev * sl_pct / 100.0)
     t1u = float(hit.get("plan_tp1_u") or 0.0)
     t2u = float(hit.get("plan_tp2_u") or 0.0)
+    t1p = float(hit.get("plan_tp1_pct") or 0.0)
+    t2p = float(hit.get("plan_tp2_pct") or 0.0)
+    cap_note = hit.get("plan_tp_cap_note") or ""
 
     hold = hit.get("plan_hold") or "3D"
     tp_plans = {
@@ -3321,26 +3345,19 @@ def _position_plan(hit: dict, cfg: dict) -> str:
     }
     p1, p2, p3, move_txt = tp_plans.get(hold, tp_plans["3D"])
 
-    z_low = float(hit.get("plan_entry_low") or hit["price"])
-    z_high = float(hit.get("plan_entry_high") or hit["price"])
     r1 = hit.get("plan_tp1")
     r2 = hit.get("plan_tp2")
     stop = float(hit.get("plan_stop") or hit["price"])
 
     head = (
         f"全仓 Cross {lev}x（该币最大 {max_lev:.0f}x × {ratio * 100:.0f}%）"
-        f"｜下单 {margin_u:.0f}u（权益 {margin_pct:.0f}%）｜名义 {gross_pct:.0f}% 权益"
+        f"｜下单 {margin_u:.0f}u（权益 {eq_now:.0f}u 的 {margin_pct:.0f}%）｜名义 {gross_pct:.0f}% 权益"
     )
-    body = (
-        f"{head}"
-        f"｜止损 {fmt_price(stop)}（{sl_pct:.1f}%）→ 亏 {loss_u:.0f}u（下单金额 {loss_pct:.0f}%）"
-    )
+    body = f"{head}｜止损 {fmt_price(stop)}（{sl_pct:.1f}%）→ 亏 {loss_u:.0f}u"
     if r1 and r2:
-        _tgt = float((f.get("tp_u_pcts") or [50.0, 100.0])[0])
-        _cap_note = "（受正股振幅限制）" if (hit.get("is_stock") and t1u < _tgt * 0.8) else ""
         body += (
-            f"｜{hold} 止盈：止盈1 {fmt_price(r1)}（浮盈 {t1u:.0f}u{_cap_note}）平 {p1}%"
-            f" / 止盈2 {fmt_price(r2)}（浮盈 {t2u:.0f}u）平 {p2}% / 剩 {p3}% {move_txt}"
+            f"｜{hold} 止盈：止盈1 {fmt_price(r1)}（+{t1p:.1f}%，浮盈 {t1u:.0f}u）{cap_note}平 {p1}%"
+            f" / 止盈2 {fmt_price(r2)}（+{t2p:.1f}%，浮盈 {t2u:.0f}u）平 {p2}% / 剩 {p3}% {move_txt}"
         )
     days = hit.get("plan_days_est")
     if days:
@@ -3350,7 +3367,7 @@ def _position_plan(hit: dict, cfg: dict) -> str:
     hit["plan_total_pct"] = gross_pct
     hit["plan_lev"] = lev
     hit["plan_lev_safe"] = lev
-    hit["plan_loss_pct"] = loss_pct
+    hit["plan_loss_pct"] = round(sl_pct, 1)
     hit["plan_loss_u"] = round(loss_u, 1)
     hit["plan_margin_u"] = round(margin_u, 1)
     hit["plan_hold"] = hold
@@ -3358,8 +3375,6 @@ def _position_plan(hit: dict, cfg: dict) -> str:
     if hit.get("is_stock"):
         hit["position_kind"] = "stock"
     return body
-
-
 
 def _long_view(hit: dict, daily: dict | None) -> tuple[str, str]:
     """长期（1-2 周）：先按位置/结构判吸筹 or 派发，再用多周期庄家行为加权修正。"""
@@ -4137,8 +4152,8 @@ def mark_pushed(hits: list[dict], state: dict) -> None:
 def _drawdown_tier(led: dict, cfg: dict) -> tuple[float, int, float, str]:
     """账户回撤分三档，越亏越收紧，第三档停手。
 
-    为什么必须有这个：同方向最多 3 个、每个打止损亏 3% 权益，一轮全错就是 -9%，
-    连着几轮同向止损就能吃掉 20-30%。回撤阶梯不改胜率，它防的是「相关性连锁止损
+    为什么必须有这个：同方向最多 3 个、每个打止损亏 6%~9% 权益，一轮全错就是 -18%~-27%，
+    一轮就能打到二档。回撤阶梯不改胜率，它防的是「相关性连锁止损
     把账户打穿」——单笔风控做了，账户级风控也得做，否则前面所有筛选都白搭。
 
     档位（config 的 drawdown_tiers，按回撤从浅到深，命中取最深那档）：
@@ -4186,7 +4201,7 @@ def select_push(fresh: list[dict], cfg: dict, led: dict, state: dict,
     day_cap = int(cfg["filters"].get("max_trades_per_day", 5))
     day_used = trades_today(led)
     day_quota = max(0, day_cap - day_used)
-    # 单日亏损熔断：每日 5 单 × 单笔亏 3% 权益 = 最坏 -15%，熔断线 10%。
+    # 单日亏损熔断：每日 5 单 × 单笔亏 6%~9% 权益 = 最坏 -30%~-45%，熔断线 10%（连错 1-2 单）。
     # 每日单量限制了次数，但没限制「最坏一天亏多少」，这条补上。
     loss_cap = float(cfg["filters"].get("max_daily_loss_pct", 10.0))
     day_pnl = daily_realized_pnl(led)
@@ -4572,9 +4587,8 @@ def sim_open(hit: dict, cfg: dict, led: dict) -> dict | None:
     for t in led["trades"]:
         if t.get("status") == "open" and t["symbol"] == hit["symbol"] and t["dir"] == d:
             return None
-    # 下单金额 = 卡片上那个「下单 100u」（固定本金基数 × 10%），不随权益浮动。
-    # 亏损档是绝对值 10/20/30u，只有下单金额固定，亏的钱才和卡片写的一致。
-    # 老口径按权益比例算，权益 1032 时会变成 103.22u，和卡片对不上。
+    # 下单金额 = 卡片上那个「下单 xxu」（当前权益 × 10%），和卡片严格一致。
+    # 老口径用 gross_pct/lev 反推，权益 1032 时会变成 103.22u，和卡片对不上。
     margin = round(float(hit.get("plan_margin_u") or 0) or
                    led["equity"] * gross_pct / 100.0 / lev, 2)
     if margin <= 0:
@@ -4770,8 +4784,10 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
             _lb1, _lb2 = "止盈1", "止盈2"
             _t1u = h.get("plan_tp1_u")
             _t2u = h.get("plan_tp2_u")
-            _usfx1 = f"（浮盈{_t1u:.0f}u）" if _t1u else ""
-            _usfx2 = f"（浮盈{_t2u:.0f}u）" if _t2u else ""
+            _t1p = h.get("plan_tp1_pct") or 0
+            _t2p = h.get("plan_tp2_pct") or 0
+            _usfx1 = f"（+{_t1p:.0f}%，浮盈{_t1u:.0f}u）" if _t1u else ""
+            _usfx2 = f"（+{_t2p:.0f}%，浮盈{_t2u:.0f}u）" if _t2u else ""
             lines.append(
                 f"止盈：{_lb1}(${r1})平{p1}%{_usfx1} ｜ {_lb2}(${r2})平{p2}%{_usfx2}"
                 f" ｜ 剩余{p3}%{move_txt}"
@@ -4779,9 +4795,11 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
             _mu = h.get("plan_margin_u")
             _lu = h.get("plan_loss_u")
             if _mu and _lu:
+                _eq = h.get("plan_equity_u") or 0
+                _eqsfx = f"（权益 {_eq:.0f}u 的 10%）" if _eq else ""
                 lines.append(
-                    f"仓位：全仓 **{lev}x** ｜ 下单 **{_mu:.0f}u**"
-                    f" ｜ 最多亏 **{_lu:.0f}u**（{loss:.0f}% 下单金额）"
+                    f"仓位：全仓 **{lev}x** ｜ 下单 **{_mu:.0f}u**{_eqsfx}"
+                    f" ｜ 止损 {loss:.0f}% → 亏 **{_lu:.0f}u**"
                 )
             else:
                 lines.append(f"仓位：全仓 **{lev}x** ｜ 最大亏损 **{loss:.1f}%** 总仓位")
@@ -5105,12 +5123,14 @@ def main() -> int:
             "st_plan": "挂单 0.1208–0.1231（关键支撑）｜止损 0.1152（-5.5%）｜支撑 0.1180（2h 低点）/ 阻力 0.1350｜等回踩挂单，不追现价｜放量站稳 0.135 才算右侧确认，可直接追；跌破 0.118 结构走坏，撤单｜挂单 60 分钟不成交就撤｜4h 突破 20 根高点（量 1.7×）、OI +4.2% 增仓上行、大户多空比 1.62 净多",
             "lt_dir": "看多", "lt_stage": "吸筹完成、右侧突破｜庄家行为加持",
             "plan_entry_low": 0.3505, "plan_entry_high": 0.3530, "plan_basis": "关键支撑",
-            "plan_stop": 0.316575, "plan_stop_pct": -10.0,
-            "plan_tp1": 0.411842, "plan_tp2": 0.470659,
+            "plan_stop": 0.2814, "plan_stop_pct": -20.0, "plan_stop_price_pct": 20.0,
+            "plan_tp1": 0.4236, "plan_tp2": 0.4942,
             "plan_total_pct": 30.0, "plan_lev": 3, "plan_lev_safe": 3, "max_lev": 10.0,
-            "plan_loss_pct": 30.0, "plan_hold": "3D", "plan_tp_split": (20, 30, 50, "跌破 1h 10EMA 走"),
-            "plan_margin_u": 100.0, "plan_loss_u": 30.0, "plan_tp1_u": 50.0, "plan_tp2_u": 100.0,
-            "plan_tp1_pct": 16.67, "plan_tp2_pct": 33.33, "plan_days_est": 3.5,
+            "plan_loss_pct": 20.0, "plan_hold": "3D", "plan_tp_split": (20, 30, 50, "跌破 1h 10EMA 走"),
+            "plan_equity_u": 1000.0, "plan_margin_u": 100.0, "plan_loss_u": 60.0,
+            "plan_tp1_u": 60.0, "plan_tp2_u": 120.0,
+            "plan_tp1_pct": 20.0, "plan_tp2_pct": 40.0, "plan_days_est": 4.2,
+            "plan_tp_cap_note": "（受日振幅限制）",
             "sm": {"dis": 25, "up": 68, "mood": "火热", "why": "控盘 93% / Vol-OI 26×、主动买占 62%"},
             "name": "Demo Token", "conflict": "",
             "stage": "起爆期", "stage_emoji": "🔥", "stage_why": "15m 量比 2.1×；Vol/OI 26.4",
@@ -5144,12 +5164,14 @@ def main() -> int:
             "st_plan": "挂单 0.3541–0.3550（关键阻力）｜止损 0.3588（+1.2%）｜阻力 0.3550（前低转阻力）/ 支撑 0.3501｜等反抽挂单，不追现价｜放量站上 0.355 就撤单（结构转强）；跌破 0.3501 才确认右侧｜挂单 60 分钟不成交就撤｜4h 破 20 根低点（量 1.6×）、5m 放量 3.4× 砸盘 -2.2%、OI +6.2% 增仓下行",
             "lt_dir": "看空", "lt_stage": "派发完成、右侧破位｜庄家行为转弱",
             "plan_entry_low": 0.3541, "plan_entry_high": 0.3550, "plan_basis": "关键阻力",
-            "plan_stop": 0.390005, "plan_stop_pct": 10.0,
-            "plan_tp1": 0.295072, "plan_tp2": 0.236043,
+            "plan_stop": 0.4077325, "plan_stop_pct": 15.0, "plan_stop_price_pct": 15.0,
+            "plan_tp1": 0.300985, "plan_tp2": 0.24787,
             "plan_total_pct": 30.0, "plan_lev": 3, "plan_lev_safe": 3, "max_lev": 10.0,
-            "plan_loss_pct": 30.0, "plan_hold": "3D", "plan_tp_split": (20, 30, 50, "跌破 1h 10EMA 走"),
-            "plan_margin_u": 100.0, "plan_loss_u": 30.0, "plan_tp1_u": 50.0, "plan_tp2_u": 100.0,
-            "plan_tp1_pct": 16.67, "plan_tp2_pct": 33.33, "plan_days_est": 3.0,
+            "plan_loss_pct": 15.0, "plan_hold": "3D", "plan_tp_split": (20, 30, 50, "跌破 1h 10EMA 走"),
+            "plan_equity_u": 1000.0, "plan_margin_u": 100.0, "plan_loss_u": 45.0,
+            "plan_tp1_u": 45.0, "plan_tp2_u": 90.0,
+            "plan_tp1_pct": 15.0, "plan_tp2_pct": 30.0, "plan_days_est": 4.2,
+            "plan_tp_cap_note": "（受日振幅限制）",
             "sm": {"dis": 78, "up": 22, "mood": "温和", "why": "1h 放量下杀（高位派发形态）、大户多空比 0.72 偏空"},
             "name": "Demo Token", "conflict": "",
             "stage": "派发期", "stage_emoji": "⚠️", "stage_why": "1h-OI -2.6% 下降；清算 $210.00K",
@@ -5198,6 +5220,14 @@ def main() -> int:
     else:
         print("大盘：BTC 数据缺失，不做大盘过滤")
 
+    # 下单金额随权益浮动：把账本里的实时权益注入配置，_finalize_plan 用它算 10% 下单
+    try:
+        _led_eq = float((sim_load() or {}).get("equity") or 0.0)
+    except Exception:
+        _led_eq = 0.0
+    if _led_eq > 0:
+        cfg["filters"]["_equity_now"] = _led_eq
+        print(f"实时权益 {_led_eq:.2f}u → 单笔下单 {_led_eq * float(cfg['filters'].get('order_margin_pct', 10.0)) / 100.0:.1f}u")
     kept: list[dict] = []
     for h in hits:
         h["btc"] = btc
