@@ -188,7 +188,10 @@ DEFAULTS: dict[str, Any] = {
         "trigger_pct": 0.8,
         "trigger_vol_ratio": 1.5,             # 盘中量比达此值算起爆
             "premarket_vol_ratio": 1.0,        # 盘前量比达此值算潜伏
-            "stop_pct": 2.5,                   # 止损 2.5%（跟正股波动，不能放 30%）
+            # 止损距离上限与山寨币同一套三档（10% / 20% / 30%，按 2h 振幅判档）。
+            # 这个值只在拿不到 2h 高低点时当兜底，不再对股票代币固定 2.5%——
+            # 2.5% 会盖住结构止损，隔夜跳空 3-8% 的正股代币开盘就被扫。
+            "stop_pct": 10.0,
             "lev": 3,                          # 低杠杆：股票代币流动性薄，滑点大
             "risk_pct": 15.0,                  # 单笔亏损上限 15%（比妖币的 30% 保守一半）
             "tp_split": [30, 40, 30],
@@ -2827,13 +2830,18 @@ def _stop_cap_pct(hit: dict, f: dict) -> float:
     挂 30% 止损永远不会触发，等于裸奔）；反过来给妖币 10% 又会被庄家洗盘扫掉。
     结构止损本来就取 2h 高低点，用 2h 振幅当波动尺子和它同源，最自洽。
 
+    股票代币用**同一套三档**，不再固定 2.5%。原因：2.5% 上限会盖住结构止损，
+    正股代币隔夜跳空 3-8% 很常见，2.5% 等于开盘就被扫、结构位形同虚设。
+    实测 34 个股票代币的 2h 振幅：p50=0.87% / p75=1.58% / p90=2.08% / max=5.11%，
+    按同一组阈值落档是 10% 档 25 个、20% 档 8 个、30% 档 1 个——三档都能用上，
+    不是形同虚设。风险预算仍由 stock_token.risk_pct（15%）单独兜，止损放宽
+    会自动缩小名义仓位，单笔亏损不会变大。
+
     档位（可在 config 的 stop_tiers 改）：
       2h 振幅 < 1.5%  → 10%（平静盘，10% 已远超噪音）
       1.5% – 4%       → 20%（正常波动）
-      ≥ 4%            → 30%（妖币洗盘，留足空间）
+      ≥ 4%            → 30%（妖币洗盘 / 高波动正股，留足空间）
     """
-    if hit.get("is_stock"):
-        return float((f.get("stock_token") or {}).get("stop_pct", 2.5))
     lo2 = float(hit.get("lo_2h") or 0.0)
     hi2 = float(hit.get("hi_2h") or 0.0)
     mid = (lo2 + hi2) / 2.0 if lo2 > 0 and hi2 > 0 else 0.0
@@ -2924,9 +2932,17 @@ def _key_levels(hit: dict, direction: str) -> tuple[float, float, str]:
 def _stop_from_zone(z_low: float, z_high: float, direction: str, hit: dict, f: dict) -> tuple[float, float]:
     """止损放在挂单区外侧的关键结构位之后。上限按波动分三档（10% / 20% / 30%）。"""
     atr = float(hit.get("atr5m") or 0.0) or (z_low * 0.004)
-    # 分档上限：股票代币固定 2.5%，其余按 2h 振幅落 10/20/30 三档
+    # 分档上限：股票代币和山寨币同一套，按 2h 振幅落 10/20/30 三档
     cap = _stop_cap_pct(hit, f)
     mid = (z_low + z_high) / 2
+    if hit.get("is_stock"):
+        # 股票代币：止损距离**直接按波动档位取**（10% / 20% / 30%），不贴结构位。
+        # 之前是贴结构位 + 1 ATR 再套 2.5% 上限，实际算出来只有 1% 上下
+        # （实测 HOOD -1.08%、CRCL -1.11%），3x 下就是 3% 保证金回撤，
+        # 盘前盘后的正常抖动就能扫掉，结构位等于没放。正股代币 2h 振幅只有
+        # 0.2-2%，用 ATR 贴结构位永远算不出能扛住隔夜跳空的止损。
+        stop = mid * (1 - cap / 100) if direction == "做多" else mid * (1 + cap / 100)
+        return stop, (stop / mid - 1) * 100
     if direction == "做多":
         sup = float(hit.get("hi20_1h") or 0.0) if hit.get("breakout_1h") else float(hit["lo_2h"])
         sup = sup if 0 < sup < z_low else z_low
@@ -3011,6 +3027,16 @@ def _short_term(hit: dict, cfg: dict) -> tuple[str, str]:
     # 目标位：1R / 2R（R = 止损距离）
     _risk = abs(z_high - stop) if direction == "做多" else abs(stop - z_low)
     _base_px = z_high if direction == "做多" else z_low
+    if hit.get("is_stock"):
+        # 股票代币的止损是 10/20/30% 的灾难线，1R 目标会跟着变成 10/20/30%——
+        # 正股代币一天根本走不到，等于没有止盈，只能干等收盘。所以目标位改用
+        # 正股自己的 24h 振幅当尺子：TP1 半天波动、TP2 一天波动，上下夹在
+        # [0.8%, 0.4×止损档位] 之间，既不设成永远够不到的 20%，也不设成噪音。
+        _cap2 = _stop_cap_pct(hit, f)
+        _amp24 = float(hit.get("amplitude") or 0.0)
+        _unit_pct = _amp24 * 0.5 if _amp24 > 0 else 1.5
+        _unit_pct = max(0.8, min(_cap2 * 0.4, _unit_pct))
+        _risk = _base_px * _unit_pct / 100.0
     if direction == "做多":
         hit["plan_tp1"] = _base_px + _risk
         hit["plan_tp2"] = _base_px + 2 * _risk
@@ -3043,11 +3069,12 @@ def _position_plan(hit: dict, cfg: dict) -> str:
     if direction not in ("做多", "做空"):
         return ""
 
-    # 股票代币：独立仓位规则（低杠杆、窄止损、小额风险），不走妖币的 30% 风险预算
+    # 股票代币：独立仓位规则（低杠杆、小额风险预算），止损上限与山寨币同套 10/20/30 三档，
+    # 止损放宽时下面的 gross_pct 会自动缩小名义仓位，单笔亏损仍锁在 risk_pct 以内
     if hit.get("is_stock"):
         st = f.get("stock_token") or {}
         lev = int(st.get("lev", 3))
-        sl_pct = abs(hit.get("plan_stop_pct") or float(st.get("stop_pct", 2.5)))
+        sl_pct = abs(hit.get("plan_stop_pct") or float(st.get("stop_pct", 10.0)))
         risk_cap = float(st.get("risk_pct", 15.0))
         gross_pct = min(100.0, risk_cap / (lev * max(0.5, sl_pct)) * 100.0)
         gross_pct = max(5.0, round(gross_pct, 1))
@@ -4165,12 +4192,12 @@ def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
             if t.get("remaining", 0) > 0 and not t.get("tp1_done"):
                 reached = (hi >= t["tp1"]) if _is_long else (lo <= t["tp1"])
                 if reached:
-                    _sim_close_leg(t, p1, t["tp1"], "1R 止盈")
+                    _sim_close_leg(t, p1, t["tp1"], "止盈1" if t.get("is_stock") else "1R 止盈")
                     t["tp1_done"] = True
             if t.get("remaining", 0) > 0 and not t.get("tp2_done"):
                 reached = (hi >= t["tp2"]) if _is_long else (lo <= t["tp2"])
                 if reached:
-                    _sim_close_leg(t, p2, t["tp2"], "2R 止盈")
+                    _sim_close_leg(t, p2, t["tp2"], "止盈2" if t.get("is_stock") else "2R 止盈")
                     t["tp2_done"] = True
                     # 2R 之后剩余仓位推保本：止损移到入场价
                     t["stop"] = t["entry"]
