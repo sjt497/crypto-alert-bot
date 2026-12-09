@@ -111,6 +111,12 @@ DEFAULTS: dict[str, Any] = {
         "funnel_prefilter_limit": 0,      # 0 = 用 candidate_limit；大于 0 时第一层只拉这么多
         # --- 第三层漏斗（推送门槛）---
         "push_min_winrate": 65,           # 综合胜率低于该值强制观望（妖币标准）
+        # ---- 并发与排队：把「信号流」收敛成「交易计划」 ----
+        # 12-08 实测一天推 27 条，其中做空 21 条。那不是 21 个机会，是同一个赌注押了 21 次：
+        # 执行不了，而且一根大阳线会同时打掉全部止损。同方向最多挂 3 个，其余排队等位。
+        "max_same_dir_open": 3,           # 同方向最多几个未平仓（账本口径）
+        "max_new_per_round": 2,           # 单轮最多新开几个，宁可排队也别一次灌满
+        "queue_ttl_hours": 4,             # 排队超过这么久没等到位置就作废（价格早就跑了）
         "push_only_long": False,          # False = 多空都推（按事实判方向）；True = 只推做多
         # --- 实战风控 ---
         "btc_filter_enabled": True,       # BTC 1h 急跌时，山寨突破一律不推（假突破高发）
@@ -3845,6 +3851,12 @@ def save_state(state: dict) -> None:
 
 
 def filter_recent(hits: list[dict], cfg: dict, state: dict) -> list[dict]:
+    """只做冷却过滤，不打戳。
+
+    打戳必须等「真的推出去」之后再做（mark_pushed）。旧写法在过滤阶段就打戳，
+    结果被「每轮上限」或「同方向并发上限」挡下来的币也被标成已推，冷却期内
+    再也不参与竞争——排队待入就废了，被挡的那批直接消失。
+    """
     cooldown = cfg["dedup"]["cooldown_hours"] * 3600
     now = time.time()
     pushed = state.setdefault("pushed", {})
@@ -3852,13 +3864,55 @@ def filter_recent(hits: list[dict], cfg: dict, state: dict) -> list[dict]:
     for sym in [s for s, ts in pushed.items() if now - ts > cooldown]:
         pushed.pop(sym, None)
 
-    fresh: list[dict] = []
+    return [h for h in hits if now - pushed.get(h["symbol"], 0) >= cooldown]
+
+
+def mark_pushed(hits: list[dict], state: dict) -> None:
+    """真正推出去之后才打冷却戳。"""
+    now = time.time()
+    pushed = state.setdefault("pushed", {})
     for h in hits:
-        if now - pushed.get(h["symbol"], 0) < cooldown:
-            continue
-        fresh.append(h)
         pushed[h["symbol"]] = now
-    return fresh
+
+
+def select_push(fresh: list[dict], cfg: dict, led: dict, state: dict) -> tuple[list[dict], list[dict]]:
+    """从候选里挑出本轮真正要推的，其余进排队池。
+
+    两道闸门：
+      1) max_new_per_round —— 单轮上限，宁可排队也别一次灌满
+      2) max_same_dir_open —— 同方向未平仓上限。多个同方向的币是同一个赌注，
+         不是多个独立机会；组合层面的相关性风险必须在这里卡住。
+    fresh 必须已按胜率降序排好。
+    """
+    cap = int(cfg["filters"].get("max_same_dir_open", 3))
+    round_cap = int(cfg["filters"].get("max_new_per_round", 2))
+    have = open_by_dir(led)
+    picked: list[dict] = []
+    queued: list[dict] = []
+    new_by_dir = {"做多": 0, "做空": 0}
+    for h in fresh:
+        d = h.get("st_dir") or "做多"
+        if len(picked) >= round_cap:
+            queued.append(h)
+            print(f"  排队待入 {h['symbol']}（{d} 胜率 {h.get('winrate', 0)}%）：本轮已满 {round_cap} 个")
+            continue
+        if have.get(d, 0) + new_by_dir.get(d, 0) >= cap:
+            queued.append(h)
+            print(f"  排队待入 {h['symbol']}（{d} 胜率 {h.get('winrate', 0)}%）："
+                  f"{d} 已有 {have.get(d, 0)} 个未平仓，上限 {cap}")
+            continue
+        picked.append(h)
+        new_by_dir[d] = new_by_dir.get(d, 0) + 1
+    return picked, queued
+
+
+def open_by_dir(led: dict) -> dict:
+    """账本里还没了结的单子，按方向数。同方向的多个币是同一个赌注，不是多个机会。"""
+    cnt = {"做多": 0, "做空": 0}
+    for t in led.get("trades") or []:
+        if t.get("status") == "open":
+            cnt[t.get("dir") or "做多"] = cnt.get(t.get("dir") or "做多", 0) + 1
+    return cnt
 
 
 # ---------------------------------------------------------------------------
@@ -4752,13 +4806,43 @@ def main() -> int:
     fresh = filter_recent(hits, cfg, state)
     if not fresh:
         print("无新增命中（均在冷却期内），不推送。")
+        save_state(state)
         return 0
 
     fresh.sort(key=lambda x: x.get("winrate", 0), reverse=True)
-    max_hits = int(cfg["feishu"].get("max_hits", 3))
-    if len(fresh) > max_hits:
-        print(f"命中 {len(fresh)} 个，卡片只展示前 {max_hits} 个")
-        fresh = fresh[:max_hits]
+
+    # ---- 同方向并发上限 + 单轮上限 ----
+    _led0 = sim_load()
+    _have = open_by_dir(_led0)
+    print(f"  未平仓：做多 {_have.get('做多', 0)} 个 / 做空 {_have.get('做空', 0)} 个"
+          f"（同方向上限 {cfg['filters'].get('max_same_dir_open', 3)}，"
+          f"单轮上限 {cfg['filters'].get('max_new_per_round', 2)}）")
+    picked, queued = select_push(fresh, cfg, _led0, state)
+
+    # 排队池落盘：下一轮若仍达标会重新参与竞争（因为没打冷却戳），
+    # 超过 TTL 的价格早就跑掉了，直接作废
+    _q = state.setdefault("queue", {})
+    _now = time.time()
+    _ttl = float(cfg["filters"].get("queue_ttl_hours", 4)) * 3600
+    _still = {h["symbol"] for h in hits}
+    _q = {k: v for k, v in _q.items() if _now - float(v.get("ts", 0)) < _ttl and k in _still}
+    for h in queued:
+        _q[h["symbol"]] = {"dir": h.get("st_dir"), "wr": h.get("winrate"), "ts": _now}
+    state["queue"] = _q
+    if _q:
+        print(f"  排队池 {len(_q)} 个：" + "、".join(
+            f"{k}({v.get('dir')} {v.get('wr')}%)" for k, v in list(_q.items())[:6]))
+
+    if not picked:
+        print("本轮全部进排队（方向或轮次到顶），不推信号。")
+        save_state(state)
+        RUN_STATS.update({"queued": len(_q), "pushed": 0})
+        if rep and not args.dry_run:
+            push_text(rep, cfg)
+            print("已推送模拟交易复盘。")
+        return 0
+
+    fresh = picked
 
     # 先播复盘（有结果才发），再发信号卡片
     if rep:
@@ -4770,9 +4854,11 @@ def main() -> int:
     for _h in fresh:
         sim_open(_h, cfg, _led)
     sim_save(_led)
+    mark_pushed(fresh, state)
     save_state(state)
     RUN_STATS["pushed"] = len(fresh)
-    print(f"已推送 {len(fresh)} 个币种到飞书。")
+    RUN_STATS["queued"] = len(_q)
+    print(f"已推送 {len(fresh)} 个币种到飞书（排队 {len(_q)} 个待位）。")
     return 0
 
 

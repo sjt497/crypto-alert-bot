@@ -1,0 +1,55 @@
+name: tick
+
+# 为什么需要这个：GitHub 对公共仓库的高频 cron 会大量丢弃。
+# 2026-12-08 实测 alert.yml 的 */15 只跑了 47 轮（理论 96，覆盖率 49%），
+# 最长空档 90 分钟 —— 等于漏看 6 根 15m K 线。
+#
+# 解法：每小时只靠 cron 唤醒「一次」，然后在同一个 job 里自己派发 4 次 alert.yml，
+# 间隔 14.5 分钟。cron 被丢一次只损失一小时，不会被丢掉四分之三。
+# 不需要任何第三方定时服务，也不消耗积分（公共仓库 Actions 分钟数无限）。
+#
+# alert.yml 的 */15 保留做兜底：两边撞上也无害 —— state.json 的去重会让
+# 第二轮直接判定「无新增命中」，不会重复推送。
+
+on:
+  schedule:
+    - cron: "7 * * * *"   # 每小时 :07 启动（错开整点高峰，整点最容易被丢）
+  workflow_dispatch:      # 允许手动点一次验证链路
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tick
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - name: dispatch alert.yml every ~15 min
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -z "$GH_PAT" ]; then
+            echo "::error::缺少 secrets.GH_PAT（需要 workflow 权限的 PAT）"
+            exit 1
+          fi
+          URL="https://api.github.com/repos/${{ github.repository }}/actions/workflows/alert.yml/dispatches"
+          for i in 1 2 3 4; do
+            code=$(curl -s -o /tmp/resp.txt -w "%{http_code}" -X POST \
+              -H "Authorization: token $GH_PAT" \
+              -H "Accept: application/vnd.github+json" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              "$URL" -d '{"ref":"main"}')
+            echo "dispatch #$i -> HTTP $code  $(date -u +%H:%M:%S)"
+            if [ "$code" != "204" ]; then
+              echo "::warning::dispatch #$i 失败：$(cat /tmp/resp.txt)"
+            fi
+            # 最后一次不用等
+            if [ "$i" -lt 4 ]; then
+              sleep 870
+            fi
+          done
+          echo "本小时派发完成"
