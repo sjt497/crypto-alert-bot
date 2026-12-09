@@ -1,5 +1,5 @@
 {
- "equity": 1013.6,
+ "equity": 1006.75,
  "start_equity": 1000.0,
  "peak": 1013.6,
  "resets": 0,
@@ -36,7 +36,7 @@
    "winrate": 72,
    "hold": "1D",
    "filled_at": 1796785200000,
-   "last_px": 0.001737
+   "last_px": 0.001732
   },
   {
    "id": "HOODUSDT-20261209T1727",
@@ -148,10 +148,10 @@
     30,
     50
    ],
-   "remaining": 80.0,
+   "remaining": 0.0,
    "opened_at": "2026-12-09T20:03:06+08:00",
    "opened_ts": 1796817786645,
-   "status": "open",
+   "status": "closed_loss",
    "filled": true,
    "fills": [
     {
@@ -159,15 +159,22 @@
      "px": 355.48957142857137,
      "why": "1R 止盈",
      "pnl": 1.71
+    },
+    {
+     "pct": 80.0,
+     "px": 365.75428571428574,
+     "why": "止损",
+     "pnl": -6.85
     }
    ],
-   "pnl": 1.71,
+   "pnl": -5.14,
    "stage": "观察期",
    "winrate": 73,
    "hold": "3D",
    "filled_at": 1796821200000,
    "last_px": 363.33,
-   "tp1_done": true
+   "tp1_done": true,
+   "closed_at": "2026-12-09T22:37:36+08:00"
   },
   {
    "id": "SNXXUSDT-20261209T2115",
@@ -201,7 +208,7 @@
    "winrate": 74,
    "hold": "1D",
    "filled_at": 1796823000000,
-   "last_px": 15.721
+   "last_px": 16.525
   },
   {
    "id": "MSTRUSDT-20261209T2115",
@@ -227,20 +234,21 @@
    "remaining": 100.0,
    "opened_at": "2026-12-09T21:15:58+08:00",
    "opened_ts": 1796822158613,
-   "status": "open",
+   "status": "unfilled",
    "filled": false,
    "fills": [],
    "pnl": 0.0,
    "stage": "起爆期",
    "winrate": 68,
-   "hold": "1D"
+   "hold": "1D",
+   "closed_at": "2026-12-09T22:37:36+08:00"
   }
  ],
  "stats": {
-  "n": 1,
+  "n": 2,
   "win": 1,
-  "loss": 0,
+  "loss": 1,
   "be": 0,
-  "pnl": 11.89
+  "pnl": 6.75
  }
 }
