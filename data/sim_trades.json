@@ -1,5 +1,5 @@
 {
- "equity": 1006.75,
+ "equity": 1011.38,
  "start_equity": 1000.0,
  "peak": 1013.6,
  "resets": 0,
@@ -36,7 +36,7 @@
    "winrate": 72,
    "hold": "1D",
    "filled_at": 1796785200000,
-   "last_px": 0.001732
+   "last_px": 0.001763
   },
   {
    "id": "HOODUSDT-20261209T1727",
@@ -197,18 +197,26 @@
     40,
     30
    ],
-   "remaining": 100.0,
+   "remaining": 70.0,
    "opened_at": "2026-12-09T21:15:58+08:00",
    "opened_ts": 1796822158613,
    "status": "open",
    "filled": true,
-   "fills": [],
-   "pnl": 0.0,
+   "fills": [
+    {
+     "pct": 30,
+     "px": 16.768062234000002,
+     "why": "止盈1",
+     "pnl": 4.63
+    }
+   ],
+   "pnl": 4.63,
    "stage": "起爆期",
    "winrate": 74,
    "hold": "1D",
    "filled_at": 1796823000000,
-   "last_px": 16.525
+   "last_px": 16.99,
+   "tp1_done": true
   },
   {
    "id": "MSTRUSDT-20261209T2115",
@@ -242,6 +250,38 @@
    "winrate": 68,
    "hold": "1D",
    "closed_at": "2026-12-09T22:37:36+08:00"
+  },
+  {
+   "id": "XAUUSDT-20261209T2328",
+   "symbol": "XAUUSDT",
+   "base": "XAU",
+   "name": "XAU",
+   "is_stock": true,
+   "dir": "做多",
+   "entry": 3794.2912499999998,
+   "stop": 3413.255625,
+   "stop0": 3413.255625,
+   "tp1": 3835.2695955,
+   "tp2": 3876.2479409999996,
+   "lev": 3,
+   "gross_pct": 50.0,
+   "margin": 168.56,
+   "size": 0.1332739,
+   "tp_split": [
+    30,
+    40,
+    30
+   ],
+   "remaining": 100.0,
+   "opened_at": "2026-12-09T23:28:54+08:00",
+   "opened_ts": 1796830134891,
+   "status": "open",
+   "filled": false,
+   "fills": [],
+   "pnl": 0.0,
+   "stage": "起爆期",
+   "winrate": 74,
+   "hold": "1D"
   }
  ],
  "stats": {
