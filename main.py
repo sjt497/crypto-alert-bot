@@ -117,6 +117,9 @@ DEFAULTS: dict[str, Any] = {
         "max_same_dir_open": 3,           # 同方向最多几个未平仓（账本口径）
         "max_new_per_round": 2,           # 单轮最多新开几个，宁可排队也别一次灌满
         "queue_ttl_hours": 4,             # 排队超过这么久没等到位置就作废（价格早就跑了）
+        # 模拟复盘推送节奏：有了结事件才推；没事件只在每日这个整点（北京时间）后首轮推一次战报。
+        # 旧行为是「本轮没信号就推一条」，实测一天 12 轮推 7 条复盘对 1 条信号，信号被刷掉了。
+        "sim_daily_report_hour": 8,
         # 账户回撤分三档：越亏越收紧，第三档停手。同方向 3 个 × 单笔亏到 30% 权益，
         # 连续三笔同向止损就是 -90%，账本里「亏完自动重置」的兜底说明这事真会发生。
         "drawdown_tiers": [
@@ -4188,6 +4191,9 @@ def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
                 _sim_close_leg(t, t.get("remaining", 0.0), last_px, f"到期平仓（{t.get('hold')}）")
                 t["status"] = "closed_win" if t.get("pnl", 0) >= 0 else "closed_loss"
                 t["closed_at"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
+        # 还开着的单子记一下最新收盘价，复盘里能显示浮动盈亏（K 线本来就拉了，不额外花请求）
+        if t.get("status") == "open" and t.get("filled") and bars:
+            t["last_px"] = float(bars[-1][4])
         delta = t.get("pnl", 0.0) - before_pnl
         if abs(delta) > 1e-9 or t.get("status") != "open":
             events.append(t)
@@ -4301,7 +4307,23 @@ def sim_report(events: list[dict], led: dict) -> str:
             lines.append(f"⏭️ 挂单未成交（价格没回到入场区间）：{names}")
     n_open = sum(1 for t in led.get("trades", []) if t.get("status") == "open")
     if n_open:
-        lines.append(f"持仓中 **{n_open}** 单（未了结，按 K 线自动跟踪）")
+        lines.append(f"持仓中 **{n_open}** 单：")
+        for t in led.get("trades", []):
+            if t.get("status") != "open":
+                continue
+            lp = float(t.get("last_px") or 0.0)
+            if lp > 0 and t.get("filled"):
+                sign = 1.0 if t["dir"] == "做多" else -1.0
+                rem = float(t.get("remaining", 0.0)) / 100.0
+                fl_u = float(t.get("size", 0.0)) * (lp - float(t["entry"])) * sign * rem
+                fl_pct = (lp / float(t["entry"]) - 1) * 100 * sign * float(t.get("lev") or 1)
+                icon = "🟢" if fl_u > 0 else ("🔴" if fl_u < 0 else "⚪")
+                lines.append(
+                    f"{icon} **{t['base']}** {t['dir']} {t.get('lev')}x ｜ 入场 {fmt_price(t['entry'])}"
+                    f" ｜ 现价 {fmt_price(lp)} ｜ 浮动 **{fl_u:+.2f}u**（{fl_pct:+.1f}%）"
+                )
+            else:
+                lines.append(f"⏳ **{t['base']}** {t['dir']} ｜ 挂单 {fmt_price(t['entry'])} 未成交")
     n = st.get("n", 0)
     if n:
         wr = (st.get("win", 0) / n * 100) if n else 0
@@ -4315,8 +4337,27 @@ def sim_report(events: list[dict], led: dict) -> str:
     return "\n".join(lines)
 
 
-def sim_round(cfg: dict, dry_run: bool = False) -> str:
-    """每轮固定跑一次：结算历史单 → 落盘 → 打印 → 返回复盘文本。
+def sim_report_due(events: list[dict], cfg: dict, state: dict) -> bool:
+    """复盘推送节奏：有了结事件才推；没有事件只在每日固定时段推一次日报。
+
+    之前是「只要本轮没信号就推一条复盘」，实测 12-09 一天 12 轮里 7 轮没信号 →
+    群里 7 条复盘对 1 条信号，信号被复盘刷掉了。复盘的价值在「有结果」，
+    没有结果的时候把同一份持仓状态重复播 7 遍没有信息量。
+    """
+    now = datetime.now(TZ_CN)
+    today = now.strftime("%Y-%m-%d")
+    hour = int(float((cfg.get("filters") or {}).get("sim_daily_report_hour", 8) or 8))
+    daily_due = now.hour >= hour and state.get("sim_daily_date") != today
+    if not events and not daily_due:
+        return False
+    if daily_due:
+        state["sim_daily_date"] = today
+        print(f"  [复盘] 每日战报（{hour}:00 后首轮）")
+    return True
+
+
+def sim_round(cfg: dict, dry_run: bool = False) -> tuple[str, list[dict]]:
+    """每轮固定跑一次：结算历史单 → 落盘 → 打印 → 返回（复盘文本, 本轮了结事件）。
 
     必须放在任何「本轮没信号就 return」之前。否则妖币筛选把标的全淘汰时
     （这是常态），历史单永远不会结算，群里永远收不到复盘——等于没做这个功能。
@@ -4331,7 +4372,7 @@ def sim_round(cfg: dict, dry_run: bool = False) -> str:
     if rep:
         for _ln in rep.split("\n"):
             print("  " + _ln)
-    return rep
+    return rep, events
 
 
 def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> dict:
@@ -4818,13 +4859,16 @@ def main() -> int:
         kept.append(h)
         print(f"  {h['symbol']}: 风控={h['risk_level']} | {h.get('news', '')[:40]}")
     # 模拟账本先结算：不管本轮有没有信号，历史单子都要按最新 K 线了结
-    rep = sim_round(cfg, args.dry_run)
+    rep, sim_events = sim_round(cfg, args.dry_run)
     hits = kept
     if not hits:
         print("妖币前置筛选后无标的，本轮不推送。")
         if rep and not args.dry_run:
-            push_text(rep, cfg)
-            print("已推送模拟交易复盘。")
+            _st = load_state()
+            if sim_report_due(sim_events, cfg, _st):
+                push_text(rep, cfg)
+                save_state(_st)
+                print("已推送模拟交易复盘。")
         RUN_STATS.update({"skip": True})
         return 0
 
@@ -4867,10 +4911,13 @@ def main() -> int:
 
     # 模拟账本：已在漏斗前结算过，这里直接用
     if not gated:
-        # 没有新信号但有单子了结 → 单独播报复盘，让群里看到结果
+        # 没有新信号，但有了结事件（或到了每日战报时间）→ 播报复盘，让群里看到结果
         if rep and not args.dry_run:
-            push_text(rep, cfg)
-            print("已推送模拟交易复盘。")
+            _st = load_state()
+            if sim_report_due(sim_events, cfg, _st):
+                push_text(rep, cfg)
+                save_state(_st)
+                print("已推送模拟交易复盘。")
         return 0
     hits = gated
 
@@ -4888,6 +4935,9 @@ def main() -> int:
     fresh = filter_recent(hits, cfg, state)
     if not fresh:
         print("无新增命中（均在冷却期内），不推送。")
+        if rep and not args.dry_run and sim_report_due(sim_events, cfg, state):
+            push_text(rep, cfg)
+            print("已推送模拟交易复盘。")
         save_state(state)
         return 0
 
@@ -4920,17 +4970,17 @@ def main() -> int:
 
     if not picked:
         print("本轮全部进排队（方向或轮次到顶），不推信号。")
-        save_state(state)
         RUN_STATS.update({"queued": len(_q), "pushed": 0})
-        if rep and not args.dry_run:
+        if rep and not args.dry_run and sim_report_due(sim_events, cfg, state):
             push_text(rep, cfg)
             print("已推送模拟交易复盘。")
+        save_state(state)
         return 0
 
     fresh = picked
 
-    # 先播复盘（有结果才发），再发信号卡片
-    if rep:
+    # 先播复盘（有了结事件或到每日战报时间才发），再发信号卡片
+    if rep and sim_report_due(sim_events, cfg, state):
         push_text(rep, cfg)
         print("已推送模拟交易复盘。")
     push_feishu(fresh, cfg)
