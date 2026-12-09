@@ -3319,7 +3319,7 @@ def _position_plan(hit: dict, cfg: dict) -> str:
         return ""
 
     wr = float(hit.get("winrate") or 0)
-    stop_pct = _stop_pct_by_wr(wr, f)
+    stop_pct = float(hit.get("plan_stop_price_pct") or 0.0) or _stop_pct_by_wr(wr, f)
     lev = int(hit.get("plan_lev") or 0) or _plan_lev(hit, f, cfg)
     if lev <= 0 or stop_pct <= 0:
         return ""
