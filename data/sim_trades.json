@@ -1,7 +1,7 @@
 {
- "equity": 1011.38,
+ "equity": 1044.52,
  "start_equity": 1000.0,
- "peak": 1013.6,
+ "peak": 1044.52,
  "resets": 0,
  "trades": [
   {
@@ -25,18 +25,26 @@
     40,
     30
    ],
-   "remaining": 100.0,
+   "remaining": 0.0,
    "opened_at": "2026-12-09T10:09:08+08:00",
    "opened_ts": 1796782148838,
-   "status": "open",
+   "status": "closed_win",
    "filled": true,
-   "fills": [],
-   "pnl": 0.0,
+   "fills": [
+    {
+     "pct": 100.0,
+     "px": 0.001758,
+     "why": "反抽迹象出局（放量拉升被接、连阳量增）",
+     "pnl": 20.84
+    }
+   ],
+   "pnl": 20.84,
    "stage": "起爆期",
    "winrate": 72,
    "hold": "1D",
    "filled_at": 1796785200000,
-   "last_px": 0.001729
+   "last_px": 0.001729,
+   "closed_at": "2026-12-10T01:34:50+08:00"
   },
   {
    "id": "HOODUSDT-20261209T1727",
@@ -197,10 +205,10 @@
     40,
     30
    ],
-   "remaining": 70.0,
+   "remaining": 0.0,
    "opened_at": "2026-12-09T21:15:58+08:00",
    "opened_ts": 1796822158613,
-   "status": "open",
+   "status": "closed_win",
    "filled": true,
    "fills": [
     {
@@ -208,15 +216,22 @@
      "px": 16.768062234000002,
      "why": "止盈1",
      "pnl": 4.63
+    },
+    {
+     "pct": 70.0,
+     "px": 16.961,
+     "why": "派发迹象出局（长上影 61%、连阴量增）",
+     "pnl": 12.3
     }
    ],
-   "pnl": 4.63,
+   "pnl": 16.93,
    "stage": "起爆期",
    "winrate": 74,
    "hold": "1D",
    "filled_at": 1796823000000,
    "last_px": 16.932,
-   "tp1_done": true
+   "tp1_done": true,
+   "closed_at": "2026-12-10T01:34:50+08:00"
   },
   {
    "id": "MSTRUSDT-20261209T2115",
@@ -283,14 +298,14 @@
    "winrate": 74,
    "hold": "1D",
    "filled_at": 1796830200000,
-   "last_px": 3786.92
+   "last_px": 3786.82
   }
  ],
  "stats": {
-  "n": 2,
-  "win": 1,
+  "n": 4,
+  "win": 3,
   "loss": 1,
   "be": 0,
-  "pnl": 6.75
+  "pnl": 44.52
  }
 }
