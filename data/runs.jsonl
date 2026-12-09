@@ -60,3 +60,4 @@
 {"ts": "2026-12-08T21:32:19Z", "coarse": 174, "triggered": 8, "analysed": 6, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "APEUSDT", "dir": "做空", "wr": 67}], "push": []}
 {"ts": "2026-12-08T22:38:38Z", "coarse": 176, "triggered": 12, "analysed": 10, "min_wr": 65, "gated": 0, "pushed": 0, "cands": [{"sym": "APEUSDT", "dir": "观望", "wr": 69}, {"sym": "ESPUSDT", "dir": "观望", "wr": 61}], "push": []}
 {"ts": "2026-12-08T23:39:22Z", "coarse": 176, "triggered": 23, "analysed": 8, "min_wr": 65, "gated": 0, "pushed": 0, "cands": [{"sym": "APEUSDT", "dir": "观望", "wr": 69}, {"sym": "ESPUSDT", "dir": "观望", "wr": 61}], "push": []}
+{"ts": "2026-12-09T00:39:14Z", "coarse": 178, "triggered": 21, "analysed": 15, "min_wr": 65, "gated": 0, "pushed": 0, "cands": [{"sym": "LINEAUSDT", "dir": "做多", "wr": 57}, {"sym": "ESPUSDT", "dir": "观望", "wr": 53}, {"sym": "AXISUSDT", "dir": "做多", "wr": 54}, {"sym": "SKUUUSDT", "dir": "观望", "wr": 59}], "push": []}
