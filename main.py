@@ -182,6 +182,15 @@ DEFAULTS: dict[str, Any] = {
         # 成交率比入场价优化值钱得多，所以上沿最多离现价 0.3%、整个区间不超过 0.9%。
         "entry_top_gap_pct": 0.2,
         "max_entry_gap_pct": 0.6,
+        # 市价补（2026-12-11 用户选定）：挂单不回踩、价格反而走掉时，
+        # 追价上限内直接按现价市价补；超过上限就放弃，不占着额度等一个不回来的价格。
+        "entry_chase_pct": 0.2,
+        # 阶梯止损：止盈1 成交 → 止损移到成本（最差打平）；
+        # 止盈2 成交 → 止损移到止盈1（锁定 1R，不再把到手的利润还回去）。
+        "trail_after_tp1": True,
+        # 迹象出局只平 70%：反抽/派发迹象经常是假信号（LINEA 出局后又跌 6.4%、
+        # SNXX 出局后又涨 18.7%），剩 30% 交给 15m 10EMA 追踪，别把整段趋势一次砍掉。
+        "signs_exit_cut_pct": 70.0,
         "order_ttl_min": 60,              # 挂单有效期（分钟），5m 信号过期快
         "pin_range_pct": 8.0,             # 5m 振幅超该值且收在低位 → 插针
         "position_pct_of_volume": 0.005,  # 建议单笔上限 = 24h 成交额 × 0.5%（滑点控制）
@@ -3153,6 +3162,7 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
         cap_note = cap_note or "（止损同步收到目标距离，保证 1:1）"
         hit["plan_tp_cap_note"] = cap_note
 
+    hit["plan_chase_pct"] = float(f.get("entry_chase_pct", 0.2))
     hit["plan_stop_price_pct"] = round(stop_pct, 1)
     stop, sl_pct = _stop_from_zone(
         float(hit["plan_entry_low"]), float(hit["plan_entry_high"]), direction, hit, f
@@ -4434,6 +4444,17 @@ def _sim_close_leg(t: dict, pct: float, px: float, why: str) -> float:
     return pnl
 
 
+def _ema_series(vals: list[float], n: int = 10) -> list[float]:
+    """指数移动平均序列（首值播种，k = 2/(n+1)），用于给最后一档仓位做追踪止损。"""
+    if not vals:
+        return []
+    k = 2.0 / (n + 1)
+    out = [float(vals[0])]
+    for v in vals[1:]:
+        out.append(out[-1] + (float(v) - out[-1]) * k)
+    return out
+
+
 def _distribution_signs(bars: list, is_long: bool) -> tuple[int, str]:
     """最近几根 15m 里庄家出货（做多）/ 反抽被接（做空）的迹象。返回 (命中条数, 说明)。
 
@@ -4502,12 +4523,18 @@ def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
         p1, p2, p3 = (t.get("tp_split") or [30, 40, 30])[:3]
         before_pnl = t.get("pnl", 0.0)
         _is_long = t["dir"] == "做多"
+        _ema10 = _ema_series([float(b[4]) for b in bars], 10)
         # 挂单只挂 order_ttl_min 分钟，超时不成交就作废（和卡片上写的一致）
         _ttl_ms = int(float(cfg["filters"].get("order_ttl_min", 60))) * 60_000
+        # 只扫「上次结算之后」的 K 线：止损上移后如果把历史整段重扫，
+        # 早于上移时刻的老 K 线会把新止损打掉（HOOD 就这么在 71.4 的行情里
+        # 按 68.98 的成本价"移动止盈"出场，白丢 3%）。
+        _scan_from = int(t.get("last_bar_ts") or 0) or start_ts
         for _bi, bar in enumerate(bars):
             _ts = int(bar[0])
-            if _ts < start_ts:
+            if _ts < start_ts or _ts <= _scan_from:
                 continue
+            t["last_bar_ts"] = _ts
             hi, lo = float(bar[2]), float(bar[3])
             # ---- 成交判定：限价单必须先被价格触及才算开仓 ----
             # 不判这个，模拟就会把「价格一路跑掉、挂单从没成交」的信号也算成盈利单，胜率虚高
@@ -4516,11 +4543,29 @@ def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
                 if touched:
                     t["filled"] = True
                     t["filled_at"] = _ts
-                elif _ts - start_ts > _ttl_ms:
-                    t["status"] = "unfilled"
-                    t["closed_at"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
-                    break
+                    # 成交当根不再判止损/止盈：15m 粒度下「刚挂上就被同一根 K 线的下影扫掉」
+                    # 是回测幻觉（真实成交在盘中某点，未必走到极值）
+                    continue
                 else:
+                    # 市价补：价格压根没回踩、反而朝不利方向走掉时，追价上限内直接市价成交。
+                    # 不追的结果就是 CRCL 那种「差 0.3% 没成交、错过 +11%」。
+                    _chase = float(cfg["filters"].get("entry_chase_pct", 0.2)) / 100.0
+                    _cl = float(bar[4])
+                    _dev = (_cl / t["entry"] - 1) if _is_long else ((t["entry"] - _cl) / t["entry"])
+                    if _chase > 0 and 0 < _dev <= _chase:
+                        _old = t["entry"]
+                        t["entry"] = _cl
+                        t["size"] = round(t["margin"] * t["lev"] / _cl, 8)
+                        t["filled"] = True
+                        t["filled_at"] = _ts
+                        t["chase_pct"] = round(_dev * 100, 2)
+                        print(f"  [模拟市价补] {t['symbol']} 没回踩，追 {_dev * 100:.2f}% 市价补 "
+                              f"@ {fmt_price(_cl)}（原挂 {fmt_price(_old)}）")
+                        continue
+                    if _ts - start_ts > _ttl_ms:
+                        t["status"] = "unfilled"
+                        t["closed_at"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
+                        break
                     continue
             # 同一根 K 线内先判止损（最坏假设），避免高估胜率
             hit_stop = (lo <= t["stop"]) if _is_long else (hi >= t["stop"])
@@ -4535,20 +4580,23 @@ def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
                 if reached:
                     _sim_close_leg(t, p1, t["tp1"], "止盈1")
                     t["tp1_done"] = True
+                    if cfg["filters"].get("trail_after_tp1", True):
+                        # 止盈1 到手 → 止损收到成本，这笔最差也就打平（XAU 就是死在这里）
+                        t["stop"] = t["entry"]
             if t.get("remaining", 0) > 0 and not t.get("tp2_done"):
                 reached = (hi >= t["tp2"]) if _is_long else (lo <= t["tp2"])
                 if reached:
                     _sim_close_leg(t, p2, t["tp2"], "止盈2")
                     t["tp2_done"] = True
-                    # 止盈2 之后剩余仓位推保本：止损移到入场价
-                    t["stop"] = t["entry"]
+                    # 止盈2 之后止损移到止盈1：锁定 1R，而不是退回保本白坐一趟
+                    t["stop"] = t["tp1"] if cfg["filters"].get("trail_after_tp1", True) else t["entry"]
                     if t.get("remaining", 0) <= 0:
                         t["status"] = "closed_win"
                         t["closed_at"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
                         break
             # 庄家出货迹象：有浮盈时命中 2 条以上（长上影 / 放量滞涨 / 连阴量增）
             # 就提前平仓出局 —— 高位派发经常一根 K 线把浮盈全吐回去，等不到止损也等不到止盈。
-            if t.get("status") == "open" and t.get("remaining", 0) > 0:
+            if t.get("status") == "open" and t.get("remaining", 0) > 0 and not t.get("signs_done"):
                 _cl = float(bar[4])
                 _prof = (_cl - t["entry"]) if _is_long else (t["entry"] - _cl)
                 _prof_pct = _prof / t["entry"] * 100 if t["entry"] > 0 else 0.0
@@ -4558,10 +4606,25 @@ def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
                     _sn, _snote = _distribution_signs(bars[:_bi + 1], _is_long)
                     if _sn >= int(cfg["filters"].get("smart_money_exit_signs", 2)):
                         _why = "派发迹象出局" if _is_long else "反抽迹象出局"
-                        _sim_close_leg(t, t.get("remaining", 0.0), _cl, f"{_why}（{_snote}）")
+                        # 迹象只砍 70%：假迹象太多（LINEA 砍完又跌 6.4%、SNXX 砍完又涨 18.7%），
+                        # 剩 30% 换成追踪，趋势真结束会被 10EMA 带出来，真反转也只是打平。
+                        _cutp = min(float(cfg["filters"].get("signs_exit_cut_pct", 70.0)),
+                                    t.get("remaining", 0.0))
+                        _sim_close_leg(t, _cutp, _cl, f"{_why}（{_snote}）")
+                        t["signs_done"] = True
+                        if t.get("remaining", 0.0) > 0:
+                            t["runner"] = True
+                            t["stop"] = t["entry"]
+                            continue
                         t["status"] = "closed_win" if t.get("pnl", 0) >= 0 else "closed_loss"
                         t["closed_at"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
                         break
+            # 最后一档追踪：跌破 15m 10EMA（做空为站上）就走，不再死守成本
+            if (t.get("runner") and t.get("remaining", 0) > 0
+                    and _bi < len(_ema10) and _ema10[_bi] > 0):
+                _cl = float(bar[4])
+                if (_is_long and _cl < _ema10[_bi]) or ((not _is_long) and _cl > _ema10[_bi]):
+                    _sim_close_leg(t, t.get("remaining", 0.0), _cl, "跌破 15m 10EMA 出局")
             if t.get("remaining", 0) <= 0:
                 t["status"] = "closed_win"
                 t["closed_at"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
@@ -4814,7 +4877,9 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
             lev = h.get("plan_lev") or 1
             loss = h.get("plan_loss_pct") or 0
             _sl_signed = -abs(sl_pct) if d == "做多" else abs(sl_pct)
-            lines.append(f"入场：限价 **${entry}**　止损：**${stop}** ({_sl_signed:+.1f}%)")
+            _chase_pct = float(h.get("plan_chase_pct") or 0.0)
+            _chase_txt = f"（不回踩 +{_chase_pct:.1f}% 内市价补）" if _chase_pct > 0 else ""
+            lines.append(f"入场：限价 **${entry}**{_chase_txt}　止损：**${stop}** ({_sl_signed:+.1f}%)")
             # 股票代币的目标位不是止损的 R 倍数（止损 10-30%，目标按正股日振幅定），
             # 写 1R/2R 会让人按止损距离去反推，所以换成止盈1/止盈2。山寨币模板不动。
             _lb1, _lb2 = "止盈1", "止盈2"
@@ -5163,7 +5228,7 @@ def main() -> int:
             "plan_tp1": 0.4236, "plan_tp2": 0.4942,
             "plan_total_pct": 30.0, "plan_lev": 3, "plan_lev_safe": 3, "max_lev": 10.0,
             "plan_loss_pct": 20.0, "plan_hold": "3D", "plan_tp_split": (20, 30, 50, "跌破 1h 10EMA 走"),
-            "plan_equity_u": 1000.0, "plan_margin_u": 100.0, "plan_loss_u": 60.0,
+            "plan_equity_u": 1000.0, "plan_margin_u": 100.0, "plan_loss_u": 60.0, "plan_chase_pct": 0.2,
             "plan_tp1_u": 60.0, "plan_tp2_u": 120.0,
             "plan_tp1_pct": 20.0, "plan_tp2_pct": 40.0, "plan_days_est": 4.2,
             "plan_tp_cap_note": "（受日振幅限制）",
@@ -5204,7 +5269,7 @@ def main() -> int:
             "plan_tp1": 0.300985, "plan_tp2": 0.24787,
             "plan_total_pct": 30.0, "plan_lev": 3, "plan_lev_safe": 3, "max_lev": 10.0,
             "plan_loss_pct": 15.0, "plan_hold": "3D", "plan_tp_split": (20, 30, 50, "跌破 1h 10EMA 走"),
-            "plan_equity_u": 1000.0, "plan_margin_u": 100.0, "plan_loss_u": 45.0,
+            "plan_equity_u": 1000.0, "plan_margin_u": 100.0, "plan_loss_u": 45.0, "plan_chase_pct": 0.2,
             "plan_tp1_u": 45.0, "plan_tp2_u": 90.0,
             "plan_tp1_pct": 15.0, "plan_tp2_pct": 30.0, "plan_days_est": 4.2,
             "plan_tp_cap_note": "（受日振幅限制）",

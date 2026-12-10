@@ -168,6 +168,9 @@ filters:
   entry_depth_atr: 1.2            # 挂单区最深回撤（ATR 倍数）
   entry_top_gap_pct: 0.2          # 挂单区上沿最多离现价多远（再近就是追价）
   max_entry_gap_pct: 0.6          # 挂单区最深不超过现价 0.6%（再深就是等一个不来的回踩）
+  entry_chase_pct: 0.2            # 市价补：没回踩、价格朝不利方向走掉 0.2% 以内就直接市价成交（0 = 不补）
+  trail_after_tp1: true           # 阶梯止损：止盈1 成交→止损移到成本；止盈2 成交→止损移到止盈1
+  signs_exit_cut_pct: 70          # 派发/反抽迹象只平 70%，剩 30% 交给 15m 10EMA 追踪
   order_ttl_min: 60               # 挂单有效期（分钟），15m 信号过期快
   min_stop_pct: 0.8               # 已废弃（保留兼容旧配置）：止损 = 亏损档 ÷ 杠杆
   min_stop_atr_mult: 1.2          # 已废弃（保留兼容旧配置）：不再用 ATR 放宽止损
