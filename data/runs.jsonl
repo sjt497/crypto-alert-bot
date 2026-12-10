@@ -157,3 +157,4 @@
 {"ts": "2026-12-10T19:29:14Z", "coarse": 181, "triggered": 12, "analysed": 4, "min_wr": 75, "gated": 0, "pushed": 0, "cands": [{"sym": "XPTUSDT", "dir": "观望", "wr": 63}], "push": []}
 {"ts": "2026-12-10T19:36:53Z", "coarse": 181, "triggered": 10, "analysed": 4, "min_wr": 75, "gated": 0, "pushed": 0, "cands": [{"sym": "XPTUSDT", "dir": "观望", "wr": 59}], "push": []}
 {"ts": "2026-12-10T19:51:34Z", "coarse": 179, "triggered": 11, "analysed": 5, "min_wr": 75, "gated": 0, "pushed": 0, "cands": [{"sym": "XPTUSDT", "dir": "观望", "wr": 65}], "push": []}
+{"ts": "2026-12-10T20:06:07Z", "coarse": 177, "triggered": 9, "analysed": 7, "min_wr": 75, "gated": 0, "pushed": 0, "cands": [{"sym": "AEONUSDT", "dir": "观望", "wr": 70}, {"sym": "AMZNUSDT", "dir": "观望", "wr": 57}, {"sym": "XPTUSDT", "dir": "观望", "wr": 66}], "push": []}
