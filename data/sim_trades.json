@@ -305,7 +305,7 @@
    "winrate": 74,
    "hold": "1D",
    "filled_at": 1796830200000,
-   "last_px": 3775.8,
+   "last_px": 3786.7,
    "tp1_done": true
   },
   {
@@ -389,7 +389,7 @@
    "winrate": 91,
    "hold": "3D",
    "filled_at": 1796861700000,
-   "last_px": 0.07598
+   "last_px": 0.07501
   },
   {
    "id": "XPTUSDT-20261210T2015",
@@ -423,7 +423,7 @@
    "winrate": 72,
    "hold": "3D",
    "filled_at": 1796907600000,
-   "last_px": 1344.57
+   "last_px": 1349.16
   }
  ],
  "stats": {
