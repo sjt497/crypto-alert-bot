@@ -305,7 +305,7 @@
    "winrate": 74,
    "hold": "1D",
    "filled_at": 1796830200000,
-   "last_px": 3782.8,
+   "last_px": 3779.9,
    "tp1_done": true
   },
   {
@@ -389,7 +389,39 @@
    "winrate": 91,
    "hold": "3D",
    "filled_at": 1796861700000,
-   "last_px": 0.07904
+   "last_px": 0.0803
+  },
+  {
+   "id": "XPTUSDT-20261210T2015",
+   "symbol": "XPTUSDT",
+   "base": "XPT",
+   "name": "XPT",
+   "is_stock": false,
+   "dir": "做空",
+   "entry": 1357.3192199999999,
+   "stop": 1514.166125375,
+   "stop0": 1514.166125375,
+   "tp1": 1201.566839505,
+   "tp2": 1045.8144590099998,
+   "lev": 10,
+   "gross_pct": 100.0,
+   "margin": 105.9,
+   "size": 0.7802144,
+   "tp_split": [
+    20,
+    30,
+    50
+   ],
+   "remaining": 100.0,
+   "opened_at": "2026-12-10T20:15:26+08:00",
+   "opened_ts": 1796904926250,
+   "status": "open",
+   "filled": false,
+   "fills": [],
+   "pnl": 0.0,
+   "stage": "起爆期",
+   "winrate": 72,
+   "hold": "3D"
   }
  ],
  "stats": {
