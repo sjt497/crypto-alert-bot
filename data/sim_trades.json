@@ -396,7 +396,7 @@
    "winrate": 91,
    "hold": "3D",
    "filled_at": 1796861700000,
-   "last_px": 0.0764
+   "last_px": 0.07757
   },
   {
    "id": "XPTUSDT-20261210T2015",
@@ -430,7 +430,39 @@
    "winrate": 72,
    "hold": "3D",
    "filled_at": 1796907600000,
-   "last_px": 1329.99
+   "last_px": 1335.51
+  },
+  {
+   "id": "METAUSDT-20261211T0006",
+   "symbol": "METAUSDT",
+   "base": "META",
+   "name": "MetaDAO",
+   "is_stock": true,
+   "dir": "做空",
+   "entry": 653.83506,
+   "stop": 719.5774575000002,
+   "stop0": 719.5774575000002,
+   "tp1": 634.87384326,
+   "tp2": 615.91262652,
+   "lev": 10,
+   "gross_pct": 100.0,
+   "margin": 105.6,
+   "size": 1.61508623,
+   "tp_split": [
+    30,
+    40,
+    30
+   ],
+   "remaining": 100.0,
+   "opened_at": "2026-12-11T00:06:23+08:00",
+   "opened_ts": 1796918783159,
+   "status": "open",
+   "filled": false,
+   "fills": [],
+   "pnl": 0.0,
+   "stage": "观察期",
+   "winrate": 77,
+   "hold": "1D"
   }
  ],
  "stats": {
