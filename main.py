@@ -4658,6 +4658,29 @@ def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
         delta = t.get("pnl", 0.0) - before_pnl
         if abs(delta) > 1e-9 or t.get("status") != "open":
             events.append(t)
+    # ---- 延迟归因：平仓当轮拿不到「出局后 4h」的行情，等 4h 后那轮补一句回看 ----
+    _now_ms = int(datetime.now(TZ_CN).timestamp() * 1000)
+    for t in led["trades"]:
+        if not str(t.get("status", "")).startswith("closed") or t.get("attr_done"):
+            continue
+        try:
+            _c = int(datetime.fromisoformat(str(t.get("closed_at"))).timestamp() * 1000)
+        except (TypeError, ValueError):
+            continue
+        if _now_ms - _c < 4 * 3_600_000:
+            continue
+        if int(t.get("attr_tries") or 0) >= 3:   # 数据源一直取不到就别每轮都试，省请求
+            continue
+        _line = _sim_attr_line(t, cfg)
+        # 取不到数据不算结论，别把「数据源无返回」当成归因结果写死
+        if not _line or _line.startswith("归因：数据源") or _line.startswith("归因：K 线取不到"):
+            t["attr_tries"] = int(t.get("attr_tries") or 0) + 1
+            continue
+        t["attr_line"] = _line
+        t["attr_done"] = True
+        if t not in events:
+            events.append(t)
+
     # 账本更新：已实现盈亏（含未平仓单已经落袋的部分止盈）都计入净值
     realized = sum(t.get("pnl", 0.0) for t in led["trades"])
     led["equity"] = round(led["start_equity"] + realized, 2)
@@ -4741,7 +4764,7 @@ def sim_open(hit: dict, cfg: dict, led: dict) -> dict | None:
     return t
 
 
-def _sim_attr_line(t: dict, cfg: dict) -> str:
+def _sim_attr_line(t: dict, cfg: dict, require_post: bool = True) -> str:
     """逐笔归因：出局之后价格还朝同方向走了多少，反推这个出场点是「早」还是「对」。
 
     这套口径对所有品类一视同仁（妖币 / 主流币 / 股票代币），只看价格事后证明什么：
@@ -4799,6 +4822,10 @@ def _sim_attr_line(t: dict, cfg: dict) -> str:
             best = v if best is None else max(best, v)
         post[hrs] = round(best / ex * 100, 2) if (best is not None and ex > 0) else None
     p4, p8 = post.get(4), post.get(8)
+    # 归因靠「出局之后」的行情，刚平仓时这段还不存在——硬算会把「出局太早」误判成「按计划走完」。
+    # 所以默认要求出局后 4h 数据齐了才给结论，不齐就留空，等 4h 后那轮回看补上。
+    if require_post and p4 is None:
+        return ""
     stop0 = float(t.get("stop0") or 0)
     tp1 = float(t.get("tp1") or 0)
     stop_pct = abs(stop0 / entry - 1) * 100 if stop0 else 0.0
@@ -4851,10 +4878,12 @@ def sim_report(events: list[dict], led: dict, cfg: dict | None = None) -> str:
             tail = f"　剩余持仓 {t.get('remaining', 0):.0f}%（止损已推 {fmt_price(t['stop'])}）" if still_open else ""
             lines.append(f"{icon} {tag}**{t['base']}** {t['dir']} {t['lev']}x ｜ {pnl:+.2f}u ｜ {legs}{tail}")
             # 每笔了结单都要给一句归因：为什么早/为什么晚/为什么亏，归不了因就明说
-            if not still_open and cfg:
-                _attr = _sim_attr_line(t, cfg)
+            if not still_open:
+                _attr = str(t.get("attr_line") or "")
                 if _attr:
                     lines.append(f"　└ {_attr}")
+                elif cfg:
+                    lines.append("　└ 归因：等出局后 4h 回看（刚平仓，后续行情还没走完）")
         # 挂单没成交的不算输赢，但要让主人知道「推了但没接到」这个事实
         if _unfilled:
             names = "、".join(t["base"] for t in _unfilled[:5])
