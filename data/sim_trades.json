@@ -1,7 +1,7 @@
 {
- "equity": 1055.64,
+ "equity": 1073.19,
  "start_equity": 1000.0,
- "peak": 1059.33,
+ "peak": 1073.19,
  "resets": 0,
  "trades": [
   {
@@ -396,7 +396,8 @@
    "winrate": 91,
    "hold": "3D",
    "filled_at": 1796861700000,
-   "last_px": 0.07868
+   "last_px": 0.07766,
+   "last_bar_ts": 1796928300000
   },
   {
    "id": "XPTUSDT-20261210T2015",
@@ -406,7 +407,7 @@
    "is_stock": false,
    "dir": "做空",
    "entry": 1357.3192199999999,
-   "stop": 1514.166125375,
+   "stop": 1357.3192199999999,
    "stop0": 1514.166125375,
    "tp1": 1201.566839505,
    "tp2": 1045.8144590099998,
@@ -419,18 +420,28 @@
     30,
     50
    ],
-   "remaining": 100.0,
+   "remaining": 30.0,
    "opened_at": "2026-12-10T20:15:26+08:00",
    "opened_ts": 1796904926250,
    "status": "open",
    "filled": true,
-   "fills": [],
-   "pnl": 0.0,
+   "fills": [
+    {
+     "pct": 70.0,
+     "px": 1325.18,
+     "why": "反抽迹象出局（长下影 61%、放量拉升被接）",
+     "pnl": 17.55
+    }
+   ],
+   "pnl": 17.55,
    "stage": "起爆期",
    "winrate": 72,
    "hold": "3D",
    "filled_at": 1796907600000,
-   "last_px": 1325.13
+   "last_px": 1321.41,
+   "last_bar_ts": 1796928300000,
+   "signs_done": true,
+   "runner": true
   },
   {
    "id": "METAUSDT-20261211T0006",
@@ -464,7 +475,8 @@
    "winrate": 77,
    "hold": "1D",
    "filled_at": 1796919300000,
-   "last_px": 646.62
+   "last_px": 646.55,
+   "last_bar_ts": 1796928300000
   }
  ],
  "stats": {
