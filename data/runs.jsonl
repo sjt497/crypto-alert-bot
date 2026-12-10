@@ -123,3 +123,4 @@
 {"ts": "2026-12-10T08:11:13Z", "coarse": 188, "triggered": 15, "analysed": 10, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "AXISUSDT", "dir": "观望", "wr": 66}], "push": []}
 {"ts": "2026-12-10T08:24:43Z", "coarse": 187, "triggered": 20, "analysed": 11, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "AXISUSDT", "dir": "观望", "wr": 69}, {"sym": "XPTUSDT", "dir": "观望", "wr": 62}], "push": []}
 {"ts": "2026-12-10T08:40:22Z", "coarse": 187, "triggered": 21, "analysed": 13, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "AXISUSDT", "dir": "观望", "wr": 69}], "push": []}
+{"ts": "2026-12-10T08:57:29Z", "coarse": 186, "triggered": 31, "analysed": 10, "min_wr": 70, "gated": 0, "pushed": 0, "cands": [{"sym": "XPTUSDT", "dir": "观望", "wr": 62}], "push": []}
