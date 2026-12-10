@@ -408,7 +408,7 @@
    "winrate": 91,
    "hold": "3D",
    "filled_at": 1796861700000,
-   "last_px": 0.07615,
+   "last_px": 0.07604,
    "last_bar_ts": 1796938200000
   },
   {
@@ -450,7 +450,7 @@
    "winrate": 72,
    "hold": "3D",
    "filled_at": 1796907600000,
-   "last_px": 1313.02,
+   "last_px": 1309.74,
    "last_bar_ts": 1796938200000,
    "signs_done": true,
    "runner": true
@@ -487,7 +487,7 @@
    "winrate": 77,
    "hold": "1D",
    "filled_at": 1796919300000,
-   "last_px": 646.01,
+   "last_px": 644.35,
    "last_bar_ts": 1796938200000
   }
  ],
