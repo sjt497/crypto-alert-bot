@@ -321,7 +321,9 @@
    "filled_at": 1796830200000,
    "last_px": 3788.3,
    "tp1_done": true,
-   "closed_at": "2026-12-10T23:45:11+08:00"
+   "closed_at": "2026-12-10T23:45:11+08:00",
+   "attr_line": "归因：到期平仓：止盈1 之后没保护，裸持到期限；盈亏比倒挂（止盈1 1.1% < 止损 10.0%） ｜ 持仓期最多顺 +1.7% / 逆 -1.9% ｜ 出局后 4h 又顺 +0.1%",
+   "attr_done": true
   },
   {
    "id": "TQQQUSDT-20261210T0441",
@@ -406,8 +408,8 @@
    "winrate": 91,
    "hold": "3D",
    "filled_at": 1796861700000,
-   "last_px": 0.0771,
-   "last_bar_ts": 1796931000000
+   "last_px": 0.07736,
+   "last_bar_ts": 1796931900000
   },
   {
    "id": "XPTUSDT-20261210T2015",
@@ -448,8 +450,8 @@
    "winrate": 72,
    "hold": "3D",
    "filled_at": 1796907600000,
-   "last_px": 1320.77,
-   "last_bar_ts": 1796931000000,
+   "last_px": 1320.0,
+   "last_bar_ts": 1796931900000,
    "signs_done": true,
    "runner": true
   },
@@ -485,8 +487,8 @@
    "winrate": 77,
    "hold": "1D",
    "filled_at": 1796919300000,
-   "last_px": 649.1,
-   "last_bar_ts": 1796931000000
+   "last_px": 648.9,
+   "last_bar_ts": 1796931900000
   }
  ],
  "stats": {
