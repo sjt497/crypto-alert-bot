@@ -2956,15 +2956,15 @@ def _entry_zone(hit: dict, direction: str, f: dict, sup: float = 0.0, res: float
             ag = (price - anchor) / price * 100.0
             if top > cap_top:
                 top = cap_top
-                why = (f"贴近现价（{base}距 {ag:.2f}%，留 {top_gap * 100:.1f}% 缓冲不追价）"
-                       if ag < top_gap * 100 else f"贴近现价（{base}距 {ag:.1f}%，太深等不到）")
+                why = (f"贴近现价·{base}距 {ag:.2f}%，留 {top_gap * 100:.1f}% 缓冲不追价"
+                       if ag < top_gap * 100 else f"贴近现价·{base}距 {ag:.1f}%，太深等不到")
             if bottom < cap_bot:
                 bottom = cap_bot
             if bottom >= top or (top - bottom) < price * 0.001:
                 # 锚点等不到 / 区间被压成一条线：整条挂单区贴到现价下方
                 top = cap_top
                 bottom = max(cap_bot, top - price * 0.001)
-                why = f"贴近现价（{base}距 {ag:.2f}%，挂现价下方 {top_gap * 100:.1f}%–{gap_cap * 100:.1f}%）"
+                why = f"贴近现价·{base}距 {ag:.2f}%，挂现价下方 {top_gap * 100:.1f}%–{gap_cap * 100:.1f}%"
         return bottom, top, why
 
     # 做空：锚点优先级 关键阻力 > 5m 20MA > 2h 高点；锚点必须在现价上方
@@ -2984,14 +2984,14 @@ def _entry_zone(hit: dict, direction: str, f: dict, sup: float = 0.0, res: float
         ag = (anchor - price) / price * 100.0
         if bottom < cap_bot:
             bottom = cap_bot
-            why = (f"贴近现价（{base}距 {ag:.2f}%，留 {top_gap * 100:.1f}% 缓冲不追价）"
-                   if ag < top_gap * 100 else f"贴近现价（{base}距 {ag:.1f}%，太深等不到）")
+            why = (f"贴近现价·{base}距 {ag:.2f}%，留 {top_gap * 100:.1f}% 缓冲不追价"
+                   if ag < top_gap * 100 else f"贴近现价·{base}距 {ag:.1f}%，太深等不到")
         if top > cap_top:
             top = cap_top
         if top <= bottom or (top - bottom) < price * 0.001:
             bottom = cap_bot
             top = min(cap_top, bottom + price * 0.001)
-            why = f"贴近现价（{base}距 {ag:.2f}%，挂现价上方 {top_gap * 100:.1f}%–{gap_cap * 100:.1f}%）"
+            why = f"贴近现价·{base}距 {ag:.2f}%，挂现价上方 {top_gap * 100:.1f}%–{gap_cap * 100:.1f}%"
     return bottom, top, why
 
 
