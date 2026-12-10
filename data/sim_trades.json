@@ -1,7 +1,7 @@
 {
- "equity": 1046.16,
+ "equity": 1050.36,
  "start_equity": 1000.0,
- "peak": 1046.16,
+ "peak": 1050.36,
  "resets": 0,
  "trades": [
   {
@@ -305,7 +305,7 @@
    "winrate": 74,
    "hold": "1D",
    "filled_at": 1796830200000,
-   "last_px": 3770.3,
+   "last_px": 3766.2,
    "tp1_done": true
   },
   {
@@ -329,18 +329,26 @@
     40,
     30
    ],
-   "remaining": 100.0,
+   "remaining": 70.0,
    "opened_at": "2026-12-10T04:41:10+08:00",
    "opened_ts": 1796848870719,
    "status": "open",
    "filled": true,
-   "fills": [],
-   "pnl": 0.0,
+   "fills": [
+    {
+     "pct": 30,
+     "px": 46.60311121428571,
+     "why": "止盈1",
+     "pnl": 4.2
+    }
+   ],
+   "pnl": 4.2,
    "stage": "起爆期",
    "winrate": 84,
    "hold": "1D",
    "filled_at": 1796849100000,
-   "last_px": 47.23
+   "last_px": 46.47,
+   "tp1_done": true
   },
   {
    "id": "TRUSTUSDT-20261210T0804",
@@ -374,7 +382,7 @@
    "winrate": 91,
    "hold": "3D",
    "filled_at": 1796861700000,
-   "last_px": 0.07737
+   "last_px": 0.07758
   }
  ],
  "stats": {
