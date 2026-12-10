@@ -396,8 +396,8 @@
    "winrate": 91,
    "hold": "3D",
    "filled_at": 1796861700000,
-   "last_px": 0.07766,
-   "last_bar_ts": 1796928300000
+   "last_px": 0.07739,
+   "last_bar_ts": 1796929200000
   },
   {
    "id": "XPTUSDT-20261210T2015",
@@ -438,8 +438,8 @@
    "winrate": 72,
    "hold": "3D",
    "filled_at": 1796907600000,
-   "last_px": 1321.41,
-   "last_bar_ts": 1796928300000,
+   "last_px": 1321.28,
+   "last_bar_ts": 1796929200000,
    "signs_done": true,
    "runner": true
   },
@@ -475,8 +475,8 @@
    "winrate": 77,
    "hold": "1D",
    "filled_at": 1796919300000,
-   "last_px": 646.55,
-   "last_bar_ts": 1796928300000
+   "last_px": 645.86,
+   "last_bar_ts": 1796929200000
   }
  ],
  "stats": {
