@@ -4917,6 +4917,17 @@ def sim_report(events: list[dict], led: dict, cfg: dict | None = None) -> str:
         )
         if led.get("resets"):
             lines.append(f"（本金已重置 {led['resets']} 次）")
+        # 根因统计：把每笔归因里的关键词汇总，一眼看出当前最大的漏钱口子在哪
+        _tags = ("止损太紧", "迹象出局太早", "止损上移过早", "到期平仓", "盈亏比倒挂", "按计划走完")
+        _cnt = {k: 0 for k in _tags}
+        for _t in led.get("trades", []):
+            _al = str(_t.get("attr_line") or "")
+            for _k in _tags:
+                if _k in _al:
+                    _cnt[_k] += 1
+        _hit = [f"{k} {v}" for k, v in _cnt.items() if v]
+        if _hit:
+            lines.append("归因统计：" + " / ".join(_hit))
     return "\n".join(lines)
 
 
