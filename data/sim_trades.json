@@ -305,7 +305,7 @@
    "winrate": 74,
    "hold": "1D",
    "filled_at": 1796830200000,
-   "last_px": 3831.8,
+   "last_px": 3826.5,
    "tp1_done": true
   },
   {
@@ -340,7 +340,39 @@
    "winrate": 84,
    "hold": "1D",
    "filled_at": 1796849100000,
-   "last_px": 49.84
+   "last_px": 49.78
+  },
+  {
+   "id": "TRUSTUSDT-20261210T0804",
+   "symbol": "TRUSTUSDT",
+   "base": "TRUST",
+   "name": "TRUST",
+   "is_stock": false,
+   "dir": "做空",
+   "entry": 0.07716971428571427,
+   "stop": 0.08511729285714284,
+   "stop0": 0.08511729285714284,
+   "tp1": 0.06945274285714284,
+   "tp2": 0.06173577142857142,
+   "lev": 5,
+   "gross_pct": 50.0,
+   "margin": 104.6,
+   "size": 6777.27013558,
+   "tp_split": [
+    20,
+    30,
+    50
+   ],
+   "remaining": 100.0,
+   "opened_at": "2026-12-10T08:04:49+08:00",
+   "opened_ts": 1796861089865,
+   "status": "open",
+   "filled": false,
+   "fills": [],
+   "pnl": 0.0,
+   "stage": "潜伏期",
+   "winrate": 91,
+   "hold": "3D"
   }
  ],
  "stats": {
