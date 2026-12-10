@@ -1,7 +1,7 @@
 {
- "equity": 1073.19,
+ "equity": 1083.19,
  "start_equity": 1000.0,
- "peak": 1073.19,
+ "peak": 1083.19,
  "resets": 0,
  "trades": [
   {
@@ -408,8 +408,8 @@
    "winrate": 91,
    "hold": "3D",
    "filled_at": 1796861700000,
-   "last_px": 0.07601,
-   "last_bar_ts": 1796942700000
+   "last_px": 0.07497,
+   "last_bar_ts": 1796944500000
   },
   {
    "id": "XPTUSDT-20261210T2015",
@@ -432,10 +432,10 @@
     30,
     50
    ],
-   "remaining": 30.0,
+   "remaining": 0.0,
    "opened_at": "2026-12-10T20:15:26+08:00",
    "opened_ts": 1796904926250,
-   "status": "open",
+   "status": "closed_win",
    "filled": true,
    "fills": [
     {
@@ -443,17 +443,24 @@
      "px": 1325.18,
      "why": "反抽迹象出局（长下影 61%、放量拉升被接）",
      "pnl": 17.55
+    },
+    {
+     "pct": 30.0,
+     "px": 1314.59,
+     "why": "跌破 15m 10EMA 出局",
+     "pnl": 10.0
     }
    ],
-   "pnl": 17.55,
+   "pnl": 27.55,
    "stage": "起爆期",
    "winrate": 72,
    "hold": "3D",
    "filled_at": 1796907600000,
    "last_px": 1310.37,
-   "last_bar_ts": 1796942700000,
+   "last_bar_ts": 1796943600000,
    "signs_done": true,
-   "runner": true
+   "runner": true,
+   "closed_at": "2026-12-11T07:22:58+08:00"
   },
   {
    "id": "METAUSDT-20261211T0006",
@@ -487,15 +494,15 @@
    "winrate": 77,
    "hold": "1D",
    "filled_at": 1796919300000,
-   "last_px": 642.18,
-   "last_bar_ts": 1796942700000
+   "last_px": 643.59,
+   "last_bar_ts": 1796944500000
   }
  ],
  "stats": {
-  "n": 6,
-  "win": 4,
+  "n": 7,
+  "win": 5,
   "loss": 2,
   "be": 0,
-  "pnl": 55.64
+  "pnl": 83.19
  }
 }
