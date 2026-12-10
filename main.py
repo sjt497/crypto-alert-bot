@@ -4741,8 +4741,93 @@ def sim_open(hit: dict, cfg: dict, led: dict) -> dict | None:
     return t
 
 
-def sim_report(events: list[dict], led: dict) -> str:
+def _sim_attr_line(t: dict, cfg: dict) -> str:
+    """逐笔归因：出局之后价格还朝同方向走了多少，反推这个出场点是「早」还是「对」。
+
+    这套口径对所有品类一视同仁（妖币 / 主流币 / 股票代币），只看价格事后证明什么：
+      止损被扫、事后又走一大段  → 止损太紧
+      迹象出局、事后又走一大段  → 迹象出局太早
+      移动止盈出场、事后又走一段 → 止损上移过早
+      到期平仓还亏着            → 到期无保护裸持
+      止盈2 走完                → 按计划走完
+    亏了又归不了因的，明说「数据不可用」，不编原因。
+    """
+    if not t.get("filled"):
+        return ""
+    try:
+        bars = fetch_klines(cfg, t["symbol"], "15m", 300)
+    except Exception as err:  # noqa: BLE001
+        return f"归因：K 线取不到（{str(err)[:40]}），这笔不做结论"
+    if not bars:
+        return "归因：数据源无返回（接口/网络），这笔不做结论"
+    is_long = t["dir"] == "做多"
+    entry = float(t["entry"] or 0)
+    if entry <= 0:
+        return ""
+    fills = t.get("fills") or []
+    ex = float(fills[-1]["px"]) if fills else entry
+    why = str(fills[-1].get("why") or "") if fills else ""
+    f_at = int(t.get("filled_at") or t.get("opened_ts") or 0)
+    c_at = 0
+    try:
+        c_at = int(datetime.fromisoformat(str(t.get("closed_at"))).timestamp() * 1000)
+    except (TypeError, ValueError):
+        c_at = 0
+    # 持仓期最大顺/逆（事后看这段行情到底给了多少空间）
+    hi_max = lo_min = None
+    for b in bars:
+        ts = int(b[0])
+        if ts < f_at or (c_at and ts > c_at):
+            continue
+        h, lo = float(b[2]), float(b[3])
+        hi_max = h if hi_max is None else max(hi_max, h)
+        lo_min = lo if lo_min is None else min(lo_min, lo)
+    mfe = mae = 0.0
+    if hi_max is not None:
+        mfe = ((hi_max - entry) if is_long else (entry - lo_min)) / entry * 100
+        mae = ((lo_min - entry) if is_long else (entry - hi_max)) / entry * 100
+    # 出局之后同方向还能走多少（4h / 8h）
+    post: dict[int, float | None] = {}
+    for hrs in (4, 8):
+        best = None
+        for b in bars:
+            ts = int(b[0])
+            if not c_at or ts <= c_at or ts > c_at + hrs * 3_600_000:
+                continue
+            h, lo = float(b[2]), float(b[3])
+            v = (h - ex) if is_long else (ex - lo)
+            best = v if best is None else max(best, v)
+        post[hrs] = round(best / ex * 100, 2) if (best is not None and ex > 0) else None
+    p4, p8 = post.get(4), post.get(8)
+    stop0 = float(t.get("stop0") or 0)
+    tp1 = float(t.get("tp1") or 0)
+    stop_pct = abs(stop0 / entry - 1) * 100 if stop0 else 0.0
+    tp1_pct = abs(tp1 / entry - 1) * 100 if tp1 else 0.0
+    tail = f"出局后 4h 又顺 {p4:+.1f}%" if p4 is not None else "出局后走势未取到"
+    if p8 is not None and p8 > (p4 or 0) + 0.3:
+        tail += f"、8h {p8:+.1f}%"
+    if "止损" in why and p4 is not None and p4 >= max(0.5 * stop_pct, 0.3):
+        verdict = f"止损太紧（{stop_pct:.1f}% 的止损被扫，事后又走 {p4:.1f}%）"
+    elif "迹象" in why and p4 is not None and p4 >= max(0.4 * tp1_pct, 0.5):
+        verdict = f"迹象出局太早（只砍到 {tp1_pct:.1f}% 目标附近，事后又走 {p4:.1f}%）"
+    elif "迹象" in why:
+        verdict = "迹象出局及时（事后没再走远）"
+    elif "移动止盈" in why and p4 is not None and p4 >= max(0.4 * tp1_pct, 0.5):
+        verdict = f"止损上移过早（事后又走 {p4:.1f}%）"
+    elif "到期" in why:
+        verdict = "到期平仓：止盈1 之后没保护，裸持到期限" if (t.get("pnl") or 0) < 0 else "到期平仓：按计划走完"
+    elif t.get("tp2_done") and (t.get("remaining") or 0) <= 0:
+        verdict = "按计划走完（止盈2 全出）"
+    else:
+        verdict = "按计划走完"
+    if tp1 and stop0 and tp1_pct + 1e-9 < stop_pct:
+        verdict += f"；盈亏比倒挂（止盈1 {tp1_pct:.1f}% < 止损 {stop_pct:.1f}%）"
+    return f"归因：{verdict} ｜ 持仓期最多顺 {mfe:+.1f}% / 逆 {mae:+.1f}% ｜ {tail}"
+
+
+def sim_report(events: list[dict], led: dict, cfg: dict | None = None) -> str:
     """本轮结算复盘文本（lark_md）。没有事件返回空串。"""
+
     st = led.get("stats") or {}
     eq = led.get("equity", SIM_START)
     start = led.get("start_equity", SIM_START)
@@ -4765,6 +4850,11 @@ def sim_report(events: list[dict], led: dict) -> str:
             legs = "、".join(f"{f['why']}" for f in (t.get("fills") or [])[-2:])
             tail = f"　剩余持仓 {t.get('remaining', 0):.0f}%（止损已推 {fmt_price(t['stop'])}）" if still_open else ""
             lines.append(f"{icon} {tag}**{t['base']}** {t['dir']} {t['lev']}x ｜ {pnl:+.2f}u ｜ {legs}{tail}")
+            # 每笔了结单都要给一句归因：为什么早/为什么晚/为什么亏，归不了因就明说
+            if not still_open and cfg:
+                _attr = _sim_attr_line(t, cfg)
+                if _attr:
+                    lines.append(f"　└ {_attr}")
         # 挂单没成交的不算输赢，但要让主人知道「推了但没接到」这个事实
         if _unfilled:
             names = "、".join(t["base"] for t in _unfilled[:5])
@@ -4832,7 +4922,7 @@ def sim_round(cfg: dict, dry_run: bool = False) -> tuple[str, list[dict]]:
         sim_save(led)
     _open_n = sum(1 for t in led["trades"] if t.get("status") == "open")
     print(f"  [模拟] 总资金 {led['equity']:.2f}u ｜ 未平仓 {_open_n} 单 ｜ 本轮了结 {len(events)} 单")
-    rep = sim_report(events, led)
+    rep = sim_report(events, led, cfg)
     if rep:
         for _ln in rep.split("\n"):
             print("  " + _ln)
