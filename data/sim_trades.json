@@ -1,5 +1,5 @@
 {
- "equity": 1059.33,
+ "equity": 1055.64,
  "start_equity": 1000.0,
  "peak": 1059.33,
  "resets": 0,
@@ -287,10 +287,10 @@
     40,
     30
    ],
-   "remaining": 70.0,
+   "remaining": 0.0,
    "opened_at": "2026-12-09T23:28:54+08:00",
    "opened_ts": 1796830134891,
-   "status": "open",
+   "status": "closed_loss",
    "filled": true,
    "fills": [
     {
@@ -298,15 +298,22 @@
      "px": 3835.2695955,
      "why": "止盈1",
      "pnl": 1.64
+    },
+    {
+     "pct": 70.0,
+     "px": 3754.7,
+     "why": "到期平仓（1D）",
+     "pnl": -3.69
     }
    ],
-   "pnl": 1.64,
+   "pnl": -2.05,
    "stage": "起爆期",
    "winrate": 74,
    "hold": "1D",
    "filled_at": 1796830200000,
    "last_px": 3788.3,
-   "tp1_done": true
+   "tp1_done": true,
+   "closed_at": "2026-12-10T23:45:11+08:00"
   },
   {
    "id": "TQQQUSDT-20261210T0441",
@@ -389,7 +396,7 @@
    "winrate": 91,
    "hold": "3D",
    "filled_at": 1796861700000,
-   "last_px": 0.07533
+   "last_px": 0.07577
   },
   {
    "id": "XPTUSDT-20261210T2015",
@@ -423,14 +430,14 @@
    "winrate": 72,
    "hold": "3D",
    "filled_at": 1796907600000,
-   "last_px": 1351.31
+   "last_px": 1341.34
   }
  ],
  "stats": {
-  "n": 5,
+  "n": 6,
   "win": 4,
-  "loss": 1,
+  "loss": 2,
   "be": 0,
-  "pnl": 57.69
+  "pnl": 55.64
  }
 }
