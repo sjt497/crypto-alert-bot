@@ -396,7 +396,7 @@
    "winrate": 91,
    "hold": "3D",
    "filled_at": 1796861700000,
-   "last_px": 0.07777
+   "last_px": 0.07741
   },
   {
    "id": "XPTUSDT-20261210T2015",
@@ -430,7 +430,7 @@
    "winrate": 72,
    "hold": "3D",
    "filled_at": 1796907600000,
-   "last_px": 1335.16
+   "last_px": 1331.71
   },
   {
    "id": "METAUSDT-20261211T0006",
@@ -457,12 +457,14 @@
    "opened_at": "2026-12-11T00:06:23+08:00",
    "opened_ts": 1796918783159,
    "status": "open",
-   "filled": false,
+   "filled": true,
    "fills": [],
    "pnl": 0.0,
    "stage": "观察期",
    "winrate": 77,
-   "hold": "1D"
+   "hold": "1D",
+   "filled_at": 1796919300000,
+   "last_px": 655.17
   }
  ],
  "stats": {
