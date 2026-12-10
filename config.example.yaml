@@ -52,7 +52,6 @@ filters:
   non_major_min_quote_volume: 10000000   # 小所币 24h 额必须 >=1000 万 U，否则挂单吃不到量
   non_major_min_vol_oi: 30.0             # Vol/OI 必须 >=30（主流门槛是 20）
   non_major_min_control: 90.0            # 控盘率门槛与主流一致（真正该更严的是流动性和 Vol/OI）
-  control_top_share_ref: 0.35    # 控盘率算分：大户持仓集中度 35% 记满分
   control_oi_mcap_ref: 0.20      # 控盘率算分：OI/流通市值 20% 记满分
   # 阶段判定阈值
   stage_fire_vol_ratio: 2.0      # 起爆期：15m 量比门槛
@@ -173,8 +172,6 @@ filters:
   trail_after_tp1: true           # 阶梯止损：止盈1 成交→止损移到成本；止盈2 成交→止损移到止盈1
   signs_exit_cut_pct: 70          # 派发/反抽迹象只平 70%，剩 30% 交给 15m 10EMA 追踪
   order_ttl_min: 60               # 挂单有效期（分钟），15m 信号过期快
-  min_stop_pct: 0.8               # 已废弃（保留兼容旧配置）：止损 = 亏损档 ÷ 杠杆
-  min_stop_atr_mult: 1.2          # 已废弃（保留兼容旧配置）：不再用 ATR 放宽止损
 
   # --- 价格止损 + 止盈（全部以价格百分比为指标，不再以「亏多少 u」为输入）---
   # 止损% = clamp(100 - 胜率, 10, 30)：70% → 30%、80% → 20%、90% 及以上 → 10%。
@@ -189,11 +186,6 @@ filters:
   tp_amp_cap_mult: 2.5            # 可达性：止盈1 不超过 24h 振幅 × 该值
   tp_amp_mult: 0.5                # 股票代币止盈天花板：24h 振幅 × 0.5
   tp_min_pct: 0.8                 # 止盈距离下限
-  loss_tiers: []                  # 已废弃（保留兼容旧配置）：亏损 u 不再是计算输入
-  min_stop_price_pct: 0.0         # 已废弃：止损距离不再由亏损档 ÷ 杠杆反推
-  tp_u_pcts: []                   # 已废弃：止盈改为 R 倍数
-  stop_tiers: [[1.5, 10.0], [4.0, 20.0], [999.0, 30.0]]   # 已废弃：档位改由胜率决定
-  max_stop_pct: 30.0              # 已废弃
 
   # --- 全仓（Cross Margin）风控 ---
   position_plan_enabled: true
