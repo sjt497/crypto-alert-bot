@@ -396,7 +396,7 @@
    "winrate": 91,
    "hold": "3D",
    "filled_at": 1796861700000,
-   "last_px": 0.0775
+   "last_px": 0.07757
   },
   {
    "id": "XPTUSDT-20261210T2015",
@@ -430,7 +430,7 @@
    "winrate": 72,
    "hold": "3D",
    "filled_at": 1796907600000,
-   "last_px": 1329.52
+   "last_px": 1326.18
   },
   {
    "id": "METAUSDT-20261211T0006",
@@ -464,7 +464,7 @@
    "winrate": 77,
    "hold": "1D",
    "filled_at": 1796919300000,
-   "last_px": 650.11
+   "last_px": 646.5
   }
  ],
  "stats": {
