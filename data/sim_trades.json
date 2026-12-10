@@ -305,7 +305,7 @@
    "winrate": 74,
    "hold": "1D",
    "filled_at": 1796830200000,
-   "last_px": 3789.7,
+   "last_px": 3787.6,
    "tp1_done": true
   },
   {
@@ -389,7 +389,7 @@
    "winrate": 91,
    "hold": "3D",
    "filled_at": 1796861700000,
-   "last_px": 0.08026
+   "last_px": 0.07665
   },
   {
    "id": "XPTUSDT-20261210T2015",
@@ -416,12 +416,14 @@
    "opened_at": "2026-12-10T20:15:26+08:00",
    "opened_ts": 1796904926250,
    "status": "open",
-   "filled": false,
+   "filled": true,
    "fills": [],
    "pnl": 0.0,
    "stage": "起爆期",
    "winrate": 72,
-   "hold": "3D"
+   "hold": "3D",
+   "filled_at": 1796907600000,
+   "last_px": 1362.68
   }
  ],
  "stats": {
