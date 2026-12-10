@@ -187,6 +187,8 @@ DEFAULTS: dict[str, Any] = {
         "entry_chase_pct": 0.2,
         # 阶梯止损：止盈1 成交 → 止损移到成本（最差打平）；
         # 止盈2 成交 → 止损移到止盈1（锁定 1R，不再把到手的利润还回去）。
+        # 股票代币止损下限：正股振幅小，10% 止损配 1% 止盈是必亏结构（XAU -2.05u 的根因）
+        "stock_stop_min_pct": 2.0,
         "trail_after_tp1": True,
         # 迹象出局只平 70%：反抽/派发迹象经常是假信号（LINEA 出局后又跌 6.4%、
         # SNXX 出局后又涨 18.7%），剩 30% 交给 15m 10EMA 追踪，别把整段趋势一次砍掉。
@@ -3161,6 +3163,18 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
         stop_pct = max(float(f.get("stop_pct_min", 10.0)), tp1_pct)
         cap_note = cap_note or "（止损同步收到目标距离，保证 1:1）"
         hit["plan_tp_cap_note"] = cap_note
+
+    # 股票代币：止损不能比正股一天能走的距离还远。
+    # XAU 就是死在这里——止盈1 被正股振幅压到 1.08%，止损还是 10%，
+    # 赢 30% 仓赚 1.64u、亏 70% 仓亏 3.69u，胜率再高也是必亏结构。
+    # 所以止损改用和止盈同一把尺子（正股振幅天花板），下限 stock_stop_min_pct。
+    if hit.get("is_stock") and amp24 > 0:
+        _ceil_s = max(float(f.get("stock_stop_min_pct", 2.0)),
+                      amp24 * float(f.get("tp_amp_mult", 0.5)))
+        if stop_pct > _ceil_s + 1e-9:
+            stop_pct = _ceil_s
+            cap_note = (cap_note or "") + "（止损收到正股振幅内）"
+            hit["plan_tp_cap_note"] = cap_note
 
     hit["plan_chase_pct"] = float(f.get("entry_chase_pct", 0.2))
     hit["plan_stop_price_pct"] = round(stop_pct, 1)
