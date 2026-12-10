@@ -305,7 +305,7 @@
    "winrate": 74,
    "hold": "1D",
    "filled_at": 1796830200000,
-   "last_px": 3816.4,
+   "last_px": 3822.4,
    "tp1_done": true
   },
   {
@@ -340,7 +340,7 @@
    "winrate": 84,
    "hold": "1D",
    "filled_at": 1796849100000,
-   "last_px": 49.86
+   "last_px": 49.48
   },
   {
    "id": "TRUSTUSDT-20261210T0804",
@@ -374,7 +374,7 @@
    "winrate": 91,
    "hold": "3D",
    "filled_at": 1796861700000,
-   "last_px": 0.07792
+   "last_px": 0.07674
   }
  ],
  "stats": {
