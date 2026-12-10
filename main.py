@@ -177,6 +177,11 @@ DEFAULTS: dict[str, Any] = {
         "stop_tiers": [[1.5, 10.0], [4.0, 20.0], [999.0, 30.0]],
         "max_stop_pct": 30.0,
         "entry_depth_atr": 1.2,           # 挂单区最深回撤（ATR 倍数）
+        # 挂单深度（2026-12-10 实测改）：CRCL 挂 46.70，开盘最低只到 46.84（差 0.3%）没成交，
+        # 之后冲到 51.88（+11%）——0.3% 的价差丢掉 11% 的行情。妖币是动量品种，
+        # 成交率比入场价优化值钱得多，所以上沿最多离现价 0.3%、整个区间不超过 0.9%。
+        "entry_top_gap_pct": 0.2,
+        "max_entry_gap_pct": 0.6,
         "order_ttl_min": 60,              # 挂单有效期（分钟），5m 信号过期快
         "pin_range_pct": 8.0,             # 5m 振幅超该值且收在低位 → 插针
         "position_pct_of_volume": 0.005,  # 建议单笔上限 = 24h 成交额 × 0.5%（滑点控制）
@@ -2939,12 +2944,27 @@ def _entry_zone(hit: dict, direction: str, f: dict, sup: float = 0.0, res: float
         bottom = max(anchor - 0.4 * atr, price - depth * atr)
         if bottom >= top:
             bottom = top - 0.4 * atr
-        # 关键位离现价太远（等回踩等不到），把区间拉近到 max_entry_gap_pct 以内
-        gap_cap = float(f.get("max_entry_gap_pct", 2.5)) / 100.0
-        if price > 0 and (price - top) / price > gap_cap:
-            why = f"贴近现价（原{why}距 {(price - top) / price * 100:.1f}%，太远等不到）"
-            top = price * (1 - gap_cap * 0.4)
-            bottom = price * (1 - gap_cap)
+        # 深度夹紧（2026-12-10 实测）：妖币是动量品种，成交率比入场价优化值钱得多。
+        # 上沿最多离现价 entry_top_gap_pct（0.2%，再近就是追价），
+        # 整个区间不超过 max_entry_gap_pct（0.6%，再深就是等一个不来的回踩）。
+        base = why
+        top_gap = float(f.get("entry_top_gap_pct", 0.2)) / 100.0
+        gap_cap = float(f.get("max_entry_gap_pct", 0.6)) / 100.0
+        if price > 0:
+            cap_top = price * (1 - top_gap)
+            cap_bot = price * (1 - gap_cap)
+            ag = (price - anchor) / price * 100.0
+            if top > cap_top:
+                top = cap_top
+                why = (f"贴近现价（{base}距 {ag:.2f}%，留 {top_gap * 100:.1f}% 缓冲不追价）"
+                       if ag < top_gap * 100 else f"贴近现价（{base}距 {ag:.1f}%，太深等不到）")
+            if bottom < cap_bot:
+                bottom = cap_bot
+            if bottom >= top or (top - bottom) < price * 0.001:
+                # 锚点等不到 / 区间被压成一条线：整条挂单区贴到现价下方
+                top = cap_top
+                bottom = max(cap_bot, top - price * 0.001)
+                why = f"贴近现价（{base}距 {ag:.2f}%，挂现价下方 {top_gap * 100:.1f}%–{gap_cap * 100:.1f}%）"
         return bottom, top, why
 
     # 做空：锚点优先级 关键阻力 > 5m 20MA > 2h 高点；锚点必须在现价上方
@@ -2955,11 +2975,23 @@ def _entry_zone(hit: dict, direction: str, f: dict, sup: float = 0.0, res: float
     top = min(anchor, price + depth * atr)
     if top <= bottom:
         top = bottom + 0.4 * atr
-    gap_cap = float(f.get("max_entry_gap_pct", 2.5)) / 100.0
-    if price > 0 and (bottom - price) / price > gap_cap:
-        why = f"贴近现价（原{why}距 {(bottom - price) / price * 100:.1f}%，太远等不到）"
-        bottom = price * (1 + gap_cap * 0.4)
-        top = price * (1 + gap_cap)
+    base = why
+    top_gap = float(f.get("entry_top_gap_pct", 0.2)) / 100.0
+    gap_cap = float(f.get("max_entry_gap_pct", 0.6)) / 100.0
+    if price > 0:
+        cap_bot = price * (1 + top_gap)
+        cap_top = price * (1 + gap_cap)
+        ag = (anchor - price) / price * 100.0
+        if bottom < cap_bot:
+            bottom = cap_bot
+            why = (f"贴近现价（{base}距 {ag:.2f}%，留 {top_gap * 100:.1f}% 缓冲不追价）"
+                   if ag < top_gap * 100 else f"贴近现价（{base}距 {ag:.1f}%，太深等不到）")
+        if top > cap_top:
+            top = cap_top
+        if top <= bottom or (top - bottom) < price * 0.001:
+            bottom = cap_bot
+            top = min(cap_top, bottom + price * 0.001)
+            why = f"贴近现价（{base}距 {ag:.2f}%，挂现价上方 {top_gap * 100:.1f}%–{gap_cap * 100:.1f}%）"
     return bottom, top, why
 
 
