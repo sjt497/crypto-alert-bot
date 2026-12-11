@@ -573,9 +573,9 @@
    "stage": "起爆期",
    "winrate": 80,
    "hold": "1D",
-   "last_bar_ts": 1797007500000,
+   "last_bar_ts": 1797008400000,
    "filled_at": 1796954400000,
-   "last_px": 0.01895
+   "last_px": 0.01918
   },
   {
    "id": "NBISUSDT-20261211T1821",
@@ -676,7 +676,9 @@
     "res": null
    },
    "tf_class": null,
-   "eta_tp1": null
+   "eta_tp1": null,
+   "last_bar_ts": 1797008400000,
+   "last_px": 0.07518
   }
  ],
  "stats": {
