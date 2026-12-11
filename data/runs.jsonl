@@ -235,3 +235,4 @@
 {"ts": "2026-12-11T21:14:49Z", "coarse": 179, "triggered": 15, "analysed": 7, "min_wr": 75, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "STRNUSDT", "dir": "做空", "wr": 72, "block": "胜率 72% < 门槛 75%"}], "push": []}
 {"ts": "2026-12-11T21:29:19Z", "coarse": 179, "triggered": 11, "analysed": 7, "min_wr": 75, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "STRNUSDT", "dir": "观望", "wr": 59, "block": "观望：持仓量 5m +972.8%（Gate）但现货没放量，疑似空头挤压/诱多"}], "push": []}
 {"ts": "2026-12-11T21:40:17Z", "coarse": 179, "triggered": 7, "analysed": 3, "min_wr": 75, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "STRNUSDT", "dir": "做空", "wr": 71, "block": "胜率 71% < 门槛 75%"}], "push": []}
+{"ts": "2026-12-11T21:58:15Z", "coarse": 179, "triggered": 7, "analysed": 3, "min_wr": 75, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "STRNUSDT", "dir": "观望", "wr": 70, "block": "观望：持仓量 5m +562.4%（Gate）但现货没放量，疑似空头挤压/诱多"}], "push": []}
