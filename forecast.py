@@ -58,12 +58,30 @@ WEIGHTS = {
     "1Y":  {"mom": 5, "ma": 40, "vol": 5, "oi": 0, "news": 0, "btc": 10, "fund": 15, "macro": 25},
 }
 
-# FOMC 决议日（UTC 日期，凌晨 2:00 公布）。免费接口拿不到可靠日历，硬编码维护，
-# 每年 8 次；写错不影响下单，只是宏观扣分的位置不准。2026 年按官方日程表。
-FOMC_DATES = [
-    "2026-01-28", "2026-03-18", "2026-04-29", "2026-06-17",
-    "2026-07-29", "2026-09-16", "2026-11-04", "2026-12-16",
+# 宏观日历（2026-12-12 主人给的官方口径，全部北京时间）
+#   决议声明 02:00（夏令）/ 03:00（冬令）；点阵图/SEP 与声明同时；主席发布会 +30 分钟
+#   会议纪要：会后约三周，02:00
+#   夏令时 3 月中～11 月初（美东差 12h），冬令时整体后挪 1 小时
+BJ_TZ = timezone(timedelta(hours=8))
+FOMC_EVENTS = [
+    ("2026-01-29 02:00", "决议"),
+    ("2026-03-19 02:00", "决议+点阵图"),
+    ("2026-04-30 02:00", "决议"),
+    ("2026-06-18 02:00", "决议+点阵图"),
+    ("2026-07-30 02:00", "决议"),
+    ("2026-09-17 02:00", "决议+点阵图"),
+    ("2026-10-29 02:00", "决议"),
+    ("2026-12-10 03:00", "决议+点阵图"),
+    ("2027-01-28 03:00", "决议"),
+    ("2027-03-18 02:00", "决议+点阵图"),
+    ("2027-04-29 02:00", "决议"),
+    ("2027-06-10 02:00", "决议+点阵图"),
+    ("2027-07-29 02:00", "决议"),
+    ("2027-09-16 02:00", "决议+点阵图"),
+    ("2027-11-18 03:00", "决议+点阵图"),
+    # 2027-10-26/27 是战略研讨，不出常规利率决议，不列入
 ]
+FOMC_MINUTES_DAYS = 21      # 纪要：会后约三周
 
 
 # ---------------------------------------------------------------- 基础指标
@@ -277,23 +295,76 @@ def _factor_fund(hit):
     return -pct * 400              # 正常区间轻微反向（0.01% → -4）
 
 
-def _factor_macro():
-    """宏观：FOMC 前后降风险。拿不到利率/美元指数等实时宏观数据，只做日历扣分。"""
-    now = datetime.now(timezone.utc)
-    best = 0.0
-    for d in FOMC_DATES:
-        try:
-            t = datetime.strptime(d, "%Y-%m-%d").replace(hour=18, tzinfo=timezone.utc)
-        except ValueError:
-            continue
+def _bj(s: str) -> datetime:
+    return datetime.strptime(s, "%Y-%m-%d %H:%M").replace(tzinfo=BJ_TZ)
+
+
+def _is_dst(d: datetime) -> bool:
+    """美东夏令时：3 月第二个周日 ~ 11 月第一个周日（用月份+日期粗判，够用）。"""
+    if 4 <= d.month <= 10:
+        return True
+    if d.month == 3:
+        return d.day >= 10
+    if d.month == 11:
+        return d.day <= 2
+    return False
+
+
+def _macro_events(now: datetime):
+    """把未来/近期所有宏观事件摊平成 [(时间, 名称, 分数, 生效窗口小时)]。"""
+    ev = []
+    for s, kind in FOMC_EVENTS:
+        t = _bj(s)
+        ev.append((t, f"FOMC{kind}", -55.0))
+        ev.append((t + timedelta(minutes=30), f"FOMC 主席发布会（{s[5:10]}）", -40.0))
+        ev.append((t + timedelta(days=FOMC_MINUTES_DAYS), f"FOMC 纪要（{s[5:10]} 场）", -15.0))
+    # 非农：每月第一个周五 20:30（夏令）/ 21:30（冬令）
+    for m_off in (0, 1):
+        y, m = now.year, now.month + m_off
+        if m > 12:
+            y, m = y + 1, m - 12
+        d = datetime(y, m, 1, tzinfo=BJ_TZ)
+        while d.weekday() != 4:            # 0=周一，4=周五
+            d += timedelta(days=1)
+        hh = 20 if _is_dst(d) else 21
+        ev.append((d.replace(hour=hh, minute=30), "非农", -20.0))
+        # CPI：月中 10-15 日；核心 PCE：月底最后 3 天（具体日期靠官方，这里给窗口）
+        for day in range(10, 16):
+            ev.append((datetime(y, m, day, 20 if _is_dst(d) else 21, 30, tzinfo=BJ_TZ), "CPI 窗口", -12.0))
+        nxt = datetime(y + (1 if m == 12 else 0), 1 if m == 12 else m + 1, 1, tzinfo=BJ_TZ)
+        for back in (1, 2, 3):
+            dd = nxt - timedelta(days=back)
+            ev.append((dd.replace(hour=20 if _is_dst(dd) else 21, minute=30),
+                       "核心 PCE 窗口", -10.0))
+    return ev
+
+
+def _factor_macro(now: datetime | None = None):
+    """宏观因子：返回 (扣分, 说明)。全部按北京时间口径，主人 2026-12-12 给的日历。"""
+    now = now or datetime.now(BJ_TZ)
+    best, note = 0.0, ""
+    for t, name, base in _macro_events(now):
         hours = (t - now).total_seconds() / 3600.0
-        if -6 <= hours <= 48:
-            best = min(best, -55.0)     # 公布前后：降风险
+        if -6 <= hours <= 12:
+            v = base                       # 公布瞬间到 12 小时内：最危险
+        elif 12 < hours <= 48:
+            v = base * 0.5
         elif 48 < hours <= 168:
-            best = min(best, -25.0)     # 一周内：轻仓
-        elif hours < -6 and hours > -72:
-            best = min(best, -15.0)     # 刚公布完，余波
-    return best
+            v = base * 0.3
+        elif 6 <= hours <= 120:
+            v = base * 0.4                 # 公布前：提前减仓
+        elif -36 <= hours < -6:
+            v = base * 0.3                 # 刚公布完，余波
+        else:
+            continue
+        if v < best:
+            best, note = v, f"{name} {t.strftime('%m-%d %H:%M')}（北京时间）"
+    # 噤声期：决议前 12 天 ~ 决议日，官方基本不引导，波动被数据和盘面带着走
+    for s, kind in FOMC_EVENTS:
+        t = _bj(s)
+        if 0 <= (t - now).total_seconds() / 86400 <= 12 and best > -20:
+            best, note = -20.0, f"FOMC 噤声期（{s[5:10]} 决议前，官员不表态）"
+    return max(-100.0, best), note
 
 
 # ---------------------------------------------------------------- 关键位
@@ -313,6 +384,217 @@ def _key_levels(series, bars, n=None):
 
 
 # ---------------------------------------------------------------- 主入口
+def _build_adv(cfg, out, price, sup20, res20, atr_d_pct, ttl_cap=30,
+               struct_keys=("4h", "1d", "1w", "1M", "3M", "6M", "1Y"), include_range=False):
+    """优势位挂单：结构止损 + 目标位取「最近能凑够 adv_min_rr 的那道长周期结构位」。
+
+    主人 2026-12-12：盈亏比 1:1 是底线、1:10000 是上限，区间内都可以（原实现死守 1:10）。
+    """
+    try:
+        min_rr = float(cfg["filters"].get("adv_min_rr", 1.0))
+    except Exception:
+        min_rr = 1.0
+    min_rr = max(1.0, min(10000.0, min_rr))
+    if not (res20 > price and sup20 < price):
+        return {}
+    atr_d = price * atr_d_pct / 100.0
+    short_px = max(res20 * 0.999, price * 1.008)
+    short_stop = short_px + 0.6 * atr_d
+    long_px = min(sup20 * 1.001, price * 0.992)
+    long_stop = long_px - 0.6 * atr_d
+    _sups = [float((out.get(k) or {}).get("sup") or 0) for k in struct_keys]
+    _ress = [float((out.get(k) or {}).get("res") or 0) for k in struct_keys]
+    if include_range:      # 新币：长周期没有历史，把近 2 天高低点本身也当结构位
+        _sups.append(sup20)
+        _ress.append(res20)
+        _sups = sorted({round(v, 10) for v in _sups if 0 < v <= sup20 * 1.001}, reverse=True)
+        _ress = sorted({round(v, 10) for v in _ress if v >= res20 * 0.999})
+    else:
+        # 候选位只要在「挂单价的正确一侧」即可（挂在 78 做空，55 那道支撑也是有效目标）
+        _sups = sorted({round(v, 10) for v in _sups if 0 < v < short_px * 0.999}, reverse=True)
+        _ress = sorted({round(v, 10) for v in _ress if v > long_px * 1.001})
+    # 取「最近的那个能凑够阈值的结构位」，不取最深——取最深会算出 1:100 这种到不了的目标
+    tgt_down, tgt_up = None, None
+    for _v in _sups:
+        if (short_px - _v) / max(1e-9, short_stop - short_px) >= min_rr:
+            tgt_down = _v
+            break
+    if tgt_down is None:
+        tgt_down = _sups[-1] if _sups else sup20 * 0.85
+    for _v in _ress:
+        if (_v - long_px) / max(1e-9, long_px - long_stop) >= min_rr:
+            tgt_up = _v
+            break
+    if tgt_up is None:
+        tgt_up = _ress[-1] if _ress else res20 * 1.15
+    rr_short = (short_px - tgt_down) / max(1e-9, short_stop - short_px)
+    rr_long = (tgt_up - long_px) / max(1e-9, long_px - long_stop)
+    _d = max(abs(short_px / price - 1), abs(long_px / price - 1)) * 100
+    ttl = 7 if _d <= 5 else (14 if _d <= 15 else 30)
+    ttl = min(ttl, ttl_cap)
+    return {
+        "ok": True,
+        "short": {"px": short_px, "stop": short_stop, "tgt": tgt_down,
+                  "rr": round(rr_short, 1), "dist": round((short_px / price - 1) * 100, 2),
+                  "hold": hold_tag((short_px - tgt_down) / max(1e-9, price) * 100, atr_d_pct),
+                  "tgt_dist": round((tgt_down / price - 1) * 100, 1)},
+        "long": {"px": long_px, "stop": long_stop, "tgt": tgt_up,
+                 "rr": round(rr_long, 1), "dist": round((long_px / price - 1) * 100, 2),
+                 "hold": hold_tag((tgt_up - long_px) / max(1e-9, price) * 100, atr_d_pct),
+                 "tgt_dist": round((tgt_up / price - 1) * 100, 1)},
+        "res20": res20, "sup20": sup20, "atr_d_pct": round(atr_d_pct, 2),
+        "ttl_days": ttl,
+    }
+
+
+NEW_COIN_MIN_BARS = 25
+
+
+def _factor_heat(hit):
+    """社区/项目热度（新币专用，主人 2026-12-12 要求）：热搜 + 叙事 + 消息 + 项目安全。"""
+    s = 0.0
+    if hit.get("cg_trending"):
+        s += 45.0
+    nh = hit.get("narrative_heat")
+    if nh is not None:
+        s += (float(nh) - 50.0) * 0.8
+    s += {"重大利好": 35.0, "一般": 10.0, "多空交织": 0.0,
+          "重大利空": -40.0, "无": 0.0}.get(str(hit.get("news_level") or "无"), 0.0)
+    if hit.get("risk_high") or "高危" in str(hit.get("risk_level") or ""):
+        s -= 60.0                      # 貔貅/增发/黑名单：热度再高也不碰
+    return max(-100.0, min(100.0, s))
+
+
+def _factor_ma_short(bars):
+    """新币均线（不够 62 根时用）：5/20 排列 + 现价位置 + 20 均线斜率。"""
+    closes = _closes(bars)
+    if len(closes) < 22:
+        return 0.0, "数据不足"
+    ma5, ma20 = _sma(closes, 5), _sma(closes, 20)
+    c = closes[-1]
+    s = 35.0 if ma5 > ma20 else -35.0
+    s += 25.0 if c > ma20 else -25.0
+    prev20 = _sma(closes[:-5], 20) if len(closes) >= 26 else 0.0
+    if prev20 > 0:
+        s += max(-40.0, min(40.0, (ma20 / prev20 - 1) * 100 * 12))
+    tag = "多头排列" if (ma5 > ma20 and c > ma20) else ("空头排列" if (ma5 < ma20 and c < ma20) else "均线纠缠")
+    return max(-100.0, min(100.0, s)), tag
+
+
+def build_new_coin(cfg, hit, series_bars, price):
+    """新币独立评估（主人 2026-12-12）：历史不够 12 天也能判断，只看看得见的东西。
+
+    和成熟币的区别：不做 1 周以上的长周期（历史里根本没有「周」），改用
+    量价关系（15m/1h 量比、连续放量、插针）+ 结构（近 48 根 1h 高低点、区间位置）
+    + 社区热度（CoinGecko 热搜、叙事、消息）+ 项目安全（合约体检）来打分。
+    """
+    f_oi = _factor_oi(hit)
+    f_news = _factor_news(hit)
+    f_btc = _factor_btc(hit)
+    f_fund = _factor_fund(hit)
+    f_macro, macro_note = _factor_macro()
+    f_heat = _factor_heat(hit)
+
+    avail = {}
+    for key, skey in (("15m", "m15"), ("1h", "h1"), ("4h", "h4"), ("1d", "d1")):
+        bars = series_bars.get(skey) or []
+        if len(bars) >= NEW_COIN_MIN_BARS:
+            avail[key] = bars
+    if not avail:
+        return {"ok": False, "why": "K线太少（连 15m 都不到 25 根）"}
+
+    out = {}
+    for key, days, label, tf_class in HORIZONS:
+        bars = avail.get(key)
+        if bars is None:
+            out[key] = {"dir": "数据不足", "conf": 0, "score": 0.0, "sup": 0, "res": 0,
+                        "exp": 0, "ma": "-", "label": label, "tf_class": tf_class,
+                        "why": "新币历史短，长周期不做"}
+            continue
+        skey = HORIZON_SERIES[key]
+        f_mom = _factor_mom(skey, bars)
+        f_ma, ma_tag = _factor_ma_short(bars)
+        f_vol = _factor_vol(skey, bars)
+        factors = {
+            "mom": f_mom, "ma": f_ma, "vol": f_vol,
+            "oi": f_oi if f_oi is not None else 0.0,
+            "news": f_news, "btc": f_btc if f_btc is not None else 0.0,
+            "fund": f_fund if f_fund is not None else 0.0,
+            "macro": f_macro, "heat": f_heat,
+        }
+        w = dict(WEIGHTS[key])
+        w["heat"] = 20.0                       # 新币：社区/项目热度单独算 20 分权重
+        wsum = sum(v for k, v in w.items() if v > 0) or 1
+        score = sum(w[k] * factors[k] for k in w) / wsum
+        used = [k for k in w if w[k] > 0 and (k not in ("oi", "btc", "fund") or factors[k] != 0.0)]
+        agree = sum(1 for k in used if (factors[k] > 0) == (score > 0) and abs(factors[k]) > 5)
+        agree_ratio = agree / max(1, len(used))
+        conf = 45 + abs(score) * 0.45 + (agree_ratio - 0.5) * 26 - 8   # 新币折价 8 分
+        conf = max(20.0, min(88.0, conf))
+        sup, res = _key_levels(key, bars)
+        exp_pct = (atr_d_pct_of(bars, key, price)) * math.sqrt(max(days, 0.01))
+        d = "看多" if score > 10 else ("看空" if score < -10 else "震荡")
+        out[key] = {
+            "dir": d, "conf": round(conf), "score": round(score, 1),
+            "sup": sup, "res": res, "exp": round(exp_pct, 2),
+            "ma": ma_tag, "label": label, "tf_class": tf_class,
+            "why": f"动量 {f_mom:+.0f}/均线 {f_ma:+.0f}/量能 {f_vol:+.0f}"
+                   f"/持仓 {(f_oi or 0):+.0f}/消息 {f_news:+.0f}/热度 {f_heat:+.0f}",
+        }
+
+    # 交易周期：用能拿到的最细序列推日波动
+    base_key = "1h" if "1h" in avail else ("15m" if "15m" in avail else "4h")
+    base_bars = avail[base_key]
+    atr_b = _atr(base_bars, 14) or price * 0.02
+    per_day = {"15m": 96.0, "1h": 24.0, "4h": 6.0, "1d": 1.0}[base_key]
+    atr_d_pct = atr_b / max(1e-9, price) * 100 * math.sqrt(per_day)
+    closes_b = _closes(base_bars)
+    roc20 = _roc(closes_b, 20)
+    sigma_d = atr_d_pct * 0.6
+    tf_class, tf_why = _classify_tf(atr_d_pct, sigma_d, roc20, closes_b)
+
+    best_key, best_val = "1h", -1.0
+    for key in ("15m", "1h", "4h", "1d"):
+        r = out.get(key) or {}
+        if r.get("dir") in ("看多", "看空") and r.get("conf", 0) > best_val:
+            best_val, best_key = r.get("conf", 0), key
+    best = out.get(best_key) or {}
+
+    # 优势位：新币没有 20 日高低点，用近 48 根 1h（约 2 天）的极值当结构位，挂单期限压到 3-7 天
+    ref_bars = avail.get("1h") or avail.get("4h") or avail.get("15m")
+    sup20, res20 = _key_levels("1h", ref_bars, 48)
+    adv = _build_adv(cfg, out, price, sup20, res20, atr_d_pct, ttl_cap=7,
+                     struct_keys=("4h", "1d"), include_range=True)
+
+    bounce = _bounce_prob(hit, out, series_bars, price, sup20, atr_d_pct)
+    return {
+        "ok": True,
+        "price": price,
+        "horizons": out,
+        "best_tf": tf_class,
+        "best_tf_why": tf_why,
+        "best_key": best_key,
+        "best_dir": best.get("dir"),
+        "best_conf": best.get("conf", 0),
+        "sigma_d": round(sigma_d, 2),
+        "atr_d_pct": round(atr_d_pct, 2),
+        "adv": adv,
+        "bounce_prob": bounce,
+        "support": sup20,
+        "resist": res20,
+        "degraded": "新币独立评估（历史短，不看周/月级趋势）：量价 + 结构 + 社区热度 + 项目安全",
+        "partial": True,
+        "macro_note": macro_note,
+        "ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+
+
+def atr_d_pct_of(bars, key, price):
+    per_day = {"15m": 96.0, "1h": 24.0, "4h": 6.0, "1d": 1.0}.get(key, 1.0)
+    a = _atr(bars, 14) or price * 0.02
+    return a / max(1e-9, price) * 100 * math.sqrt(per_day)
+
+
 def build(cfg, hit, fetch_klines, verbose: bool = False):
     """返回预测结果 dict；任何一步失败都降级成「数据不足」，绝不抛异常打断主流程。"""
     sym = hit.get("symbol") or ""
@@ -345,14 +627,15 @@ def build(cfg, hit, fetch_klines, verbose: bool = False):
                 degraded = f"新币历史短，用{tag}（{len(cand)} 根，长周期仅供参考）"
                 break
     if len(series_bars.get("d1") or []) < 12:
-        return {"ok": False, "why": f"K线不足（日线 {len(series_bars.get('d1') or [])} 根，4h/1h 合成也不到 12 天）"}
+        # 新币：不看长周期，改走独立评估（量价 + 结构 + 热度 + 安全）
+        return build_new_coin(cfg, hit, series_bars, price)
 
     sigma_d = _sigma_daily(_closes(series_bars["d1"]))
     f_oi = _factor_oi(hit)
     f_news = _factor_news(hit)
     f_btc = _factor_btc(hit)
     f_fund = _factor_fund(hit)
-    f_macro = _factor_macro()
+    f_macro, macro_note = _factor_macro()
 
     out = {}
     for key, days, label, tf_class in HORIZONS:
@@ -426,51 +709,7 @@ def build(cfg, hit, fetch_klines, verbose: bool = False):
     # 优势位：近 20 日极值 + 结构止损，看盈亏比够不够 1:10
     sup20, res20 = _key_levels("1d", series_bars["d1"])
     atr_d = _atr(series_bars["d1"], 14) or price * 0.03
-    adv = {}
-    if res20 > price and sup20 < price:
-        short_px = max(res20 * 0.999, price * 1.008)
-        short_stop = short_px + 0.6 * atr_d
-        long_px = min(sup20 * 1.001, price * 0.992)
-        long_stop = long_px - 0.6 * atr_d
-        # 目标位取「长周期结构里最远的那道支撑/阻力」：主人要的是 1:10 以上的盈亏比，
-        # 目标只放到 1 个月支撑永远凑不够 10 倍，所以往 3 个月/半年/1 年里找最深的一档。
-        _sups = [float((out.get(k) or {}).get("sup") or 0) for k in ("1w", "1M", "3M", "6M", "1Y")]
-        _ress = [float((out.get(k) or {}).get("res") or 0) for k in ("1w", "1M", "3M", "6M", "1Y")]
-        _sups = sorted({round(v, 10) for v in _sups if 0 < v < sup20 * 0.999}, reverse=True)
-        _ress = sorted({round(v, 10) for v in _ress if v > res20 * 1.001})
-        # 优先取「最近的那个能凑够 1:10 的结构位」，而不是无脑取最深——
-        # 取最深会算出 1:100 这种永远到不了的目标，挂在池子里只是占名额。
-        tgt_down, tgt_up = None, None
-        for _v in _sups:
-            if (short_px - _v) / max(1e-9, short_stop - short_px) >= 10.0:
-                tgt_down = _v
-                break
-        if tgt_down is None:
-            tgt_down = _sups[-1] if _sups else sup20 * 0.85
-        for _v in _ress:
-            if (_v - long_px) / max(1e-9, long_px - long_stop) >= 10.0:
-                tgt_up = _v
-                break
-        if tgt_up is None:
-            tgt_up = _ress[-1] if _ress else res20 * 1.15
-        rr_short = (short_px - tgt_down) / max(1e-9, short_stop - short_px)
-        rr_long = (tgt_up - long_px) / max(1e-9, long_px - long_stop)
-        # 离现价越远，需要等越久：5% 内 7 天、15% 内 14 天、再远 30 天（主人允许挂到一个月）
-        _d = max(abs(short_px / price - 1), abs(long_px / price - 1)) * 100
-        ttl = 7 if _d <= 5 else (14 if _d <= 15 else 30)
-        adv = {
-            "ok": True,
-            "short": {"px": short_px, "stop": short_stop, "tgt": tgt_down,
-                      "rr": round(rr_short, 1), "dist": round((short_px / price - 1) * 100, 2),
-                      "hold": hold_tag((short_px - tgt_down) / max(1e-9, price) * 100, atr_d_pct),
-                      "tgt_dist": round((tgt_down / price - 1) * 100, 1)},
-            "long": {"px": long_px, "stop": long_stop, "tgt": tgt_up,
-                     "rr": round(rr_long, 1), "dist": round((long_px / price - 1) * 100, 2),
-                     "hold": hold_tag((tgt_up - long_px) / max(1e-9, price) * 100, atr_d_pct),
-                     "tgt_dist": round((tgt_up / price - 1) * 100, 1)},
-            "res20": res20, "sup20": sup20, "atr_d_pct": round(atr_d_pct, 2),
-            "ttl_days": ttl,
-        }
+    adv = _build_adv(cfg, out, price, sup20, res20, atr_d_pct)
 
     # 关键支撑处「大幅反抽」概率：用于「小幅反抽拿住、大概率大反抽才止盈」
     bounce = _bounce_prob(hit, out, series_bars, price, sup20, atr_d_pct)
@@ -491,8 +730,11 @@ def build(cfg, hit, fetch_klines, verbose: bool = False):
         "support": sup20,
         "resist": res20,
         "degraded": degraded,
+        "macro_note": macro_note,
         "ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
+    if verbose and macro_note:
+        print(f"  [宏观] {macro_note} → {f_macro:+.0f} 分")
     if verbose:
         print(f"  [预测] {sym} 最佳周期 {best_key}({tf_class}) {best.get('dir')} 把握 {best.get('conf')}% "
               f"| 1d {out.get('1d', {}).get('dir')} {out.get('1d', {}).get('conf')}% "
@@ -648,6 +890,12 @@ def level_line(fc: dict, price: float, keys=("4h", "1d", "1w", "1M")) -> str:
             f"{r.get('label', k)} {_short(sup)}/{(sup / price - 1) * 100:+.1f}%"
             f" ~ {_short(res)}/{(res / price - 1) * 100:+.1f}%"
         )
+    if not bits and fc.get("partial"):
+        # 新币：长周期没有历史，用近 48 根 1h（约 2 天）的高低点当结构位
+        sup, res = fc.get("support") or 0, fc.get("resist") or 0
+        if sup and res:
+            bits.append(f"近 2 天 {_short(sup)}/{(sup / price - 1) * 100:+.1f}%"
+                        f" ~ {_short(res)}/{(res / price - 1) * 100:+.1f}%")
     return " ｜ ".join(bits)
 
 

@@ -214,7 +214,8 @@ DEFAULTS: dict[str, Any] = {
         # ---- 优势位挂单池（挂在高点/低点，等一周到一个月）----
         "adv_enabled": True,
         "adv_max_orders": 5,            # 主人定的：最多挂 5 单
-        "adv_min_rr": 10.0,             # 盈亏比不到 1:10 不进池
+        "adv_min_rr": 1.0,              # 盈亏比底线 1:1（上限 1:10000，区间内都可以）
+        "cg_trending_enabled": True,    # 新币评估：CoinGecko 热搜（社区热度）
         "adv_min_conf": 60,             # 预测把握度门槛
         "adv_max_dist_pct": 40.0,       # 离现价超过 40% 的极值位不挂（等不到）
         "adv_ttl_days": 30,             # 最长挂 30 天
@@ -3718,6 +3719,29 @@ def _stock_assess(hit: dict, cfg: dict) -> None:
     hit["control_txt"] = "不适用（做市商对冲，无庄家控盘）"
 
 
+_CG_TREND: set | None = None
+
+
+def _cg_trending(cfg: dict) -> set:
+    """CoinGecko 热搜币种（新币评估用）：每轮只拉一次，失败就当空集，不拖慢主流程。"""
+    global _CG_TREND
+    if _CG_TREND is not None:
+        return _CG_TREND
+    _CG_TREND = set()
+    if not cfg["filters"].get("cg_trending_enabled", True):
+        return _CG_TREND
+    try:
+        data = _safe_get("https://api.coingecko.com/api/v3/search/trending", quiet=True) or {}
+        for it in (data.get("coins") or []):
+            sym = str(((it.get("item") or {}).get("symbol") or "")).upper()
+            if sym:
+                _CG_TREND.add(sym)
+        print(f"热搜源 CoinGecko：{len(_CG_TREND)} 个")
+    except Exception:  # noqa: BLE001
+        pass
+    return _CG_TREND
+
+
 def assess_forecast(hit: dict, cfg: dict) -> None:
     """多尺度预测（2026-12-11 新增）：10 个周期方向 + 关键位 + 把握度，并把胜率与预测绑定。
 
@@ -3730,6 +3754,7 @@ def assess_forecast(hit: dict, cfg: dict) -> None:
     if forecast_mod is None or not cfg["filters"].get("forecast_enabled", True):
         return
     try:
+        hit["cg_trending"] = str(hit.get("base") or "").upper() in _cg_trending(cfg)
         fc = forecast_mod.build(cfg, hit, fetch_klines)
     except Exception as err:  # noqa: BLE001
         hit["fc"] = {"ok": False, "why": f"预测失败：{err}"}
@@ -5596,8 +5621,8 @@ def explain_symbol(raw_sym: str, cfg: dict) -> int:
 
 
 # ============ 优势位挂单池（2026-12-11 新增）============
-# 主人第四条：买在优势位，可以挂一周到一个月等成交，盈亏比要到 1:10，最多挂 5 单。
-# 做法：预测模型给出「近 20 日极值 + 结构止损 + 远端目标」，够 1:10 就进池挂着，
+# 主人第四条：买在优势位，可以挂一周到一个月等成交，盈亏比 1:1 是底线、1:10000 是上限，最多挂 5 单。
+# 做法：预测模型给出「近 20 日极值 + 结构止损 + 远端目标」，够底线就进池挂着，
 # 价格真回到那个位置才开仓（模拟），没到就等，超过 TTL 或结构失效就撤。
 PENDING_PATH = os.path.join(DATA_DIR, "pending.json")
 
@@ -5679,7 +5704,7 @@ def pending_round(cfg: dict, led: dict, tickers: list, hits: list, dry_run: bool
             else:
                 o["status"] = "skipped"
 
-    # ② 新单入池：预测把握度够 + 盈亏比 ≥ 1:10 + 离现价不算离谱
+    # ② 新单入池：预测把握度够 + 盈亏比 ≥ adv_min_rr（默认 1:1）+ 离现价不算离谱
     live = [o for o in orders if o.get("status") == "pending"]
     cap = int(f.get("adv_max_orders", 5))
     have = {o["symbol"] for o in live} | {
@@ -5697,7 +5722,7 @@ def pending_round(cfg: dict, led: dict, tickers: list, hits: list, dry_run: bool
         x = adv.get(side) or {}
         rr = float(x.get("rr") or 0)
         conf = float(h.get("fc_conf") or 0)
-        if rr < float(f.get("adv_min_rr", 10.0)) or conf < float(f.get("adv_min_conf", 60)):
+        if rr < float(f.get("adv_min_rr", 1.0)) or conf < float(f.get("adv_min_conf", 60)):
             continue
         if abs(float(x.get("dist") or 0)) > float(f.get("adv_max_dist_pct", 40.0)):
             continue
@@ -5705,7 +5730,7 @@ def pending_round(cfg: dict, led: dict, tickers: list, hits: list, dry_run: bool
         if (h["st_dir"] == "做空" and not (stop > px > tgt)) or (h["st_dir"] == "做多" and not (stop < px < tgt)):
             continue
         ttl = min(int(adv.get("ttl_days") or 7), int(f.get("adv_ttl_days", 30)))
-        # 持仓档位按「走到目标要多久」算（1:10 的目标通常很远，不能按 1D 到期平掉）
+        # 持仓档位按「走到目标要多久」算（远端目标不能按 1D 到期平掉）
         hold = x.get("hold") or {"分钟级": "1D", "小时级": "1D", "日内级": "3D", "周级": "1W",
                                  "月级": "1M", "季度级": "3M", "半年级": "6M", "年级": "1Y"}.get(
                                      h.get("fc_tf"), "1W")

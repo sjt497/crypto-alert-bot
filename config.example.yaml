@@ -181,13 +181,16 @@ filters:
   forecast_enabled: true
   # 支撑位「大幅反抽」概率低于这个值 → 小幅反抽迹象不算数，继续拿住放大利润
   bounce_exit_min_prob: 40
-  # 优势位挂单池：挂在高点/低点等成交，最多 5 单，盈亏比不够 1:10 不进池
+  # 优势位挂单池：挂在高点/低点等成交，最多 5 单
+  # 盈亏比：1:1 是底线、1:10000 是上限，区间内都可以（目标位取最近能过底线的结构位）
   adv_enabled: true
   adv_max_orders: 5
-  adv_min_rr: 10
+  adv_min_rr: 1
   adv_min_conf: 60
   adv_max_dist_pct: 40
   adv_ttl_days: 30
+  # 新币评估：CoinGecko 热搜（社区热度），每个进程只拉一次
+  cg_trending_enabled: true
   # 持仓 1 分钟级跟踪：开仓后在当轮里盯 monitor_minutes 分钟
   intraday_monitor: true
   monitor_minutes: 8               # 挂单有效期（分钟）：第二腿挂在结构位上，给两倍时间等反抽
