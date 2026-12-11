@@ -573,7 +573,7 @@
    "stage": "起爆期",
    "winrate": 80,
    "hold": "1D",
-   "last_bar_ts": 1797008400000,
+   "last_bar_ts": 1797009300000,
    "filled_at": 1796954400000,
    "last_px": 0.01918
   },
@@ -677,8 +677,8 @@
    },
    "tf_class": null,
    "eta_tp1": null,
-   "last_bar_ts": 1797008400000,
-   "last_px": 0.07518
+   "last_bar_ts": 1797009300000,
+   "last_px": 0.07362
   }
  ],
  "stats": {
