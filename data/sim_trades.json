@@ -408,8 +408,8 @@
    "winrate": 91,
    "hold": "3D",
    "filled_at": 1796861700000,
-   "last_px": 0.07426,
-   "last_bar_ts": 1796953500000
+   "last_px": 0.07341,
+   "last_bar_ts": 1796954400000
   },
   {
    "id": "XPTUSDT-20261210T2015",
@@ -494,8 +494,8 @@
    "winrate": 77,
    "hold": "1D",
    "filled_at": 1796919300000,
-   "last_px": 640.6,
-   "last_bar_ts": 1796953500000
+   "last_px": 641.77,
+   "last_bar_ts": 1796954400000
   },
   {
    "id": "CHIPUSDT-20261211T0947",
@@ -522,12 +522,15 @@
    "opened_at": "2026-12-11T09:47:22+08:00",
    "opened_ts": 1796953642085,
    "status": "open",
-   "filled": false,
+   "filled": true,
    "fills": [],
    "pnl": 0.0,
    "stage": "起爆期",
    "winrate": 80,
-   "hold": "1D"
+   "hold": "1D",
+   "last_bar_ts": 1796954400000,
+   "filled_at": 1796954400000,
+   "last_px": 0.01814
   }
  ],
  "stats": {
