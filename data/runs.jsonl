@@ -188,3 +188,4 @@
 {"ts": "2026-12-11T07:48:06Z", "coarse": 175, "triggered": 25, "analysed": 12, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-11T08:02:55Z", "coarse": 174, "triggered": 33, "analysed": 17, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-11T08:17:18Z", "coarse": 174, "triggered": 30, "analysed": 13, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
+{"ts": "2026-12-11T08:27:06Z", "coarse": 173, "triggered": 29, "analysed": 9, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
