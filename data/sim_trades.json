@@ -1,5 +1,5 @@
 {
- "equity": 1101.03,
+ "equity": 1119.57,
  "start_equity": 1000.0,
  "peak": 1131.0,
  "resets": 0,
@@ -573,9 +573,9 @@
    "stage": "起爆期",
    "winrate": 80,
    "hold": "1D",
-   "last_bar_ts": 1797029100000,
+   "last_bar_ts": 1797031800000,
    "filled_at": 1796954400000,
-   "last_px": 0.01903
+   "last_px": 0.01916
   },
   {
    "id": "NBISUSDT-20261211T1821",
@@ -646,7 +646,7 @@
     "filled": false,
     "expired": true
    },
-   "stop": 0.08557077760000001,
+   "stop": 0.07693,
    "stop0": 0.08557077760000001,
    "tp1": 0.07001245440000001,
    "tp2": 0.062233292800000006,
@@ -659,14 +659,27 @@
     30,
     50
    ],
-   "remaining": 100.0,
+   "remaining": 30.0,
    "opened_at": "2026-12-12T00:46:06+08:00",
    "opened_ts": 1797007566853,
    "status": "open",
    "filled": true,
    "filled_at": 1797007566853,
-   "fills": [],
-   "pnl": 0.0,
+   "fills": [
+    {
+     "pct": 20,
+     "px": 0.07001245440000001,
+     "why": "止盈1",
+     "pnl": 5.94
+    },
+    {
+     "pct": 50.0,
+     "px": 0.07106,
+     "why": "反抽迹象出局（长下影 82%、放量拉升被接）",
+     "pnl": 12.6
+    }
+   ],
+   "pnl": 18.54,
    "stage": "观察期",
    "winrate": 90,
    "hold": "3D",
@@ -680,8 +693,11 @@
    },
    "tf_class": null,
    "eta_tp1": null,
-   "last_bar_ts": 1797029100000,
-   "last_px": 0.07161
+   "last_bar_ts": 1797031800000,
+   "last_px": 0.07097,
+   "tp1_done": true,
+   "runner": true,
+   "signs_done": true
   }
  ],
  "stats": {

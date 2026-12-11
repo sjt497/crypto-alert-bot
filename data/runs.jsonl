@@ -240,3 +240,4 @@
 {"ts": "2026-12-11T22:26:12Z", "coarse": 179, "triggered": 8, "analysed": 5, "min_wr": 70, "gated": 1, "pushed": 0, "empty": false, "cands": [{"sym": "STRNUSDT", "dir": "做空", "wr": 82, "block": "冷却期内"}], "push": [{"sym": "STRNUSDT", "dir": "做空", "wr": 82}]}
 {"ts": "2026-12-11T22:38:53Z", "coarse": 0, "triggered": 0, "analysed": 0, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-11T22:59:11Z", "coarse": 180, "triggered": 8, "analysed": 5, "min_wr": 70, "gated": 1, "pushed": 0, "empty": false, "cands": [{"sym": "STRNUSDT", "dir": "做空", "wr": 79, "block": "冷却期内"}], "push": [{"sym": "STRNUSDT", "dir": "做空", "wr": 79}]}
+{"ts": "2026-12-11T23:52:07Z", "coarse": 181, "triggered": 5, "analysed": 3, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
