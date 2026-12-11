@@ -4849,9 +4849,10 @@ def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
                         t["signs_skip"] = int(t.get("signs_skip") or 0) + 1
                     if _sn >= int(cfg["filters"].get("smart_money_exit_signs", 2)) and not _small:
                         _why = "派发迹象出局" if _is_long else "反抽迹象出局"
-                        # 迹象只砍 70%：假迹象太多（LINEA 砍完又跌 6.4%、SNXX 砍完又涨 18.7%），
-                        # 剩 30% 换成追踪，趋势真结束会被 10EMA 带出来，真反转也只是打平。
-                        _cutp = min(float(cfg["filters"].get("signs_exit_cut_pct", 70.0)),
+                        # 迹象只砍 50%（2026-12-12 从 70% 降下来）：假迹象太多
+                        # （LINEA 砍完又跌 6.4%、SNXX 砍完又涨 18.7%，归因两笔都是「迹象出局太早」），
+                        # 剩 50% 换成追踪，趋势真结束会被 10EMA 带出来，真反转也只是打平。
+                        _cutp = min(float(cfg["filters"].get("signs_exit_cut_pct", 50.0)),
                                     t.get("remaining", 0.0))
                         _sim_close_leg(t, _cutp, _cl, f"{_why}（{_snote}）")
                         t["signs_done"] = True
