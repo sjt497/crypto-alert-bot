@@ -573,9 +573,9 @@
    "stage": "起爆期",
    "winrate": 80,
    "hold": "1D",
-   "last_bar_ts": 1797005700000,
+   "last_bar_ts": 1797007500000,
    "filled_at": 1796954400000,
-   "last_px": 0.0192
+   "last_px": 0.01895
   },
   {
    "id": "NBISUSDT-20261211T1821",
@@ -627,6 +627,56 @@
    "last_bar_ts": 1797000300000,
    "last_px": 92.17,
    "closed_at": "2026-12-11T23:40:59+08:00"
+  },
+  {
+   "id": "STRNUSDT-20261212T0046",
+   "symbol": "STRNUSDT",
+   "base": "STRN",
+   "name": "STRN",
+   "is_stock": false,
+   "dir": "做空",
+   "entry": 0.07693,
+   "leg1_px": 0.07693,
+   "leg1_w": 30.0,
+   "leg2": {
+    "px": 0.07816088,
+    "w": 70.0,
+    "filled": false
+   },
+   "stop": 0.08557077760000001,
+   "stop0": 0.08557077760000001,
+   "tp1": 0.07001245440000001,
+   "tp2": 0.062233292800000006,
+   "lev": 10,
+   "gross_pct": 100.0,
+   "margin": 110.1,
+   "size": 4293.51358378,
+   "tp_split": [
+    20,
+    30,
+    50
+   ],
+   "remaining": 100.0,
+   "opened_at": "2026-12-12T00:46:06+08:00",
+   "opened_ts": 1797007566853,
+   "status": "open",
+   "filled": true,
+   "filled_at": 1797007566853,
+   "fills": [],
+   "pnl": 0.0,
+   "stage": "观察期",
+   "winrate": 90,
+   "hold": "3D",
+   "fc": {
+    "key": null,
+    "dir": null,
+    "conf": null,
+    "bounce": null,
+    "sup": null,
+    "res": null
+   },
+   "tf_class": null,
+   "eta_tp1": null
   }
  ],
  "stats": {
