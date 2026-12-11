@@ -462,6 +462,23 @@ def _factor_heat(hit):
           "重大利空": -40.0, "无": 0.0}.get(str(hit.get("news_level") or "无"), 0.0)
     if hit.get("risk_high") or "高危" in str(hit.get("risk_level") or ""):
         s -= 60.0                      # 貔貅/增发/黑名单：热度再高也不碰
+    # 项目底细（主人点名要看的「公司官网」）：连官网都没有的，热度分直接打折
+    prof = hit.get("cg_profile") or {}
+    if prof:
+        if not prof.get("has_site"):
+            s -= 18.0
+        tw = int(prof.get("twitter") or 0)
+        if tw >= 50000:
+            s += 18.0
+        elif tw >= 5000:
+            s += 10.0
+        elif tw == 0:
+            s -= 8.0
+        tg = int(prof.get("telegram") or 0)
+        if tg >= 20000:
+            s += 8.0
+        elif tg >= 3000:
+            s += 4.0
     return max(-100.0, min(100.0, s))
 
 

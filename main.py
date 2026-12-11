@@ -216,6 +216,7 @@ DEFAULTS: dict[str, Any] = {
         "adv_max_orders": 5,            # 主人定的：最多挂 5 单
         "adv_min_rr": 1.0,              # 盈亏比底线 1:1（上限 1:10000，区间内都可以）
         "cg_trending_enabled": True,    # 新币评估：CoinGecko 热搜（社区热度）
+        "cg_profile_enabled": True,     # 新币评估：项目底细（官网/推特/电报，每币只拉一次）
         "adv_min_conf": 60,             # 预测把握度门槛
         "adv_max_dist_pct": 40.0,       # 离现价超过 40% 的极值位不挂（等不到）
         "adv_ttl_days": 30,             # 最长挂 30 天
@@ -3742,6 +3743,58 @@ def _cg_trending(cfg: dict) -> set:
     return _CG_TREND
 
 
+_CG_PROFILE: dict = {}
+
+
+def _cg_profile(cfg: dict, base: str) -> dict:
+    """项目底细（新币评估用，主人第六条点名要看的「公司官网/社区」）。
+
+    CoinGecko 两步：search 拿到 id，再取 /coins/{id} 的官网链接与社群人数。
+    只在单个币第一次遇到时拉，失败就返回空 dict，绝不影响主流程。
+    """
+    base = str(base or "").upper()
+    if not base:
+        return {}
+    if base in _CG_PROFILE:
+        return _CG_PROFILE[base]
+    prof: dict = {}
+    _CG_PROFILE[base] = prof
+    if not cfg["filters"].get("cg_profile_enabled", True):
+        return prof
+    try:
+        res = _safe_get("https://api.coingecko.com/api/v3/search",
+                        {"query": base}, quiet=True) or {}
+        cid = ""
+        for c in (res.get("coins") or []):
+            if str(c.get("symbol") or "").upper() == base:
+                cid = c.get("id") or ""
+                break
+        if not cid:
+            return prof
+        d = _safe_get(f"https://api.coingecko.com/api/v3/coins/{cid}",
+                      {"localization": "false", "tickers": "false",
+                       "market_data": "false", "community_data": "true",
+                       "developer_data": "false"}, quiet=True) or {}
+        links = d.get("links") or {}
+        homes = [u for u in (links.get("homepage") or []) if u]
+        cd = d.get("community_data") or {}
+        prof = {
+            "id": cid,
+            "has_site": bool(homes),
+            "site": homes[0] if homes else "",
+            "twitter": int(cd.get("twitter_followers") or 0),
+            "telegram": int(cd.get("telegram_channel_user_count") or 0),
+            "reddit": int(cd.get("reddit_subscribers") or 0),
+            "categories": (d.get("categories") or [])[:3],
+        }
+        _CG_PROFILE[base] = prof
+        print(f"项目底细 {base}：官网 {'有' if prof['has_site'] else '无'}"
+              f"｜推特 {prof['twitter']}｜电报 {prof['telegram']}")
+    except Exception as err:  # noqa: BLE001
+        print(f"  [warn] 项目底细取不到 {base}：{err}")
+    return prof
+
+
 def assess_forecast(hit: dict, cfg: dict) -> None:
     """多尺度预测（2026-12-11 新增）：10 个周期方向 + 关键位 + 把握度，并把胜率与预测绑定。
 
@@ -3755,6 +3808,7 @@ def assess_forecast(hit: dict, cfg: dict) -> None:
         return
     try:
         hit["cg_trending"] = str(hit.get("base") or "").upper() in _cg_trending(cfg)
+        hit["cg_profile"] = _cg_profile(cfg, hit.get("base"))
         fc = forecast_mod.build(cfg, hit, fetch_klines)
     except Exception as err:  # noqa: BLE001
         hit["fc"] = {"ok": False, "why": f"预测失败：{err}"}
