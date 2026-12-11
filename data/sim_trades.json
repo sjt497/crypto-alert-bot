@@ -1,7 +1,7 @@
 {
- "equity": 1093.65,
+ "equity": 1131.0,
  "start_equity": 1000.0,
- "peak": 1093.65,
+ "peak": 1131.0,
  "resets": 0,
  "trades": [
   {
@@ -397,10 +397,10 @@
     30,
     50
    ],
-   "remaining": 80.0,
+   "remaining": 0.0,
    "opened_at": "2026-12-10T08:04:49+08:00",
    "opened_ts": 1796861089865,
-   "status": "open",
+   "status": "closed_win",
    "filled": true,
    "fills": [
     {
@@ -408,16 +408,31 @@
      "px": 0.06945274285714284,
      "why": "止盈1",
      "pnl": 10.46
+    },
+    {
+     "pct": 70.0,
+     "px": 0.07337,
+     "why": "反抽迹象出局（长下影 80%、放量拉升被接、连阳量增）",
+     "pnl": 18.03
+    },
+    {
+     "pct": 10.0,
+     "px": 0.07716971428571427,
+     "why": "移动止盈",
+     "pnl": -0.0
     }
    ],
-   "pnl": 10.46,
+   "pnl": 28.49,
    "stage": "潜伏期",
    "winrate": 91,
    "hold": "3D",
    "filled_at": 1796861700000,
    "last_px": 0.06804,
-   "last_bar_ts": 1796969700000,
-   "tp1_done": true
+   "last_bar_ts": 1796973300000,
+   "tp1_done": true,
+   "signs_done": true,
+   "runner": true,
+   "closed_at": "2026-12-11T15:48:04+08:00"
   },
   {
    "id": "XPTUSDT-20261210T2015",
@@ -480,7 +495,7 @@
    "is_stock": true,
    "dir": "做空",
    "entry": 653.83506,
-   "stop": 719.5774575000002,
+   "stop": 653.83506,
    "stop0": 719.5774575000002,
    "tp1": 634.87384326,
    "tp2": 615.91262652,
@@ -493,19 +508,35 @@
     40,
     30
    ],
-   "remaining": 100.0,
+   "remaining": 0.0,
    "opened_at": "2026-12-11T00:06:23+08:00",
    "opened_ts": 1796918783159,
-   "status": "open",
+   "status": "closed_win",
    "filled": true,
-   "fills": [],
-   "pnl": 0.0,
+   "fills": [
+    {
+     "pct": 70.0,
+     "px": 641.9,
+     "why": "反抽迹象出局（放量拉升被接、连阳量增）",
+     "pnl": 13.49
+    },
+    {
+     "pct": 30.0,
+     "px": 641.8,
+     "why": "跌破 15m 10EMA 出局",
+     "pnl": 5.83
+    }
+   ],
+   "pnl": 19.32,
    "stage": "观察期",
    "winrate": 77,
    "hold": "1D",
    "filled_at": 1796919300000,
    "last_px": 640.43,
-   "last_bar_ts": 1796969700000
+   "last_bar_ts": 1796971500000,
+   "signs_done": true,
+   "runner": true,
+   "closed_at": "2026-12-11T15:48:04+08:00"
   },
   {
    "id": "CHIPUSDT-20261211T0947",
@@ -538,16 +569,16 @@
    "stage": "起爆期",
    "winrate": 80,
    "hold": "1D",
-   "last_bar_ts": 1796969700000,
+   "last_bar_ts": 1796975100000,
    "filled_at": 1796954400000,
-   "last_px": 0.01816
+   "last_px": 0.01793
   }
  ],
  "stats": {
-  "n": 7,
-  "win": 5,
+  "n": 9,
+  "win": 7,
   "loss": 2,
   "be": 0,
-  "pnl": 83.19
+  "pnl": 131.0
  }
 }
