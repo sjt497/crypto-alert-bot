@@ -201,3 +201,4 @@
 {"ts": "2026-12-11T13:32:40Z", "coarse": 179, "triggered": 8, "analysed": 1, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-11T13:47:21Z", "coarse": 177, "triggered": 11, "analysed": 5, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-11T14:02:58Z", "coarse": 177, "triggered": 12, "analysed": 4, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
+{"ts": "2026-12-11T14:16:32Z", "coarse": 176, "triggered": 16, "analysed": 6, "min_wr": 70, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "WOOUSDT", "dir": "观望", "wr": 57, "block": "观望：等回踩（单根 5m 已涨 9.9%，追进去容易被套）"}], "push": []}
