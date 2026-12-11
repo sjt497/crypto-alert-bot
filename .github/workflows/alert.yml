@@ -83,7 +83,8 @@ jobs:
           mkdir -p data
           # sim_trades.json 必须一起回写：Actions 每次都是全新 checkout，
           # 不回写账本等于每轮都从 1000u 重开，历史模拟单全丢，复盘永远空白
-          git add state.json data/runs.jsonl data/sim_trades.json data/pending.json 2>/dev/null || git add state.json
+          # data/tuned.json 是归因闭环落下来的参数覆盖，必须回写，否则每轮都从默认值重开
+          git add state.json data/runs.jsonl data/sim_trades.json data/pending.json data/attrib.json data/tuned.json 2>/dev/null || git add state.json
           git commit -m "chore: update alert state + run log [skip ci]" || echo "no state change"
           # 运行期间如果有人推了代码（我改代码时就是这样），直接 push 会被拒 → 状态白写、账本丢
           # 先 rebase 把远端改动拉下来，冲突时以本轮的 state 为准（-X ours）

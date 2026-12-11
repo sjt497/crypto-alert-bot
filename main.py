@@ -31,6 +31,7 @@ from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import hmac
 import json
+import math
 import os
 import random
 import re
@@ -197,6 +198,13 @@ DEFAULTS: dict[str, Any] = {
         # 止盈2 成交 → 止损移到止盈1（锁定 1R，不再把到手的利润还回去）。
         # 股票代币止损下限：正股振幅小，10% 止损配 1% 止盈是必亏结构（XAU -2.05u 的根因）
         "stock_stop_min_pct": 1.5,
+        # 2026-12-12 归因驱动：股票代币止损 = 日内振幅 × 该倍数（放在噪音之外）
+        "stock_stop_amp_mult": 0.8,
+        # 股票代币止盈1 = 日内振幅 × 该倍数（一天能走完的距离），且至少 1R
+        "stock_tp_amp_mult": 1.0,
+        "stock_stop_max_pct": 35.0,
+        # 非股票止损的噪声地板（百分比），防止 1:1 护栏把止损收进噪音里
+        "stop_pct_floor_pct": 2.0,
         # 低位要「止跌」才算吸筹：还在跌的一律按下跌延续算，否则单边下跌里长期永远看多，
         # 顺势做空全被判冲突观望
         "long_view_need_stop_fall": True,
@@ -204,7 +212,12 @@ DEFAULTS: dict[str, Any] = {
         "trail_after_tp1": True,
         # 迹象出局只平 70%：反抽/派发迹象经常是假信号（LINEA 出局后又跌 6.4%、
         # SNXX 出局后又涨 18.7%），剩 30% 交给 15m 10EMA 追踪，别把整段趋势一次砍掉。
-        "signs_exit_cut_pct": 70.0,
+        "signs_exit_cut_pct": 50.0,
+        # 2026-12-12 归因驱动（修「止损上移过早」）：保本/锁利都往后挪，别刚翻红就锁死
+        "be_at_r": 1.5,
+        "lock_at_r": 3.0,
+        # 止盈1 成交后剩下的腿交给 15m 10EMA 追踪（不再死守成本线）
+        "runner_after_tp1": True,
         # ---- 预测模型（2026-12-11 新增）----
         # 胜率 = 因子分 + clamp((把握度-60)×0.35, -12, +8)，方向相反再 -8。
         # 「有把握=高胜率、看不清=低胜率」就是靠这一条落地的。
@@ -389,8 +402,11 @@ def load_config(path: str | None) -> dict:
     if Path(config_path).exists():
         with open(config_path, "r", encoding="utf-8") as f:
             user_cfg = yaml.safe_load(f) or {}
-        return deep_merge(DEFAULTS, user_cfg)
-    return DEFAULTS
+        cfg = deep_merge(DEFAULTS, user_cfg)
+    else:
+        cfg = deep_merge(DEFAULTS, {})
+    # 归因闭环落下来的参数覆盖（data/tuned.json）：删掉这个文件即回滚到配置默认
+    return _apply_tuned(cfg)
 
 
 # ---------------------------------------------------------------------------
@@ -3206,13 +3222,32 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
     tp2_pct = stop_pct * float(r_mul[1])
     amp24 = float(hit.get("amplitude") or 0.0)
     cap_note = ""
-    if hit.get("is_stock"):
-        if amp24 > 0:
-            ceil = max(float(f.get("tp_min_pct", 0.8)), amp24 * float(f.get("tp_amp_mult", 0.5)))
-            if tp1_pct > ceil + 1e-9:
-                tp1_pct = ceil
-                cap_note = "（受正股振幅限制）"
-            tp2_pct = min(tp2_pct, ceil * 2)
+    _px_now = float(hit.get("price") or 0.0)
+    atr15_pct = (float(hit.get("atr5m") or 0.0) / _px_now * 100.0) if _px_now > 0 else 0.0
+    if hit.get("is_stock") and amp24 > 0:
+        # 2026-12-12 归因驱动（修「止损太紧」「盈亏比倒挂」）：
+        # 旧逻辑把止损压到 振幅×0.5 当天花板，NET 只剩 1.42%、XAU 10% 止损配 1.08% 止盈（rr 0.11）。
+        # 复盘显示这些止损全被日内噪音扫掉、事后还走 2.2~9.1%。
+        # 新逻辑：止损放在「日内振幅 80% 之外」（含 1.5×ATR15 噪声带），止盈1 至少等于振幅本身。
+        _old_stop = stop_pct
+        _floor = max(float(f.get("stock_stop_min_pct", 1.5)),
+                     amp24 * float(f.get("stock_stop_amp_mult", 0.8)),
+                     1.5 * atr15_pct)
+        stop_pct = min(_floor, float(f.get("stock_stop_max_pct", 35.0)))
+        tp1_pct = max(stop_pct, amp24 * float(f.get("stock_tp_amp_mult", 1.0)))
+        tp2_pct = max(tp1_pct * 1.2, tp1_pct * 2.0)
+        # 止损放宽 → 按比例降杠杆，单笔亏损 u 保持原样（不放宽风险敞口）
+        if stop_pct > _old_stop + 1e-9 and _old_stop > 0:
+            _new_lev = max(1, int(math.floor(lev * _old_stop / stop_pct)))
+            if _new_lev < lev:
+                hit["plan_lev"] = _new_lev
+                lev = _new_lev
+                cap_note = (f"（止损按日内振幅 {amp24:.1f}% 定在 {stop_pct:.1f}%，"
+                            f"杠杆随之下调保持亏损额不变）")
+            else:
+                cap_note = f"（止损按日内振幅 {amp24:.1f}% 定在 {stop_pct:.1f}%）"
+        else:
+            cap_note = f"（止损按日内振幅 {amp24:.1f}% 定在 {stop_pct:.1f}%）"
     elif amp24 > 0:
         cap1 = amp24 * float(f.get("tp_amp_cap_mult", 2.5))
         if tp1_pct > cap1 + 1e-9:
@@ -3223,18 +3258,7 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
     tp1_pct = max(floor_pct, tp1_pct)
     tp2_pct = max(tp1_pct * 1.2, tp2_pct)
 
-    # ① 先定止损天花板（股票代币专用）：止损不能比正股一天能走的距离还远。
-    # XAU 就是死在这里——止盈1 被正股振幅压到 1.08%，止损还是 10%，
-    # 赢 30% 仓赚 1.64u、亏 70% 仓亏 3.69u，胜率再高也是必亏结构。
-    # 所以止损改用和止盈同一把尺子（正股振幅天花板），下限 stock_stop_min_pct。
-    if hit.get("is_stock") and amp24 > 0:
-        _ceil_s = max(float(f.get("stock_stop_min_pct", 1.5)),
-                      amp24 * float(f.get("tp_amp_mult", 0.5)))
-        if stop_pct > _ceil_s + 1e-9:
-            stop_pct = _ceil_s
-            cap_note = (cap_note or "") + "（止损收到正股振幅内）"
-
-    # ② 再修盈亏比（顺序很重要：护栏必须在天花板之后跑，否则会把天花板重新撑回去）。
+    # ② 再修盈亏比（顺序很重要：护栏必须在止损定档之后跑，否则会把结构位重新撑回去）。
     # 目标比止损还近 = 目标当天根本走不到 1R，这种单子赢小亏大。
     #   股票代币：抬止盈1 到止损距离（止损已锚在正股振幅上，不能为了配比把止损放大）
     #   其它币  ：把止损收到止盈1 的距离，下限 stop_pct_min
@@ -3244,8 +3268,17 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
             tp2_pct = max(tp2_pct, tp1_pct * 1.2)
             cap_note = (cap_note or "") + "（止盈1 抬到 1R，保证至少 1:1）"
         else:
-            stop_pct = max(float(f.get("stop_pct_min", 10.0)), tp1_pct)
-            cap_note = (cap_note or "") + "（止损同步收到目标距离，保证 1:1）"
+            # 非股票：把止损收到目标距离，但止损不能收到噪音里（2% 或 2×ATR15 兜底）。
+            # 旧写法 max(stop_pct_min=10, tp1) 在「振幅小 + 目标被振幅压过」时反而把
+            # 止损撑回 10%，BTC 这种就是 rr 0.87 的倒挂单。
+            _floor_stop = max(float(f.get("stop_pct_floor_pct", 2.0)), 2.0 * atr15_pct)
+            stop_pct = max(min(stop_pct, tp1_pct), min(_floor_stop, tp1_pct))
+            cap_note = (cap_note or "") + "（止损同步收到目标距离，保证至少 1:1）"
+    # 兜底：止损已到噪声地板还是比目标远 → 抬目标，绝不留下倒挂单（主人底线 1:1）
+    if tp1_pct + 1e-9 < stop_pct:
+        tp1_pct = stop_pct
+        tp2_pct = max(tp2_pct, tp1_pct * 1.2)
+        cap_note = (cap_note or "") + "（止盈1 抬到 1R）"
     hit["plan_tp_cap_note"] = cap_note
 
     hit["plan_stop_price_pct"] = round(stop_pct, 1)
@@ -4781,6 +4814,11 @@ def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
                     if cfg["filters"].get("trail_after_tp1", True):
                         # 止盈1 到手 → 止损收到成本，这笔最差也就打平（XAU 就是死在这里）
                         t["stop"] = t["entry"]
+                    if cfg["filters"].get("runner_after_tp1", True):
+                        # 2026-12-12 归因驱动（修「止损上移过早」）：
+                        # HOOD 保本出局后行情又走 6.7%（8h +9.1%）、TRUST +4.9%。
+                        # 保本不等于离场：剩下的腿交给 15m 10EMA 追踪，趋势真结束才走。
+                        t["runner"] = True
             if t.get("remaining", 0) > 0 and not t.get("tp2_done"):
                 reached = (hi >= t["tp2"]) if _is_long else (lo <= t["tp2"])
                 if reached:
@@ -5082,6 +5120,173 @@ def _sim_attr_line(t: dict, cfg: dict, require_post: bool = True) -> str:
     return f"归因：{verdict} ｜ 持仓期最多顺 {mfe:+.1f}% / 逆 {mae:+.1f}% ｜ {tail}"
 
 
+# ---------------------------------------------------------------------------
+# 归因闭环：统计 → 找最大漏钱口子 → 自动挪一格参数（带冷却/上限/可回滚）
+# 主人 2026-12-12 指出的问题：归因只打印不动作，等于白做。这里把它接上执行端。
+# ---------------------------------------------------------------------------
+ATTRIB_TAGS = ("止损太紧", "迹象出局太早", "止损上移过早", "到期平仓", "盈亏比倒挂", "按计划走完")
+# 归因类 → (参数名, 每次调整量, 下限, 上限)
+ATTRIB_TUNE = {
+    "止损太紧": ("stock_stop_amp_mult", 0.2, 0.6, 1.4),
+    "迹象出局太早": ("signs_exit_cut_pct", -10.0, 30.0, 60.0),
+    "止损上移过早": ("be_at_r", 0.5, 1.0, 3.0),
+    "盈亏比倒挂": ("stock_tp_amp_mult", 0.2, 1.0, 1.6),
+}
+# 只统计「当前口径」下单的子：老单是旧规则生成的（止损压到振幅×0.5、止盈被压扁），
+# 它们永远归因成「止损太紧/倒挂」，拿它们调参等于给已经修掉的问题反复挪参数。
+ATTRIB_SINCE = "2026-12-12T06:30:00+08:00"
+ATTRIB_MIN_N = 8          # 归因样本少于这个数不下结论（7 单就说「止损太紧」是过拟合）
+ATTRIB_TOP_RATIO = 0.35   # 最大口子占比阈值
+ATTRIB_COOLDOWN_H = 72    # 同一参数 72h 内只调一次，防止一轮行情把参数推到底
+
+
+def _tuned_path() -> str:
+    return os.path.join(DATA_DIR, "tuned.json")
+
+
+def _tuned_load() -> dict:
+    try:
+        with open(_tuned_path(), "r", encoding="utf-8") as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else {}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _tuned_save(d: dict) -> None:
+    try:
+        os.makedirs(DATA_DIR, exist_ok=True)
+        with open(_tuned_path(), "w", encoding="utf-8") as f:
+            json.dump(d, f, ensure_ascii=False, indent=2)
+    except Exception as err:  # noqa: BLE001
+        print(f"  [归因] tuned.json 写入失败：{err}")
+
+
+def _apply_tuned(cfg: dict) -> dict:
+    """把 data/tuned.json 里的参数覆盖进 cfg["filters"]（只认已知键，不做任意注入）。"""
+    d = _tuned_load()
+    params = d.get("params") or {}
+    if not params:
+        return cfg
+    base = DEFAULTS.get("filters") or {}
+    f = dict(cfg.get("filters") or {})
+    for k, v in params.items():
+        if k not in base and k not in f:
+            continue
+        try:
+            f[k] = float(v)
+        except (TypeError, ValueError):
+            continue
+    cfg["filters"] = f
+    print(f"  [归因] 已加载自动调参 overlay：{', '.join(f'{k}={f[k]:g}' for k in params if k in f)}")
+    return cfg
+
+
+def _attrib_digest(cfg: dict, led: dict) -> list[str]:
+    """归因统计 + 闭环动作，返回要贴进复盘的几行。"""
+    f = cfg.setdefault("filters", {})
+    _since = 0.0
+    try:
+        _since = datetime.fromisoformat(ATTRIB_SINCE).timestamp()
+    except (TypeError, ValueError):
+        _since = 0.0
+    trades = []
+    for t in led.get("trades", []):
+        if t.get("status") in ("open", "unfilled"):
+            continue
+        try:
+            if _since and datetime.fromisoformat(str(t.get("closed_at"))).timestamp() < _since:
+                continue
+        except (TypeError, ValueError):
+            pass
+        trades.append(t)
+    cnt = {k: 0 for k in ATTRIB_TAGS}
+    for t in trades:
+        al = str(t.get("attr_line") or "")
+        for k in ATTRIB_TAGS:
+            if k in al:
+                cnt[k] += 1
+    n_attr = sum(1 for t in trades if str(t.get("attr_line") or "").strip())
+    rec: dict[str, Any] = {
+        "updated_at": datetime.now(TZ_CN).isoformat(timespec="seconds"),
+        "since": ATTRIB_SINCE,
+        "closed": len(trades),
+        "attributed": n_attr,
+        "counts": cnt,
+        "params": {k: f.get(k) for k in ("stock_stop_amp_mult", "stock_tp_amp_mult",
+                                         "signs_exit_cut_pct", "be_at_r", "lock_at_r",
+                                         "runner_after_tp1")},
+    }
+    lines: list[str] = []
+    _hit = [f"{k} {v}" for k, v in cnt.items() if v]
+    if _hit:
+        lines.append("归因统计：" + " / ".join(_hit))
+
+    def _flush(msg: str) -> list[str]:
+        rec["verdict"] = msg
+        try:
+            os.makedirs(DATA_DIR, exist_ok=True)
+            with open(os.path.join(DATA_DIR, "attrib.json"), "w", encoding="utf-8") as fp:
+                json.dump(rec, fp, ensure_ascii=False, indent=2)
+        except Exception as err:  # noqa: BLE001
+            print(f"  [归因] attrib.json 写入失败：{err}")
+        lines.append("归因闭环：" + msg)
+        return lines
+
+    if n_attr < ATTRIB_MIN_N:
+        return _flush(f"当前口径归因样本 {n_attr}/{ATTRIB_MIN_N}（{ATTRIB_SINCE[:10]} 之后的单子），"
+                      f"不下结论、不动参数（样本不够就调参数=过拟合）")
+
+    # 「按计划走完」是好结果，不是漏钱口子，不参与 TOP1 评选（只参与展示）
+    _cand = {k: v for k, v in cnt.items() if k != "按计划走完"}
+    top_k, top_v = max(_cand.items(), key=lambda kv: (kv[1], -ATTRIB_TAGS.index(kv[0])))
+    ratio = top_v / n_attr
+    rec["top"] = top_k
+    rec["top_ratio"] = round(ratio, 3)
+    if top_v == 0:
+        return _flush("没有可归因的口子，维持参数")
+    if ratio < ATTRIB_TOP_RATIO:
+        return _flush(f"最大口子 {top_k} {top_v}/{n_attr}（{ratio * 100:.0f}%）未到 "
+                      f"{ATTRIB_TOP_RATIO * 100:.0f}% 阈值，维持参数")
+    if top_k not in ATTRIB_TUNE:
+        return _flush(f"最大口子 {top_k} {top_v}/{n_attr}（{ratio * 100:.0f}%），该类没有自动调参规则，"
+                      f"留人工判断（改入场端，不是挪止损/止盈）")
+
+    param, delta, lo, hi = ATTRIB_TUNE[top_k]
+    cur = float(f.get(param, (DEFAULTS.get("filters") or {}).get(param, lo)))
+    new = max(lo, min(hi, round(cur + delta, 4)))
+    tuned = _tuned_load()
+    tuned.setdefault("params", {})
+    tuned.setdefault("history", [])
+    last_ts = 0.0
+    for h in tuned["history"]:
+        if h.get("param") != param:
+            continue
+        try:
+            last_ts = max(last_ts, datetime.fromisoformat(str(h.get("ts"))).timestamp())
+        except (TypeError, ValueError):
+            pass
+    cooling = bool(last_ts) and (time.time() - last_ts) < ATTRIB_COOLDOWN_H * 3600
+    head = f"最大口子 {top_k} {top_v}/{n_attr}（{ratio * 100:.0f}%）"
+    if cooling:
+        return _flush(f"{head} → {param}={cur:g} 冷却中（{ATTRIB_COOLDOWN_H}h 内已调过），本轮不动")
+    if abs(new - cur) < 1e-9:
+        return _flush(f"{head} → {param}={cur:g} 已到边界（{lo:g}~{hi:g}），不再挪，"
+                      f"剩下的要在入场端解决")
+    tuned["params"][param] = new
+    tuned["history"].append({
+        "ts": datetime.now(TZ_CN).isoformat(timespec="seconds"),
+        "param": param, "from": cur, "to": new,
+        "reason": f"{top_k} {top_v}/{n_attr}",
+    })
+    tuned["history"] = tuned["history"][-40:]
+    _tuned_save(tuned)
+    f[param] = new
+    rec["action"] = {"param": param, "from": cur, "to": new}
+    return _flush(f"{head} → 自动调 {param} {cur:g} → {new:g}（下一轮生效，"
+                  f"{ATTRIB_COOLDOWN_H}h 内不再重复调；删 data/tuned.json 即回滚）")
+
+
 def sim_report(events: list[dict], led: dict, cfg: dict | None = None) -> str:
     """本轮结算复盘文本（lark_md）。没有事件返回空串。"""
 
@@ -5147,17 +5352,19 @@ def sim_report(events: list[dict], led: dict, cfg: dict | None = None) -> str:
         )
         if led.get("resets"):
             lines.append(f"（本金已重置 {led['resets']} 次）")
-        # 根因统计：把每笔归因里的关键词汇总，一眼看出当前最大的漏钱口子在哪
-        _tags = ("止损太紧", "迹象出局太早", "止损上移过早", "到期平仓", "盈亏比倒挂", "按计划走完")
-        _cnt = {k: 0 for k in _tags}
-        for _t in led.get("trades", []):
-            _al = str(_t.get("attr_line") or "")
-            for _k in _tags:
-                if _k in _al:
-                    _cnt[_k] += 1
-        _hit = [f"{k} {v}" for k, v in _cnt.items() if v]
-        if _hit:
-            lines.append("归因统计：" + " / ".join(_hit))
+        # 根因统计 → 闭环：统计完必须落到参数上，否则复盘等于只解释不改进
+        if cfg:
+            lines.extend(_attrib_digest(cfg, led))
+        else:
+            _cnt = {k: 0 for k in ATTRIB_TAGS}
+            for _t in led.get("trades", []):
+                _al = str(_t.get("attr_line") or "")
+                for _k in ATTRIB_TAGS:
+                    if _k in _al:
+                        _cnt[_k] += 1
+            _hit = [f"{k} {v}" for k, v in _cnt.items() if v]
+            if _hit:
+                lines.append("归因统计：" + " / ".join(_hit))
     return "\n".join(lines)
 
 
@@ -5881,15 +6088,15 @@ def monitor_positions(cfg: dict, led: dict, minutes: float, dry_run: bool = Fals
                 t["tp1_done"] = True
                 t["stop"] = t["tp1"] if cfg["filters"].get("trail_after_tp1", True) else t["entry"]
             else:
-                # ② 止损上移：到 1R 保本、到 2R 锁 1R（预测方向没变才移，方向翻脸先不动止损）
+                # ② 止损上移：到 be_at_r(1.5R) 保本、到 lock_at_r(3R) 锁 1R（预测方向没变才移）
                 _r = abs(t["tp1"] - t["entry"]) / max(1e-12, abs(t["stop0"] - t["entry"])) if t.get("tp1") else 1.0
                 _prof = (t["entry"] - px) if not _is_long else (px - t["entry"])
                 if _prof > 0 and _r > 0:
                     _rr = _prof / max(1e-12, abs(t["stop0"] - t["entry"]))
                     _new = None
-                    if _rr >= 2.0:
+                    if _rr >= float(cfg["filters"].get("lock_at_r", 3.0)):
                         _new = t["tp1"]
-                    elif _rr >= 1.0:
+                    elif _rr >= float(cfg["filters"].get("be_at_r", 1.5)):
                         _new = t["entry"]
                     if _new is not None:
                         _better = (not _is_long and _new < t["stop"]) or (_is_long and _new > t["stop"])
