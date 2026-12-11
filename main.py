@@ -5701,8 +5701,10 @@ def pending_round(cfg: dict, led: dict, tickers: list, hits: list, dry_run: bool
         if (h["st_dir"] == "做空" and not (stop > px > tgt)) or (h["st_dir"] == "做多" and not (stop < px < tgt)):
             continue
         ttl = min(int(adv.get("ttl_days") or 7), int(f.get("adv_ttl_days", 30)))
-        hold = {"分钟级": "1D", "小时级": "1D", "日内级": "3D", "周级": "1W",
-                "月级": "1M", "季度级": "3M", "半年级": "6M", "年级": "1Y"}.get(h.get("fc_tf"), "1W")
+        # 持仓档位按「走到目标要多久」算（1:10 的目标通常很远，不能按 1D 到期平掉）
+        hold = x.get("hold") or {"分钟级": "1D", "小时级": "1D", "日内级": "3D", "周级": "1W",
+                                 "月级": "1M", "季度级": "3M", "半年级": "6M", "年级": "1Y"}.get(
+                                     h.get("fc_tf"), "1W")
         orders.append({
             "id": f"{h['symbol']}-{datetime.now(TZ_CN).strftime('%Y%m%dT%H%M')}",
             "symbol": h["symbol"], "base": h.get("base"), "dir": h["st_dir"],
@@ -5840,6 +5842,53 @@ def _monitor_tail(cfg: dict, dry_run: bool, led: dict | None = None) -> None:
         push_text("\n".join(_lines), cfg)
 
 
+def cli_forecast(cfg: dict, sym: str) -> int:
+    """单独跑预测模型，用于验证/调参：不推送、不下单。"""
+    if forecast_mod is None:
+        print("forecast.py 未加载，无法预测。")
+        return 1
+    sym = sym.upper()
+    if not sym.endswith("USDT"):
+        sym += "USDT"
+    tickers = fetch_tickers(cfg)
+    px = 0.0
+    row = None
+    for t in tickers:
+        if t.get("symbol") == sym:
+            row = t
+            try:
+                px = float(t.get("lastPrice") or 0)
+            except (TypeError, ValueError):
+                px = 0.0
+            break
+    if not px:
+        print(f"取不到 {sym} 的现价（可能不在 Gate/OKX 永续里）。")
+        return 1
+    hit = {"symbol": sym, "price": px, "vol_ratio": 1.0, "vol_ratio_5m": 1.0,
+           "chg24": float(row.get("change24h") or 0) if row else 0.0}
+    try:
+        assess_oi(hit, cfg)
+    except Exception as err:  # noqa: BLE001
+        print(f"  [warn] 合约持仓取不到：{err}")
+    fc = forecast_mod.build(cfg, hit, fetch_klines, verbose=True)
+    if not fc.get("ok"):
+        print(f"预测失败：{fc.get('why')}")
+        return 1
+    print(f"\n{sym} 现价 {fmt_price(px)}")
+    print(f"🔮 预测：{forecast_mod.horizon_line(fc)}")
+    _l2 = forecast_mod.horizon_line(fc, keys=("3M", "6M", "1Y"))
+    if _l2:
+        print(f"　　　　{_l2}")
+    print(f"📐 关键位：{forecast_mod.level_line(fc, px)}")
+    print(f"⏱️ 交易周期：{fc.get('best_tf')} ｜ {fc.get('best_tf_why')}")
+    _sup = fc.get("support")
+    _tp = abs(px - float(_sup)) if _sup else 0
+    print(f"⏳ 到支撑 {fmt_price(_sup)} 预计：{forecast_mod.eta_text(_tp / px * 100 if px else 0, fc)}")
+    print(f"反抽概率：{fc.get('bounce_prob')}%")
+    print(f"优势位：{forecast_mod.adv_line(fc.get('adv') or {})}")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="山寨币异动监控 → 飞书推送 v2")
     parser.add_argument("--dry-run", action="store_true", help="只打印，不推送、不写状态")
@@ -5847,6 +5896,8 @@ def main() -> int:
     parser.add_argument("--no-enrich", action="store_true", help="跳过合约体检/新闻/换手率")
     parser.add_argument("--test-push", action="store_true", help="发一张测试卡片验证通道，不拉行情")
     parser.add_argument("--debug-scores", action="store_true", help="打印每个候选的胜率明细（调权重用）")
+    parser.add_argument("--forecast", metavar="SYM",
+                        help="只跑预测模型：打印该币 10 个周期的方向/关键位/交易周期/反抽概率/优势位")
     parser.add_argument("--explain", metavar="SYM",
                         help="只跑一个币的全链路，逐道闸门打印判定与拦下原因（复盘定位「为什么观望」用）")
     parser.add_argument("--stats", type=int, nargs="?", const=24, default=None,
@@ -5897,6 +5948,10 @@ def main() -> int:
         else:
             print(f"[情绪] CryptoPanic: 看涨 {cp['pos']} / 看跌 {cp['neg']}，新闻 {len(cp['titles'])} 条")
         return 0
+
+    if args.forecast:
+        cfg = load_config(args.config)
+        return cli_forecast(cfg, args.forecast)
 
     if args.explain:
         return explain_symbol(args.explain, cfg)

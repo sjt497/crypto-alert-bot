@@ -420,8 +420,14 @@ def build(cfg, hit, fetch_klines, verbose: bool = False):
         short_stop = short_px + 0.6 * atr_d
         long_px = min(sup20 * 1.001, price * 0.992)
         long_stop = long_px - 0.6 * atr_d
-        tgt_down = out.get("1M", {}).get("sup") or out.get("1w", {}).get("sup") or sup20 * 0.85
-        tgt_up = out.get("1M", {}).get("res") or out.get("1w", {}).get("res") or res20 * 1.15
+        # 目标位取「长周期结构里最远的那道支撑/阻力」：主人要的是 1:10 以上的盈亏比，
+        # 目标只放到 1 个月支撑永远凑不够 10 倍，所以往 3 个月/半年/1 年里找最深的一档。
+        _sups = [float((out.get(k) or {}).get("sup") or 0) for k in ("1w", "1M", "3M", "6M", "1Y")]
+        _ress = [float((out.get(k) or {}).get("res") or 0) for k in ("1w", "1M", "3M", "6M", "1Y")]
+        _sups = [v for v in _sups if 0 < v < sup20 * 0.999]
+        _ress = [v for v in _ress if v > res20 * 1.001]
+        tgt_down = min(_sups) if _sups else sup20 * 0.85
+        tgt_up = max(_ress) if _ress else res20 * 1.15
         rr_short = (short_px - tgt_down) / max(1e-9, short_stop - short_px)
         rr_long = (tgt_up - long_px) / max(1e-9, long_px - long_stop)
         # 离现价越远，需要等越久：5% 内 7 天、15% 内 14 天、再远 30 天（主人允许挂到一个月）
@@ -430,9 +436,13 @@ def build(cfg, hit, fetch_klines, verbose: bool = False):
         adv = {
             "ok": True,
             "short": {"px": short_px, "stop": short_stop, "tgt": tgt_down,
-                      "rr": round(rr_short, 1), "dist": round((short_px / price - 1) * 100, 2)},
+                      "rr": round(rr_short, 1), "dist": round((short_px / price - 1) * 100, 2),
+                      "hold": hold_tag((short_px - tgt_down) / max(1e-9, price) * 100, atr_d_pct),
+                      "tgt_dist": round((tgt_down / price - 1) * 100, 1)},
             "long": {"px": long_px, "stop": long_stop, "tgt": tgt_up,
-                     "rr": round(rr_long, 1), "dist": round((long_px / price - 1) * 100, 2)},
+                     "rr": round(rr_long, 1), "dist": round((long_px / price - 1) * 100, 2),
+                     "hold": hold_tag((tgt_up - long_px) / max(1e-9, price) * 100, atr_d_pct),
+                     "tgt_dist": round((tgt_up / price - 1) * 100, 1)},
             "res20": res20, "sup20": sup20, "atr_d_pct": round(atr_d_pct, 2),
             "ttl_days": ttl,
         }
@@ -626,6 +636,26 @@ def _short(x: float) -> str:
     return f"{x:.6f}"
 
 
+def hold_tag(dist_pct: float, atr_d_pct: float) -> str:
+    """走到目标要拿多久：随机游走口径 天数 ≈ (目标幅度 ÷ 日波动)²，映射到持仓档位。"""
+    if atr_d_pct <= 0:
+        return "1W"
+    days = (abs(dist_pct) / atr_d_pct) ** 2
+    if days <= 1:
+        return "1D"
+    if days <= 3:
+        return "3D"
+    if days <= 10:
+        return "1W"
+    if days <= 45:
+        return "1M"
+    if days <= 135:
+        return "3M"
+    if days <= 300:
+        return "6M"
+    return "1Y"
+
+
 def adv_line(adv: dict) -> str:
     """优势位一行：挂单点 + 距离 + 盈亏比 + 预计挂多久。"""
     if not adv or not adv.get("ok"):
@@ -635,7 +665,8 @@ def adv_line(adv: dict) -> str:
         x = adv.get(side) or {}
         if not x.get("px"):
             continue
-        bits.append(f"{word} {_short(x['px'])}（{x['dist']:+.1f}%，1:{x['rr']:.0f}）")
+        _t = f"→{_short(x['tgt'])}" if x.get("tgt") else ""
+        bits.append(f"{word} {_short(x['px'])}（{x['dist']:+.1f}%，1:{x['rr']:.0f}{_t}）")
     if not bits:
         return ""
     return " ｜ ".join(bits) + f"　最多挂 {adv.get('ttl_days', 7)} 天"
