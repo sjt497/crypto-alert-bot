@@ -3241,13 +3241,12 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
             _new_lev = max(1, int(math.floor(lev * _old_stop / stop_pct)))
             if _new_lev < lev:
                 hit["plan_lev"] = _new_lev
+                cap_note = f"（振幅 {amp24:.1f}% 定档，杠杆 {lev}x→{_new_lev}x 保持亏损额不变）"
                 lev = _new_lev
-                cap_note = (f"（止损按日内振幅 {amp24:.1f}% 定在 {stop_pct:.1f}%，"
-                            f"杠杆随之下调保持亏损额不变）")
             else:
-                cap_note = f"（止损按日内振幅 {amp24:.1f}% 定在 {stop_pct:.1f}%）"
+                cap_note = f"（振幅 {amp24:.1f}% 定档）"
         else:
-            cap_note = f"（止损按日内振幅 {amp24:.1f}% 定在 {stop_pct:.1f}%）"
+            cap_note = f"（振幅 {amp24:.1f}% 定档）"
     elif amp24 > 0:
         cap1 = amp24 * float(f.get("tp_amp_cap_mult", 2.5))
         if tp1_pct > cap1 + 1e-9:
@@ -3359,7 +3358,7 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
         _entry_txt = f"挂单 {fmt_price(deep_px)}（只等{_word}，不追现价）"
     txt = (
         f"{_entry_txt}（{hit.get('plan_basis') or ''}）"
-        f"｜止损 {fmt_price(stop)}（{sl_pct:+.1f}% → 亏 {hit['plan_loss_u']:.0f}u）"
+        f"｜止损 {fmt_price(stop)}（{sl_pct:+.1f}% → 亏 {hit['plan_loss_u']:.0f}u）{hit.get('plan_tp_cap_note') or ''}"
         f"｜{parts.get('level_txt', '')}｜{parts.get('how', '')}｜{parts.get('chase', '')}"
         f"｜挂单 {int(f.get('order_ttl_min', 60))} 分钟不成交就撤｜{parts.get('reason', '')}"
     )

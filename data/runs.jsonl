@@ -238,3 +238,4 @@
 {"ts": "2026-12-11T21:58:15Z", "coarse": 179, "triggered": 7, "analysed": 3, "min_wr": 75, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "STRNUSDT", "dir": "观望", "wr": 70, "block": "观望：持仓量 5m +562.4%（Gate）但现货没放量，疑似空头挤压/诱多"}], "push": []}
 {"ts": "2026-12-11T22:11:45Z", "coarse": 179, "triggered": 7, "analysed": 3, "min_wr": 70, "gated": 1, "pushed": 0, "empty": false, "cands": [{"sym": "STRNUSDT", "dir": "做空", "wr": 82, "block": "冷却期内"}], "push": [{"sym": "STRNUSDT", "dir": "做空", "wr": 82}]}
 {"ts": "2026-12-11T22:26:12Z", "coarse": 179, "triggered": 8, "analysed": 5, "min_wr": 70, "gated": 1, "pushed": 0, "empty": false, "cands": [{"sym": "STRNUSDT", "dir": "做空", "wr": 82, "block": "冷却期内"}], "push": [{"sym": "STRNUSDT", "dir": "做空", "wr": 82}]}
+{"ts": "2026-12-11T22:38:53Z", "coarse": 0, "triggered": 0, "analysed": 0, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
