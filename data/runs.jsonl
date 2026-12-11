@@ -215,3 +215,4 @@
 {"ts": "2026-12-11T19:26:40Z", "coarse": 181, "triggered": 8, "analysed": 5, "min_wr": 75, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "TSLAUSDT", "dir": "观望", "wr": 49, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}], "push": []}
 {"ts": "2026-12-11T19:41:00Z", "coarse": 181, "triggered": 5, "analysed": 2, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-11T19:55:36Z", "coarse": 181, "triggered": 6, "analysed": 2, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
+{"ts": "2026-12-11T20:10:09Z", "coarse": 180, "triggered": 6, "analysed": 4, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
