@@ -571,7 +571,7 @@
    "hold": "1D",
    "last_bar_ts": 1796988600000,
    "filled_at": 1796954400000,
-   "last_px": 0.01844
+   "last_px": 0.0188
   },
   {
    "id": "NBISUSDT-20261211T1821",
@@ -613,7 +613,7 @@
    "winrate": 76,
    "hold": "1D",
    "last_bar_ts": 1796988600000,
-   "last_px": 91.86
+   "last_px": 92.16
   }
  ],
  "stats": {
