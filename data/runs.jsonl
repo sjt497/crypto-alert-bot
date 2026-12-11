@@ -212,3 +212,4 @@
 {"ts": "2026-12-11T18:03:22Z", "coarse": 181, "triggered": 7, "analysed": 2, "min_wr": 70, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "OKBUSDT", "dir": "观望", "wr": 51, "block": "观望：挂单 82.3816–82.6026（关键支撑距 1.16%）｜支撑 82.47"}], "push": []}
 {"ts": "2026-12-11T18:20:34Z", "coarse": 181, "triggered": 5, "analysed": 2, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-11T19:08:32Z", "coarse": 180, "triggered": 6, "analysed": 3, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
+{"ts": "2026-12-11T19:26:40Z", "coarse": 181, "triggered": 8, "analysed": 5, "min_wr": 75, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "TSLAUSDT", "dir": "观望", "wr": 49, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}], "push": []}
