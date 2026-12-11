@@ -1,5 +1,5 @@
 {
- "equity": 1131.0,
+ "equity": 1101.03,
  "start_equity": 1000.0,
  "peak": 1131.0,
  "resets": 0,
@@ -573,9 +573,9 @@
    "stage": "起爆期",
    "winrate": 80,
    "hold": "1D",
-   "last_bar_ts": 1796998500000,
+   "last_bar_ts": 1797003000000,
    "filled_at": 1796954400000,
-   "last_px": 0.019
+   "last_px": 0.01904
   },
   {
    "id": "NBISUSDT-20261211T1821",
@@ -606,26 +606,34 @@
     40,
     30
    ],
-   "remaining": 100.0,
+   "remaining": 0.0,
    "opened_at": "2026-12-11T18:21:52+08:00",
    "opened_ts": 1796984512430,
-   "status": "open",
+   "status": "closed_loss",
    "filled": true,
    "filled_at": 1796984512430,
-   "fills": [],
-   "pnl": 0.0,
+   "fills": [
+    {
+     "pct": 100.0,
+     "px": 83.162865792,
+     "why": "止损",
+     "pnl": -29.97
+    }
+   ],
+   "pnl": -29.97,
    "stage": "起爆期",
    "winrate": 76,
    "hold": "1D",
-   "last_bar_ts": 1796998500000,
-   "last_px": 92.17
+   "last_bar_ts": 1797000300000,
+   "last_px": 92.17,
+   "closed_at": "2026-12-11T23:40:59+08:00"
   }
  ],
  "stats": {
-  "n": 9,
+  "n": 10,
   "win": 7,
-  "loss": 2,
+  "loss": 3,
   "be": 0,
-  "pnl": 131.0
+  "pnl": 101.03
  }
 }
