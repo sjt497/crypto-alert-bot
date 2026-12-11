@@ -432,7 +432,9 @@
    "tp1_done": true,
    "signs_done": true,
    "runner": true,
-   "closed_at": "2026-12-11T15:48:04+08:00"
+   "closed_at": "2026-12-11T15:48:04+08:00",
+   "attr_line": "归因：止损上移过早（事后又走 4.9%）；盈亏比倒挂（止盈1 10.0% < 止损 10.3%） ｜ 持仓期最多顺 +12.5% / 逆 -8.7% ｜ 出局后 4h 又顺 +4.9%",
+   "attr_done": true
   },
   {
    "id": "XPTUSDT-20261210T2015",
@@ -536,7 +538,9 @@
    "last_bar_ts": 1796971500000,
    "signs_done": true,
    "runner": true,
-   "closed_at": "2026-12-11T15:48:04+08:00"
+   "closed_at": "2026-12-11T15:48:04+08:00",
+   "attr_line": "归因：按计划走完；盈亏比倒挂（止盈1 2.9% < 止损 10.1%） ｜ 持仓期最多顺 +2.1% / 逆 -0.6% ｜ 出局后 4h 又顺 +0.7%",
+   "attr_done": true
   },
   {
    "id": "CHIPUSDT-20261211T0947",
@@ -569,9 +573,9 @@
    "stage": "起爆期",
    "winrate": 80,
    "hold": "1D",
-   "last_bar_ts": 1796988600000,
+   "last_bar_ts": 1796989500000,
    "filled_at": 1796954400000,
-   "last_px": 0.0188
+   "last_px": 0.01876
   },
   {
    "id": "NBISUSDT-20261211T1821",
@@ -612,8 +616,8 @@
    "stage": "起爆期",
    "winrate": 76,
    "hold": "1D",
-   "last_bar_ts": 1796988600000,
-   "last_px": 92.16
+   "last_bar_ts": 1796989500000,
+   "last_px": 92.33
   }
  ],
  "stats": {
