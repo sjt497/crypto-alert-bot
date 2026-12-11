@@ -408,8 +408,8 @@
    "winrate": 91,
    "hold": "3D",
    "filled_at": 1796861700000,
-   "last_px": 0.07274,
-   "last_bar_ts": 1796958000000
+   "last_px": 0.07132,
+   "last_bar_ts": 1796959800000
   },
   {
    "id": "XPTUSDT-20261210T2015",
@@ -460,7 +460,9 @@
    "last_bar_ts": 1796943600000,
    "signs_done": true,
    "runner": true,
-   "closed_at": "2026-12-11T07:22:58+08:00"
+   "closed_at": "2026-12-11T07:22:58+08:00",
+   "attr_line": "归因：按计划走完；盈亏比倒挂（止盈1 11.5% < 止损 11.6%） ｜ 持仓期最多顺 +3.9% / 逆 -1.5% ｜ 出局后 4h 又顺 +2.6%",
+   "attr_done": true
   },
   {
    "id": "METAUSDT-20261211T0006",
@@ -494,8 +496,8 @@
    "winrate": 77,
    "hold": "1D",
    "filled_at": 1796919300000,
-   "last_px": 641.11,
-   "last_bar_ts": 1796958000000
+   "last_px": 644.22,
+   "last_bar_ts": 1796959800000
   },
   {
    "id": "CHIPUSDT-20261211T0947",
@@ -528,9 +530,9 @@
    "stage": "起爆期",
    "winrate": 80,
    "hold": "1D",
-   "last_bar_ts": 1796958000000,
+   "last_bar_ts": 1796959800000,
    "filled_at": 1796954400000,
-   "last_px": 0.01798
+   "last_px": 0.01809
   }
  ],
  "stats": {
