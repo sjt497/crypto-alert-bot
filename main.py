@@ -3808,8 +3808,12 @@ def assess_forecast(hit: dict, cfg: dict) -> None:
         return
     try:
         hit["cg_trending"] = str(hit.get("base") or "").upper() in _cg_trending(cfg)
-        hit["cg_profile"] = _cg_profile(cfg, hit.get("base"))
         fc = forecast_mod.build(cfg, hit, fetch_klines)
+        # 项目底细（官网/推特/电报）只给新币拉：成熟币不看这个，省 CoinGecko 请求配额
+        if fc.get("ok") and fc.get("partial") and not hit.get("cg_profile"):
+            hit["cg_profile"] = _cg_profile(cfg, hit.get("base"))
+            if hit["cg_profile"]:
+                fc = forecast_mod.build(cfg, hit, fetch_klines)   # 重算一次，把官网/社群算进热度
     except Exception as err:  # noqa: BLE001
         hit["fc"] = {"ok": False, "why": f"预测失败：{err}"}
         return
