@@ -31,7 +31,7 @@ concurrency:
 jobs:
   alert:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 22
     env:
       # app 模式（默认）：自建应用机器人凭证 + 目标群 chat_id
       LARK_APP_ID: ${{ secrets.LARK_APP_ID }}
@@ -83,6 +83,6 @@ jobs:
           mkdir -p data
           # sim_trades.json 必须一起回写：Actions 每次都是全新 checkout，
           # 不回写账本等于每轮都从 1000u 重开，历史模拟单全丢，复盘永远空白
-          git add state.json data/runs.jsonl data/sim_trades.json 2>/dev/null || git add state.json
+          git add state.json data/runs.jsonl data/sim_trades.json data/pending.json 2>/dev/null || git add state.json
           git commit -m "chore: update alert state + run log [skip ci]" || echo "no state change"
           git push || echo "push skipped"

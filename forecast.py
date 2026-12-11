@@ -1,0 +1,641 @@
+"""多尺度预测模型（2026-12-11 新增）。
+
+口径：不吹「AI 预测」，这是一套**规则化多因子打分**——把庄家行为、量价结构、合约持仓、
+消息面、大盘环境、资金费率、宏观日历七类因子，按每个周期各自的权重合成一个 -100~+100 的
+方向分，再折算成「把握度」（0-100）。把握度就是胜率的来源：有把握→高胜率，看不清→低胜率。
+
+十个周期（和主人口径一致）：
+    15m / 1h / 4h / 1d / 3d / 1w / 1M(30d) / 3M / 6M / 1Y
+
+每个周期输出：方向（看多/看空/震荡）、把握度、支撑、阻力、1σ 预期波幅。
+另外输出：
+    best_tf     适合哪种交易周期（分钟级/小时级/日内级/周级/月级/季度级/半年级/年级）
+    eta         走到某个涨幅大概要多久（随机游走口径：(X/σd)² 天，再按周期档位取整）
+    adv         优势位挂单（近 20 日极值 + 结构止损，算 1:10 以上的盈亏比够不够）
+    bounce_prob 关键支撑处「大幅反抽（≥1.5×ATR）」的概率，用于决定要不要提前止盈
+
+只做计算，不发请求以外的事：K 线由调用方传进来的 fetch_klines 拉，避免循环 import。
+"""
+
+from __future__ import annotations
+
+import math
+from datetime import datetime, timedelta, timezone
+
+# 周期定义：(键, 天数, 中文标签, 归到哪类交易)
+HORIZONS = [
+    ("15m", 0.0104, "15分钟", "分钟级"),
+    ("1h", 0.0417, "1小时", "小时级"),
+    ("4h", 0.1667, "4小时", "日内级"),
+    ("1d", 1.0, "1天", "日内级"),
+    ("3d", 3.0, "3天", "周级"),
+    ("1w", 7.0, "1周", "周级"),
+    ("1M", 30.0, "1个月", "月级"),
+    ("3M", 90.0, "3个月", "季度级"),
+    ("6M", 180.0, "半年", "半年级"),
+    ("1Y", 365.0, "1年", "年级"),
+]
+
+# 每个周期用哪条 K 线序列做「主判据」
+HORIZON_SERIES = {
+    "15m": "m15", "1h": "h1", "4h": "h4", "1d": "d1", "3d": "d1",
+    # 月以上统一用周线判趋势（周线 70+ 根，够算 60 均线），关键位另按周期取回看根数
+    "1w": "w1", "1M": "w1", "3M": "w1", "6M": "w1", "1Y": "w1",
+}
+
+# 每个周期的因子权重（合计 100）
+#   短周期看动量/量能/持仓，中周期看趋势/结构，长周期看趋势+宏观+资金费率拥挤度
+WEIGHTS = {
+    "15m": {"mom": 30, "ma": 15, "vol": 20, "oi": 20, "news": 10, "btc": 5, "fund": 0, "macro": 0},
+    "1h":  {"mom": 25, "ma": 20, "vol": 15, "oi": 20, "news": 10, "btc": 10, "fund": 0, "macro": 0},
+    "4h":  {"mom": 20, "ma": 25, "vol": 10, "oi": 15, "news": 10, "btc": 15, "fund": 5, "macro": 0},
+    "1d":  {"mom": 15, "ma": 25, "vol": 10, "oi": 10, "news": 10, "btc": 20, "fund": 5, "macro": 5},
+    "3d":  {"mom": 10, "ma": 25, "vol": 10, "oi": 10, "news": 10, "btc": 20, "fund": 10, "macro": 5},
+    "1w":  {"mom": 10, "ma": 30, "vol": 10, "oi": 5, "news": 10, "btc": 15, "fund": 15, "macro": 5},
+    "1M":  {"mom": 5, "ma": 30, "vol": 10, "oi": 5, "news": 5, "btc": 15, "fund": 20, "macro": 10},
+    "3M":  {"mom": 5, "ma": 35, "vol": 5, "oi": 5, "news": 5, "btc": 10, "fund": 20, "macro": 15},
+    "6M":  {"mom": 5, "ma": 35, "vol": 5, "oi": 0, "news": 5, "btc": 10, "fund": 20, "macro": 20},
+    "1Y":  {"mom": 5, "ma": 40, "vol": 5, "oi": 0, "news": 0, "btc": 10, "fund": 15, "macro": 25},
+}
+
+# FOMC 决议日（UTC 日期，凌晨 2:00 公布）。免费接口拿不到可靠日历，硬编码维护，
+# 每年 8 次；写错不影响下单，只是宏观扣分的位置不准。2026 年按官方日程表。
+FOMC_DATES = [
+    "2026-01-28", "2026-03-18", "2026-04-29", "2026-06-17",
+    "2026-07-29", "2026-09-16", "2026-11-04", "2026-12-16",
+]
+
+
+# ---------------------------------------------------------------- 基础指标
+def _closes(bars):
+    return [float(b[4]) for b in bars]
+
+
+def _sma(vals, n):
+    if len(vals) < n or n <= 0:
+        return 0.0
+    return sum(vals[-n:]) / n
+
+
+def _atr(bars, n=14):
+    if len(bars) < n + 1:
+        return 0.0
+    trs = []
+    for i in range(len(bars) - n, len(bars)):
+        h, l, pc = float(bars[i][2]), float(bars[i][3]), float(bars[i - 1][4])
+        trs.append(max(h - l, abs(h - pc), abs(l - pc)))
+    return sum(trs) / len(trs) if trs else 0.0
+
+
+def _rsi(closes, n=14):
+    if len(closes) < n + 1:
+        return 50.0
+    gains = losses = 0.0
+    for i in range(len(closes) - n, len(closes)):
+        d = closes[i] - closes[i - 1]
+        if d >= 0:
+            gains += d
+        else:
+            losses -= d
+    if losses <= 1e-12:
+        return 100.0 if gains > 0 else 50.0
+    rs = gains / losses
+    return 100 - 100 / (1 + rs)
+
+
+def _roc(closes, n):
+    if len(closes) < n + 1 or closes[-n - 1] <= 0:
+        return 0.0
+    return (closes[-1] / closes[-n - 1] - 1) * 100
+
+
+def _sigma_daily(closes):
+    """最近 30 根日线对数收益的标准差（%）。"""
+    seg = closes[-31:]
+    if len(seg) < 8:
+        return 3.0
+    rets = [math.log(seg[i] / seg[i - 1]) for i in range(1, len(seg)) if seg[i - 1] > 0]
+    if len(rets) < 4:
+        return 3.0
+    m = sum(rets) / len(rets)
+    var = sum((r - m) ** 2 for r in rets) / (len(rets) - 1)
+    return max(0.4, math.sqrt(var) * 100)
+
+
+def _agg(bars, per):
+    """把日线按 per 根合并成周线/月线。"""
+    out = []
+    for i in range(0, len(bars), per):
+        seg = bars[i:i + per]
+        if not seg:
+            continue
+        out.append([
+            seg[0][0], seg[0][1],
+            max(float(b[2]) for b in seg), min(float(b[3]) for b in seg),
+            seg[-1][4], sum(float(b[5]) for b in seg),
+        ])
+    return out
+
+
+def _tanh_score(x, scale=1.0):
+    """把任意量纲压到 -100~+100。"""
+    return 100.0 * math.tanh(x / max(1e-9, scale))
+
+
+def _pos_in_range(bars, n):
+    if len(bars) < 3:
+        return 50.0
+    seg = bars[-n:]
+    hi = max(float(b[2]) for b in seg)
+    lo = min(float(b[3]) for b in seg)
+    c = float(seg[-1][4])
+    if hi - lo <= 1e-12:
+        return 50.0
+    return (c - lo) / (hi - lo) * 100
+
+
+# ---------------------------------------------------------------- 因子
+def _factor_mom(series, bars):
+    """动量：ROC 用 ATR 归一化 + RSI 位置。"""
+    closes = _closes(bars)
+    atr = _atr(bars, 14) or closes[-1] * 0.004
+    atr_pct = atr / max(1e-9, closes[-1]) * 100
+    n = {"m15": 8, "h1": 12, "h4": 10, "d1": 10, "w1": 8, "mo1": 6}.get(series, 10)
+    r = _roc(closes, n)
+    # 同样的涨跌幅，波动大的币意义更小
+    z = r / max(0.15, atr_pct * math.sqrt(n) * 0.6)
+    s = _tanh_score(z, 1.6)
+    rsi = _rsi(closes, 14)
+    if rsi >= 78:
+        s -= 12 if series in ("m15", "h1") else 22     # 短周期超买还能冲，长周期是风险
+    elif rsi <= 22:
+        s += 12 if series in ("m15", "h1") else 22
+    elif 55 <= rsi <= 70:
+        s += 6
+    elif 30 <= rsi <= 45:
+        s -= 6
+    return max(-100.0, min(100.0, s))
+
+
+def _factor_ma(series, bars):
+    """均线结构：5/20/60 排列 + 价格位置 + 20 均线斜率。"""
+    closes = _closes(bars)
+    if len(closes) < 62:
+        return 0.0, "数据不足"
+    ma5, ma20, ma60 = _sma(closes, 5), _sma(closes, 20), _sma(closes, 60)
+    c = closes[-1]
+    s = 0.0
+    if ma5 > ma20:
+        s += 30
+    else:
+        s -= 30
+    if ma20 > ma60:
+        s += 30
+    else:
+        s -= 30
+    if c > ma20:
+        s += 20
+    else:
+        s -= 20
+    slope = (ma20 / _sma(closes[:-10], 20) - 1) * 100 if len(closes) > 30 else 0
+    s += max(-20, min(20, slope * 8))
+    tag = "多头排列" if s > 25 else ("空头排列" if s < -25 else "均线缠绕")
+    return max(-100.0, min(100.0, s)), tag
+
+
+def _factor_vol(series, bars):
+    """量价配合：最近 5 根均量 vs 前 20 根，涨放量加分、跌放量减分。"""
+    if len(bars) < 26:
+        return 0.0
+    v5 = sum(float(b[5]) for b in bars[-5:]) / 5
+    v20 = sum(float(b[5]) for b in bars[-25:-5]) / 20
+    if v20 <= 0:
+        return 0.0
+    ratio = v5 / v20
+    chg = (float(bars[-1][4]) / float(bars[-6][4]) - 1) * 100
+    s = _tanh_score(ratio - 1.0, 0.8) * 0.6
+    s *= 1 if chg >= 0 else -1
+    if ratio < 0.6:      # 缩量：趋势不确认
+        s *= 0.4
+    return max(-100.0, min(100.0, s))
+
+
+def _factor_oi(hit):
+    """合约持仓：OI 变化方向 + 大户账户/持仓比 + 主动买卖比。"""
+    parts = []
+    oi = hit.get("oi_change")
+    if oi is not None:
+        parts.append(_tanh_score(float(oi), 6.0))
+    lsr = hit.get("top_lsr")
+    if lsr:
+        parts.append(_tanh_score((float(lsr) - 1.0) * 2, 1.0))
+    lsr_s = hit.get("top_lsr_size")
+    if lsr_s:
+        parts.append(_tanh_score((float(lsr_s) - 1.0) * 2, 1.0))
+    tk = hit.get("taker_ratio")
+    if tk:
+        parts.append(_tanh_score((float(tk) - 1.0) * 2, 1.0))
+    if not parts:
+        return None
+    return sum(parts) / len(parts)
+
+
+def _factor_news(hit):
+    lvl = hit.get("news_level")
+    return {
+        "重大利好": 70.0, "一般": 18.0, "多空交织": 0.0, "重大利空": -70.0, "无": 0.0,
+    }.get(str(lvl), 0.0)
+
+
+def _factor_btc(hit):
+    btc = hit.get("btc") or {}
+    if not btc.get("ok"):
+        return None
+    s = 0.0
+    s += max(-40, min(40, float(btc.get("chg_1h", 0)) * 25))
+    s += max(-40, min(40, float(btc.get("chg_4h", 0)) * 12))
+    s += 20 if btc.get("above_ma20") else -20
+    if btc.get("risk_off"):
+        s -= 15
+    return max(-100.0, min(100.0, s))
+
+
+def _factor_fund(hit):
+    """资金费率：极端正值=多头拥挤（对多头是风险），极端负值=空头拥挤。"""
+    fr = hit.get("funding_rate")
+    if fr is None:
+        return None
+    pct = float(fr) * 100          # 0.0001 → 0.01%
+    if pct >= 0.08:
+        return -70.0
+    if pct >= 0.04:
+        return -35.0
+    if pct <= -0.08:
+        return 70.0
+    if pct <= -0.04:
+        return 35.0
+    return -pct * 400              # 正常区间轻微反向（0.01% → -4）
+
+
+def _factor_macro():
+    """宏观：FOMC 前后降风险。拿不到利率/美元指数等实时宏观数据，只做日历扣分。"""
+    now = datetime.now(timezone.utc)
+    best = 0.0
+    for d in FOMC_DATES:
+        try:
+            t = datetime.strptime(d, "%Y-%m-%d").replace(hour=18, tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        hours = (t - now).total_seconds() / 3600.0
+        if -6 <= hours <= 48:
+            best = min(best, -55.0)     # 公布前后：降风险
+        elif 48 < hours <= 168:
+            best = min(best, -25.0)     # 一周内：轻仓
+        elif hours < -6 and hours > -72:
+            best = min(best, -15.0)     # 刚公布完，余波
+    return best
+
+
+# ---------------------------------------------------------------- 关键位
+# 关键位回看根数：按「这个周期的关键位」取，而不是按序列名
+KEY_LOOKBACK = {
+    "15m": 48, "1h": 48, "4h": 30, "1d": 20, "3d": 20,
+    "1w": 12, "1M": 4, "3M": 13, "6M": 26, "1Y": 52,
+}
+
+
+def _key_levels(series, bars, n=None):
+    n = n or KEY_LOOKBACK.get(series, 20)
+    seg = bars[-n:] if len(bars) >= n else bars
+    if not seg:
+        return 0.0, 0.0
+    return min(float(b[3]) for b in seg), max(float(b[2]) for b in seg)
+
+
+# ---------------------------------------------------------------- 主入口
+def build(cfg, hit, fetch_klines, verbose: bool = False):
+    """返回预测结果 dict；任何一步失败都降级成「数据不足」，绝不抛异常打断主流程。"""
+    sym = hit.get("symbol") or ""
+    price = float(hit.get("price") or 0)
+    if price <= 0:
+        return {"ok": False, "why": "无现价"}
+
+    series_bars = {}
+    try:
+        k15 = hit.get("_k15") or fetch_klines(cfg, sym, "15m", 300)
+        k1h = hit.get("_k1h") or fetch_klines(cfg, sym, "1h", 400)
+        k4h = fetch_klines(cfg, sym, "4h", 400)
+        k1d = fetch_klines(cfg, sym, "1d", 500)
+        series_bars = {"m15": k15, "h1": k1h, "h4": k4h, "d1": k1d}
+        series_bars["w1"] = _agg(k1d, 7)
+        series_bars["mo1"] = _agg(k1d, 30)
+    except Exception as err:  # noqa: BLE001
+        return {"ok": False, "why": f"K线获取失败：{err}"}
+
+    if len(series_bars.get("d1") or []) < 30:
+        return {"ok": False, "why": "日线不足 30 根"}
+
+    sigma_d = _sigma_daily(_closes(series_bars["d1"]))
+    f_oi = _factor_oi(hit)
+    f_news = _factor_news(hit)
+    f_btc = _factor_btc(hit)
+    f_fund = _factor_fund(hit)
+    f_macro = _factor_macro()
+
+    out = {}
+    for key, days, label, tf_class in HORIZONS:
+        skey = HORIZON_SERIES[key]
+        bars = series_bars.get(skey) or []
+        if len(bars) < 25:
+            out[key] = {"dir": "数据不足", "conf": 0, "score": 0.0, "sup": 0, "res": 0,
+                        "exp": 0, "ma": "-", "label": label, "tf_class": tf_class,
+                        "why": f"K线只有 {len(bars)} 根"}
+            continue
+        f_mom = _factor_mom(skey, bars)
+        f_ma, ma_tag = _factor_ma(skey, bars)
+        f_vol = _factor_vol(skey, bars)
+        factors = {
+            "mom": f_mom, "ma": f_ma, "vol": f_vol,
+            "oi": f_oi if f_oi is not None else 0.0,
+            "news": f_news,
+            "btc": f_btc if f_btc is not None else 0.0,
+            "fund": f_fund if f_fund is not None else 0.0,
+            "macro": f_macro,
+        }
+        w = WEIGHTS[key]
+        wsum = sum(v for k, v in w.items() if v > 0) or 1
+        score = sum(w[k] * factors[k] for k in w) / wsum
+
+        # 把握度：方向越明确越高，因子互相打架就压低
+        used = [k for k in w if w[k] > 0 and (k not in ("oi", "btc", "fund") or factors[k] != 0.0)]
+        agree = sum(1 for k in used if (factors[k] > 0) == (score > 0) and abs(factors[k]) > 5)
+        agree_ratio = agree / max(1, len(used))
+        conf = 45 + abs(score) * 0.45 + (agree_ratio - 0.5) * 26
+        if len(bars) < 60:
+            conf -= 10
+        conf = max(20.0, min(95.0, conf))
+
+        sup, res = _key_levels(key, bars)
+        exp_pct = sigma_d * math.sqrt(max(days, 0.01))
+        if score > 10:
+            d = "看多"
+        elif score < -10:
+            d = "看空"
+        else:
+            d = "震荡"
+        out[key] = {
+            "dir": d, "conf": round(conf), "score": round(score, 1),
+            "sup": sup, "res": res, "exp": round(exp_pct, 2),
+            "ma": ma_tag, "label": label, "tf_class": tf_class,
+            "why": f"动量 {f_mom:+.0f}/均线 {f_ma:+.0f}/量能 {f_vol:+.0f}"
+                   f"/持仓 {(f_oi or 0):+.0f}/消息 {f_news:+.0f}",
+        }
+
+    # 适合哪种交易周期：先按「这个币一天能走多远」定档（波动率是硬约束——
+    # 日波动 10% 的币拿一个月，回撤先把你洗出去；日波动 1% 的币做分钟级，手续费都不够），
+    # 再用趋势持续性修正：日线趋势越顺、自相关越正 → 可以拿更久；均值回归 → 快进快出。
+    atr_d_pct = (_atr(series_bars["d1"], 14) / max(1e-9, price)) * 100
+    closes_d = _closes(series_bars["d1"])
+    roc20 = _roc(closes_d, 20)
+    tf_class, tf_why = _classify_tf(atr_d_pct, sigma_d, roc20, closes_d)
+
+    # 方向最明确的那个周期（只用于卡片展示「最该盯哪一档」）
+    best_key, best_val = "1d", -1.0
+    for key, days, label, tf_class_h in HORIZONS:
+        r = out.get(key) or {}
+        if r.get("dir") not in ("看多", "看空"):
+            continue
+        # 用把握度排序，不用 |score|：score 在短周期天然更大，会把所有币都判成分钟级
+        v = r.get("conf", 0)
+        if v > best_val:
+            best_val, best_key = v, key
+    best = out.get(best_key) or {}
+
+    # 优势位：近 20 日极值 + 结构止损，看盈亏比够不够 1:10
+    sup20, res20 = _key_levels("1d", series_bars["d1"])
+    atr_d = _atr(series_bars["d1"], 14) or price * 0.03
+    adv = {}
+    if res20 > price and sup20 < price:
+        short_px = max(res20 * 0.999, price * 1.008)
+        short_stop = short_px + 0.6 * atr_d
+        long_px = min(sup20 * 1.001, price * 0.992)
+        long_stop = long_px - 0.6 * atr_d
+        tgt_down = out.get("1M", {}).get("sup") or out.get("1w", {}).get("sup") or sup20 * 0.85
+        tgt_up = out.get("1M", {}).get("res") or out.get("1w", {}).get("res") or res20 * 1.15
+        rr_short = (short_px - tgt_down) / max(1e-9, short_stop - short_px)
+        rr_long = (tgt_up - long_px) / max(1e-9, long_px - long_stop)
+        # 离现价越远，需要等越久：5% 内 7 天、15% 内 14 天、再远 30 天（主人允许挂到一个月）
+        _d = max(abs(short_px / price - 1), abs(long_px / price - 1)) * 100
+        ttl = 7 if _d <= 5 else (14 if _d <= 15 else 30)
+        adv = {
+            "ok": True,
+            "short": {"px": short_px, "stop": short_stop, "tgt": tgt_down,
+                      "rr": round(rr_short, 1), "dist": round((short_px / price - 1) * 100, 2)},
+            "long": {"px": long_px, "stop": long_stop, "tgt": tgt_up,
+                     "rr": round(rr_long, 1), "dist": round((long_px / price - 1) * 100, 2)},
+            "res20": res20, "sup20": sup20, "atr_d_pct": round(atr_d_pct, 2),
+            "ttl_days": ttl,
+        }
+
+    # 关键支撑处「大幅反抽」概率：用于「小幅反抽拿住、大概率大反抽才止盈」
+    bounce = _bounce_prob(hit, out, series_bars, price, sup20, atr_d_pct)
+
+    res = {
+        "ok": True,
+        "price": price,
+        "horizons": out,
+        "best_tf": tf_class,
+        "best_tf_why": tf_why,
+        "best_key": best_key,
+        "best_dir": best.get("dir"),
+        "best_conf": best.get("conf", 0),
+        "sigma_d": round(sigma_d, 2),
+        "atr_d_pct": round(atr_d_pct, 2),
+        "adv": adv,
+        "bounce_prob": bounce,
+        "support": sup20,
+        "resist": res20,
+        "ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    if verbose:
+        print(f"  [预测] {sym} 最佳周期 {best_key}({tf_class}) {best.get('dir')} 把握 {best.get('conf')}% "
+              f"| 1d {out.get('1d', {}).get('dir')} {out.get('1d', {}).get('conf')}% "
+              f"| 大反抽概率 {bounce}%")
+    return res
+
+
+def _classify_tf(atr_d_pct, sigma_d, roc20, closes_d):
+    """交易周期分类：波动率定档 + 趋势持续性修正。返回 (档位, 理由)。"""
+    if atr_d_pct >= 10:
+        base, why = "分钟级", f"日波动 {atr_d_pct:.1f}%，常态持有 15 分钟到几小时"
+    elif atr_d_pct >= 6:
+        base, why = "小时级", f"日波动 {atr_d_pct:.1f}%，常态持有几小时到 1 天"
+    elif atr_d_pct >= 3.5:
+        base, why = "日内级", f"日波动 {atr_d_pct:.1f}%，常态持有 1 到 3 天"
+    elif atr_d_pct >= 2.0:
+        base, why = "周级", f"日波动 {atr_d_pct:.1f}%，常态持有 1 周上下"
+    elif atr_d_pct >= 1.2:
+        base, why = "月级", f"日波动 {atr_d_pct:.1f}%，常态持有 1 到 3 个月"
+    else:
+        base, why = "季度级", f"日波动只有 {atr_d_pct:.1f}%，常态持有 3 个月以上"
+
+    order = ["分钟级", "小时级", "日内级", "周级", "月级", "季度级", "半年级", "年级"]
+    i = order.index(base)
+    adj = []
+    # 趋势持续性：20 日累计涨跌幅 ÷ (σd×√20)，>1.5 说明走得比随机游走顺很多
+    strength = abs(roc20) / max(1e-9, sigma_d * math.sqrt(20))
+    if strength >= 1.5 and i + 1 < len(order):
+        i += 1
+        adj.append(f"20 日走势强度 {strength:.1f}σ（走得顺）→ 往长一档")
+    elif strength <= 0.4 and i > 0:
+        i -= 1
+        adj.append(f"20 日走势强度 {strength:.1f}σ（来回震）→ 往短一档")
+    # 一阶自相关：正=趋势延续，负=均值回归
+    rets = [closes_d[k] / closes_d[k - 1] - 1 for k in range(1, len(closes_d)) if closes_d[k - 1] > 0][-30:]
+    if len(rets) > 8:
+        m = sum(rets) / len(rets)
+        var = sum((r - m) ** 2 for r in rets)
+        if var > 1e-12:
+            ac = sum((rets[k] - m) * (rets[k - 1] - m) for k in range(1, len(rets))) / var
+            if ac <= -0.15 and i > 0:
+                i -= 1
+                adj.append(f"日收益自相关 {ac:+.2f}（均值回归）→ 再往短一档")
+            elif ac >= 0.2 and i + 1 < len(order):
+                i += 1
+                adj.append(f"日收益自相关 {ac:+.2f}（趋势延续）→ 再往长一档")
+    if adj:
+        why = why + "；" + "；".join(adj) + f"，定档 {order[i]}"
+    return order[i], why
+
+
+def _bounce_prob(hit, out, series_bars, price, sup20, atr_d_pct):
+    """支撑位出现「≥1.5×日ATR 的反抽」的概率（0-100）。纯经验权重，用于止盈决策。"""
+    p = 32.0
+    if sup20 > 0 and price > 0:
+        dist = (price / sup20 - 1) * 100          # 离 20 日低点还有多远
+        if dist <= 1.5:
+            p += 14
+        elif dist <= 4:
+            p += 8
+        elif dist <= 8:
+            p += 3
+        elif dist > 20:
+            p -= 8
+    closes_1h = _closes(series_bars.get("h1") or [])
+    rsi = _rsi(closes_1h, 14) if len(closes_1h) > 20 else 50
+    if rsi <= 25:
+        p += 12
+    elif rsi <= 35:
+        p += 7
+    elif rsi >= 65:
+        p -= 8
+    vr = float(hit.get("vol_ratio_5m") or 0)
+    if vr >= 3.0:
+        p += 8           # 放量砸盘 = 恐慌出清，反抽概率高
+    elif vr >= 2.0:
+        p += 4
+    fr = hit.get("funding_rate")
+    if fr is not None:
+        if float(fr) <= -0.0005:
+            p += 12      # 空头极度拥挤，容易被轧
+        elif float(fr) <= -0.0002:
+            p += 6
+        elif float(fr) >= 0.0008:
+            p -= 6
+    oi = hit.get("oi_change")
+    if oi is not None and float(oi) <= -4:
+        p += 6           # 减仓下行 = 抛压在衰竭
+    d1 = (out.get("1d") or {}).get("dir")
+    if d1 == "看多":
+        p += 6
+    elif d1 == "看空":
+        p -= 10
+    if atr_d_pct >= 8:
+        p -= 4           # 波动太大，反抽和破位分不清
+    return int(max(5, min(90, p)))
+
+
+def eta_text(move_pct: float, fc: dict) -> str:
+    """走到 move_pct 大概要多久：随机游走口径 (X/σd)² 天，再落到周期档位。"""
+    if not fc or not fc.get("ok"):
+        return ""
+    sigma = float(fc.get("sigma_d") or 3.0)
+    days = (abs(move_pct) / max(0.3, sigma)) ** 2
+    if days <= 0.02:
+        return "15 分钟内"
+    if days <= 0.06:
+        return "约 1 小时"
+    if days <= 0.2:
+        return "约 4 小时"
+    if days <= 1:
+        return "约 1 天"
+    if days <= 3.5:
+        return "约 3 天"
+    if days <= 9:
+        return "约 1 周"
+    if days <= 45:
+        return "约 1 个月"
+    if days <= 120:
+        return "约 3 个月"
+    if days <= 240:
+        return "约半年"
+    return "一年以上"
+
+
+def horizon_line(fc: dict, keys=("15m", "1h", "4h", "1d", "3d", "1w", "1M")) -> str:
+    """卡片用的一行多周期预测。"""
+    if not fc or not fc.get("ok"):
+        return ""
+    bits = []
+    arrow = {"看多": "↑", "看空": "↓", "震荡": "→", "数据不足": "?"}
+    for k in keys:
+        r = (fc.get("horizons") or {}).get(k) or {}
+        if not r or r.get("dir") in (None, "数据不足"):
+            continue
+        bits.append(f"{r.get('label', k)}{arrow.get(r['dir'], '?')}{r.get('conf', 0)}%")
+    return " ｜ ".join(bits)
+
+
+def level_line(fc: dict, price: float, keys=("4h", "1d", "1w", "1M")) -> str:
+    """关键位一行：各周期最近的支撑/阻力，括号里是离现价多少。"""
+    if not fc or not fc.get("ok") or price <= 0:
+        return ""
+    bits = []
+    for k in keys:
+        r = (fc.get("horizons") or {}).get(k) or {}
+        sup, res = r.get("sup") or 0, r.get("res") or 0
+        if not sup or not res:
+            continue
+        if abs(res / price - 1) > 0.6 or abs(sup / price - 1) > 0.6:
+            continue   # 太远的极值位（>60%）贴到卡片上没意义，只留能用的
+        bits.append(
+            f"{r.get('label', k)} {_short(sup)}/{(sup / price - 1) * 100:+.1f}%"
+            f" ~ {_short(res)}/{(res / price - 1) * 100:+.1f}%"
+        )
+    return " ｜ ".join(bits)
+
+
+def _short(x: float) -> str:
+    x = float(x)
+    if x >= 1000:
+        return f"{x:,.0f}"
+    if x >= 1:
+        return f"{x:.2f}"
+    if x >= 0.01:
+        return f"{x:.4f}"
+    return f"{x:.6f}"
+
+
+def adv_line(adv: dict) -> str:
+    """优势位一行：挂单点 + 距离 + 盈亏比 + 预计挂多久。"""
+    if not adv or not adv.get("ok"):
+        return ""
+    bits = []
+    for side, word in (("short", "挂空"), ("long", "挂多")):
+        x = adv.get(side) or {}
+        if not x.get("px"):
+            continue
+        bits.append(f"{word} {_short(x['px'])}（{x['dist']:+.1f}%，1:{x['rr']:.0f}）")
+    if not bits:
+        return ""
+    return " ｜ ".join(bits) + f"　最多挂 {adv.get('ttl_days', 7)} 天"

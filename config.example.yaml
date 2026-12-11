@@ -175,7 +175,22 @@ filters:
   stock_stop_min_pct: 1.5        # 股票代币止损下限（正股振幅小，10% 止损配 1% 止盈是必亏结构）
   trail_after_tp1: true           # 阶梯止损：止盈1 成交→止损移到成本；止盈2 成交→止损移到止盈1
   signs_exit_cut_pct: 70          # 派发/反抽迹象只平 70%，剩 30% 交给 15m 10EMA 追踪
-  order_ttl_min: 90               # 挂单有效期（分钟）：第二腿挂在结构位上，给两倍时间等反抽
+  order_ttl_min: 90
+
+  # ---- 预测模型（2026-12-11）：10 个周期方向 + 关键位 + 把握度，胜率与预测绑定 ----
+  forecast_enabled: true
+  # 支撑位「大幅反抽」概率低于这个值 → 小幅反抽迹象不算数，继续拿住放大利润
+  bounce_exit_min_prob: 40
+  # 优势位挂单池：挂在高点/低点等成交，最多 5 单，盈亏比不够 1:10 不进池
+  adv_enabled: true
+  adv_max_orders: 5
+  adv_min_rr: 10
+  adv_min_conf: 60
+  adv_max_dist_pct: 40
+  adv_ttl_days: 30
+  # 持仓 1 分钟级跟踪：开仓后在当轮里盯 monitor_minutes 分钟
+  intraday_monitor: true
+  monitor_minutes: 8               # 挂单有效期（分钟）：第二腿挂在结构位上，给两倍时间等反抽
 
   # --- 价格止损 + 止盈（全部以价格百分比为指标，不再以「亏多少 u」为输入）---
   # 止损% = clamp(100 - 胜率, 10, 30)：70% → 30%、80% → 20%、90% 及以上 → 10%。

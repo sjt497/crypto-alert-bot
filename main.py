@@ -43,6 +43,12 @@ from typing import Any
 import requests
 import yaml
 
+try:
+    import forecast as forecast_mod
+except Exception as _fc_err:   # noqa: BLE001  预测模型缺失不该拖死整个监控
+    forecast_mod = None
+    print(f"[warn] 预测模型加载失败：{_fc_err}")
+
 # ---------------------------------------------------------------------------
 # 默认配置（config.yaml 可覆盖）
 # ---------------------------------------------------------------------------
@@ -199,6 +205,24 @@ DEFAULTS: dict[str, Any] = {
         # 迹象出局只平 70%：反抽/派发迹象经常是假信号（LINEA 出局后又跌 6.4%、
         # SNXX 出局后又涨 18.7%），剩 30% 交给 15m 10EMA 追踪，别把整段趋势一次砍掉。
         "signs_exit_cut_pct": 70.0,
+        # ---- 预测模型（2026-12-11 新增）----
+        # 胜率 = 因子分 + clamp((把握度-60)×0.35, -12, +8)，方向相反再 -8。
+        # 「有把握=高胜率、看不清=低胜率」就是靠这一条落地的。
+        "forecast_enabled": True,
+        # 支撑位「大幅反抽」概率低于这个值 → 小幅反抽迹象不算数，继续拿住放大利润
+        "bounce_exit_min_prob": 40.0,
+        # ---- 优势位挂单池（挂在高点/低点，等一周到一个月）----
+        "adv_enabled": True,
+        "adv_max_orders": 5,            # 主人定的：最多挂 5 单
+        "adv_min_rr": 10.0,             # 盈亏比不到 1:10 不进池
+        "adv_min_conf": 60,             # 预测把握度门槛
+        "adv_max_dist_pct": 40.0,       # 离现价超过 40% 的极值位不挂（等不到）
+        "adv_ttl_days": 30,             # 最长挂 30 天
+        # ---- 持仓 1 分钟级跟踪（主人第一条）----
+        # GitHub Actions 一轮 15 分钟，开仓后在这一轮里盯 monitor_minutes 分钟，
+        # 比等下一根 15m K 线早 14 分钟发现破位；止损保本/锁 1R 也在这里做。
+        "intraday_monitor": True,
+        "monitor_minutes": 8,
         "order_ttl_min": 90,              # 挂单有效期（分钟）：第二腿挂在结构位上，给两倍时间等反抽
         "pin_range_pct": 8.0,             # 5m 振幅超该值且收在低位 → 插针
         "position_pct_of_volume": 0.005,  # 建议单笔上限 = 24h 成交额 × 0.5%（滑点控制）
@@ -297,7 +321,16 @@ DEFAULTS: dict[str, Any] = {
     },
 }
 
-TZ_CN = timezone(timedelta(hours=8))  # 统一按北京时间显示，避免 runner 用 UTC 差 8 小时
+TZ_CN = timezone(timedelta(hours=8))
+
+# 持有周期 → 小时数（1D/3D/1W 是原有三档，后面几档给优势位挂单用）
+HOLD_HOURS = {"1D": 24, "3D": 72, "1W": 168, "1M": 720, "3M": 2160, "6M": 4320, "1Y": 8760}
+
+# 「适合的交易周期」→ 拿哪一档预测当判据
+TF_KEY = {
+    "分钟级": "15m", "小时级": "1h", "日内级": "4h", "周级": "1w",
+    "月级": "1M", "季度级": "3M", "半年级": "6M", "年级": "1Y",
+}  # 统一按北京时间显示，避免 runner 用 UTC 差 8 小时
 STATE_FILE = Path(__file__).with_name("state.json")
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": "crypto-alert-bot/2.0"})
@@ -3685,6 +3718,58 @@ def _stock_assess(hit: dict, cfg: dict) -> None:
     hit["control_txt"] = "不适用（做市商对冲，无庄家控盘）"
 
 
+def assess_forecast(hit: dict, cfg: dict) -> None:
+    """多尺度预测（2026-12-11 新增）：10 个周期方向 + 关键位 + 把握度，并把胜率与预测绑定。
+
+    口径（主人定的）：预测有把握就是高胜率，看不清就是低胜率——
+    所以胜率不是「因子加总后硬凑到 70」，而是「因子分 + 预测把握度修正」：
+        修正 = clamp((把握度 - 60) × 0.35, -12, +8)
+        预测方向与本次交易方向相反 → 再 -8
+    这样「因子说能做、预测说看不清」的单子会自己掉到门槛以下，不再硬推。
+    """
+    if forecast_mod is None or not cfg["filters"].get("forecast_enabled", True):
+        return
+    try:
+        fc = forecast_mod.build(cfg, hit, fetch_klines)
+    except Exception as err:  # noqa: BLE001
+        hit["fc"] = {"ok": False, "why": f"预测失败：{err}"}
+        return
+    hit["fc"] = fc
+    if not fc.get("ok"):
+        return
+    # 与「适合这个币的交易周期」对应的那一档预测，才是这次交易的判据
+    key = TF_KEY.get(fc.get("best_tf") or "", "4h")
+    r = (fc.get("horizons") or {}).get(key) or {}
+    hit["fc_key"] = key
+    hit["fc_dir"] = r.get("dir")
+    hit["fc_conf"] = r.get("conf")
+    hit["fc_tf"] = fc.get("best_tf")
+    hit["fc_tf_why"] = fc.get("best_tf_why")
+    hit["fc_bounce"] = fc.get("bounce_prob")
+
+    d = hit.get("st_dir")
+    if d in ("做多", "做空"):
+        want = "看多" if d == "做多" else "看空"
+        align = 1 if r.get("dir") == want else (-1 if r.get("dir") in ("看多", "看空") else 0)
+        adj = max(-12.0, min(8.0, (float(r.get("conf") or 0) - 60.0) * 0.35))
+        if align < 0:
+            adj -= 8.0
+        hit["fc_align"] = align
+        hit["winrate_pre_fc"] = hit.get("winrate")
+        hit["winrate_fc_adj"] = round(adj, 1)
+        hit["winrate"] = int(round(max(30.0, min(96.0, float(hit.get("winrate") or 0) + adj))))
+        if align < 0:
+            hit["fc_conflict"] = f"预测（{r.get('label', key)}）{r.get('dir')} 与本次{d}相反"
+        # 走到止盈1 大概要多久（随机游走口径，给「预计盈利时间」用）
+        _tp1 = float(hit.get("plan_tp1") or 0)
+        _base = float(hit.get("plan_entry_avg") or hit.get("price") or 0)
+        if _tp1 > 0 and _base > 0:
+            hit["fc_eta_tp1"] = forecast_mod.eta_text(abs(_tp1 / _base - 1) * 100, fc)
+    if os.environ.get("ALERT_DEBUG"):
+        print(f"  [debug] {hit['symbol']} fc={hit.get('fc_key')} {hit.get('fc_dir')} "
+              f"{hit.get('fc_conf')}% 胜率 {hit.get('winrate_pre_fc')}→{hit.get('winrate')}")
+
+
 def assess_guru(hit: dict, cfg: dict) -> None:
     """胜率模型（0-100）：量价 30 + 消息 30 + 合约 25 + 位置风险 15。
 
@@ -3932,6 +4017,8 @@ def assess_guru(hit: dict, cfg: dict) -> None:
     if _is_stock(hit.get("base") or ""):
         _stock_assess(hit, cfg)
 
+    # 多尺度预测（10 个周期方向 + 关键位 + 把握度）：胜率在这里和预测绑定
+    assess_forecast(hit, cfg)
     # 庄家意图（派发/拉升概率 + 情绪温度）：折进胜率，派发过重直接放弃
     _apply_smart_money(hit, f)
     # 胜率、方向、长短期冲突都定了 → 这时才能算杠杆（= 最大杠杆 × 胜率档）和止损/止盈
@@ -4508,7 +4595,7 @@ def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
             continue
         # 按持有周期决定拉多少根 15m K 线：1W 需要 168h = 672 根，
         # 固定拉 300 根（75h）会让一周单在第 4 天之后的行情完全看不见，漏掉止损。
-        _hold_h = {"1D": 24, "3D": 72, "1W": 168}.get(t.get("hold", "1D"), 24)
+        _hold_h = HOLD_HOURS.get(t.get("hold", "1D"), 24)
         _need = max(300, int(_hold_h * 4) + 80)
         try:
             bars = fetch_klines(cfg, t["symbol"], "15m", min(1000, _need))
@@ -4595,6 +4682,14 @@ def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
                 t["status"] = "closed_loss" if why == "止损" else "closed_win"
                 t["closed_at"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
                 break
+            # 预测止盈：反抽概率 ≥40% 时，价格摸到支撑/阻力那一档就全平（不贪 2R）
+            _tpb = t.get("tp_bounce")
+            if _tpb and t.get("remaining", 0) > 0:
+                if (_is_long and hi >= _tpb) or ((not _is_long) and lo <= _tpb):
+                    _sim_close_leg(t, t.get("remaining", 0.0), _tpb, "预测止盈（支撑位大幅反抽概率≥40%）")
+                    t["status"] = "closed_win" if t.get("pnl", 0) >= 0 else "closed_loss"
+                    t["closed_at"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
+                    break
             if t.get("remaining", 0) > 0 and not t.get("tp1_done"):
                 reached = (hi >= t["tp1"]) if _is_long else (lo <= t["tp1"])
                 if reached:
@@ -4624,7 +4719,14 @@ def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
                 # 浮盈至少到止盈1 的 20% 才允许被"迹象"劝退：刚翻红就砍等于把利润奔跑变成抖动
                 if _prof_pct >= 0.2 * _tp1_pct and _prof_pct > 0:
                     _sn, _snote = _distribution_signs(bars[:_bi + 1], _is_long)
-                    if _sn >= int(cfg["filters"].get("smart_money_exit_signs", 2)):
+                    # 预测模型说支撑/阻力那边只有 <40% 概率大幅反抽 → 这种小反抽是洗盘，
+                    # 连保本位都摸不到，砍在这里等于把后面的利润让掉（主人口径：拿住放大利润）
+                    _bp = (t.get("fc") or {}).get("bounce")
+                    _small = (_bp is not None
+                              and float(_bp) < float(cfg["filters"].get("bounce_exit_min_prob", 40.0)))
+                    if _small:
+                        t["signs_skip"] = int(t.get("signs_skip") or 0) + 1
+                    if _sn >= int(cfg["filters"].get("smart_money_exit_signs", 2)) and not _small:
                         _why = "派发迹象出局" if _is_long else "反抽迹象出局"
                         # 迹象只砍 70%：假迹象太多（LINEA 砍完又跌 6.4%、SNXX 砍完又涨 18.7%），
                         # 剩 30% 换成追踪，趋势真结束会被 10EMA 带出来，真反转也只是打平。
@@ -4776,7 +4878,29 @@ def sim_open(hit: dict, cfg: dict, led: dict) -> dict | None:
         "stage": hit.get("stage"),
         "winrate": hit.get("winrate"),
         "hold": hit.get("plan_hold", "1D"),
+        # 预测快照：开仓那一刻的预测方向/把握度/反抽概率，出场时按它判断「该不该被小反抽劝退」
+        "fc": {
+            "key": hit.get("fc_key"), "dir": hit.get("fc_dir"), "conf": hit.get("fc_conf"),
+            "bounce": hit.get("fc_bounce"),
+            "sup": (hit.get("fc") or {}).get("support"),
+            "res": (hit.get("fc") or {}).get("resist"),
+        },
+        "tf_class": hit.get("fc_tf"),
+        "eta_tp1": hit.get("fc_eta_tp1"),
     }
+    # 支撑位反抽概率 ≥40% → 在支撑/阻力那一档提前止盈，不等 1R/2R
+    _bp = hit.get("fc_bounce")
+    _fcx = hit.get("fc") or {}
+    if _bp is not None and float(_bp) >= 40:
+        _sup = _fcx.get("support") or 0
+        _res = _fcx.get("resist") or 0
+        if d == "做空" and _sup and float(tp2) < _sup < float(entry):
+            t["tp_bounce"] = round(float(_sup), 10)
+        elif d == "做多" and _res and float(entry) < _res < float(tp2):
+            t["tp_bounce"] = round(float(_res), 10)
+        if t.get("tp_bounce"):
+            print(f"  [预测止盈] {t['symbol']} 支撑位反抽概率 {float(_bp):.0f}% ≥40%，"
+                  f"止盈设在 {fmt_price(t['tp_bounce'])}")
     led["trades"].append(t)
     print(f"  [模拟开仓] {t['symbol']} {d} {lev}x 入场 {fmt_price(entry)} 止损 {fmt_price(stop)} "
           f"保证金 {margin:.1f}u 名义 {margin * lev:.0f}u")
@@ -5029,6 +5153,20 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
                 f"🌡️ 情绪：**{_sm.get('mood', '温和')}** ｜ 派发：**{_sm.get('dis', 0)}%**"
                 f" ｜ 拉升：**{_sm.get('up', 0)}%**"
             )
+        # 多尺度预测（2026-12-11 新增）：10 个周期的方向/把握度 + 关键位 + 交易周期 + 预计时间
+        _fc = h.get("fc") or {}
+        if _fc.get("ok") and forecast_mod is not None:
+            lines.append(f"🔮 预测：{forecast_mod.horizon_line(_fc)}")
+            _l2 = forecast_mod.horizon_line(_fc, keys=("3M", "6M", "1Y"))
+            if _l2:
+                lines.append(f"　　　　{_l2}")
+            _lvl = forecast_mod.level_line(_fc, float(h["price"]))
+            if _lvl:
+                lines.append(f"📐 关键位：{_lvl}")
+            if h.get("fc_tf"):
+                lines.append(f"⏱️ 交易周期：**{h['fc_tf']}** ｜ {h.get('fc_tf_why') or ''}")
+            if h.get("fc_eta_tp1"):
+                lines.append(f"⏳ 预计到止盈1：**{h['fc_eta_tp1']}**")
         lines.append("周期：日内1D / 3天3D / 一周1W")
         lines.append(SEP)
 
@@ -5071,6 +5209,14 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
                 f"止盈：{_lb1}(${r1})平{p1}%{_usfx1} ｜ {_lb2}(${r2})平{p2}%{_usfx2}"
                 f" ｜ 剩余{p3}%{move_txt}"
             )
+            # 反抽概率 + 优势位（2026-12-11）：小幅反抽碰不到保本位就别砍，等真反抽再止盈
+            _bp = h.get("fc_bounce")
+            if _bp is not None:
+                _bp_txt = "≥40% → 支撑位提前止盈" if float(_bp) >= 40 else "<40% → 小幅反抽不动，拿住放大利润"
+                lines.append(f"反抽概率：**{float(_bp):.0f}%**（{_bp_txt}）")
+            _adv = (_fc.get("adv") or {}) if _fc.get("ok") else {}
+            if _adv.get("ok") and forecast_mod is not None:
+                lines.append(f"优势位：{forecast_mod.adv_line(_adv)}")
             _mu = h.get("plan_margin_u")
             _lu = h.get("plan_loss_u")
             if _mu and _lu:
@@ -5445,6 +5591,255 @@ def explain_symbol(raw_sym: str, cfg: dict) -> int:
     return 0
 
 
+# ============ 优势位挂单池（2026-12-11 新增）============
+# 主人第四条：买在优势位，可以挂一周到一个月等成交，盈亏比要到 1:10，最多挂 5 单。
+# 做法：预测模型给出「近 20 日极值 + 结构止损 + 远端目标」，够 1:10 就进池挂着，
+# 价格真回到那个位置才开仓（模拟），没到就等，超过 TTL 或结构失效就撤。
+PENDING_PATH = os.path.join(DATA_DIR, "pending.json")
+
+
+def pending_load() -> dict:
+    try:
+        with open(PENDING_PATH, "r", encoding="utf-8") as fh:
+            d = json.load(fh)
+    except (OSError, ValueError):
+        d = {}
+    if not isinstance(d.get("orders"), list):
+        d["orders"] = []
+    return d
+
+
+def pending_save(d: dict) -> None:
+    try:
+        os.makedirs(DATA_DIR, exist_ok=True)
+        tmp = PENDING_PATH + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(d, fh, ensure_ascii=False, indent=1)
+        os.replace(tmp, PENDING_PATH)
+    except OSError as err:
+        print(f"  [挂单池] 写入失败：{err}")
+
+
+def pending_round(cfg: dict, led: dict, tickers: list, hits: list, dry_run: bool = False) -> list:
+    """每轮：① 检查池里的单有没有成交/过期；② 把新的优质优势位加进池（最多 5 单）。"""
+    f = cfg["filters"]
+    if not f.get("adv_enabled", True):
+        return []
+    d = pending_load()
+    orders = d["orders"]
+    px_map = {}
+    for t in tickers:
+        try:
+            px_map[t["symbol"]] = float(t.get("lastPrice") or 0)
+        except (TypeError, ValueError):
+            pass
+    now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
+    notes = []
+
+    # ① 池内检查
+    for o in orders:
+        if o.get("status") != "pending":
+            continue
+        # 过期检查要放在取价之前：退市/改名拿不到价格的单子不能永远挂在池里
+        if now_ms - int(o.get("created_ts") or now_ms) > int(o.get("ttl_days") or 7) * 86_400_000:
+            o["status"] = "expired"
+            notes.append(f"⏳ **{o['symbol']}** 优势位挂单 {o.get('ttl_days')} 天没到，撤单")
+            continue
+        px = px_map.get(o["symbol"])
+        if not px:
+            continue
+        touched = px >= float(o["px"]) if o["dir"] == "做空" else px <= float(o["px"])
+        if touched:
+            fake = {
+                "symbol": o["symbol"], "base": o.get("base"), "name": o.get("base"),
+                "price": float(o["px"]), "st_dir": o["dir"],
+                "plan_entry_now": float(o["px"]),
+                "plan_entry_high": float(o["px"]), "plan_entry_low": float(o["px"]),
+                "plan_entry_leg1_pct": 100, "plan_entry_leg2_pct": 0,
+                "plan_stop": float(o["stop"]), "plan_tp1": float(o["tp1"]), "plan_tp2": float(o["tp2"]),
+                "plan_lev": int(o.get("lev") or 3), "plan_total_pct": 10.0,
+                "plan_margin_u": round(led["equity"] * 0.10, 2),
+                "plan_tp_split": [30, 40, 30], "plan_hold": o.get("hold", "1W"),
+                "stage": "优势位", "winrate": o.get("conf"), "fc_tf": o.get("tf"),
+                "fc_bounce": o.get("bounce"),
+                "fc": {"support": o.get("sup"), "resist": o.get("res")},
+            }
+            tr = sim_open(fake, cfg, led)
+            if tr:
+                tr["source"] = "adv"
+                tr["adv_rr"] = o.get("rr")
+                o["status"] = "filled"
+                o["filled_at"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
+                notes.append(f"🎯 **{o['symbol']}** {o['dir']} 优势位挂单成交 @{fmt_price(float(o['px']))}"
+                             f"（1:{o.get('rr')}，挂了 {_age_days(o, now_ms):.0f} 天）")
+            else:
+                o["status"] = "skipped"
+
+    # ② 新单入池：预测把握度够 + 盈亏比 ≥ 1:10 + 离现价不算离谱
+    live = [o for o in orders if o.get("status") == "pending"]
+    cap = int(f.get("adv_max_orders", 5))
+    have = {o["symbol"] for o in live} | {
+        t["symbol"] for t in led["trades"] if t.get("status") == "open"}
+    for h in hits:
+        if len(live) >= cap:
+            break
+        fc = h.get("fc") or {}
+        adv = fc.get("adv") or {}
+        if not adv.get("ok") or h.get("symbol") in have:
+            continue
+        if h.get("st_dir") not in ("做多", "做空"):
+            continue
+        side = "short" if h["st_dir"] == "做空" else "long"
+        x = adv.get(side) or {}
+        rr = float(x.get("rr") or 0)
+        conf = float(h.get("fc_conf") or 0)
+        if rr < float(f.get("adv_min_rr", 10.0)) or conf < float(f.get("adv_min_conf", 60)):
+            continue
+        if abs(float(x.get("dist") or 0)) > float(f.get("adv_max_dist_pct", 40.0)):
+            continue
+        px, stop, tgt = float(x["px"]), float(x["stop"]), float(x["tgt"])
+        if (h["st_dir"] == "做空" and not (stop > px > tgt)) or (h["st_dir"] == "做多" and not (stop < px < tgt)):
+            continue
+        ttl = min(int(adv.get("ttl_days") or 7), int(f.get("adv_ttl_days", 30)))
+        hold = {"分钟级": "1D", "小时级": "1D", "日内级": "3D", "周级": "1W",
+                "月级": "1M", "季度级": "3M", "半年级": "6M", "年级": "1Y"}.get(h.get("fc_tf"), "1W")
+        orders.append({
+            "id": f"{h['symbol']}-{datetime.now(TZ_CN).strftime('%Y%m%dT%H%M')}",
+            "symbol": h["symbol"], "base": h.get("base"), "dir": h["st_dir"],
+            "px": px, "stop": stop, "tp1": px + (tgt - px) * 0.5, "tp2": tgt,
+            "rr": round(rr, 1), "conf": round(conf), "tf": h.get("fc_tf"), "hold": hold,
+            "lev": int(h.get("plan_lev") or 3), "bounce": h.get("fc_bounce"),
+            "sup": fc.get("support"), "res": fc.get("resist"),
+            "ttl_days": ttl, "status": "pending",
+            "created_at": datetime.now(TZ_CN).isoformat(timespec="seconds"),
+            "created_ts": now_ms,
+            "why": f"{h.get('fc_key')} {h.get('fc_dir')} {h.get('fc_conf')}%，结构位 {fmt_price(px)}，1:{rr:.0f}",
+        })
+        have.add(h["symbol"])
+        live.append(orders[-1])
+        notes.append(f"📌 新增优势位挂单：**{h['symbol']}** {h['st_dir']} @{fmt_price(px)}"
+                     f"（离现价 {float(x.get('dist') or 0):+.1f}%，1:{rr:.0f}，挂 {ttl} 天）")
+
+    d["orders"] = orders[-80:]
+    if not dry_run:
+        pending_save(d)
+    for n in notes:
+        print(f"  [挂单池] {n}")
+    return notes
+
+
+def _age_days(o: dict, now_ms: int) -> float:
+    try:
+        return (now_ms - int(o.get("created_ts") or now_ms)) / 86_400_000
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def monitor_positions(cfg: dict, led: dict, minutes: float, dry_run: bool = False) -> list:
+    """持仓 1 分钟级跟踪（主人第一条）：每 60 秒拉一次行情，按预测调止损止盈。
+
+    GitHub Actions 一轮 15 分钟，开仓后就在这一轮里盯 12 分钟，比等下一轮 15m K 线
+    收盘早 14 分钟发现破位；止损上移（保本 / 锁 1R）也在这里做。
+    """
+    if not cfg["filters"].get("intraday_monitor", True):
+        return []
+    opened = [t for t in led["trades"] if t.get("status") == "open"]
+    if not opened:
+        return []
+    deadline = time.time() + max(0.0, float(minutes)) * 60
+    events = []
+    while time.time() < deadline:
+        try:
+            tickers = fetch_tickers(cfg)
+        except Exception as err:  # noqa: BLE001
+            print(f"  [盯盘] 拉行情失败：{err}")
+            time.sleep(60)
+            continue
+        px_map = {}
+        for t in tickers:
+            try:
+                px_map[t["symbol"]] = float(t.get("lastPrice") or 0)
+            except (TypeError, ValueError):
+                pass
+        for t in opened:
+            if t.get("status") != "open":
+                continue
+            px = px_map.get(t["symbol"])
+            if not px or not t.get("filled"):
+                continue
+            _is_long = t["dir"] == "做多"
+            t["last_px"] = px
+            # ① 先判止损/止盈（最坏假设优先）；分批止盈1 没走过就先补上，别把 20% 那份也按 tp2 记
+            _p1 = min(float((t.get("tp_split") or [30])[0]), t.get("remaining", 0.0))
+            _tp1_hit = (not _is_long and px <= t["tp1"]) or (_is_long and px >= t["tp1"])
+            _tpb = t.get("tp_bounce")
+            _tpb_hit = bool(_tpb) and ((not _is_long and px <= _tpb) or (_is_long and px >= _tpb))
+            if (not _is_long and px >= t["stop"]) or (_is_long and px <= t["stop"]):
+                _sim_close_leg(t, t.get("remaining", 0.0), t["stop"], "盘中止损（1 分钟级）")
+                t["status"] = "closed_loss" if t["stop"] == t.get("stop0") else "closed_win"
+            elif (not _is_long and px <= t["tp2"]) or (_is_long and px >= t["tp2"]):
+                if not t.get("tp1_done") and _tp1_hit and _p1 > 0:
+                    _sim_close_leg(t, _p1, t["tp1"], "盘中止盈1（1 分钟级）")
+                    t["tp1_done"] = True
+                _sim_close_leg(t, t.get("remaining", 0.0), t["tp2"], "盘中止盈2（1 分钟级）")
+                t["status"] = "closed_win"
+            elif _tpb_hit and not t.get("tp_bounce_done"):
+                _sim_close_leg(t, t.get("remaining", 0.0), float(_tpb), "盘中预测止盈（1 分钟级）")
+                t["tp_bounce_done"] = True
+                t["status"] = "closed_win" if t.get("pnl", 0) >= 0 else "closed_loss"
+            elif _tp1_hit and not t.get("tp1_done") and _p1 > 0:
+                _sim_close_leg(t, _p1, t["tp1"], "盘中止盈1（1 分钟级）")
+                t["tp1_done"] = True
+                t["stop"] = t["tp1"] if cfg["filters"].get("trail_after_tp1", True) else t["entry"]
+            else:
+                # ② 止损上移：到 1R 保本、到 2R 锁 1R（预测方向没变才移，方向翻脸先不动止损）
+                _r = abs(t["tp1"] - t["entry"]) / max(1e-12, abs(t["stop0"] - t["entry"])) if t.get("tp1") else 1.0
+                _prof = (t["entry"] - px) if not _is_long else (px - t["entry"])
+                if _prof > 0 and _r > 0:
+                    _rr = _prof / max(1e-12, abs(t["stop0"] - t["entry"]))
+                    _new = None
+                    if _rr >= 2.0:
+                        _new = t["tp1"]
+                    elif _rr >= 1.0:
+                        _new = t["entry"]
+                    if _new is not None:
+                        _better = (not _is_long and _new < t["stop"]) or (_is_long and _new > t["stop"])
+                        if _better:
+                            print(f"  [盯盘] {t['symbol']} 止损上移 {fmt_price(t['stop'])} → {fmt_price(_new)}"
+                                  f"（浮盈 {_rr:.1f}R）")
+                            t["stop"] = _new
+                            t["stop_moved_at"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
+            if t.get("status") != "open":
+                t["closed_at"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
+                events.append(t)
+                print(f"  [盯盘] {t['symbol']} 了结 {t.get('pnl', 0):+.2f}u（{t['status']}）")
+        # 记账刷新
+        if events:
+            realized = sum(x.get("pnl", 0.0) for x in led["trades"])
+            led["equity"] = round(led["start_equity"] + realized, 2)
+            led["peak"] = max(led.get("peak", led["equity"]), led["equity"])
+            if not dry_run:
+                sim_save(led)
+        if all(x.get("status") != "open" for x in opened):
+            break
+        time.sleep(60)
+    return events
+
+
+def _monitor_tail(cfg: dict, dry_run: bool, led: dict | None = None) -> None:
+    """轮末盯盘：有持仓才跑，1 分钟一次，最长 monitor_minutes 分钟。"""
+    if dry_run:
+        return
+    _l = led if led is not None else sim_load()
+    _ev = monitor_positions(cfg, _l, float(cfg["filters"].get("monitor_minutes", 8)))
+    if _ev:
+        _lines = [f"⏱️ **盘中跟踪（1 分钟级）**", ""]
+        for t in _ev:
+            _lines.append(f"{t['symbol']} {t['dir']} {t.get('pnl', 0):+.2f}u"
+                          f"（{t.get('status')}）")
+        push_text("\n".join(_lines), cfg)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="山寨币异动监控 → 飞书推送 v2")
     parser.add_argument("--dry-run", action="store_true", help="只打印，不推送、不写状态")
@@ -5602,6 +5997,32 @@ def main() -> int:
             "logic": "5m 放量 3.4× 砸盘 -2.2%，OI +6.2%，庄家派发明显，短期顺势做空。",
         })
 
+        # 演示用预测块（真实流程由 assess_forecast 写入，这里只是把卡片渲染跑通）
+        def _demo_fc(bull: bool) -> dict:
+            up, dn = ("看多", "看空") if bull else ("看空", "看多")
+            rows = [("15m", "15分钟", 72), ("1h", "1小时", 68), ("4h", "4小时", 64),
+                    ("1d", "1天", 70), ("3d", "3天", 66), ("1w", "1周", 61), ("1M", "1个月", 58),
+                    ("3M", "3个月", 57), ("6M", "半年", 60), ("1Y", "1年", 63)]
+            hs = {}
+            for k, lbl, c in rows:
+                hs[k] = {"dir": up if c >= 58 else "震荡", "conf": c, "label": lbl,
+                         "sup": 0.3485 if bull else 0.3550, "res": 0.4236 if bull else 0.3010}
+            return {
+                "ok": True, "horizons": hs, "bounce_prob": 32 if bull else 46,
+                "adv": {"ok": True,
+                        "short": {"px": 0.4236, "dist": 20.3, "rr": 11.0},
+                        "long": {"px": 0.3485, "dist": -1.0, "rr": 12.0}, "ttl_days": 14},
+            }
+
+        main_long["fc"] = _demo_fc(True)
+        main_long["fc_tf"], main_long["fc_tf_why"] = "小时级", "日波动 6.2%，拿几小时到一天，过夜风险大"
+        main_long["fc_eta_tp1"] = "约 4 小时"
+        main_long["fc_key"], main_long["fc_dir"], main_long["fc_conf"] = "1h", "看多", 68
+        demo_short["fc"] = _demo_fc(False)
+        demo_short["fc_tf"], demo_short["fc_tf_why"] = "日内级", "日波动 4.1%，适合日内到 3 天"
+        demo_short["fc_eta_tp1"] = "约 1 天"
+        demo_short["fc_key"], demo_short["fc_dir"], demo_short["fc_conf"] = "4h", "看空", 64
+
         if args.dry_run:
             print(json.dumps(build_card_object([main_long], "通道测试·做多"), ensure_ascii=False, indent=1))
             print(json.dumps(build_card_object([demo_short], "通道测试·做空"), ensure_ascii=False, indent=1))
@@ -5676,8 +6097,15 @@ def main() -> int:
     # 模拟账本先结算：不管本轮有没有信号，历史单子都要按最新 K 线了结
     rep, sim_events = sim_round(cfg, args.dry_run)
     hits = kept
+
+    # 优势位挂单池（主人第四条）：先看池里有没有成交/过期，再把新的优质位置加进去
+    _led_adv = sim_load()
+    _adv_notes = pending_round(cfg, _led_adv, tickers, hits, args.dry_run)
+    if _adv_notes and not args.dry_run:
+        push_text("\n".join(["🎯 **优势位挂单池**（挂在极值位等成交，最多 5 单）", ""] + _adv_notes), cfg)
     if not hits:
         print("妖币前置筛选后无标的，本轮不推送。")
+        _monitor_tail(cfg, args.dry_run)
         if rep and not args.dry_run:
             _st = load_state()
             if sim_report_due(sim_events, cfg, _st):
@@ -5735,6 +6163,7 @@ def main() -> int:
     # 模拟账本：已在漏斗前结算过，这里直接用
     if not gated:
         # 没有新信号，但有了结事件（或到了每日战报时间）→ 播报复盘，让群里看到结果
+        _monitor_tail(cfg, args.dry_run)
         if rep and not args.dry_run:
             _st = load_state()
             if sim_report_due(sim_events, cfg, _st):
@@ -5805,6 +6234,7 @@ def main() -> int:
 
     if not picked:
         print("本轮全部进排队（方向或轮次到顶），不推信号。")
+        _monitor_tail(cfg, args.dry_run)
         RUN_STATS.update({"queued": len(_q), "pushed": 0})
         if rep and not args.dry_run and sim_report_due(sim_events, cfg, state):
             push_text(rep, cfg)
@@ -5829,6 +6259,7 @@ def main() -> int:
     RUN_STATS["pushed"] = len(fresh)
     RUN_STATS["queued"] = len(_q)
     print(f"已推送 {len(fresh)} 个币种到飞书（排队 {len(_q)} 个待位）。")
+    _monitor_tail(cfg, args.dry_run, _led)
     return 0
 
 
