@@ -408,8 +408,8 @@
    "winrate": 91,
    "hold": "3D",
    "filled_at": 1796861700000,
-   "last_px": 0.07427,
-   "last_bar_ts": 1796952600000
+   "last_px": 0.07426,
+   "last_bar_ts": 1796953500000
   },
   {
    "id": "XPTUSDT-20261210T2015",
@@ -494,8 +494,40 @@
    "winrate": 77,
    "hold": "1D",
    "filled_at": 1796919300000,
-   "last_px": 641.92,
-   "last_bar_ts": 1796952600000
+   "last_px": 640.6,
+   "last_bar_ts": 1796953500000
+  },
+  {
+   "id": "CHIPUSDT-20261211T0947",
+   "symbol": "CHIPUSDT",
+   "base": "CHIP",
+   "name": "USD.AI",
+   "is_stock": false,
+   "dir": "做空",
+   "entry": 0.01811616,
+   "stop": 0.02175024,
+   "stop0": 0.02175024,
+   "tp1": 0.014492928,
+   "tp2": 0.010869696,
+   "lev": 10,
+   "gross_pct": 100.0,
+   "margin": 108.3,
+   "size": 59780.88071644,
+   "tp_split": [
+    30,
+    40,
+    30
+   ],
+   "remaining": 100.0,
+   "opened_at": "2026-12-11T09:47:22+08:00",
+   "opened_ts": 1796953642085,
+   "status": "open",
+   "filled": false,
+   "fills": [],
+   "pnl": 0.0,
+   "stage": "起爆期",
+   "winrate": 80,
+   "hold": "1D"
   }
  ],
  "stats": {
