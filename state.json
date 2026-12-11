@@ -1,11 +1,7 @@
 {
-  "pushed": {},
+  "pushed": {
+    "NBISUSDT": 1796984512.4313533
+  },
   "sim_daily_date": "2026-12-11",
-  "queue": {
-    "ALLOUSDT": {
-      "dir": "做空",
-      "wr": 80,
-      "ts": 1796969189.8518834
-    }
-  }
+  "queue": {}
 }

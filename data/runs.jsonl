@@ -191,3 +191,4 @@
 {"ts": "2026-12-11T08:27:06Z", "coarse": 173, "triggered": 29, "analysed": 9, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-11T08:31:38Z", "coarse": 173, "triggered": 29, "analysed": 10, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-11T09:51:46Z", "coarse": 175, "triggered": 33, "analysed": 13, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
+{"ts": "2026-12-11T10:21:52Z", "coarse": 176, "triggered": 57, "analysed": 28, "min_wr": 70, "gated": 1, "pushed": 1, "empty": false, "cands": [{"sym": "DELLUSDT", "dir": "观望", "wr": 59, "block": "观望：胜率 59% 不到 70%，没有止损档，不做"}, {"sym": "NBISUSDT", "dir": "做多", "wr": 76, "block": ""}, {"sym": "AMDUSDT", "dir": "观望", "wr": 66, "block": "观望：胜率 66% 不到 70%，没有止损档，不做"}], "push": [{"sym": "NBISUSDT", "dir": "做多", "wr": 76}]}

@@ -569,9 +569,49 @@
    "stage": "起爆期",
    "winrate": 80,
    "hold": "1D",
-   "last_bar_ts": 1796982300000,
+   "last_bar_ts": 1796984100000,
    "filled_at": 1796954400000,
-   "last_px": 0.01874
+   "last_px": 0.01863
+  },
+  {
+   "id": "NBISUSDT-20261211T1821",
+   "symbol": "NBISUSDT",
+   "base": "NBIS",
+   "name": "NBIS",
+   "is_stock": true,
+   "dir": "做多",
+   "entry": 91.22,
+   "leg1_px": 91.22,
+   "leg1_w": 30.0,
+   "leg2": {
+    "px": 89.76048,
+    "w": 70.0,
+    "filled": false
+   },
+   "stop": 83.162865792,
+   "stop0": 83.162865792,
+   "tp1": 97.2428260416,
+   "tp2": 104.28731608320001,
+   "lev": 10,
+   "gross_pct": 100.0,
+   "margin": 113.1,
+   "size": 3.71957904,
+   "tp_split": [
+    30,
+    40,
+    30
+   ],
+   "remaining": 100.0,
+   "opened_at": "2026-12-11T18:21:52+08:00",
+   "opened_ts": 1796984512430,
+   "status": "open",
+   "filled": true,
+   "filled_at": 1796984512430,
+   "fills": [],
+   "pnl": 0.0,
+   "stage": "起爆期",
+   "winrate": 76,
+   "hold": "1D"
   }
  ],
  "stats": {
