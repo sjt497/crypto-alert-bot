@@ -332,8 +332,20 @@ def build(cfg, hit, fetch_klines, verbose: bool = False):
     except Exception as err:  # noqa: BLE001
         return {"ok": False, "why": f"K线获取失败：{err}"}
 
+    # 新上市妖币日线常常不到 30 根：用 4h×6 / 1h×24 合成「准日线」降级使用，
+    # 否则所有新币都算不出预测（而妖币恰恰全是新币）。
+    degraded = ""
     if len(series_bars.get("d1") or []) < 30:
-        return {"ok": False, "why": "日线不足 30 根"}
+        for src_key, per, tag in (("h4", 6, "4h 合成日线"), ("h1", 24, "1h 合成日线")):
+            cand = _agg(series_bars.get(src_key) or [], per)
+            if len(cand) >= 12:
+                series_bars["d1"] = cand
+                series_bars["w1"] = _agg(cand, 7)
+                series_bars["mo1"] = _agg(cand, 30)
+                degraded = f"新币历史短，用{tag}（{len(cand)} 根，长周期仅供参考）"
+                break
+    if len(series_bars.get("d1") or []) < 12:
+        return {"ok": False, "why": f"K线不足（日线 {len(series_bars.get('d1') or [])} 根，4h/1h 合成也不到 12 天）"}
 
     sigma_d = _sigma_daily(_closes(series_bars["d1"]))
     f_oi = _factor_oi(hit)
@@ -424,10 +436,23 @@ def build(cfg, hit, fetch_klines, verbose: bool = False):
         # 目标只放到 1 个月支撑永远凑不够 10 倍，所以往 3 个月/半年/1 年里找最深的一档。
         _sups = [float((out.get(k) or {}).get("sup") or 0) for k in ("1w", "1M", "3M", "6M", "1Y")]
         _ress = [float((out.get(k) or {}).get("res") or 0) for k in ("1w", "1M", "3M", "6M", "1Y")]
-        _sups = [v for v in _sups if 0 < v < sup20 * 0.999]
-        _ress = [v for v in _ress if v > res20 * 1.001]
-        tgt_down = min(_sups) if _sups else sup20 * 0.85
-        tgt_up = max(_ress) if _ress else res20 * 1.15
+        _sups = sorted({round(v, 10) for v in _sups if 0 < v < sup20 * 0.999}, reverse=True)
+        _ress = sorted({round(v, 10) for v in _ress if v > res20 * 1.001})
+        # 优先取「最近的那个能凑够 1:10 的结构位」，而不是无脑取最深——
+        # 取最深会算出 1:100 这种永远到不了的目标，挂在池子里只是占名额。
+        tgt_down, tgt_up = None, None
+        for _v in _sups:
+            if (short_px - _v) / max(1e-9, short_stop - short_px) >= 10.0:
+                tgt_down = _v
+                break
+        if tgt_down is None:
+            tgt_down = _sups[-1] if _sups else sup20 * 0.85
+        for _v in _ress:
+            if (_v - long_px) / max(1e-9, long_px - long_stop) >= 10.0:
+                tgt_up = _v
+                break
+        if tgt_up is None:
+            tgt_up = _ress[-1] if _ress else res20 * 1.15
         rr_short = (short_px - tgt_down) / max(1e-9, short_stop - short_px)
         rr_long = (tgt_up - long_px) / max(1e-9, long_px - long_stop)
         # 离现价越远，需要等越久：5% 内 7 天、15% 内 14 天、再远 30 天（主人允许挂到一个月）
@@ -465,6 +490,7 @@ def build(cfg, hit, fetch_klines, verbose: bool = False):
         "bounce_prob": bounce,
         "support": sup20,
         "resist": res20,
+        "degraded": degraded,
         "ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
     if verbose:

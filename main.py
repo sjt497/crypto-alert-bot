@@ -5155,6 +5155,8 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
             )
         # 多尺度预测（2026-12-11 新增）：10 个周期的方向/把握度 + 关键位 + 交易周期 + 预计时间
         _fc = h.get("fc") or {}
+        if forecast_mod is not None and _fc and not _fc.get("ok") and _fc.get("why"):
+            lines.append(f"🔮 预测：**数据不足**（{_fc['why']}）——这单按原有因子分，未和预测绑定")
         if _fc.get("ok") and forecast_mod is not None:
             lines.append(f"🔮 预测：{forecast_mod.horizon_line(_fc)}")
             _l2 = forecast_mod.horizon_line(_fc, keys=("3M", "6M", "1Y"))
@@ -5167,6 +5169,8 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
                 lines.append(f"⏱️ 交易周期：**{h['fc_tf']}** ｜ {h.get('fc_tf_why') or ''}")
             if h.get("fc_eta_tp1"):
                 lines.append(f"⏳ 预计到止盈1：**{h['fc_eta_tp1']}**")
+            if _fc.get("degraded"):
+                lines.append(f"　　（{_fc['degraded']}）")
         lines.append("周期：日内1D / 3天3D / 一周1W")
         lines.append(SEP)
 
