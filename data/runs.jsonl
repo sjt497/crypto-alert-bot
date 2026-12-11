@@ -232,3 +232,4 @@
 {"ts": "2026-12-11T20:46:18Z", "coarse": 0, "triggered": 0, "analysed": 0, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-11T20:50:24Z", "coarse": 82, "triggered": 5, "analysed": 4, "min_wr": 75, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "WOOUSDT", "dir": "观望", "wr": 63, "block": "观望：胜率 63% 不到 70%，没有止损档，不做"}], "push": []}
 {"ts": "2026-12-11T20:57:10Z", "coarse": 0, "triggered": 0, "analysed": 0, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
+{"ts": "2026-12-11T21:14:49Z", "coarse": 179, "triggered": 15, "analysed": 7, "min_wr": 75, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "STRNUSDT", "dir": "做空", "wr": 72, "block": "胜率 72% < 门槛 75%"}], "push": []}
