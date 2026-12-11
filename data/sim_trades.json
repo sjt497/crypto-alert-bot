@@ -415,8 +415,8 @@
    "winrate": 91,
    "hold": "3D",
    "filled_at": 1796861700000,
-   "last_px": 0.06876,
-   "last_bar_ts": 1796960700000,
+   "last_px": 0.0706,
+   "last_bar_ts": 1796961600000,
    "tp1_done": true
   },
   {
@@ -504,8 +504,8 @@
    "winrate": 77,
    "hold": "1D",
    "filled_at": 1796919300000,
-   "last_px": 642.83,
-   "last_bar_ts": 1796960700000
+   "last_px": 642.57,
+   "last_bar_ts": 1796961600000
   },
   {
    "id": "CHIPUSDT-20261211T0947",
@@ -538,9 +538,9 @@
    "stage": "起爆期",
    "winrate": 80,
    "hold": "1D",
-   "last_bar_ts": 1796960700000,
+   "last_bar_ts": 1796961600000,
    "filled_at": 1796954400000,
-   "last_px": 0.01791
+   "last_px": 0.01788
   }
  ],
  "stats": {
