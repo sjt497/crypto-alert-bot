@@ -186,6 +186,10 @@ DEFAULTS: dict[str, Any] = {
         "entry_leg2_pct": 70.0,        # 第二腿（结构位）占的仓位%；剩 30% 现价腿保成交
         "entry_min_gap_pct": 0.25,     # 第二腿至少离现价这么远，否则不算价格优势
         "entry_gap_cap_pct": 1.6,      # 第二腿最深不超过这个距离（再深基本等不到）
+        # 2026-12-12 第 4 天复盘：STRN 90 分、第二腿挂 1.6% 深处（0.07816）从未触及，
+        # 满仓该 14312 只成交 4293（30%）——高分信号方向已足够确定，用它换仓位到位。
+        "entry_gap_cap_hi_wr": 85.0,   # 胜率 ≥ 这个数走「高分档」深度
+        "entry_gap_cap_hi_pct": 0.8,   # 高分档第二腿最深 0.8%（原来 1.6%）
         # 已走完一段（空头：离 15m 20MA >2 ATR）时把现价腿压到 10%、90% 等反抽：
         # 这一档追空的样本 4h 期望 -0.52%、胜率 36%；改成 90% 等反抽后 +0.15%、48%。
         "entry_extend_atr": 2.0,
@@ -3024,6 +3028,11 @@ def _entry_zone(hit: dict, direction: str, f: dict, sup: float = 0.0, res: float
     lo2, hi2 = float(hit["lo_2h"]), float(hit["hi_2h"])
     min_gap = float(f.get("entry_min_gap_pct", 0.25)) / 100.0
     cap_gap = float(f.get("entry_gap_cap_pct", 1.6)) / 100.0
+    # 高分信号（≥entry_gap_cap_hi_wr）少要价格优势、多要成交概率：
+    # 深度压到 0.8%，避免「90 分只吃到 30% 仓」（STRN 2026-12-12）
+    _wr_z = float(hit.get("winrate") or 0.0)
+    if _wr_z >= float(f.get("entry_gap_cap_hi_wr", 85.0)):
+        cap_gap = min(cap_gap, float(f.get("entry_gap_cap_hi_pct", 0.8)) / 100.0)
     width = max(0.25 * atr, price * 0.001)
     # 近 6 根 15m 的摆动高/低：结构位比「2h 极值」近，反弹常在这里停
     sw_hi = sw_lo = 0.0
@@ -6384,7 +6393,19 @@ def main() -> int:
 
     print(f"[{datetime.now(TZ_CN).strftime('%Y-%m-%d %H:%M:%S')}] 拉取行情…")
     tickers = fetch_tickers(cfg)
+    # 行情接口偶发只回几十个交易对（2026-12-12 04:33–04:38 连续 11 轮 coarse=0、6 分钟自愈）：
+    # 少于 50 个当作抓取失败，短重试一次，别把「接口抽风」记成「市场没机会」
+    if len(tickers) < 50:
+        print(f"  行情只拿到 {len(tickers)} 个交易对，疑似抓取失败，20 秒后重试一次…")
+        time.sleep(20)
+        tickers = fetch_tickers(cfg)
+        print(f"  重试后 {len(tickers)} 个交易对")
     print(f"共 {len(tickers)} 个交易对，开始筛选…")
+
+    # 模拟账本结算必须跑在任何「本轮没信号就 return」之前：
+    # 2026-12-12 STRN 90 分空单 tp1（0.07001）在 06:15 触及，之后连续两轮粗筛 0 命中、
+    # 直接 return 0，止盈1 一直没记账，该锁的 +5.9u 没落袋——结算放在筛选之后就是漏账的根因。
+    rep, sim_events = sim_round(cfg, args.dry_run)
 
     market_map: dict[str, dict] = {}
     if cfg["enrich"]["coingecko_enabled"]:
@@ -6400,6 +6421,17 @@ def main() -> int:
         )
 
     if not hits:
+        print("粗筛无命中，本轮不推送；出场照常兜底。")
+        # 空跑轮也要把出场做完：1 分钟盯盘 + 复盘补发，
+        # 否则「空跑 → 直接 return」会让已到位的止盈拖到下一轮才记账
+        _monitor_tail(cfg, args.dry_run)
+        if rep and not args.dry_run:
+            _st = load_state()
+            if sim_report_due(sim_events, cfg, _st):
+                push_text(rep, cfg)
+                save_state(_st)
+                print("已推送模拟交易复盘。")
+        RUN_STATS.update({"skip": True})
         return 0
 
     btc = fetch_btc_context(cfg)
@@ -6443,8 +6475,6 @@ def main() -> int:
             h["yao_index"] = _yao_index(h, cfg)
         kept.append(h)
         print(f"  {h['symbol']}: 风控={h['risk_level']} | {h.get('news', '')[:40]}")
-    # 模拟账本先结算：不管本轮有没有信号，历史单子都要按最新 K 线了结
-    rep, sim_events = sim_round(cfg, args.dry_run)
     hits = kept
 
     # 优势位挂单池（主人第四条）：先看池里有没有成交/过期，再把新的优质位置加进去

@@ -168,6 +168,10 @@ filters:
   entry_leg2_pct: 70              # 第二腿（结构位）占的仓位%；剩 30% 现价腿保成交
   entry_min_gap_pct: 0.25         # 第二腿至少离现价这么远，否则不算价格优势
   entry_gap_cap_pct: 1.6          # 第二腿最深不超过现价这个距离（再深基本等不到）
+  # 2026-12-12 第 4 天复盘：STRN 90 分空单，第二腿挂在 +1.6% 深处（0.07816）从未触及，
+  # 满仓该 14312 只成交 4293（30% 仓）——高分信号方向已经够确定，用它换仓位到位。
+  entry_gap_cap_hi_wr: 85         # 胜率 ≥ 这个数走「高分档」深度
+  entry_gap_cap_hi_pct: 0.8       # 高分档第二腿最深 0.8%（普通档仍是 1.6%）
   entry_extend_atr: 2.0           # 离 15m 20MA 超过这么多 ATR 算「已走完一段」
   entry_extend_leg2_pct: 90       # 已走完一段时空头把现价腿压到 10%、90% 等反抽
   entry_weak_leg2_only: true      # 已走完一段时启用上面这档（关掉就按 entry_leg2_pct 走）
