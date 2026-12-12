@@ -714,6 +714,56 @@
    "closed_at": "2026-12-12T08:02:58+08:00",
    "attr_line": "归因：按计划走完；盈亏比倒挂（止盈1 9.0% < 止损 11.2%） ｜ 持仓期最多顺 +10.6% / 逆 +0.4% ｜ 出局后 4h 又顺 +0.1%",
    "attr_done": true
+  },
+  {
+   "id": "CAPUSDT-20261212T1614",
+   "symbol": "CAPUSDT",
+   "base": "CAP",
+   "name": "Cap",
+   "is_stock": false,
+   "dir": "做空",
+   "entry": 0.12712,
+   "leg1_px": 0.12712,
+   "leg1_w": 30.0,
+   "leg2": {
+    "px": 0.1278123214,
+    "w": 70.0,
+    "filled": false
+   },
+   "stop": 0.14929741124999998,
+   "stop0": 0.14929741124999998,
+   "tp1": 0.10591183875,
+   "tp2": 0.08421905249999999,
+   "lev": 8,
+   "gross_pct": 80.0,
+   "margin": 106.7,
+   "size": 2014.47451227,
+   "tp_split": [
+    30,
+    40,
+    30
+   ],
+   "remaining": 100.0,
+   "opened_at": "2026-12-12T16:14:10+08:00",
+   "opened_ts": 1797063250247,
+   "status": "open",
+   "filled": true,
+   "filled_at": 1797063250247,
+   "fills": [],
+   "pnl": 0.0,
+   "stage": "起爆期",
+   "winrate": 83,
+   "hold": "1D",
+   "fc": {
+    "key": "15m",
+    "dir": "看空",
+    "conf": 57,
+    "bounce": 38,
+    "sup": 0.08137,
+    "res": 0.14666
+   },
+   "tf_class": "分钟级",
+   "eta_tp1": null
   }
  ],
  "stats": {
