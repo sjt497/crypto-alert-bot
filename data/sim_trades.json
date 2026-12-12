@@ -768,8 +768,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797109200000,
-   "last_px": 0.12664
+   "last_bar_ts": 1797110100000,
+   "last_px": 0.1263
   },
   {
    "id": "STRNUSDT-20261212T1904",
@@ -838,7 +838,9 @@
    "last_px": 0.09376,
    "tp1_done": true,
    "runner": true,
-   "closed_at": "2026-12-13T01:21:07+08:00"
+   "closed_at": "2026-12-13T01:21:07+08:00",
+   "attr_line": "归因：按计划走完 ｜ 持仓期最多顺 +26.1% / 逆 -2.7% ｜ 出局后 4h 又顺 +1.8%",
+   "attr_done": true
   },
   {
    "id": "COREUSDT-20261213T0033",
@@ -890,8 +892,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797109200000,
-   "last_px": 0.006096
+   "last_bar_ts": 1797110100000,
+   "last_px": 0.006149
   },
   {
    "id": "MONUSDT-20261213T0341",
@@ -943,8 +945,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797109200000,
-   "last_px": 0.007084,
+   "last_bar_ts": 1797110100000,
+   "last_px": 0.007103,
    "signs_skip": 1
   }
  ],
