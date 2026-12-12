@@ -296,3 +296,4 @@
 {"ts": "2026-12-12T18:29:14Z", "coarse": 133, "triggered": 16, "analysed": 11, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-12T18:43:45Z", "coarse": 132, "triggered": 14, "analysed": 10, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-12T18:54:41Z", "coarse": 132, "triggered": 14, "analysed": 8, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
+{"ts": "2026-12-12T19:20:29Z", "coarse": 130, "triggered": 12, "analysed": 10, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
