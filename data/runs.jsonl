@@ -251,3 +251,4 @@
 {"ts": "2026-12-12T02:29:44Z", "coarse": 180, "triggered": 18, "analysed": 6, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-12T03:26:47Z", "coarse": 180, "triggered": 11, "analysed": 4, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-12T03:41:22Z", "coarse": 180, "triggered": 10, "analysed": 5, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
+{"ts": "2026-12-12T03:57:13Z", "coarse": 180, "triggered": 14, "analysed": 10, "min_wr": 70, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "OPNUSDT", "dir": "观望", "wr": 62, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}], "push": []}
