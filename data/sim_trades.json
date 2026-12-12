@@ -1,5 +1,5 @@
 {
- "equity": 1066.54,
+ "equity": 1106.87,
  "start_equity": 1000.0,
  "peak": 1131.0,
  "resets": 0,
@@ -768,8 +768,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797088500000,
-   "last_px": 0.12702
+   "last_bar_ts": 1797089400000,
+   "last_px": 0.12739
   },
   {
    "id": "STRNUSDT-20261212T1904",
@@ -787,7 +787,7 @@
     "filled": true,
     "filled_ts": 1797076800000
    },
-   "stop": 0.062250002879999995,
+   "stop": 0.078797472,
    "stop0": 0.062250002879999995,
    "tp1": 0.09534494111999998,
    "tp2": 0.11189241023999999,
@@ -800,14 +800,21 @@
     40,
     30
    ],
-   "remaining": 100.0,
+   "remaining": 70.0,
    "opened_at": "2026-12-12T19:04:00+08:00",
    "opened_ts": 1797073440513,
    "status": "open",
    "filled": true,
    "filled_at": 1797073440513,
-   "fills": [],
-   "pnl": 0.0,
+   "fills": [
+    {
+     "pct": 30,
+     "px": 0.09534494111999998,
+     "why": "止盈1",
+     "pnl": 40.33
+    }
+   ],
+   "pnl": 40.33,
    "stage": "起爆期",
    "winrate": 79,
    "hold": "1D",
@@ -821,8 +828,10 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797088500000,
-   "last_px": 0.08651
+   "last_bar_ts": 1797089400000,
+   "last_px": 0.09449,
+   "tp1_done": true,
+   "runner": true
   }
  ],
  "stats": {
