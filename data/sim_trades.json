@@ -765,8 +765,58 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797069600000,
-   "last_px": 0.1286
+   "last_bar_ts": 1797073200000,
+   "last_px": 0.1282
+  },
+  {
+   "id": "STRNUSDT-20261212T1904",
+   "symbol": "STRNUSDT",
+   "base": "STRN",
+   "name": "STRN",
+   "is_stock": false,
+   "dir": "做多",
+   "entry": 0.07969,
+   "leg1_px": 0.07969,
+   "leg1_w": 30.0,
+   "leg2": {
+    "px": 0.07841496,
+    "w": 70.0,
+    "filled": false
+   },
+   "stop": 0.062250002879999995,
+   "stop0": 0.062250002879999995,
+   "tp1": 0.09534494111999998,
+   "tp2": 0.11189241023999999,
+   "lev": 6,
+   "gross_pct": 60.0,
+   "margin": 106.7,
+   "size": 2410.08909524,
+   "tp_split": [
+    30,
+    40,
+    30
+   ],
+   "remaining": 100.0,
+   "opened_at": "2026-12-12T19:04:00+08:00",
+   "opened_ts": 1797073440513,
+   "status": "open",
+   "filled": true,
+   "filled_at": 1797073440513,
+   "fills": [],
+   "pnl": 0.0,
+   "stage": "起爆期",
+   "winrate": 79,
+   "hold": "1D",
+   "fc": {
+    "key": "15m",
+    "dir": "看多",
+    "conf": 59,
+    "bounce": 40,
+    "sup": 0.0688,
+    "res": 0.12083
+   },
+   "tf_class": "分钟级",
+   "eta_tp1": null
   }
  ],
  "stats": {
