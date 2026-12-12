@@ -768,8 +768,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797092100000,
-   "last_px": 0.1282
+   "last_bar_ts": 1797093000000,
+   "last_px": 0.12755
   },
   {
    "id": "STRNUSDT-20261212T1904",
@@ -828,10 +828,60 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797092100000,
-   "last_px": 0.09025,
+   "last_bar_ts": 1797093000000,
+   "last_px": 0.09466,
    "tp1_done": true,
    "runner": true
+  },
+  {
+   "id": "COREUSDT-20261213T0033",
+   "symbol": "COREUSDT",
+   "base": "CORE",
+   "name": "CORE",
+   "is_stock": false,
+   "dir": "做多",
+   "entry": 0.006218,
+   "leg1_px": 0.006218,
+   "leg1_w": 30.0,
+   "leg2": {
+    "px": 0.006118512,
+    "w": 70.0,
+    "filled": false
+   },
+   "stop": 0.005410555392,
+   "stop0": 0.005410555392,
+   "tp1": 0.006886161408000001,
+   "tp2": 0.0076239644160000005,
+   "lev": 2,
+   "gross_pct": 20.0,
+   "margin": 110.7,
+   "size": 10681.89128337,
+   "tp_split": [
+    30,
+    40,
+    30
+   ],
+   "remaining": 100.0,
+   "opened_at": "2026-12-13T00:33:40+08:00",
+   "opened_ts": 1797093220386,
+   "status": "open",
+   "filled": true,
+   "filled_at": 1797093220386,
+   "fills": [],
+   "pnl": 0.0,
+   "stage": "起爆期",
+   "winrate": 88,
+   "hold": "1D",
+   "fc": {
+    "key": "15m",
+    "dir": "看多",
+    "conf": 71,
+    "bounce": 10,
+    "sup": 0.004588,
+    "res": 0.01069
+   },
+   "tf_class": "分钟级",
+   "eta_tp1": null
   }
  ],
  "stats": {
