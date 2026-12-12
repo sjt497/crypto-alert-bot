@@ -261,3 +261,4 @@
 {"ts": "2026-12-12T06:06:29Z", "coarse": 177, "triggered": 22, "analysed": 6, "min_wr": 70, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "AXISUSDT", "dir": "观望", "wr": 63, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}, {"sym": "BARDUSDT", "dir": "观望", "wr": 57, "block": "观望：费率 -0.242% 空头极度拥挤，做空易被轧空"}], "push": []}
 {"ts": "2026-12-12T06:43:21Z", "coarse": 175, "triggered": 16, "analysed": 5, "min_wr": 70, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "BARDUSDT", "dir": "观望", "wr": 51, "block": "观望：费率 -0.266% 空头极度拥挤，做空易被轧空"}], "push": []}
 {"ts": "2026-12-12T07:30:23Z", "coarse": 173, "triggered": 12, "analysed": 3, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
+{"ts": "2026-12-12T07:44:50Z", "coarse": 174, "triggered": 12, "analysed": 2, "min_wr": 70, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "BARDUSDT", "dir": "观望", "wr": 65, "block": "观望：胜率 65% 不到 70%，没有止损档，不做"}], "push": []}
