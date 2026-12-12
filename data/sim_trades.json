@@ -768,8 +768,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797093900000,
-   "last_px": 0.12769
+   "last_bar_ts": 1797094800000,
+   "last_px": 0.1276
   },
   {
    "id": "STRNUSDT-20261212T1904",
@@ -828,8 +828,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797093900000,
-   "last_px": 0.09335,
+   "last_bar_ts": 1797094800000,
+   "last_px": 0.09376,
    "tp1_done": true,
    "runner": true
   },
@@ -883,8 +883,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797093900000,
-   "last_px": 0.006123
+   "last_bar_ts": 1797094800000,
+   "last_px": 0.006014
   }
  ],
  "stats": {
