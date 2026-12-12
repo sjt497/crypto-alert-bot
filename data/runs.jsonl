@@ -294,3 +294,4 @@
 {"ts": "2026-12-12T17:54:57Z", "coarse": 136, "triggered": 16, "analysed": 9, "min_wr": 70, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "BARDUSDT", "dir": "观望", "wr": 60, "block": "观望：费率 -0.222% 空头极度拥挤，做空易被轧空"}], "push": []}
 {"ts": "2026-12-12T18:15:06Z", "coarse": 133, "triggered": 13, "analysed": 10, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-12T18:29:14Z", "coarse": 133, "triggered": 16, "analysed": 11, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
+{"ts": "2026-12-12T18:43:45Z", "coarse": 132, "triggered": 14, "analysed": 10, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
