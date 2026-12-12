@@ -768,8 +768,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797095700000,
-   "last_px": 0.12722
+   "last_bar_ts": 1797096600000,
+   "last_px": 0.12705
   },
   {
    "id": "STRNUSDT-20261212T1904",
@@ -890,8 +890,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797095700000,
-   "last_px": 0.005995
+   "last_bar_ts": 1797096600000,
+   "last_px": 0.006016
   }
  ],
  "stats": {
