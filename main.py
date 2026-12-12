@@ -5093,6 +5093,14 @@ def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
     for t in led["trades"]:
         if not str(t.get("status", "")).startswith("closed") or t.get("attr_done"):
             continue
+        # 兜底补 closed_at：早期版本「到期平仓」这条路径漏写 closed_at（CHIP 20261212 就这样），
+        # 没有它归因永远算不出来、复盘窗口也数错，直接用最后一根 K 线的时间补上
+        if not t.get("closed_at") and t.get("last_bar_ts"):
+            try:
+                t["closed_at"] = datetime.fromtimestamp(
+                    int(t["last_bar_ts"]) / 1000.0, TZ_CN).isoformat(timespec="seconds")
+            except (TypeError, ValueError, OSError):
+                pass
         try:
             _c = int(datetime.fromisoformat(str(t.get("closed_at"))).timestamp() * 1000)
         except (TypeError, ValueError):
