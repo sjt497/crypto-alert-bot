@@ -84,7 +84,7 @@ jobs:
           # sim_trades.json 必须一起回写：Actions 每次都是全新 checkout，
           # 不回写账本等于每轮都从 1000u 重开，历史模拟单全丢，复盘永远空白
           # data/tuned.json 是归因闭环落下来的参数覆盖，必须回写，否则每轮都从默认值重开
-# data/macro.json 是宏观鹰鸽证据池，不回写等于每轮从「中性」重开，动态权重白做
+          # data/macro.json 是宏观鹰鸽证据池，不回写等于每轮从「中性」重开，动态权重白做
           # 逐个 add + || true：其中任何一个文件不存在（比如还没触发过调参的 data/tuned.json），
           # 一次性 git add 多个 pathspec 会整体报错、一个都不进暂存区 → 状态和账本静默丢失
           for p in state.json data/runs.jsonl data/sim_trades.json data/pending.json data/attrib.json data/tuned.json data/macro.json; do
