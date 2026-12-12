@@ -768,8 +768,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797105600000,
-   "last_px": 0.12745
+   "last_bar_ts": 1797108300000,
+   "last_px": 0.12659
   },
   {
    "id": "STRNUSDT-20261212T1904",
@@ -890,8 +890,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797105600000,
-   "last_px": 0.005963
+   "last_bar_ts": 1797108300000,
+   "last_px": 0.006125
   },
   {
    "id": "MONUSDT-20261213T0341",
@@ -900,13 +900,14 @@
    "name": "Monad",
    "is_stock": false,
    "dir": "做多",
-   "entry": 0.007361,
+   "entry": 0.0072785568,
    "leg1_px": 0.007361,
    "leg1_w": 30.0,
    "leg2": {
     "px": 0.007243224,
     "w": 70.0,
-    "filled": false
+    "filled": true,
+    "filled_ts": 1797107400000
    },
    "stop": 0.006186773279999999,
    "stop0": 0.006186773279999999,
@@ -915,7 +916,7 @@
    "lev": 10,
    "gross_pct": 100.0,
    "margin": 117.5,
-   "size": 47887.51528325,
+   "size": 161433.10168301,
    "tp_split": [
     30,
     40,
@@ -942,8 +943,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797105600000,
-   "last_px": 0.007629,
+   "last_bar_ts": 1797108300000,
+   "last_px": 0.007071,
    "signs_skip": 1
   }
  ],
