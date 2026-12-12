@@ -298,3 +298,4 @@
 {"ts": "2026-12-12T18:54:41Z", "coarse": 132, "triggered": 14, "analysed": 8, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-12T19:20:29Z", "coarse": 130, "triggered": 12, "analysed": 10, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-12T19:35:05Z", "coarse": 130, "triggered": 15, "analysed": 12, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
+{"ts": "2026-12-12T19:49:36Z", "coarse": 130, "triggered": 13, "analysed": 10, "min_wr": 75, "gated": 1, "pushed": 1, "empty": false, "cands": [{"sym": "DYMUSDT", "dir": "观望", "wr": 56, "block": "观望：持仓量 5m +290.8%（Gate）但现货没放量，疑似空头挤压/诱多"}, {"sym": "MONUSDT", "dir": "做多", "wr": 85, "block": ""}], "push": [{"sym": "MONUSDT", "dir": "做多", "wr": 85}]}

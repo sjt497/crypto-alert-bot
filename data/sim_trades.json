@@ -768,8 +768,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797102900000,
-   "last_px": 0.12671
+   "last_bar_ts": 1797103800000,
+   "last_px": 0.12723
   },
   {
    "id": "STRNUSDT-20261212T1904",
@@ -890,8 +890,58 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797102900000,
-   "last_px": 0.005935
+   "last_bar_ts": 1797103800000,
+   "last_px": 0.005916
+  },
+  {
+   "id": "MONUSDT-20261213T0341",
+   "symbol": "MONUSDT",
+   "base": "MON",
+   "name": "Monad",
+   "is_stock": false,
+   "dir": "做多",
+   "entry": 0.007361,
+   "leg1_px": 0.007361,
+   "leg1_w": 30.0,
+   "leg2": {
+    "px": 0.007243224,
+    "w": 70.0,
+    "filled": false
+   },
+   "stop": 0.006186773279999999,
+   "stop0": 0.006186773279999999,
+   "tp1": 0.00837034032,
+   "tp2": 0.00946212384,
+   "lev": 10,
+   "gross_pct": 100.0,
+   "margin": 117.5,
+   "size": 47887.51528325,
+   "tp_split": [
+    30,
+    40,
+    30
+   ],
+   "remaining": 100.0,
+   "opened_at": "2026-12-13T03:41:34+08:00",
+   "opened_ts": 1797104494876,
+   "status": "open",
+   "filled": true,
+   "filled_at": 1797104494876,
+   "fills": [],
+   "pnl": 0.0,
+   "stage": "起爆期",
+   "winrate": 85,
+   "hold": "1D",
+   "fc": {
+    "key": "15m",
+    "dir": "看多",
+    "conf": 69,
+    "bounce": 10,
+    "sup": 0.005985,
+    "res": 0.01384
+   },
+   "tf_class": "分钟级",
+   "eta_tp1": null
   }
  ],
  "stats": {
