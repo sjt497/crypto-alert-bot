@@ -306,3 +306,4 @@
 {"ts": "2026-12-12T21:34:27Z", "coarse": 122, "triggered": 7, "analysed": 4, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-12T21:51:48Z", "coarse": 123, "triggered": 7, "analysed": 2, "min_wr": 75, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "DYMUSDT", "dir": "观望", "wr": 54, "block": "观望：费率 -0.174% 空头极度拥挤，做空易被轧空"}], "push": []}
 {"ts": "2026-12-12T22:18:22Z", "coarse": 121, "triggered": 9, "analysed": 6, "min_wr": 70, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "DYMUSDT", "dir": "观望", "wr": 57, "block": "观望：持仓量 5m +264.1%（Gate）但现货没放量，疑似空头挤压/诱多"}], "push": []}
+{"ts": "2026-12-12T22:31:51Z", "coarse": 121, "triggered": 12, "analysed": 5, "min_wr": 70, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "DYMUSDT", "dir": "观望", "wr": 56, "block": "观望：持仓量 5m +256.7%（Gate）但现货没放量，疑似空头挤压/诱多"}], "push": []}
