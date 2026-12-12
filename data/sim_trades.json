@@ -765,8 +765,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797075900000,
-   "last_px": 0.12714
+   "last_bar_ts": 1797076800000,
+   "last_px": 0.12754
   },
   {
    "id": "STRNUSDT-20261212T1904",
@@ -775,13 +775,14 @@
    "name": "STRN",
    "is_stock": false,
    "dir": "做多",
-   "entry": 0.07969,
+   "entry": 0.078797472,
    "leg1_px": 0.07969,
    "leg1_w": 30.0,
    "leg2": {
     "px": 0.07841496,
     "w": 70.0,
-    "filled": false
+    "filled": true,
+    "filled_ts": 1797076800000
    },
    "stop": 0.062250002879999995,
    "stop0": 0.062250002879999995,
@@ -790,7 +791,7 @@
    "lev": 6,
    "gross_pct": 60.0,
    "margin": 106.7,
-   "size": 2410.08909524,
+   "size": 8124.62613014,
    "tp_split": [
     30,
     40,
@@ -817,8 +818,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797075900000,
-   "last_px": 0.08358
+   "last_bar_ts": 1797076800000,
+   "last_px": 0.07795
   }
  ],
  "stats": {

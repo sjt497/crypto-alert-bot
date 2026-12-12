@@ -273,3 +273,4 @@
 {"ts": "2026-12-12T11:26:42Z", "coarse": 168, "triggered": 17, "analysed": 9, "min_wr": 70, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "STRNUSDT", "dir": "观望", "wr": 75, "block": "观望：多空证据打平，等方向明朗"}], "push": []}
 {"ts": "2026-12-12T11:33:08Z", "coarse": 168, "triggered": 16, "analysed": 9, "min_wr": 70, "gated": 1, "pushed": 0, "empty": false, "cands": [{"sym": "STRNUSDT", "dir": "做多", "wr": 76, "block": "冷却期内"}], "push": [{"sym": "STRNUSDT", "dir": "做多", "wr": 76}]}
 {"ts": "2026-12-12T11:54:32Z", "coarse": 168, "triggered": 16, "analysed": 6, "min_wr": 70, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "PROSUSDT", "dir": "观望", "wr": 59, "block": "观望：不追杀（24h 已跌 35%，低位做空赔率差），等反抽 0.7151"}], "push": []}
+{"ts": "2026-12-12T12:13:34Z", "coarse": 164, "triggered": 12, "analysed": 3, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
