@@ -722,13 +722,14 @@
    "name": "Cap",
    "is_stock": false,
    "dir": "做空",
-   "entry": 0.12712,
+   "entry": 0.127604625,
    "leg1_px": 0.12712,
    "leg1_w": 30.0,
    "leg2": {
     "px": 0.1278123214,
     "w": 70.0,
-    "filled": false
+    "filled": true,
+    "filled_ts": 1797063300000
    },
    "stop": 0.14929741124999998,
    "stop0": 0.14929741124999998,
@@ -737,7 +738,7 @@
    "lev": 8,
    "gross_pct": 80.0,
    "margin": 106.7,
-   "size": 2014.47451227,
+   "size": 6689.41270742,
    "tp_split": [
     30,
     40,
@@ -763,7 +764,9 @@
     "res": 0.14666
    },
    "tf_class": "分钟级",
-   "eta_tp1": null
+   "eta_tp1": null,
+   "last_bar_ts": 1797064200000,
+   "last_px": 0.12634
   }
  ],
  "stats": {
