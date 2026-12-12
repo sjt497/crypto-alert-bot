@@ -1,7 +1,7 @@
 {
- "equity": 1106.87,
+ "equity": 1174.56,
  "start_equity": 1000.0,
- "peak": 1131.0,
+ "peak": 1174.56,
  "resets": 0,
  "trades": [
   {
@@ -768,8 +768,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797094800000,
-   "last_px": 0.1276
+   "last_bar_ts": 1797095700000,
+   "last_px": 0.12722
   },
   {
    "id": "STRNUSDT-20261212T1904",
@@ -800,10 +800,10 @@
     40,
     30
    ],
-   "remaining": 70.0,
+   "remaining": 0.0,
    "opened_at": "2026-12-12T19:04:00+08:00",
    "opened_ts": 1797073440513,
-   "status": "open",
+   "status": "closed_win",
    "filled": true,
    "filled_at": 1797073440513,
    "fills": [
@@ -812,9 +812,15 @@
      "px": 0.09534494111999998,
      "why": "止盈1",
      "pnl": 40.33
+    },
+    {
+     "pct": 70.0,
+     "px": 0.0907,
+     "why": "跌破 15m 10EMA 出局",
+     "pnl": 67.69
     }
    ],
-   "pnl": 40.33,
+   "pnl": 108.02,
    "stage": "起爆期",
    "winrate": 79,
    "hold": "1D",
@@ -828,10 +834,11 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797094800000,
+   "last_bar_ts": 1797095700000,
    "last_px": 0.09376,
    "tp1_done": true,
-   "runner": true
+   "runner": true,
+   "closed_at": "2026-12-13T01:21:07+08:00"
   },
   {
    "id": "COREUSDT-20261213T0033",
@@ -883,15 +890,15 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797094800000,
-   "last_px": 0.006014
+   "last_bar_ts": 1797095700000,
+   "last_px": 0.005995
   }
  ],
  "stats": {
-  "n": 12,
-  "win": 8,
+  "n": 13,
+  "win": 9,
   "loss": 4,
   "be": 0,
-  "pnl": 66.54
+  "pnl": 174.56
  }
 }
