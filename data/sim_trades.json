@@ -711,7 +711,9 @@
    "tp1_done": true,
    "runner": true,
    "signs_done": true,
-   "closed_at": "2026-12-12T08:02:58+08:00"
+   "closed_at": "2026-12-12T08:02:58+08:00",
+   "attr_line": "归因：按计划走完；盈亏比倒挂（止盈1 9.0% < 止损 11.2%） ｜ 持仓期最多顺 +10.6% / 逆 +0.4% ｜ 出局后 4h 又顺 +0.1%",
+   "attr_done": true
   }
  ],
  "stats": {
