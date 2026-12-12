@@ -1,0 +1,40 @@
+{
+ "updated_at": "2026-12-12T12:59:51+08:00",
+ "stance": 0.943,
+ "evidence": [
+  {
+   "ts": "2026-12-12T12:55:45+08:00",
+   "src": "Decrypt RSS",
+   "tag": "鹰",
+   "delta": 0.5,
+   "h": "5af9f89f2449",
+   "text": "Bitcoin Slides Under $46K as Dollar Strength and Fed Rate Hikes Weigh on Crypto",
+   "hits": [
+    "鹰:rate hike"
+   ]
+  },
+  {
+   "ts": "2026-12-12T12:55:45+08:00",
+   "src": "Decrypt RSS",
+   "tag": "鹰",
+   "delta": 0.5,
+   "h": "d774b10286a1",
+   "text": "AI Productivity Gains Won’t Prevent More Rate Hikes, Fed Chair Says",
+   "hits": [
+    "鹰:rate hike"
+   ]
+  },
+  {
+   "ts": "2026-12-12T12:59:50+08:00",
+   "src": "手动",
+   "tag": "鹰",
+   "delta": 0.9,
+   "h": "0f4895be0a4d",
+   "text": "芝加哥联储主席古尔斯比：通胀的驱动已经从供给冲击变成超额需求，对此明确表示担忧，认为通胀有粘性、不急于降息",
+   "hits": [
+    "鹰:不急于降息",
+    "鹰:超额需求"
+   ]
+  }
+ ]
+}

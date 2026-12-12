@@ -339,8 +339,48 @@ def _macro_events(now: datetime):
     return ev
 
 
+# 宏观鹰鸽姿态（main 每轮通过 set_macro_stance 注入）：+1 最鹰、-1 最鸽
+_MACRO_STANCE = 0.0
+MACRO_HAWK_W = 45.0        # 鹰派姿态最多扣 45 分（姿态 +1 时）
+MACRO_DOVE_W = 30.0        # 鸽派姿态加分斜率
+MACRO_DOVE_CAP = 25.0      # 鸽派最多加 25 分：托底可以，但不许盖过价格与结构
+MACRO_W_SHORT = 8.0        # 短周期（15m/1h/4h）原本宏观权重 0，姿态够强时给这一档
+MACRO_W_SCALE = 1.2        # 长周期（1d 以上）宏观权重放大系数
+MACRO_W_GATE = 0.15        # 姿态低于这个强度，短周期不启用宏观权重（噪声区）
+
+
+def set_macro_stance(v) -> None:
+    """由 main 每轮注入：鹰鸽姿态 ∈ [-1, 1]（正=鹰）。"""
+    global _MACRO_STANCE
+    try:
+        _MACRO_STANCE = max(-1.0, min(1.0, float(v or 0.0)))
+    except (TypeError, ValueError):
+        _MACRO_STANCE = 0.0
+
+
+def apply_macro_weight(w: dict, key: str) -> dict:
+    """按鹰鸽姿态强度动态调宏观权重（原地改 w 并返回）。
+
+    短周期（15m/1h/4h）原本宏观权重是 0——15m 价格主要由盘面决定，这没错；
+    但「联储官员集体转鹰」这种消息确实会压整个风险偏好，所以姿态够强时
+    给一档小权重（默认 8，随强度线性放大），弱姿态仍然是 0，不加噪声。
+    """
+    st = abs(_MACRO_STANCE)
+    if st < MACRO_W_GATE:
+        return w
+    base = float(w.get("macro") or 0.0)
+    if base <= 0:
+        w["macro"] = MACRO_W_SHORT * min(1.0, st / 0.5)
+    else:
+        w["macro"] = base * (1.0 + MACRO_W_SCALE * st)
+    return w
+
+
 def _factor_macro(now: datetime | None = None):
-    """宏观因子：返回 (扣分, 说明)。全部按北京时间口径，主人 2026-12-12 给的日历。"""
+    """宏观因子：返回 (分数, 说明)。日历给「事件风险折价」，鹰鸽姿态给「方向」。
+
+    2026-12-12 主人要求：鹰鸽权重按重要消息动态调，不只看日历。
+    """
     now = now or datetime.now(BJ_TZ)
     best, note = 0.0, ""
     for t, name, base in _macro_events(now):
@@ -364,7 +404,15 @@ def _factor_macro(now: datetime | None = None):
         t = _bj(s)
         if 0 <= (t - now).total_seconds() / 86400 <= 12 and best > -20:
             best, note = -20.0, f"FOMC 噤声期（{s[5:10]} 决议前，官员不表态）"
-    return max(-100.0, best), note
+    # 鹰鸽方向：正=鹰（压风险资产），负=鸽（托底，但不许盖过价格与结构）
+    st = _MACRO_STANCE
+    if abs(st) >= 0.05:
+        sv = -MACRO_HAWK_W * st if st > 0 else min(MACRO_DOVE_CAP, -MACRO_DOVE_W * st)
+        best += sv
+        _tag = "偏鹰" if st > 0 else "偏鸽"
+        _sn = f"鹰鸽姿态 {_tag} {st:+.2f}（{sv:+.0f} 分）"
+        note = (note + "；" + _sn) if note else _sn
+    return max(-100.0, min(100.0, best)), note
 
 
 # ---------------------------------------------------------------- 关键位
@@ -539,7 +587,7 @@ def build_new_coin(cfg, hit, series_bars, price):
             "fund": f_fund if f_fund is not None else 0.0,
             "macro": f_macro, "heat": f_heat,
         }
-        w = dict(WEIGHTS[key])
+        w = apply_macro_weight(dict(WEIGHTS[key]), key)
         w["heat"] = 20.0                       # 新币：社区/项目热度单独算 20 分权重
         wsum = sum(v for k, v in w.items() if v > 0) or 1
         score = sum(w[k] * factors[k] for k in w) / wsum
@@ -674,7 +722,7 @@ def build(cfg, hit, fetch_klines, verbose: bool = False):
             "fund": f_fund if f_fund is not None else 0.0,
             "macro": f_macro,
         }
-        w = WEIGHTS[key]
+        w = apply_macro_weight(dict(WEIGHTS[key]), key)
         wsum = sum(v for k, v in w.items() if v > 0) or 1
         score = sum(w[k] * factors[k] for k in w) / wsum
 

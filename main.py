@@ -190,6 +190,10 @@ DEFAULTS: dict[str, Any] = {
         # 满仓该 14312 只成交 4293（30%）——高分信号方向已足够确定，用它换仓位到位。
         "entry_gap_cap_hi_wr": 85.0,   # 胜率 ≥ 这个数走「高分档」深度
         "entry_gap_cap_hi_pct": 0.8,   # 高分档第二腿最深 0.8%（原来 1.6%）
+        # --- 宏观鹰鸽姿态（2026-12-12 主人要求：按重要消息动态调，不只看日历）---
+        "macro_stance_enabled": True,
+        "macro_stance_half_life_h": 72.0,   # 证据半衰期：一条讲话 3 天后权重剩一半
+        "macro_stance_max_evidence": 200,   # 证据池上限（按时间淘汰最老的）
         # 已走完一段（空头：离 15m 20MA >2 ATR）时把现价腿压到 10%、90% 等反抽：
         # 这一档追空的样本 4h 期望 -0.52%、胜率 36%；改成 90% 等反抽后 +0.15%、48%。
         "entry_extend_atr": 2.0,
@@ -2780,6 +2784,194 @@ def score_hit(hit: dict) -> int:
     if hit.get("risk_high"):
         score -= 30
     return int(max(0, min(100, score)))
+
+
+# ---------------------------------------------------------------------------
+# 宏观鹰鸽姿态（2026-12-12 主人要求：按重要消息动态调，不只看日历）
+#
+# 为什么要有这个：日历只能给「事件风险折价」（FOMC 前后减仓），给不出方向。
+# 官员讲话的口风（通胀是粘性还是回落、要不要急着降息）才是方向——
+# 鹰派 = 压风险偏好、对币圈是逆风；鸽派 = 托底。原来模型里没有这一层，
+# 等于默认「照着降息预期给多头加分」，这是错的。
+#
+# 口径：
+#   1) 每条消息用词典打分（鹰 +、鸽 −），先扣掉鹰派词组再扫鸽派，
+#      避免「不急于降息」被算成鸽（「降息」这个词在里面）。
+#   2) 单条证据的 delta = clamp(净分/6, ±0.6) × 来源权重（官方讲话 1.2 / 新闻 1.0）。
+#   3) 姿态 = Σ delta × 0.5^(年龄/半衰期)，夹到 [-1, 1]。
+#      一条强鹰讲话 ≈ +0.5，两天后剩 ≈ +0.31，一周后剩 ≈ +0.09，自然回中性。
+#   4) 落盘 data/macro.json，每轮只追加新证据（按文本指纹去重），
+#      删掉这个文件 = 回到中性。
+# ---------------------------------------------------------------------------
+MACRO_HAWK = (
+    ("不急于降息", 3.0), ("不急于加息", 3.0), ("不降息", 2.5),
+    ("通胀粘性", 3.0), ("粘性通胀", 3.0), ("sticky inflation", 3.0),
+    ("超额需求", 2.5), ("excess demand", 2.5),
+    ("加息", 3.0), ("鹰派", 3.0), ("hawkish", 3.0), ("rate hike", 3.0),
+    ("higher for longer", 3.0), ("推迟降息", 2.5), ("降息推迟", 2.5),
+    ("通胀高于预期", 2.0), ("通胀反弹", 2.0), ("通胀回升", 2.0),
+    ("紧缩", 2.0), ("缩表", 2.0), ("taper", 2.0),
+    ("限制性", 1.5), ("restrictive", 1.5), ("抗通胀", 1.5),
+    ("cpi 超预期", 2.0), ("hot inflation", 2.0), ("inflation concern", 2.0),
+)
+MACRO_DOVE = (
+    ("降息", 2.5), ("鸽派", 3.0), ("dovish", 3.0), ("rate cut", 2.5),
+    ("宽松", 2.0), ("qe", 1.5), ("刺激", 1.5),
+    ("通胀回落", 2.5), ("通胀降温", 2.5), ("cooling inflation", 2.0),
+    ("就业走弱", 2.5), ("失业率上升", 2.5), ("劳动力市场降温", 2.5),
+    ("衰退", 1.5), ("经济下行", 1.5), ("硬着陆", 1.5),
+    ("降息预期升温", 2.5), ("暂停加息", 2.0), ("停止加息", 2.0),
+)
+# 来源权重：联储/官方口径的话比媒体标题更重
+MACRO_SRC_IMP = {"手动": 1.5, "Tree News": 1.2, "FOMC": 1.5}
+
+
+def _macro_path() -> Path:
+    return Path(__file__).with_name("data") / "macro.json"
+
+
+def _macro_load() -> dict:
+    p = _macro_path()
+    if p.exists():
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+            if isinstance(d, dict):
+                d.setdefault("stance", 0.0)
+                d.setdefault("evidence", [])
+                return d
+        except Exception as err:  # noqa: BLE001
+            print(f"  [warn] data/macro.json 读不出来（{err}），按中性处理")
+    return {"updated_at": "", "stance": 0.0, "evidence": []}
+
+
+def _macro_save(d: dict) -> None:
+    p = _macro_path()
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def _macro_score_text(text: str) -> tuple[float, list[str]]:
+    """返回 (鹰−鸽 净分, 命中词)。先扫鹰派并抹掉，再扫鸽派，避免否定词被反向计分。"""
+    t = (text or "").lower()
+    hawk = dove = 0.0
+    hits: list[str] = []
+    for w, wt in MACRO_HAWK:
+        if w in t:
+            hawk += wt
+            hits.append("鹰:" + w)
+            t = t.replace(w, " ")
+    for w, wt in MACRO_DOVE:
+        if w in t:
+            dove += wt
+            hits.append("鸽:" + w)
+            t = t.replace(w, " ")
+    return hawk - dove, hits
+
+
+def _macro_scan(texts: list[tuple[str, str]], dry_run: bool = False) -> list[dict]:
+    """把新消息按词典打分写进证据池（按文本指纹去重）。返回本轮新增证据。"""
+    st = _macro_load()
+    seen = {e.get("h") for e in st.get("evidence") or []}
+    added: list[dict] = []
+    now = datetime.now(TZ_CN)
+    for text, src in texts:
+        text = (text or "").strip()
+        if len(text) < 8:
+            continue
+        net, hits = _macro_score_text(text)
+        if abs(net) < 2.0 or not hits:
+            continue
+        h = hashlib.md5(text[:200].encode("utf-8")).hexdigest()[:12]
+        if h in seen:
+            continue
+        seen.add(h)
+        imp = float(MACRO_SRC_IMP.get(src, 1.0))
+        delta = max(-0.6, min(0.6, net / 6.0)) * imp
+        added.append({
+            "ts": now.isoformat(timespec="seconds"),
+            "src": src,
+            "tag": "鹰" if delta > 0 else "鸽",
+            "delta": round(delta, 3),
+            "h": h,
+            "text": text[:140],
+            "hits": hits[:6],
+        })
+    if added and not dry_run:
+        st["evidence"] = (st.get("evidence") or []) + added
+        _macro_save(st)
+    return added
+
+
+def _macro_stance(cfg: dict, dry_run: bool = False, now: datetime | None = None) -> tuple[float, dict]:
+    """按半衰期把证据合成姿态 ∈ [-1,1]（正=鹰、负=鸽），顺手淘汰过期证据。"""
+    st = _macro_load()
+    hl = max(6.0, float(cfg["filters"].get("macro_stance_half_life_h", 72.0)))
+    cap = int(cfg["filters"].get("macro_stance_max_evidence", 200))
+    now = now or datetime.now(TZ_CN)
+    tot = 0.0
+    keep: list[dict] = []
+    for ev in st.get("evidence") or []:
+        try:
+            t = datetime.fromisoformat(ev["ts"])
+        except Exception:  # noqa: BLE001
+            continue
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=TZ_CN)
+        age = max(0.0, (now - t).total_seconds() / 3600.0)
+        if age > hl * 24:          # 24 个半衰期后权重 ≈ 0，直接淘汰
+            continue
+        tot += float(ev.get("delta") or 0.0) * (0.5 ** (age / hl))
+        keep.append(ev)
+    if len(keep) > cap:
+        keep = keep[-cap:]
+    # 软饱和：三条鹰派标题不该直接把姿态顶到 +1（硬 clamp 会让一次新闻潮锁死方向）
+    stance = max(-1.0, min(1.0, math.tanh(tot * 0.7)))
+    st["evidence"] = keep
+    st["stance"] = round(stance, 3)
+    st["updated_at"] = now.isoformat(timespec="seconds")
+    if not dry_run:
+        _macro_save(st)
+    return stance, st
+
+
+def _macro_label(stance: float) -> str:
+    if stance >= 0.5:
+        return "强鹰"
+    if stance >= 0.15:
+        return "偏鹰"
+    if stance <= -0.5:
+        return "强鸽"
+    if stance <= -0.15:
+        return "偏鸽"
+    return "中性"
+
+
+def _macro_round(cfg: dict, dry_run: bool = False) -> float:
+    """每轮跑一次：抓宏观消息 → 打分入库 → 合成姿态 → 喂给预测模型。"""
+    if not cfg["filters"].get("macro_stance_enabled", True):
+        return 0.0
+    texts: list[tuple[str, str]] = []
+    try:
+        for txt in fetch_tree_news(cfg):
+            texts.append((txt, "Tree News"))
+    except Exception as err:  # noqa: BLE001
+        print(f"  [warn] 宏观快讯抓取失败：{err}")
+    try:
+        for title, src in fetch_rss_news(cfg):
+            texts.append((title, src))
+    except Exception as err:  # noqa: BLE001
+        print(f"  [warn] 宏观 RSS 抓取失败：{err}")
+    added = _macro_scan(texts, dry_run=dry_run)
+    stance, st = _macro_stance(cfg, dry_run=dry_run)
+    if forecast_mod is not None:
+        forecast_mod.set_macro_stance(stance)
+    _lab = _macro_label(stance)
+    _line = f"  [宏观] 鹰鸽姿态 {stance:+.2f}（{_lab}）｜证据 {len(st.get('evidence') or [])} 条"
+    if added:
+        _line += f"｜本轮新增 {len(added)} 条：" + "；".join(
+            f"{e['tag']}{e['delta']:+.2f}「{e['text'][:28]}」" for e in added[:3])
+    print(_line)
+    return stance
 
 
 def assess_news(hit: dict, cfg: dict) -> None:
@@ -6209,6 +6401,10 @@ def main() -> int:
     parser.add_argument("--probe-sources", action="store_true", help="逐个行情源探活（ticker + K线）")
     parser.add_argument("--add-to-extra", action="store_true", help="尝试把机器人拉进附加群")
     parser.add_argument("--list-chats", action="store_true", help="列出机器人所在的群及 chat_id")
+    parser.add_argument("--macro-note", metavar="TEXT",
+                        help="手动记一条宏观消息（按鹰鸽词典打分入库，如联储官员讲话）")
+    parser.add_argument("--macro-show", action="store_true", help="打印当前鹰鸽姿态与证据")
+    parser.add_argument("--macro-reset", action="store_true", help="清空宏观证据池（回到中性）")
     args = parser.parse_args()
 
     if args.stats:
@@ -6219,6 +6415,40 @@ def main() -> int:
         cfg["enrich"]["coingecko_enabled"] = False
         cfg["enrich"]["goplus_enabled"] = False
         cfg["enrich"]["news_enabled"] = False
+
+    if args.macro_note:
+        _added = _macro_scan([(args.macro_note, "手动")])
+        if not _added:
+            print("这条消息没命中鹰鸽词典（或已记过），姿态不变")
+        for e in _added:
+            print(f"已记录：{e['tag']}{e['delta']:+.2f}「{e['text']}」 命中 {e['hits']}")
+        _stance, _st = _macro_stance(cfg)
+        print(f"鹰鸽姿态 {_stance:+.3f}（{_macro_label(_stance)}）｜证据 {len(_st.get('evidence') or [])} 条")
+        if forecast_mod is not None:
+            forecast_mod.set_macro_stance(_stance)
+            _v, _n = forecast_mod._factor_macro()
+            print(f"→ 宏观因子 {_v:+.0f} 分：{_n or '（无事件窗口）'}")
+        return 0
+
+    if args.macro_show:
+        _stance, _st = _macro_stance(cfg, dry_run=True)
+        print(f"鹰鸽姿态 {_stance:+.3f}（{_macro_label(_stance)}）｜证据 {len(_st.get('evidence') or [])} 条"
+              f"｜更新于 {_st.get('updated_at') or '—'}")
+        for ev in (_st.get("evidence") or [])[-12:]:
+            print(f"  {ev.get('ts')} {ev.get('tag')}{ev.get('delta'):+.2f} [{ev.get('src')}] "
+                  f"{(ev.get('text') or '')[:70]}")
+        if forecast_mod is not None:
+            forecast_mod.set_macro_stance(_stance)
+            _v, _n = forecast_mod._factor_macro()
+            print(f"→ 当前宏观因子 {_v:+.0f} 分：{_n or '（无事件窗口）'}")
+        return 0
+
+    if args.macro_reset:
+        _macro_save({"updated_at": datetime.now(TZ_CN).isoformat(timespec="seconds"),
+                     "stance": 0.0, "evidence": []})
+        print("宏观证据池已清空，姿态回到中性 0.00")
+        return 0
+
 
     if args.probe_sources:
         return probe_sources(cfg)
@@ -6390,6 +6620,9 @@ def main() -> int:
         push_feishu([demo_short], cfg, keyword_override="通道测试·做空")
         print("测试卡片已发送（做多 + 做空各一张），请检查各目标群。")
         return 0
+
+    # 宏观鹰鸽姿态先算：预测模型按它给宏观因子定方向，晚于拉行情就等于这轮白算
+    _macro_round(cfg, args.dry_run)
 
     print(f"[{datetime.now(TZ_CN).strftime('%Y-%m-%d %H:%M:%S')}] 拉取行情…")
     tickers = fetch_tickers(cfg)
