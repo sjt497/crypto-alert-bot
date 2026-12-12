@@ -244,3 +244,4 @@
 {"ts": "2026-12-12T00:11:04Z", "coarse": 186, "triggered": 9, "analysed": 3, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-12T00:26:56Z", "coarse": 179, "triggered": 12, "analysed": 8, "min_wr": 70, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "BIOUSDT", "dir": "观望", "wr": 51, "block": "观望：放量砸盘但价格仍在 15m 20 均线上方，属多头洗盘"}], "push": []}
 {"ts": "2026-12-12T00:40:22Z", "coarse": 179, "triggered": 10, "analysed": 7, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
+{"ts": "2026-12-12T00:49:21Z", "coarse": 179, "triggered": 10, "analysed": 7, "min_wr": 70, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "BIOUSDT", "dir": "观望", "wr": 55, "block": "观望：放量砸盘但价格仍在 15m 20 均线上方，属多头洗盘"}], "push": []}
