@@ -265,3 +265,4 @@
 {"ts": "2026-12-12T07:59:19Z", "coarse": 173, "triggered": 12, "analysed": 2, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-12T08:22:12Z", "coarse": 173, "triggered": 11, "analysed": 6, "min_wr": 70, "gated": 1, "pushed": 1, "empty": false, "cands": [{"sym": "CAPUSDT", "dir": "做空", "wr": 83, "block": ""}], "push": [{"sym": "CAPUSDT", "dir": "做空", "wr": 83}]}
 {"ts": "2026-12-12T08:33:55Z", "coarse": 173, "triggered": 7, "analysed": 3, "min_wr": 70, "gated": 1, "pushed": 0, "empty": false, "cands": [{"sym": "CAPUSDT", "dir": "做空", "wr": 88, "block": "冷却期内"}], "push": [{"sym": "CAPUSDT", "dir": "做空", "wr": 88}]}
+{"ts": "2026-12-12T09:32:03Z", "coarse": 172, "triggered": 14, "analysed": 7, "min_wr": 70, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "ALLOUSDT", "dir": "观望", "wr": 55, "block": "观望：胜率 55% 不到 70%，没有止损档，不做"}], "push": []}
