@@ -277,3 +277,4 @@
 {"ts": "2026-12-12T12:28:11Z", "coarse": 164, "triggered": 13, "analysed": 4, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-12T12:40:20Z", "coarse": 164, "triggered": 12, "analysed": 6, "min_wr": 70, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "STRNUSDT", "dir": "观望", "wr": 64, "block": "观望：持仓量 5m +150.0%（Gate）但现货没放量，疑似空头挤压/诱多"}], "push": []}
 {"ts": "2026-12-12T12:57:58Z", "coarse": 162, "triggered": 12, "analysed": 4, "min_wr": 70, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "GIGGLEUSDT", "dir": "观望", "wr": 56, "block": "观望：放量砸盘但价格仍在 15m 20 均线上方，属多头洗盘"}], "push": []}
+{"ts": "2026-12-12T13:27:33Z", "coarse": 162, "triggered": 11, "analysed": 6, "min_wr": 70, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "GIGGLEUSDT", "dir": "观望", "wr": 58, "block": "观望：15m 振幅 10.7% 却收在区间 30% 位置，插针风险"}], "push": []}
