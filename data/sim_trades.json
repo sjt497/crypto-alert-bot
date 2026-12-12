@@ -1,5 +1,5 @@
 {
- "equity": 1125.95,
+ "equity": 1066.54,
  "start_equity": 1000.0,
  "peak": 1131.0,
  "resets": 0,
@@ -563,13 +563,20 @@
     40,
     30
    ],
-   "remaining": 100.0,
+   "remaining": 0.0,
    "opened_at": "2026-12-11T09:47:22+08:00",
    "opened_ts": 1796953642085,
-   "status": "open",
+   "status": "closed_loss",
    "filled": true,
-   "fills": [],
-   "pnl": 0.0,
+   "fills": [
+    {
+     "pct": 100.0,
+     "px": 0.01911,
+     "why": "到期平仓（1D）",
+     "pnl": -59.41
+    }
+   ],
+   "pnl": -59.41,
    "stage": "起爆期",
    "winrate": 80,
    "hold": "1D",
@@ -708,10 +715,10 @@
   }
  ],
  "stats": {
-  "n": 11,
+  "n": 12,
   "win": 8,
-  "loss": 3,
+  "loss": 4,
   "be": 0,
-  "pnl": 125.95
+  "pnl": 66.54
  }
 }
