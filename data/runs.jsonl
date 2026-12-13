@@ -322,3 +322,4 @@
 {"ts": "2026-12-13T04:06:53Z", "coarse": 113, "triggered": 12, "analysed": 6, "min_wr": 70, "gated": 1, "pushed": 0, "empty": false, "cands": [{"sym": "XDPUSDT", "dir": "做多", "wr": 81, "block": "排队：做多 已有 3 个未平仓，上限 3"}], "push": [{"sym": "XDPUSDT", "dir": "做多", "wr": 81}]}
 {"ts": "2026-12-13T04:22:28Z", "coarse": 112, "triggered": 11, "analysed": 8, "min_wr": 70, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "DYMUSDT", "dir": "观望", "wr": 56, "block": "观望：放量砸盘但价格仍在 15m 20 均线上方，属多头洗盘"}], "push": []}
 {"ts": "2026-12-13T04:37:00Z", "coarse": 111, "triggered": 11, "analysed": 7, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
+{"ts": "2026-12-13T05:21:57Z", "coarse": 112, "triggered": 9, "analysed": 6, "min_wr": 70, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "DYMUSDT", "dir": "观望", "wr": 62, "block": "观望：胜率 62% 不到 70%，没有止损档，不做"}], "push": []}
