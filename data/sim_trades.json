@@ -768,8 +768,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797130800000,
-   "last_px": 0.12761
+   "last_bar_ts": 1797132600000,
+   "last_px": 0.1278
   },
   {
    "id": "STRNUSDT-20261212T1904",
@@ -892,8 +892,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797130800000,
-   "last_px": 0.005899
+   "last_bar_ts": 1797132600000,
+   "last_px": 0.005783
   },
   {
    "id": "MONUSDT-20261213T0341",
@@ -945,8 +945,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797130800000,
-   "last_px": 0.007237,
+   "last_bar_ts": 1797132600000,
+   "last_px": 0.007055,
    "signs_skip": 1
   },
   {
@@ -956,13 +956,14 @@
    "name": "STRN",
    "is_stock": false,
    "dir": "做多",
-   "entry": 0.08892,
+   "entry": 0.087924096,
    "leg1_px": 0.08892,
    "leg1_w": 30.0,
    "leg2": {
     "px": 0.08749728,
     "w": 70.0,
-    "filled": false
+    "filled": true,
+    "filled_ts": 1797132600000
    },
    "stop": 0.06330534911999999,
    "stop0": 0.06330534911999999,
@@ -971,7 +972,7 @@
    "lev": 6,
    "gross_pct": 60.0,
    "margin": 117.5,
-   "size": 2378.54251012,
+   "size": 8018.27976713,
    "tp_split": [
     30,
     40,
@@ -998,8 +999,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797130800000,
-   "last_px": 0.09054
+   "last_bar_ts": 1797132600000,
+   "last_px": 0.0882
   }
  ],
  "stats": {
