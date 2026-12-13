@@ -349,3 +349,4 @@
 {"ts": "2026-12-13T14:13:09Z", "coarse": 111, "triggered": 14, "analysed": 6, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-13T15:02:34Z", "coarse": 108, "triggered": 11, "analysed": 7, "min_wr": 70, "gated": 1, "pushed": 0, "empty": false, "cands": [{"sym": "STRNUSDT", "dir": "做空", "wr": 81, "block": "同币已有未平仓 做多（2026-12-13T10:09），不加仓也不反手"}], "push": [{"sym": "STRNUSDT", "dir": "做空", "wr": 81}]}
 {"ts": "2026-12-13T15:13:11Z", "coarse": 108, "triggered": 11, "analysed": 6, "min_wr": 70, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "STRNUSDT", "dir": "观望", "wr": 74, "block": "观望：持仓量 5m +24.7%（Gate）但现货没放量，疑似空头挤压/诱多"}], "push": []}
+{"ts": "2026-12-13T15:27:35Z", "coarse": 109, "triggered": 13, "analysed": 8, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
