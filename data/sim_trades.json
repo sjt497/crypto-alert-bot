@@ -768,8 +768,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797142500000,
-   "last_px": 0.12712
+   "last_bar_ts": 1797143400000,
+   "last_px": 0.12723
   },
   {
    "id": "STRNUSDT-20261212T1904",
@@ -892,7 +892,7 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797142500000,
+   "last_bar_ts": 1797143400000,
    "last_px": 0.005811
   },
   {
@@ -945,8 +945,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797142500000,
-   "last_px": 0.006961,
+   "last_bar_ts": 1797143400000,
+   "last_px": 0.006946,
    "signs_skip": 1
   },
   {
@@ -999,8 +999,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797142500000,
-   "last_px": 0.08944
+   "last_bar_ts": 1797143400000,
+   "last_px": 0.09022
   }
  ],
  "stats": {
