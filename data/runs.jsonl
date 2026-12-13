@@ -330,3 +330,4 @@
 {"ts": "2026-12-13T07:32:20Z", "coarse": 112, "triggered": 32, "analysed": 20, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-13T07:55:41Z", "coarse": 113, "triggered": 15, "analysed": 5, "min_wr": 70, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "DYMUSDT", "dir": "观望", "wr": 52, "block": "观望：费率 -0.111% 空头极度拥挤，做空易被轧空"}], "push": []}
 {"ts": "2026-12-13T08:18:59Z", "coarse": 113, "triggered": 10, "analysed": 3, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
+{"ts": "2026-12-13T08:33:42Z", "coarse": 114, "triggered": 14, "analysed": 9, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
