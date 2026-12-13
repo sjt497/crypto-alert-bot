@@ -352,3 +352,4 @@
 {"ts": "2026-12-13T15:27:35Z", "coarse": 109, "triggered": 13, "analysed": 8, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-13T15:42:05Z", "coarse": 110, "triggered": 12, "analysed": 7, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-13T15:56:32Z", "coarse": 111, "triggered": 11, "analysed": 6, "min_wr": 70, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "ENSUSDT", "dir": "观望", "wr": 61, "block": "观望：胜率 61% 不到 70%，没有止损档，不做"}], "push": []}
+{"ts": "2026-12-13T16:11:48Z", "coarse": 110, "triggered": 10, "analysed": 5, "min_wr": 70, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "STRNUSDT", "dir": "观望", "wr": 72, "block": "观望：费率 -0.123% 空头极度拥挤，做空易被轧空"}, {"sym": "ENSUSDT", "dir": "观望", "wr": 61, "block": "观望：胜率 61% 不到 70%，没有止损档，不做"}], "push": []}
