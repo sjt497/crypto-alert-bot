@@ -1028,8 +1028,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797189300000,
-   "last_px": 0.07528
+   "last_bar_ts": 1797190200000,
+   "last_px": 0.07486
   },
   {
    "id": "XDPUSDT-20261213T1640",
@@ -1081,9 +1081,9 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797189300000,
-   "signs_skip": 40,
-   "last_px": 0.00998
+   "last_bar_ts": 1797190200000,
+   "signs_skip": 41,
+   "last_px": 0.009973
   }
  ],
  "stats": {

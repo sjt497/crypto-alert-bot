@@ -363,3 +363,4 @@
 {"ts": "2026-12-13T18:33:37Z", "coarse": 114, "triggered": 9, "analysed": 5, "min_wr": 75, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "MONUSDT", "dir": "观望", "wr": 65, "block": "观望：有消息没放量，警惕诱多"}], "push": []}
 {"ts": "2026-12-13T19:16:33Z", "coarse": 113, "triggered": 13, "analysed": 8, "min_wr": 75, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "MONUSDT", "dir": "观望", "wr": 67, "block": "观望：有消息没放量，警惕诱多"}], "push": []}
 {"ts": "2026-12-13T19:31:03Z", "coarse": 113, "triggered": 12, "analysed": 8, "min_wr": 75, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "MONUSDT", "dir": "观望", "wr": 67, "block": "观望：有消息没放量，警惕诱多"}], "push": []}
+{"ts": "2026-12-13T19:45:37Z", "coarse": 113, "triggered": 13, "analysed": 8, "min_wr": 75, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "MONUSDT", "dir": "观望", "wr": 66, "block": "观望：有消息没放量，警惕诱多"}], "push": []}
