@@ -768,8 +768,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797146100000,
-   "last_px": 0.12693
+   "last_bar_ts": 1797147900000,
+   "last_px": 0.12708
   },
   {
    "id": "STRNUSDT-20261212T1904",
@@ -892,8 +892,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797146100000,
-   "last_px": 0.005815
+   "last_bar_ts": 1797147900000,
+   "last_px": 0.005855
   },
   {
    "id": "MONUSDT-20261213T0341",
@@ -945,8 +945,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797146100000,
-   "last_px": 0.006932,
+   "last_bar_ts": 1797147900000,
+   "last_px": 0.006953,
    "signs_skip": 1
   },
   {
@@ -999,8 +999,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797146100000,
-   "last_px": 0.09053
+   "last_bar_ts": 1797147900000,
+   "last_px": 0.08954
   }
  ],
  "stats": {
