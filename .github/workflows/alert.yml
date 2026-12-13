@@ -100,7 +100,15 @@ jobs:
             git add "$p" 2>/dev/null || true
           done
           git commit -m "chore: update alert state + run log [skip ci]" || echo "no state change"
-          # 运行期间如果有人推了代码（我改代码时就是这样），直接 push 会被拒 → 状态白写、账本丢
-          # 先 rebase 把远端改动拉下来，冲突时以本轮的 state 为准（-X ours）
-          git pull --rebase -X ours origin main || git rebase --abort || true
+          # 运行期间如果有人推了代码（我改代码时就是这样），直接 push 会被拒 → 状态白写、账本丢。
+          # 2026-12-14 教训：原来用 `git pull --rebase -X ours` 做行级合并，JSON 会被拼成半截记录——
+          # 实盘踩到「status 已经是 closed_manual、但 closed_at / exit_px / attr_line 被丢弃」，
+          # 账本能解析但字段残缺，复盘和归因读不到平仓时间。
+          # 现在改成整份覆盖：撤掉本地提交 → HEAD 对齐远端最新 → 用本轮整份状态文件重新提交。
+          git fetch origin main || true
+          git reset --mixed FETCH_HEAD || true
+          for p in state.json data/runs.jsonl data/sim_trades.json data/pending.json data/attrib.json data/tuned.json data/macro.json data/symbol_tuned.json data/orders_audit.jsonl data/manual_notice.json data/blocks.jsonl data/block_audit.json; do
+            git add "$p" 2>/dev/null || true
+          done
+          git commit -m "chore: update alert state + run log [skip ci]" || echo "no state change"
           git push || echo "push skipped"
