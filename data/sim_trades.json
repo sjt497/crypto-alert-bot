@@ -900,8 +900,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797160500000,
-   "last_px": 0.005809
+   "last_bar_ts": 1797161400000,
+   "last_px": 0.005822
   },
   {
    "id": "MONUSDT-20261213T0341",
@@ -1018,8 +1018,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797160500000,
-   "last_px": 0.08178
+   "last_bar_ts": 1797161400000,
+   "last_px": 0.08112
   },
   {
    "id": "XDPUSDT-20261213T1640",
@@ -1071,9 +1071,9 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797160500000,
-   "signs_skip": 8,
-   "last_px": 0.00989
+   "last_bar_ts": 1797161400000,
+   "signs_skip": 9,
+   "last_px": 0.009938
   }
  ],
  "stats": {
