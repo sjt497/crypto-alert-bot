@@ -3327,7 +3327,7 @@ def _sym_autotune(cfg: dict, dry_run: bool = False) -> dict:
         try:
             os.makedirs(DATA_DIR, exist_ok=True)
             tmp = SYM_PATH + ".tmp"
-            with io.open(tmp, "w", encoding="utf-8") as fh:
+            with open(tmp, "w", encoding="utf-8") as fh:
                 json.dump(out, fh, ensure_ascii=False, indent=1, sort_keys=True)
             os.replace(tmp, SYM_PATH)
         except OSError as err:  # noqa: BLE001
@@ -3746,6 +3746,23 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
     _szm = float((_sym_pol(hit.get("symbol") or "").get("size_mult") or 1.0))
     if _szm != 1.0:
         margin_u = round(margin_u * _szm, 1)
+    # 单笔亏损上限（2026-12-13 修）：杠杆和止损是两条独立算出来的线，乘起来没人管。
+    # 实测 MON 10x 配 15% 止损 = 单笔计划亏 176u（15% 权益）、STRN 6x 配 28% = 197u（17%），
+    # 而「单笔亏 3%~9% 权益」才是本来的口径。止损位置是结构定的不能动，只能压杠杆。
+    _mlp = float(f.get("max_loss_pct_of_equity", 6.0))
+    if margin_u > 0 and stop_pct > 0 and lev > 0 and eq_now > 0:
+        _cap_u = eq_now * _mlp / 100.0
+        _loss_now = margin_u * lev * stop_pct / 100.0
+        if _loss_now > _cap_u + 1e-9:
+            _nl3 = max(1, int(math.floor(_cap_u / (margin_u * stop_pct / 100.0))))
+            if _nl3 < lev:
+                _l0 = lev
+                lev = _nl3
+                hit["plan_lev"] = _nl3
+                cap_note = (cap_note or "") + (
+                    f"（单笔计划亏 {_loss_now:.0f}u 超 {_mlp:.0f}% 权益上限，"
+                    f"杠杆 {_l0}x→{_nl3}x 收到 {margin_u * _nl3 * stop_pct / 100.0:.0f}u）")
+                hit["plan_tp_cap_note"] = cap_note
     hit["plan_equity_u"] = round(eq_now, 1)
     hit["plan_margin_u"] = margin_u
     hit["plan_total_pct"] = round(margin_pct * lev, 1)   # 名义占权益%（下单×杠杆）
