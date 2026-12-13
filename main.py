@@ -3200,6 +3200,184 @@ def _plan_lev(hit: dict, f: dict, cfg: dict | None = None) -> int:
     max_lev = float(max_lev or f.get("max_lev_default", 10.0))
     lev = max(1, int(round(max_lev * ratio)))
     return min(lev, max(1, int(f.get("lev_hard_cap", 10))))
+# ---------------- per-symbol 动态参数（2026-12-13 主人第三条） ----------------
+# 亏损的币要按它自己的亏损样本调它自己的参数，山寨币和股票代币分开算。
+# 三条设计原则：
+#   1) 不新建状态，全部从账本实时派生 → 删 data/symbol_tuned.json 就整体回滚
+#   2) 只调「这个币」的参数，不动全局门槛。同一个止损容忍度套在 BTC 和一个
+#      1 亿市值山寨上，本身就是错的
+#   3) 股票代币阈值更早触发（样本少、日内振幅小、噪音更细），山寨币更宽松
+SYM_PATH = os.path.join(DATA_DIR, "symbol_tuned.json")
+_SYM_CACHE: dict | None = None
+
+
+def _sym_load() -> dict:
+    global _SYM_CACHE
+    if _SYM_CACHE is not None:
+        return _SYM_CACHE
+    try:
+        with open(SYM_PATH, "r", encoding="utf-8") as fh:
+            d = json.load(fh)
+        if not isinstance(d, dict):
+            raise ValueError("bad symbol_tuned")
+    except (OSError, ValueError, json.JSONDecodeError):
+        d = {}
+    _SYM_CACHE = d
+    return d
+
+
+def _sym_pol(sym: str) -> dict:
+    """取某个币的调参结果；没有就返回空 dict，等于用全局参数。"""
+    if not sym:
+        return {}
+    return _sym_load().get(sym) or {}
+
+
+def _sym_autotune(cfg: dict, dry_run: bool = False) -> dict:
+    """按每个币自己的了结样本算它的下单参数，写 data/symbol_tuned.json。
+
+    规则（山寨币 / 股票代币两套阈值，都能在 cfg.filters 里改）：
+      连亏 2 笔              → 胜率门槛 +6、仓位 ×0.6（先降风险，不直接停）
+      连亏 ≥3 笔             → 门槛 +10、仓位 ×0.5、冷却 72h
+      n≥3 且胜率 ≤33%        → 门槛 +8
+      n≥4 且胜率 <25%        → 冷却 7 天（这个币长期不适合当前模型）
+      盈利且胜率 ≥67%        → 门槛 −3（好币给一点优先权，不放大仓位）
+    归因驱动（只看它自己的单子，别人亏的原因不算它的）：
+      「止损太紧」≥2 次      → 该币止损 ×1.25（上限 sym_stop_max_mult）
+      「盈亏比倒挂」≥2 次    → 该币止盈 ×1.25（上限 sym_tp_max_mult）
+    """
+    f = cfg.get("filters") or {}
+    led = sim_load()
+    now = datetime.now(TZ_CN)
+    groups: dict[str, list] = {}
+    for t in led.get("trades") or []:
+        st = str(t.get("status") or "")
+        if not st.startswith("closed"):
+            continue
+        groups.setdefault(t.get("symbol") or "", []).append(t)
+    out: dict[str, dict] = {}
+    for sym, ts in groups.items():
+        if not sym:
+            continue
+        ts.sort(key=lambda x: str(x.get("closed_at") or ""))
+        n = len(ts)
+        win = sum(1 for t in ts if t.get("status") == "closed_win")
+        loss = sum(1 for t in ts if t.get("status") == "closed_loss")
+        pnl = sum(float(t.get("pnl") or 0.0) for t in ts)
+        is_stock = bool(ts[-1].get("is_stock"))
+        min_n = int(f.get("sym_stock_min_n" if is_stock else "sym_alt_min_n", 2))
+        # 连亏：从最后一笔往回数
+        consec = 0
+        for t in reversed(ts):
+            if t.get("status") == "closed_loss":
+                consec += 1
+            elif t.get("status") == "closed_win":
+                break
+        wr = (win / float(n) * 100.0) if n else 0.0
+        tags = {k: 0 for k in ATTRIB_TAGS}
+        for t in ts:
+            al = str(t.get("attr_line") or "")
+            for k in ATTRIB_TAGS:
+                if k in al:
+                    tags[k] += 1
+        rec: dict = {"n": n, "win": win, "loss": loss, "wr": round(wr, 1),
+                     "pnl": round(pnl, 2), "consec_loss": consec,
+                     "is_stock": is_stock, "attr": {k: v for k, v in tags.items() if v},
+                     "stop_mult": 1.0, "tp_mult": 1.0, "wr_bonus": 0,
+                     "size_mult": 1.0, "block_until": "", "why": []}
+        if n < min_n and consec < 2:
+            continue  # 样本不够：不调，调了就是过拟合
+        # 连亏
+        if consec >= 3:
+            rec["wr_bonus"] = int(f.get("sym_consec3_wr_bonus", 10))
+            rec["size_mult"] = float(f.get("sym_consec3_size", 0.5))
+            _h = int(f.get("sym_cooldown_h", 72))
+            rec["block_until"] = (now + timedelta(hours=_h)).isoformat(timespec="seconds")
+            rec["why"].append(f"连亏 {consec} 笔，冷却 {_h}h")
+        elif consec == 2:
+            rec["wr_bonus"] = int(f.get("sym_consec2_wr_bonus", 6))
+            rec["size_mult"] = float(f.get("sym_consec2_size", 0.6))
+            rec["why"].append("连亏 2 笔，降仓等它证明自己")
+        # 长期胜率
+        if n >= 3 and wr <= 33.0:
+            rec["wr_bonus"] = max(rec["wr_bonus"], int(f.get("sym_lowwr_bonus", 8)))
+            rec["why"].append(f"{n} 笔只赢 {win} 笔（{wr:.0f}%）")
+        if n >= 4 and wr < 25.0 and not rec["block_until"]:
+            _h2 = int(f.get("sym_dead_cooldown_h", 168))
+            rec["block_until"] = (now + timedelta(hours=_h2)).isoformat(timespec="seconds")
+            rec["why"].append(f"胜率 {wr:.0f}%，停 {_h2 // 24} 天")
+        # 盈利的好币：给一点优先权，但不放大仓位（放大=在未知分布上加杠杆）
+        if n >= 3 and wr >= 67.0 and pnl > 0:
+            rec["wr_bonus"] = min(rec["wr_bonus"], 0) - int(f.get("sym_goodwr_bonus", 3))
+            rec["why"].append(f"{n} 笔赢 {win} 笔且净赚 {pnl:+.0f}u")
+        # 归因：只认它自己的单子
+        if tags.get("止损太紧", 0) >= 2:
+            rec["stop_mult"] = min(float(f.get("sym_stop_max_mult", 1.5)),
+                                   round(1.0 + 0.25 * (tags["止损太紧"] - 1), 2))
+            rec["why"].append(f"止损太紧 {tags['止损太紧']} 次")
+        if tags.get("盈亏比倒挂", 0) >= 2:
+            rec["tp_mult"] = min(float(f.get("sym_tp_max_mult", 1.5)),
+                                 round(1.0 + 0.25 * (tags["盈亏比倒挂"] - 1), 2))
+            rec["why"].append(f"盈亏比倒挂 {tags['盈亏比倒挂']} 次")
+        rec["updated"] = now.isoformat(timespec="seconds")
+        # 一条规则都没触发就不入库：文件里只留「真的被调过」的币，方便一眼看出动过谁
+        if rec["why"]:
+            out[sym] = rec
+    if not dry_run:
+        try:
+            os.makedirs(DATA_DIR, exist_ok=True)
+            tmp = SYM_PATH + ".tmp"
+            with io.open(tmp, "w", encoding="utf-8") as fh:
+                json.dump(out, fh, ensure_ascii=False, indent=1, sort_keys=True)
+            os.replace(tmp, SYM_PATH)
+        except OSError as err:  # noqa: BLE001
+            print(f"  [warn] 币种调参写入失败：{err}")
+    global _SYM_CACHE
+    _SYM_CACHE = out
+    if out:
+        _show = [f"{k} 门槛{signed(v['wr_bonus'])} 仓×{v['size_mult']:.1f}"
+                 f"{' 止损×%.2f' % v['stop_mult'] if v['stop_mult'] != 1.0 else ''}"
+                 f"{' 止盈×%.2f' % v['tp_mult'] if v['tp_mult'] != 1.0 else ''}"
+                 f"{' 冷却到' + v['block_until'][5:16] if v['block_until'] else ''}"
+                 for k, v in sorted(out.items(), key=lambda kv: kv[1]["wr_bonus"], reverse=True)[:6]]
+        print("  [币种调参] " + "｜".join(_show))
+    return out
+
+
+def _sym_recent(led: dict, sym: str, hours: float, opposite_of: str = "") -> dict | None:
+    """该币在最近 hours 小时内的了结单（可按方向过滤：opposite_of=当前方向时只找反向）。"""
+    cut = datetime.now(TZ_CN) - timedelta(hours=hours)
+    hit = None
+    for t in led.get("trades") or []:
+        if t.get("symbol") != sym:
+            continue
+        st = str(t.get("status") or "")
+        if not st.startswith("closed"):
+            continue
+        try:
+            ct = datetime.fromisoformat(str(t.get("closed_at")))
+        except (TypeError, ValueError):
+            continue
+        if ct < cut:
+            continue
+        if opposite_of and t.get("dir") == opposite_of:
+            continue
+        hit = t
+    return hit
+
+
+def _sym_open_any(led: dict, sym: str) -> dict | None:
+    """该币当前是否有任何方向的未平仓单（同币双向持仓 = 自己跟自己对着干）。"""
+    for t in led.get("trades") or []:
+        if t.get("symbol") == sym and t.get("status") == "open":
+            return t
+    return None
+
+
+def signed(v: float) -> str:
+    return f"{v:+.0f}" if v else "0"
+
+
 def _entry_zone(hit: dict, direction: str, f: dict, sup: float = 0.0, res: float = 0.0) -> tuple[float, float, str]:
     """反抽/回踩挂单区（第二腿）：挂在结构位上，不贴现价。返回 (下沿, 上沿, 依据)。
 
@@ -3411,6 +3589,7 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
     wr = float(hit.get("winrate") or 0)
     stop_pct = _stop_pct_by_wr(wr, f)
     lev = _plan_lev(hit, f, cfg)
+    hit["_lev0"] = lev
     if lev <= 0 or stop_pct <= 0:
         hit["st_dir"] = "观望"
         hit["st_plan"] = f"胜率 {hit.get('winrate', 0)}% 不到 70%，没有止损档，不做"
@@ -3479,7 +3658,53 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
         tp1_pct = stop_pct
         tp2_pct = max(tp2_pct, tp1_pct * 1.2)
         cap_note = (cap_note or "") + "（止盈1 抬到 1R）"
+    # ---- per-symbol 动态参数：只调这个币自己的止损/止盈倍数 ----
+    # 依据是它自己历史单子的归因（止损太紧 / 盈亏比倒挂），不是别人的。
+    _pol2 = _sym_pol(hit.get("symbol") or "")
+    _smu = float(_pol2.get("stop_mult") or 1.0)
+    _tmu = float(_pol2.get("tp_mult") or 1.0)
+    if _smu != 1.0 or _tmu != 1.0:
+        _old_s = stop_pct
+        if _smu != 1.0:
+            stop_pct = min(stop_pct * _smu, float(f.get("sym_stop_max_pct", 45.0)))
+        if _tmu != 1.0:
+            tp1_pct *= _tmu
+            tp2_pct *= _tmu
+        if stop_pct > _old_s + 1e-9 and _old_s > 0:
+            _nl = max(1, int(math.floor(lev * _old_s / stop_pct)))
+            if _nl < lev:
+                lev = _nl
+                hit["plan_lev"] = _nl
+        cap_note = (cap_note or "") + (
+            f"（{hit['symbol']} 自身样本调参：止损 ×{_smu:.2f}、止盈 ×{_tmu:.2f}"
+            f"{f'，杠杆降到 {lev}x 保亏损额不变' if lev < int(hit.get('_lev0') or lev) else ''}）")
+        hit["sym_tuned"] = True
+
     hit["plan_tp_cap_note"] = cap_note
+
+    # ---- 2026-12-13 修时序 bug ----
+    # _short_term_plan 调 _entry_zone 时胜率还没算出来（winrate 在量价/合约/消息/位置
+    # 四块跑完之后才有），所以「≥85 分第二腿收到 0.8%」永远走默认 1.6%。
+    # 铁证：CORE 88 分、MON 85 分的第二腿都精确挂在 -1.60%。
+    # 胜率到这里已经定了，用同一套结构锚点重算一次第二腿深度。
+    if not hit.get("_zone_done"):
+        _sup2, _res2, _ = _key_levels(hit, direction)
+        _zl2, _zh2, _zb2 = _entry_zone(hit, direction, f, _sup2, _res2)
+        _ol = float(hit.get("plan_entry_low") or 0.0)
+        _oh = float(hit.get("plan_entry_high") or 0.0)
+        if abs(_zl2 - _ol) > 1e-12 or abs(_zh2 - _oh) > 1e-12:
+            hit["plan_entry_low"], hit["plan_entry_high"] = _zl2, _zh2
+            hit["plan_basis"] = _zb2
+            _p2 = hit.get("_plan_parts") or {}
+            _w2 = "回踩" if direction == "做多" else "反抽"
+            _tgt = _zh2 if direction == "做多" else _zl2
+            _l2 = float(f.get("entry_leg2_pct", 70.0))
+            _p2["how"] = (f"现价先挂 {100 - _l2:.0f}%，{_w2}到 {fmt_price(_tgt)} 再补 {_l2:.0f}%"
+                          f"（胜率 {hit.get('winrate')}% 走紧凑档，不再等深回踩）")
+            hit["_plan_parts"] = _p2
+            print(f"  [第二腿修正] {hit.get('symbol')} 胜率 {hit.get('winrate')}% → "
+                  f"{fmt_price(_ol)}–{fmt_price(_oh)} 改为 {fmt_price(_zl2)}–{fmt_price(_zh2)}")
+        hit["_zone_done"] = True
 
     hit["plan_stop_price_pct"] = round(stop_pct, 1)
 
@@ -3517,6 +3742,10 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
     eq_now = float(f.get("_equity_now") or 0.0) or float(f.get("order_base_u", 1000.0))
     margin_pct = float(f.get("order_margin_pct", 10.0))
     margin_u = round(eq_now * margin_pct / 100.0, 1)
+    # per-symbol 仓位折价：连亏 2 笔的币按 0.6 倍下，卡片和账本都用这个数
+    _szm = float((_sym_pol(hit.get("symbol") or "").get("size_mult") or 1.0))
+    if _szm != 1.0:
+        margin_u = round(margin_u * _szm, 1)
     hit["plan_equity_u"] = round(eq_now, 1)
     hit["plan_margin_u"] = margin_u
     hit["plan_total_pct"] = round(margin_pct * lev, 1)   # 名义占权益%（下单×杠杆）
@@ -4688,6 +4917,48 @@ def select_push(fresh: list[dict], cfg: dict, led: dict, state: dict,
     new_by_dir = {"做多": 0, "做空": 0}
     for h in fresh:
         d = h.get("st_dir") or "做多"
+        _sym = h.get("symbol") or ""
+        _pol = _sym_pol(_sym)
+        # ① 同币单方向锁：已有未平仓单（任何方向）→ 本轮不开
+        _op = _sym_open_any(led, _sym)
+        if _op:
+            h["_block"] = f"同币已有未平仓 {_op.get('dir')}（{_op.get('opened_at', '')[:16]}），不加仓也不反手"
+            queued.append(h)
+            print(f"  排队待入 {_sym}（{d} 胜率 {h.get('winrate', 0)}%）：已持有 {_op.get('dir')}，同币不开第二单")
+            continue
+        # ② 该币自己的冷却（连亏 / 长期低胜率 → 停一段时间）
+        _bu = str(_pol.get("block_until") or "")
+        if _bu:
+            try:
+                if datetime.fromisoformat(_bu) > datetime.now(TZ_CN):
+                    h["_block"] = f"该币冷却到 {_bu[5:16]}（{'、'.join(_pol.get('why') or [])}）"
+                    queued.append(h)
+                    print(f"  排队待入 {_sym}（{d} 胜率 {h.get('winrate', 0)}%）：{h['_block']}")
+                    continue
+            except (TypeError, ValueError):
+                pass
+        # ③ 反手 / 重复溢价：这个币 24h 内刚做过反方向（或刚做过同方向）→ 要更高分
+        _flip_h = float(cfg["filters"].get("symbol_flip_lock_h", 24))
+        _flip_add = float(cfg["filters"].get("symbol_flip_wr_bonus", 8))
+        _rep_add = float(cfg["filters"].get("symbol_repeat_wr_bonus", 5))
+        _tag = ""
+        _opp = _sym_recent(led, _sym, _flip_h, opposite_of=d)
+        if _opp:
+            _tag = f"反手（{_flip_h:.0f}h 内刚平 {_opp.get('dir')} {float(_opp.get('pnl') or 0):+.1f}u）"
+            h["_sym_tag"] = "反手"
+        else:
+            _same = _sym_recent(led, _sym, _flip_h)
+            if _same:
+                _tag = f"重复（{_flip_h:.0f}h 内已做过 {_same.get('dir')}）"
+                h["_sym_tag"] = "重复"
+        _wrf = wr_floor + float(_pol.get("wr_bonus") or 0) + (
+            _flip_add if h.get("_sym_tag") == "反手" else (_rep_add if h.get("_sym_tag") == "重复" else 0))
+        if float(h.get("winrate") or 0) < _wrf:
+            h["_block"] = (f"胜率 {h.get('winrate', 0)}% < 该币门槛 {_wrf:.0f}%"
+                           f"{'（' + _tag + '）' if _tag else ''}")
+            queued.append(h)
+            print(f"  排队待入 {_sym}（{d} 胜率 {h.get('winrate', 0)}%）：{h['_block']}")
+            continue
         if float(h.get("winrate") or 0) < wr_floor:
             h["_block"] = f"排队：低于回撤档门槛 {wr_floor:.0f}%"
             queued.append(h)
@@ -4715,6 +4986,16 @@ def select_push(fresh: list[dict], cfg: dict, led: dict, state: dict,
             print(f"  排队待入 {h['symbol']}（{d} 胜率 {h.get('winrate', 0)}%）："
                   f"{d} 已有 {have.get(d, 0)} 个未平仓，上限 {cap}")
             continue
+        _bits = []
+        if h.get("_sym_tag") == "反手":
+            _bits.append(f"🔁 反手单（{_flip_h:.0f}h 内刚平了反方向，门槛抬到 {_wrf:.0f}%）")
+        elif h.get("_sym_tag") == "重复":
+            _bits.append(f"🔁 重复单（{_flip_h:.0f}h 内做过同方向，门槛抬到 {_wrf:.0f}%）")
+        if _pol and (float(_pol.get("wr_bonus") or 0) or float(_pol.get("size_mult") or 1) != 1.0):
+            _bits.append(f"🎚️ {_sym} 自身样本：门槛 {signed(float(_pol.get('wr_bonus') or 0))}、"
+                         f"仓位 ×{float(_pol.get('size_mult') or 1):.1f}（{'、'.join(_pol.get('why') or [])}）")
+        if _bits:
+            h["_sym_card"] = "　".join(_bits)
         picked.append(h)
         new_by_dir[d] = new_by_dir.get(d, 0) + 1
     return picked, queued
@@ -5163,10 +5444,14 @@ def sim_open(hit: dict, cfg: dict, led: dict) -> dict | None:
     if abs(float(stop) - float(entry)) / max(1e-12, float(entry)) < 1e-4:
         print(f"  [模拟] {hit['symbol']} 止损与入场价相同，计划无效，跳过记账")
         return None
-    # 同一标的同方向已有未平仓单 → 不重复开
-    for t in led["trades"]:
-        if t.get("status") == "open" and t["symbol"] == hit["symbol"] and t["dir"] == d:
-            return None
+    # 同一标的已有未平仓单 → 不重复开，而且不分方向。
+    # 2026-12-13 主人指出「同一个币两个相反方向的单子」：旧逻辑只挡同方向，
+    # 于是 STRN 空 08:02 平掉、19:04 又开多，账面上是两次独立机会，
+    # 实际是同一个赌注押了两遍，而且第二遍还是反着押。同币同时持双向更是纯送手续费。
+    _op = _sym_open_any(led, hit["symbol"])
+    if _op:
+        print(f"  [模拟] {hit['symbol']} 已有未平仓 {_op.get('dir')}，不再开 {d}")
+        return None
     # 下单金额 = 卡片上那个「下单 xxu」（当前权益 × 10%），和卡片严格一致。
     # 老口径用 gross_pct/lev 反推，权益 1032 时会变成 103.22u，和卡片对不上。
     margin = round(float(hit.get("plan_margin_u") or 0) or
@@ -5644,6 +5929,9 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
             lines.append("⚠️ **仅 Gate 可下单**（币安/欧易无此合约，下单前请自行确认深度）")
         lines.append(SEP)
         lines.append(f"{emoji} 方向：**{d}** ｜ 胜率：**{wr}%**")
+        # 同币锁/反手/该币调参触发时才多一行；平时不占版面
+        if h.get("_sym_card"):
+            lines.append(str(h["_sym_card"]))
         _idx_label = "动能" if h.get("is_stock") else "妖指"
         lines.append(f"{s_emoji} 阶段：**{stage}** ｜ {_idx_label}：**{yao}%**")
         _sm = h.get("sm") or {}
@@ -6647,6 +6935,9 @@ def main() -> int:
     # 2026-12-12 STRN 90 分空单 tp1（0.07001）在 06:15 触及，之后连续两轮粗筛 0 命中、
     # 直接 return 0，止盈1 一直没记账，该锁的 +5.9u 没落袋——结算放在筛选之后就是漏账的根因。
     rep, sim_events = sim_round(cfg, args.dry_run)
+    # 每轮先按各币自己的亏损样本更新它的参数（连亏降仓/冷却、止损太紧放宽），
+    # 再进筛选与下单——同一轮里用旧参数下单、下一轮才生效，等于晚 15 分钟。
+    _sym_autotune(cfg, args.dry_run)
 
     market_map: dict[str, dict] = {}
     if cfg["enrich"]["coingecko_enabled"]:

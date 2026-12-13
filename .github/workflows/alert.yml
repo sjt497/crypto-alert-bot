@@ -87,7 +87,8 @@ jobs:
           # data/macro.json 是宏观鹰鸽证据池，不回写等于每轮从「中性」重开，动态权重白做
           # 逐个 add + || true：其中任何一个文件不存在（比如还没触发过调参的 data/tuned.json），
           # 一次性 git add 多个 pathspec 会整体报错、一个都不进暂存区 → 状态和账本静默丢失
-          for p in state.json data/runs.jsonl data/sim_trades.json data/pending.json data/attrib.json data/tuned.json data/macro.json; do
+          # data/symbol_tuned.json 是 per-symbol 调参结果，不回写等于每轮从头算（不致命但白跑）
+          for p in state.json data/runs.jsonl data/sim_trades.json data/pending.json data/attrib.json data/tuned.json data/macro.json data/symbol_tuned.json; do
             git add "$p" 2>/dev/null || true
           done
           git commit -m "chore: update alert state + run log [skip ci]" || echo "no state change"
