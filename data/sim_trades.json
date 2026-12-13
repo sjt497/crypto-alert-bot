@@ -1,7 +1,7 @@
 {
- "equity": 1177.6,
+ "equity": 1105.19,
  "start_equity": 1000.0,
- "peak": 1177.6,
+ "peak": 1174.56,
  "resets": 0,
  "trades": [
   {
@@ -961,8 +961,12 @@
    "tf_class": "分钟级",
    "eta_tp1": null,
    "last_bar_ts": 1797150600000,
-   "last_px": 0.006813,
-   "signs_skip": 1
+   "last_px": 0.00683,
+   "signs_skip": 1,
+   "closed_at": "2026-12-13T16:45:23+08:00",
+   "exit_px": 0.00683,
+   "attr_line": "归因：主人指令平仓，不等止损（平在 0.00683，浮亏转实亏 -72.41u；止损位 0.00618677 未触发）",
+   "attr_done": true
   },
   {
    "id": "STRNUSDT-20261213T1009",
@@ -1069,10 +1073,10 @@
   }
  ],
  "stats": {
-  "n": 14,
+  "n": 15,
   "win": 10,
-  "loss": 4,
+  "loss": 5,
   "be": 0,
-  "pnl": 177.6
+  "pnl": 105.19
  }
 }
