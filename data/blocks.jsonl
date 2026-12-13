@@ -1,0 +1,4 @@
+{"k": "XDPUSDT|2026-12-13T22", "ts": "2026-12-13T22:39:58Z", "sym": "XDPUSDT", "dir": "观望", "fc": null, "wr": 80, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
+{"k": "CASHCATUSDT|2026-12-13T22", "ts": "2026-12-13T22:39:58Z", "sym": "CASHCATUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5 < 20（对倒不够凶）"}
+{"k": "ALLOUSDT|2026-12-13T22", "ts": "2026-12-13T22:39:58Z", "sym": "ALLOUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 9.8 < 20（对倒不够凶）"}
+{"k": "UNIUSDT|2026-12-13T22", "ts": "2026-12-13T22:39:58Z", "sym": "UNIUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0 < 20（对倒不够凶）"}
