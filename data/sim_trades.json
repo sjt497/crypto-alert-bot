@@ -768,8 +768,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797126300000,
-   "last_px": 0.12695
+   "last_bar_ts": 1797127200000,
+   "last_px": 0.12727
   },
   {
    "id": "STRNUSDT-20261212T1904",
@@ -892,8 +892,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797126300000,
-   "last_px": 0.005963
+   "last_bar_ts": 1797127200000,
+   "last_px": 0.005998
   },
   {
    "id": "MONUSDT-20261213T0341",
@@ -945,9 +945,59 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797126300000,
-   "last_px": 0.007231,
+   "last_bar_ts": 1797127200000,
+   "last_px": 0.007241,
    "signs_skip": 1
+  },
+  {
+   "id": "STRNUSDT-20261213T1009",
+   "symbol": "STRNUSDT",
+   "base": "STRN",
+   "name": "STRN",
+   "is_stock": false,
+   "dir": "做多",
+   "entry": 0.08892,
+   "leg1_px": 0.08892,
+   "leg1_w": 30.0,
+   "leg2": {
+    "px": 0.08749728,
+    "w": 70.0,
+    "filled": false
+   },
+   "stop": 0.06330534911999999,
+   "stop0": 0.06330534911999999,
+   "tp1": 0.11254284288,
+   "tp2": 0.13716158976,
+   "lev": 6,
+   "gross_pct": 60.0,
+   "margin": 117.5,
+   "size": 2378.54251012,
+   "tp_split": [
+    30,
+    40,
+    30
+   ],
+   "remaining": 100.0,
+   "opened_at": "2026-12-13T10:09:30+08:00",
+   "opened_ts": 1797127770707,
+   "status": "open",
+   "filled": true,
+   "filled_at": 1797127770707,
+   "fills": [],
+   "pnl": 0.0,
+   "stage": "起爆期",
+   "winrate": 72,
+   "hold": "1D",
+   "fc": {
+    "key": "15m",
+    "dir": "看多",
+    "conf": 56,
+    "bounce": 36,
+    "sup": 0.0688,
+    "res": 0.09935
+   },
+   "tf_class": "分钟级",
+   "eta_tp1": null
   }
  ],
  "stats": {
