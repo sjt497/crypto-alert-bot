@@ -323,3 +323,4 @@
 {"ts": "2026-12-13T04:22:28Z", "coarse": 112, "triggered": 11, "analysed": 8, "min_wr": 70, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "DYMUSDT", "dir": "观望", "wr": 56, "block": "观望：放量砸盘但价格仍在 15m 20 均线上方，属多头洗盘"}], "push": []}
 {"ts": "2026-12-13T04:37:00Z", "coarse": 111, "triggered": 11, "analysed": 7, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-13T05:21:57Z", "coarse": 112, "triggered": 9, "analysed": 6, "min_wr": 70, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "DYMUSDT", "dir": "观望", "wr": 62, "block": "观望：胜率 62% 不到 70%，没有止损档，不做"}], "push": []}
+{"ts": "2026-12-13T06:12:06Z", "coarse": 111, "triggered": 35, "analysed": 25, "min_wr": 70, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "BARDUSDT", "dir": "观望", "wr": 57, "block": "观望：胜率 57% 不到 70%，没有止损档，不做"}], "push": []}
