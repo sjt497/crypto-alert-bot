@@ -900,8 +900,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797149700000,
-   "last_px": 0.005797
+   "last_bar_ts": 1797150600000,
+   "last_px": 0.005794
   },
   {
    "id": "MONUSDT-20261213T0341",
@@ -953,8 +953,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797149700000,
-   "last_px": 0.006891,
+   "last_bar_ts": 1797150600000,
+   "last_px": 0.006813,
    "signs_skip": 1
   },
   {
@@ -1007,8 +1007,58 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797149700000,
-   "last_px": 0.08763
+   "last_bar_ts": 1797150600000,
+   "last_px": 0.0884
+  },
+  {
+   "id": "XDPUSDT-20261213T1640",
+   "symbol": "XDPUSDT",
+   "base": "XDP",
+   "name": "XDP",
+   "is_stock": false,
+   "dir": "做空",
+   "entry": 0.010521,
+   "leg1_px": 0.010521,
+   "leg1_w": 30.0,
+   "leg2": {
+    "px": 0.0105473025,
+    "w": 70.0,
+    "filled": false
+   },
+   "stop": 0.012752688217499999,
+   "stop0": 0.012752688217499999,
+   "tp1": 0.008326135282500001,
+   "tp2": 0.006112858815,
+   "lev": 2,
+   "gross_pct": 20.0,
+   "margin": 117.8,
+   "size": 6717.99258626,
+   "tp_split": [
+    20,
+    30,
+    50
+   ],
+   "remaining": 100.0,
+   "opened_at": "2026-12-13T16:40:17+08:00",
+   "opened_ts": 1797151217692,
+   "status": "open",
+   "filled": true,
+   "filled_at": 1797151217692,
+   "fills": [],
+   "pnl": 0.0,
+   "stage": "潜伏期",
+   "winrate": 79,
+   "hold": "3D",
+   "fc": {
+    "key": "15m",
+    "dir": "震荡",
+    "conf": 48,
+    "bounce": 26,
+    "sup": 0.009318,
+    "res": 0.015536
+   },
+   "tf_class": "分钟级",
+   "eta_tp1": null
   }
  ],
  "stats": {
