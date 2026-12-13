@@ -175,7 +175,15 @@ filters:
   stop_loss_pct_of_margin: 50.0
   max_gross_notional_pct: 200.0   # 总名义敞口上限（所有未平仓 保证金×杠杆 之和 ÷ 权益）
   max_symbol_notional_pct: 40.0   # 单币名义敞口上限（同一币多个单子加起来算）
-  live_api_reminder_mult: 10.0    # 权益翻这么多倍时提醒主人给币安 Key 上实盘（只提醒一次）
+  live_api_reminder_mult: 100.0   # 权益翻这么多倍（1000u→100000u）时提醒主人给币安 Key 上实盘（只提醒一次）
+
+  # ========== 币安实盘通道（2026-12-14 预备，默认全关）==========
+  # 主人指令：模拟盘 1000u 做到 100000u 时提醒他给 Key，接上实盘后下单不再逐笔确认。
+  # Key 走 Actions secrets（BINANCE_API_KEY / BINANCE_API_SECRET），绝不写进这个文件。
+  # 真发单要两道闸同时开：live_enabled: true + 仓库里存在 data/LIVE_ARMED 文件。
+  live_enabled: false             # 总闸：false = 一行真单都不会发
+  live_testnet: false             # true 走 testnet.binancefuture.com（上线前先跑这个）
+  live_margin_mode: "CROSS"       # 全仓（与模拟盘一致）
 
   # ========== 2026-12-14 吸取教训（主人：「往后的单子吸取教训，顺手改动都做了」）==========
   # ① 时间止损：持有够久还没走出方向就撤。CHIP 那笔止盈 20%、止损 20.1%，

@@ -141,7 +141,13 @@ DEFAULTS: dict[str, Any] = {
         # 亏 ≤ 下单金额 × 该% → 杠杆 = 该% ÷ 价格止损%，止盈仍按币价
         "stop_loss_pct_of_margin": 50.0,
         # 权益 ≥ 起始本金 × 该倍数时提醒主人给币安 Key 上实盘（只提醒一次）
-        "live_api_reminder_mult": 10.0,
+        # 2026-12-14 主人：1000u → 100000u 才提醒，接上实盘后下单不再逐笔确认
+        "live_api_reminder_mult": 100.0,
+        # ---- 实盘通道（2026-12-14 预备，默认全关）----
+        # live_enabled + data/LIVE_ARMED 两道闸同时开才可能真发单，防止改配置误动真钱
+        "live_enabled": False,
+        "live_testnet": False,
+        "live_margin_mode": "CROSS",
         # ---- 2026-12-14 主人「吸取教训，顺手改动都做了」----
         # 时间止损：持有 ≥ 24h 还走不到 0.3R 就撤。CHIP 从没摸到 tp1（止盈 20%、止损 20.1%），
         # 裸持到 TTL 才平，亏 59.41u —— 这种单子拿着只是占仓位和额度。
@@ -936,6 +942,110 @@ def passes_coarse_filter(t: dict, cfg: dict) -> bool:
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 RUN_LOG_PATH = os.path.join(DATA_DIR, "runs.jsonl")
 RUN_STATS: dict = {"skip": True}
+
+# ---------------------------------------------------------------------------
+# 币安 USDⓈ-M 实盘通道（2026-12-14 预备）
+# 主人指令：模拟盘 1000u 做到 100000u 时提醒他给 API Key，接上实盘后下单不再逐笔确认。
+# 现在只做准备：自检 / 签名 / 下单函数都在，但默认关着，要两道闸同时开才可能真发单。
+# Key 只从环境变量（Actions secrets）或 config 读，永不进仓库。
+# ---------------------------------------------------------------------------
+BINANCE_FUT_PROD = "https://fapi.binance.com"
+BINANCE_FUT_TEST = "https://testnet.binancefuture.com"
+LIVE_ARM_PATH = os.path.join(DATA_DIR, "LIVE_ARMED")
+
+
+def _binance_keys(cfg: dict):
+    f = cfg.get("filters") or {}
+    k = (os.environ.get("BINANCE_API_KEY") or str(f.get("binance_api_key") or "")).strip()
+    s = (os.environ.get("BINANCE_API_SECRET") or str(f.get("binance_api_secret") or "")).strip()
+    return k, s
+
+
+def binance_signed(cfg: dict, method: str, path: str, params=None, timeout: int = 15):
+    """币安合约签名请求（HMAC SHA256）。只读接口也走这条。"""
+    key, sec = _binance_keys(cfg)
+    if not key or not sec:
+        raise RuntimeError("未配置 BINANCE_API_KEY / BINANCE_API_SECRET")
+    f = cfg.get("filters") or {}
+    base = BINANCE_FUT_TEST if f.get("live_testnet") else BINANCE_FUT_PROD
+    p = {k2: v for k2, v in (params or {}).items() if v is not None}
+    p["timestamp"] = int(time.time() * 1000)
+    p["recvWindow"] = 5000
+    qs = "&".join("%s=%s" % (k2, p[k2]) for k2 in sorted(p))
+    sig = hmac.new(sec.encode("utf-8"), qs.encode("utf-8"), hashlib.sha256).hexdigest()
+    url = "%s%s?%s&signature=%s" % (base, path, qs, sig)
+    r = requests.request(method, url, headers={"X-MBX-APIKEY": key}, timeout=timeout)
+    if r.status_code >= 400:
+        raise RuntimeError("HTTP %s %s" % (r.status_code, r.text[:200]))
+    return r.json()
+
+
+def live_check(cfg: dict) -> int:
+    """实盘自检（只读）：余额 / 能否下单 / 有没有误开提币。"""
+    key, sec = _binance_keys(cfg)
+    if not key or not sec:
+        print("  [实盘] 未配置 BINANCE_API_KEY / BINANCE_API_SECRET —— 模拟盘阶段正常，先放着")
+        return 0
+    f = cfg.get("filters") or {}
+    print("  [实盘] 目标：%s" % ("测试网" if f.get("live_testnet") else "生产"))
+    try:
+        acct = binance_signed(cfg, "GET", "/fapi/v2/account")
+        bal = binance_signed(cfg, "GET", "/fapi/v2/balance")
+    except Exception as e:   # noqa: BLE001
+        print("  [实盘] 自检失败：%s" % e)
+        return 1
+    usdt = 0.0
+    for b in bal or []:
+        if b.get("asset") == "USDT":
+            usdt = float(b.get("balance") or 0)
+    print("  [实盘] 连接正常：USDT %.2f｜总权益 %.2f｜可下单 %s｜多资产模式 %s"
+          % (usdt, float(acct.get("totalWalletBalance") or 0),
+             acct.get("canTrade"), acct.get("multiAssetsMargin")))
+    if acct.get("canWithdraw"):
+        print("  [实盘] 警告：这个 Key 开了提币权限，去币安关掉（只要合约交易 + 读）")
+    pos = [p for p in (acct.get("positions") or []) if float(p.get("positionAmt") or 0) != 0]
+    if pos:
+        print("  [实盘] 当前持仓 %d 个：%s" % (len(pos), "、".join(
+            "%s %s (%sx)" % (p.get("symbol"), p.get("positionAmt"), p.get("leverage")) for p in pos)))
+    else:
+        print("  [实盘] 当前无持仓")
+    print("  [实盘] 保险栓 LIVE_ARMED：%s" % ("已就位" if os.path.exists(LIVE_ARM_PATH) else "未放置（不会真发单）"))
+    return 0
+
+
+def live_place(cfg: dict, symbol: str, side: str, qty: float, price=None,
+               order_type: str = "MARKET", reduce_only: bool = False, leverage=None):
+    """真实下单。两道闸：filters.live_enabled=true + data/LIVE_ARMED 存在。
+    主人 2026-12-14：接上实盘后下单不再逐笔确认，由我直接下；闸门只防「改配置误开」。"""
+    f = cfg.get("filters") or {}
+    if not f.get("live_enabled"):
+        print("  [实盘] live_enabled=false，拒绝下单（模拟盘阶段走账本）")
+        return None
+    if not os.path.exists(LIVE_ARM_PATH):
+        print("  [实盘] 缺少保险栓 data/LIVE_ARMED，拒绝下单")
+        return None
+    sym = str(symbol).upper()
+    sd = "BUY" if str(side) in ("做多", "long", "LONG", "BUY") else "SELL"
+    if leverage:
+        try:
+            binance_signed(cfg, "POST", "/fapi/v1/leverage",
+                           {"symbol": sym, "leverage": int(leverage)})
+        except Exception as e:   # noqa: BLE001
+            print("  [实盘] 设杠杆失败：%s" % e)
+    params = {"symbol": sym, "side": sd, "type": order_type, "quantity": qty}
+    if order_type == "LIMIT" and price:
+        params["price"] = price
+        params["timeInForce"] = "GTC"
+    if reduce_only:
+        params["reduceOnly"] = "true"
+    try:
+        r = binance_signed(cfg, "POST", "/fapi/v1/order", params)
+        print("  [实盘] 下单成功 %s %s %s qty=%s → orderId %s"
+              % (sym, sd, order_type, qty, r.get("orderId")))
+        return r
+    except Exception as e:   # noqa: BLE001
+        print("  [实盘] 下单失败 %s：%s" % (sym, e))
+        return None
 
 
 def _write_run_log() -> None:
@@ -6188,14 +6298,15 @@ def sim_round(cfg: dict, dry_run: bool = False) -> tuple[str, list[dict]]:
     _nt = _notice_take()
     if _nt:
         rep = (rep + "\n\n" + "\n\n".join(_nt)) if rep else "\n\n".join(_nt)
-    # 主人 2026-12-13：总仓位翻 10 倍时提醒他给币安 Key 上实盘（只提醒一次，写进账本防重复）
-    _mult = float((cfg.get("filters") or {}).get("live_api_reminder_mult", 10.0))
+    # 主人 2026-12-14：1000u 做到 100000u（100 倍）时提醒给币安 Key 上实盘（只提醒一次，写进账本防重复）
+    _mult = float((cfg.get("filters") or {}).get("live_api_reminder_mult", 100.0))
     _st_eq = float(led.get("start_equity") or SIM_START)
     if (_mult > 0 and _st_eq > 0 and not led.get("live_reminded")
             and float(led.get("equity") or 0.0) >= _st_eq * _mult):
         led["live_reminded"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
         _line = (f"🔔 **总仓位已翻 {_mult:.0f} 倍**（{_st_eq:.0f}u → {led['equity']:.0f}u）："
-                 f"模拟盘验证够了，可以把币安 API Key 给我上实盘（只读+合约交易、禁提币、IP 白名单、子账户小额）。")
+                 f"按你 12-14 的指令，到这一步该给币安 API Key 了 —— 只读+合约交易、禁提币、"
+                 f"不设 IP 白名单、子账户小额。接上之后我直接下单，不再逐笔问你。")
         rep = (rep + "\n" + _line) if rep else _line
         if not dry_run:
             sim_save(led)
@@ -7402,6 +7513,8 @@ def main() -> int:
                         help="手动记一条宏观消息（按鹰鸽词典打分入库，如联储官员讲话）")
     parser.add_argument("--macro-show", action="store_true", help="打印当前鹰鸽姿态与证据")
     parser.add_argument("--macro-reset", action="store_true", help="清空宏观证据池（回到中性）")
+    parser.add_argument("--live-check", action="store_true",
+                        help="实盘自检（只读）：余额/能否下单/是否误开提币，未配 Key 时只提示")
     parser.add_argument("--close", metavar="SYMBOL",
                         help="按市价手动平掉该币的未平仓模拟单（可逗号分隔多个），写归因并推群")
     args = parser.parse_args()
@@ -7416,6 +7529,9 @@ def main() -> int:
         cfg["enrich"]["coingecko_enabled"] = False
         cfg["enrich"]["goplus_enabled"] = False
         cfg["enrich"]["news_enabled"] = False
+
+    if args.live_check:
+        return live_check(cfg)
 
     if args.close:
         return _manual_close(cfg, args.close, args.dry_run)
