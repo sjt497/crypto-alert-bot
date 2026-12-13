@@ -142,6 +142,20 @@ DEFAULTS: dict[str, Any] = {
         "stop_loss_pct_of_margin": 50.0,
         # 权益 ≥ 起始本金 × 该倍数时提醒主人给币安 Key 上实盘（只提醒一次）
         "live_api_reminder_mult": 10.0,
+        # ---- 2026-12-14 主人「吸取教训，顺手改动都做了」----
+        # 时间止损：持有 ≥ 24h 还走不到 0.3R 就撤。CHIP 从没摸到 tp1（止盈 20%、止损 20.1%），
+        # 裸持到 TTL 才平，亏 59.41u —— 这种单子拿着只是占仓位和额度。
+        "time_stop_hours": 24.0,
+        "time_stop_min_r": 0.3,
+        # 反向单（诱多确认做空 / 诱空确认做多）胜率打折：逆预测，证据要更硬才放行
+        "reverse_wr_discount": 6.0,
+        # ---- 2026-12-14 主人：新增币安涨幅榜/跌幅榜前 100 监控 ----
+        # 榜单只当「关注名单」，不直接下单：还是走同一套 15m/1h 判定 + 胜率门槛 + 杠杆，
+        # 但免掉妖币硬门槛（控盘率/Vol-OI 是庄家对倒的尺子，主流币天然过不了）。
+        "rank_movers_enabled": True,
+        "rank_movers_top": 100,          # 币安 24h 涨/跌榜各取前 N 名
+        "rank_movers_per_side": 5,       # 每侧最多补进几个候选（控制一轮耗时）
+        "rank_movers_min_quote_volume": 2000000.0,   # 榜内 24h 额低于这个数不碰（吃不到量）
         # 模拟复盘推送节奏：有了结事件才推；没事件只在每日这个整点（北京时间）后首轮推一次战报。
         # 旧行为是「本轮没信号就推一条」，实测一天 12 轮推 7 条复盘对 1 条信号，信号被刷掉了。
         "sim_daily_report_hour": 8,
@@ -781,6 +795,113 @@ def build_market_map(cfg: dict) -> dict[str, dict]:
 # ---------------------------------------------------------------------------
 # 筛选 + 信号判定
 # ---------------------------------------------------------------------------
+BINANCE_SPOT_DATA_BASE = "https://data-api.binance.vision"   # 公共数据域，美西 IP 也能访问
+
+
+def fetch_binance_rank(cfg: dict) -> dict:
+    """币安 24h 涨跌幅榜（默认各前 100）。合约域 451 就退到公共现货数据域。
+
+    排名按币安原始涨跌幅排（先排名、再过滤成交额），所以「第 N 名」跟交易所榜单对得上；
+    稳定币、大盘基准币、股票代币、低价/超高价币不参与（价格区间外的本来就下不了单）。
+    """
+    f = cfg["filters"]
+    top = int(f.get("rank_movers_top", 100) or 0)
+    if top <= 0:
+        return {}
+    rows = _safe_get("%s/fapi/v1/ticker/24hr" % _binance_fut_base(cfg), quiet=True)
+    src = "币安合约"
+    if not isinstance(rows, list) or len(rows) < 50:
+        rows = _safe_get("%s/api/v3/ticker/24hr" % BINANCE_SPOT_DATA_BASE, quiet=True)
+        src = "币安现货"
+    if not isinstance(rows, list) or len(rows) < 50:
+        print("  [榜单] 币安涨跌幅榜拉取失败，本轮跳过榜单通道")
+        return {}
+    mk = cfg["market"]
+    quote = mk["quote_asset"]
+    excl = set(mk.get("exclude_symbols") or [])
+    excl_base = set(mk.get("exclude_base") or [])
+    min_qv = float(f.get("rank_movers_min_quote_volume", 5_000_000) or 0)
+    min_px, max_px = float(f["min_price"]), float(f["max_price"])
+    raw = []
+    for r in rows:
+        sym = str(r.get("symbol") or "").upper()
+        if not sym.endswith(quote) or sym in excl:
+            continue
+        base = sym[: -len(quote)]
+        if base in excl_base or _is_stock(base):
+            continue
+        try:
+            chg = float(r.get("priceChangePercent"))
+            qv = float(r.get("quoteVolume"))
+            px = float(r.get("lastPrice"))
+        except (TypeError, ValueError):
+            continue
+        raw.append({"symbol": sym, "base": base, "chg": chg, "qv": qv, "px": px})
+    if len(raw) < 20:
+        print("  [榜单] 可用样本只有 %d 个，本轮跳过" % len(raw))
+        return {}
+    raw.sort(key=lambda x: x["chg"], reverse=True)
+    _ok = lambda r: r["qv"] >= min_qv and min_px <= r["px"] <= max_px   # noqa: E731
+    # 涨榜只收涨的、跌榜只收跌的；两侧各算各的名次（跌榜第一 = 跌得最狠）。
+    # 不能用 dict 原件，否则榜尾太短时同一只币会同时落进两侧、名次互相覆盖。
+    up = [dict(r) for r in raw if r["chg"] > 0 and _ok(r)][:top]
+    down = [dict(r) for r in raw if r["chg"] < 0 and _ok(r)][:top]
+    down.reverse()
+    for i, r in enumerate(up, 1):
+        r["_rank"] = i
+    for i, r in enumerate(down, 1):
+        r["_rank"] = i
+    if not up or not down:
+        print("  [榜单] 过滤后榜单为空（成交额/价格区间），本轮跳过")
+        return {}
+    print("  [榜单] %s 24h：涨 %+.1f%%（%s，第 %d）｜跌 %+.1f%%（%s，第 %d）"
+          % (src, up[0]["chg"], up[0]["symbol"], up[0]["_rank"],
+             down[0]["chg"], down[0]["symbol"], down[0]["_rank"]))
+    return {"涨幅榜": up, "跌幅榜": down}
+
+
+def pick_rank_movers(tickers: list, cfg: dict) -> list:
+    """从榜单里挑出「本系统能分析、能下单」的币：榜单 ∩ 现有行情宇宙，按名次各取前 N 个。
+
+    只留在现有宇宙里的：K 线/持仓量都按主源拿，币安独有、Gate/OKX 都没有的币，
+    拉不到 K 线等于白占名额（真要看，把 market.source 换成 binance_futures）。
+    """
+    f = cfg["filters"]
+    if not f.get("rank_movers_enabled", True):
+        return []
+    per = int(f.get("rank_movers_per_side", 5) or 0)
+    if per <= 0:
+        return []
+    rank = fetch_binance_rank(cfg)
+    if not rank:
+        return []
+    uni = {str(t.get("symbol") or "").upper(): t for t in (tickers or [])}
+    out, miss = [], []
+    for side in ("涨幅榜", "跌幅榜"):
+        n = 0
+        for r in rank.get(side) or []:
+            if n >= per:
+                break
+            if any(o["symbol"] == r["symbol"] for o in out):
+                continue
+            t = uni.get(r["symbol"])
+            if not t:
+                miss.append(r["symbol"])
+                continue
+            c = dict(t)
+            c["_rank_side"] = side
+            c["_rank_pos"] = int(r.get("_rank") or 0)
+            c["_rank_chg"] = float(r.get("chg") or 0.0)
+            out.append(c)
+            n += 1
+    if miss:
+        print("  [榜单] %d 个币不在 Gate/OKX 宇宙，跳过：%s" % (len(miss), "、".join(miss[:6])))
+    if out:
+        print("  [榜单] 纳入监控：" + "、".join(
+            "%s(%s%d)" % (o["symbol"], o["_rank_side"], o["_rank_pos"]) for o in out))
+    return out
+
+
 def passes_coarse_filter(t: dict, cfg: dict) -> bool:
     quote = cfg["market"]["quote_asset"]
     sym = t["symbol"]
@@ -845,11 +966,16 @@ def _write_run_log() -> None:
         if _all:
             rec["cands"] = [
                 {"sym": h.get("symbol"), "dir": h.get("st_dir"), "wr": h.get("winrate"),
-                 "block": h.get("_block") or ""}
+                 "rk": h.get("rank_side") or "", "block": h.get("_block") or ""}
                 for h in _all
             ]
         with open(RUN_LOG_PATH, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        # 「没做的单」也留痕：不然空跑轮只剩 analysed=8 / cands=[]，看不出是谁拦的
+        try:
+            _block_log_from_stats(rec.get("cands") or [])
+        except Exception:  # noqa: BLE001
+            pass
         # 只留最近 2000 轮，避免仓库被日志撑大
         with open(RUN_LOG_PATH, encoding="utf-8") as fh:
             lines = fh.readlines()
@@ -1140,7 +1266,8 @@ def analyse_symbol(t: dict, k15: list, k1h: list, cfg: dict, mcap: float | None,
         # 妖币通道进来的标的本来就在潜伏期，没有 15m 异动是常态，不能因此判死
         if not force:
             return None
-        types.append("妖币通道：15m 无异动，持仓结构异常")
+        types.append("榜单通道：24h 榜单前列，15m 暂无新异动" if t.get("_rank_side")
+                     else "妖币通道：15m 无异动，持仓结构异常")
 
     # 隔夜跳空：1h K 线相邻两根的最大缺口，股票代币的主要风险源（也是主要机会）
     gap_pct = 0.0
@@ -1835,6 +1962,16 @@ def yao_prefilter(hit: dict, cfg: dict) -> tuple[bool, str]:
     hit["stage_why"] = why
     hit["yao_index"] = _yao_index(hit, cfg)
 
+    # 榜单通道（主人 2026-12-14）：涨/跌幅榜前 100 是点名要看的，不做妖币硬门槛——
+    # 控盘率 90%/Vol-OI 20 是「庄家对倒」的尺子，主流币天然过不了，卡它等于整个通道作废。
+    # 但风险信号照旧：派发期不追、安全体检不过不推（那是风险，不是风格）。
+    if hit.get("rank_side"):
+        if stage == "派发期":
+            return False, "%s但派发期不追（%s）" % (hit["rank_side"], why)
+        return True, "%s第 %d｜24h %+.1f%%｜Vol/OI %.1f｜控盘 %.0f%%" % (
+            hit["rank_side"], int(hit.get("rank_pos") or 0), float(hit.get("rank_chg") or 0),
+            vol_oi if vol_oi is not None else 0.0, cr if cr is not None else 0.0)
+
     min_voi = float(f.get("vol_oi_min", 20.0))
     min_ctrl = float(f.get("control_min", 90.0))
     # 小所独有的币：深度差、滑点大，门槛比主流币再抬一档，只在结构极凶时才推
@@ -2120,6 +2257,17 @@ def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[
         coarse = merged
         print(f"  候选池 {len(merged)} 个：Vol/OI 优先 {len(by_voi)} 个 + 成交额补足")
 
+    # 2026-12-14 主人要求：币安涨幅榜/跌幅榜前 100 纳入监控。
+    # 独立配额补在候选池定型之后，不跟妖币抢名额；进不进分析还是看 15m/1h 那套判定。
+    _mv = pick_rank_movers(tickers, cfg)
+    if _mv:
+        _has = {t["symbol"] for t in coarse}
+        _new = [t for t in _mv if t["symbol"] not in _has]
+        if _new:
+            coarse.extend(_new)
+            print("  榜单通道补入 %d 个（涨/跌榜前 %d 名）"
+                  % (len(_new), int(f.get("rank_movers_top", 100) or 0)))
+
     funnel = bool(f.get("funnel_enabled", True))
     stats = {"coarse": len(coarse), "triggered": 0, "analysed": 0, "raw": raw_n}
     hits: list[dict] = []
@@ -2154,10 +2302,12 @@ def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[
         # 股票代币不走妖币通道：它们的 Vol/OI 天然偏高（做市商对冲口径），
         # 放进来等于绕过自己的量能门槛，缩量也会被硬拉进分析
         is_yao = (_voi_t >= _yao_gate) and not _is_stk
+        # 榜单通道：24h 已经在榜上，15m 这一刻没新异动是常态，不能拿异动门槛把它筛掉
+        is_rank = bool(t.get("_rank_side"))
 
         # 第一层：15m 量价不达标且不是妖币通道 → 直接跳过，不拉 1h、不体检、不搜消息
         # 股票代币走自己的触发门槛（正股口径），不用山寨币的 2.5%
-        if funnel and not is_yao:
+        if funnel and not is_yao and not is_rank:
             _trig = stock_trigger_scan(cfg, k5) if _is_stk else trigger_scan(cfg, k5)
             if not _trig:
                 continue
@@ -2171,13 +2321,20 @@ def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[
         except Exception as err:  # noqa: BLE001
             print(f"  [warn] 拉取 {sym} 1h K线失败：{err}")
             continue
-        hit = analyse_symbol(t, k5, k1h, cfg, mcap, force=is_yao)
+        hit = analyse_symbol(t, k5, k1h, cfg, mcap, force=(is_yao or is_rank))
         if hit:
             hit["name"] = _mi.get("name") or base
             hit["is_stock"] = _is_stk
             hit["gate_only"] = bool(t.get("_gate_only"))
             hit["oi_usd_ticker"] = _oi_t
             hit["yao_channel"] = is_yao
+            if t.get("_rank_side"):
+                hit["rank_side"] = t["_rank_side"]
+                hit["rank_pos"] = t.get("_rank_pos")
+                hit["rank_chg"] = t.get("_rank_chg")
+                hit["logic"] = ("【%s第 %d｜24h %+.1f%%】" % (
+                    t["_rank_side"], int(t.get("_rank_pos") or 0),
+                    float(t.get("_rank_chg") or 0))) + str(hit.get("logic") or "")
             if is_yao:
                 print(f"  [妖币通道] {sym} Vol/OI {_voi_t:.1f}（无异动也进分析）")
             hits.append(hit)
@@ -3527,9 +3684,12 @@ def _short_term(hit: dict, cfg: dict) -> tuple[str, str]:
         return "观望", reason
 
     fr = hit.get("funding_rate")
-    if fr is not None and direction == "做多" and fr >= 0.001:
+    # 反向单豁免费率否决：诱多陷阱本身就长成「费率深负 + OI 暴增 + 现货无量」，
+    # 同一个信号不能既当陷阱证据、又当否决理由（否则反向通道永远进不去）。
+    _is_rev = bool(hit.get("reverse_note"))
+    if fr is not None and direction == "做多" and fr >= 0.001 and not _is_rev:
         return "观望", f"放弃（费率 {fr*100:.3f}% 多头极度拥挤，做多易被反杀）"
-    if fr is not None and direction == "做空" and fr <= -0.001:
+    if fr is not None and direction == "做空" and fr <= -0.001 and not _is_rev:
         return "观望", f"放弃（费率 {fr*100:.3f}% 空头极度拥挤，做空易被轧空）"
 
     if direction == "做多":
@@ -4829,10 +4989,27 @@ def decide_direction(hit: dict) -> tuple[str, str]:
     if hit.get("risk_high"):
         return "观望", "合约有高危项（貔貅或高税），放弃"
     resonance = hit.get("resonance") or ""
-    if resonance == "诱多风险":
-        return "观望", "有消息没放量，警惕诱多"
-    if resonance == "诱空风险":
-        return "观望", "利空但价格抗跌，警惕诱空"
+    if resonance in ("诱多风险", "诱空风险"):
+        # 主人 2026-12-14：识别出「多头是假的」不该等于不参与。
+        # DYM 连拦 19 次（OI 5m +260~390% 但现货没量 + 费率 -0.17%），事后跌 10%，
+        # 方向判对了却一分没赚——所以这里改成反向评估：诱多→看做空证据，诱空→看做多。
+        # 反向单本质是逆预测，胜率打 reverse_wr_discount 折（默认 6 分），
+        # 折完过不了门槛就还是观望，避免把「拦得对」变成「瞎反手」。
+        _rev = "做空" if resonance == "诱多风险" else "做多"
+        # 不管这次能不能直接反手，都留个「反向观察」标记：交给优势位挂单池挂条件单，
+        # 跌破/涨破触发位才动手（DYM 那种「判对了却一分没赚」的场景就靠这条兜住）。
+        hit["reverse_watch"] = {"dir": _rev, "why": resonance}
+        _lp, _sp, _wl, _ws = _score_sides(hit)
+        _edge = _sp if _rev == "做空" else _lp
+        _other = _lp if _rev == "做空" else _sp
+        if _edge >= _other + 2 and _edge >= 3:
+            _disc = float(hit.get("reverse_wr_discount", 6) or 0)
+            hit["reverse_note"] = f"反向单（{'诱多' if _rev == '做空' else '诱空'}确认）"
+            hit["winrate_raw_rev"] = hit.get("winrate")
+            hit["winrate"] = max(0, round(float(hit.get("winrate") or 0) - _disc))
+            _rs = _ws if _rev == "做空" else _wl
+            return _rev, "反向：" + ("、".join(_rs[:3]) or f"{_rev}结构占优")
+        return "观望", ("有消息没放量，警惕诱多" if resonance == "诱多风险" else "利空但价格抗跌，警惕诱空")
 
     lp, sp, why_l, why_s = _score_sides(hit)
     if lp == sp:
@@ -5173,6 +5350,8 @@ def _fmt_signed(v: float | None, digits: int = 1) -> str:
 SIM_PATH = os.path.join(DATA_DIR, "sim_trades.json")
 # 权限第 5 条：审计日志（只追加，每轮回写，可 git 追溯）
 AUDIT_PATH = os.path.join(DATA_DIR, "orders_audit.jsonl")
+BLOCK_LOG_PATH = os.path.join(DATA_DIR, "blocks.jsonl")      # 被拦下的候选（没做的单）
+BLOCK_AUDIT_PATH = os.path.join(DATA_DIR, "block_audit.json")  # 拦截质量：拦后 4h 走了多少
 # 权限第 6 条：Kill switch（文件存在 = 只监控不开仓，删掉即恢复）
 HALT_PATH = os.path.join(DATA_DIR, "TRADING_HALT")
 # 手动操作的待播报队列：本地没有 LARK 凭证时，先把话存下来，下一轮 Actions 播出去
@@ -5964,6 +6143,9 @@ def sim_report(events: list[dict], led: dict, cfg: dict | None = None) -> str:
             _hit = [f"{k} {v}" for k, v in _cnt.items() if v]
             if _hit:
                 lines.append("归因统计：" + " / ".join(_hit))
+    # 复盘有内容时，才顺带贴「拦截质量」：只解释做过的单，永远不知道观望在保护还是误杀
+    if lines:
+        lines.extend(_block_quality_lines())
     return "\n".join(lines)
 
 
@@ -6562,7 +6744,12 @@ def pending_round(cfg: dict, led: dict, tickers: list, hits: list, dry_run: bool
         px = px_map.get(o["symbol"])
         if not px:
             continue
-        touched = px >= float(o["px"]) if o["dir"] == "做空" else px <= float(o["px"])
+        # 普通优势位单是「回踩买 / 反抽卖」的限价单：做空挂在现价上方，价格涨到才成交。
+        # 反向条件单（rev）是突破单：做空要等跌破触发位，方向相反，不能套同一套判断。
+        if o.get("rev"):
+            touched = px <= float(o["px"]) if o["dir"] == "做空" else px >= float(o["px"])
+        else:
+            touched = px >= float(o["px"]) if o["dir"] == "做空" else px <= float(o["px"])
         if touched:
             fake = {
                 "symbol": o["symbol"], "base": o.get("base"), "name": o.get("base"),
@@ -6597,6 +6784,35 @@ def pending_round(cfg: dict, led: dict, tickers: list, hits: list, dry_run: bool
     for h in hits:
         if len(live) >= cap:
             break
+        # 反向观察单：诱多→跌破近 2h 低点做空；诱空→涨破近 2h 高点做多。
+        # 只挂条件单，不立刻进场——「多头是假的」要靠价格自己确认，确认了才动手。
+        _rw = h.get("reverse_watch")
+        if _rw and h.get("symbol") not in have:
+            _d = _rw.get("dir")
+            _trig = float(h.get("lo_2h") or 0) if _d == "做空" else float(h.get("hi_2h") or 0)
+            _live_px = float(h.get("price") or 0)
+            if _trig > 0 and _live_px > 0 and abs(_trig / _live_px - 1) * 100 <= 8.0:
+                _sp = _trig * (1.02 if _d == "做空" else 0.98)
+                _t1 = _trig * (0.98 if _d == "做空" else 1.02)
+                _t2 = _trig * (0.96 if _d == "做空" else 1.04)
+                orders.append({
+                    "id": f"{h['symbol']}-REV-{datetime.now(TZ_CN).strftime('%Y%m%dT%H%M')}",
+                    "symbol": h["symbol"], "base": h.get("base"), "dir": _d,
+                    "px": round(_trig, 10), "stop": round(_sp, 10),
+                    "tp1": round(_t1, 10), "tp2": round(_t2, 10),
+                    "rr": 2.0, "conf": round(float(h.get("winrate") or 0)), "tf": "日内级",
+                    "hold": "3D", "lev": 2, "bounce": 0,
+                    "sup": h.get("lo_2h"), "res": h.get("hi_2h"),
+                    "ttl_days": 2, "status": "pending",
+                    "created_at": datetime.now(TZ_CN).isoformat(timespec="seconds"),
+                    "created_ts": now_ms, "rev": True,
+                    "why": f"反向观察（{_rw.get('why')}）：{'跌破' if _d == '做空' else '涨破'}"
+                           f" {fmt_price(_trig)} 才动手",
+                })
+                have.add(h["symbol"])
+                notes.append(f"🪤 **{h['symbol']}** {_rw.get('why')} → 挂反向条件单："
+                             f"{'跌破' if _d == '做空' else '涨破'} {fmt_price(_trig)} {_d}（2 天有效）")
+                continue
         fc = h.get("fc") or {}
         adv = fc.get("adv") or {}
         if not adv.get("ok") or h.get("symbol") in have:
@@ -6707,6 +6923,12 @@ def monitor_positions(cfg: dict, led: dict, minutes: float, dry_run: bool = Fals
                 _sim_close_leg(t, _p1, t["tp1"], "盘中止盈1（1 分钟级）")
                 t["tp1_done"] = True
                 t["stop"] = t["tp1"] if cfg["filters"].get("trail_after_tp1", True) else t["entry"]
+            elif (_tst := _time_stop_hit(t, px, cfg)):
+                _th, _tr = _tst
+                _sim_close_leg(t, t.get("remaining", 0.0), px,
+                               f"时间止损（持 {_th:.0f}h 只走到 {_tr:+.2f}R）")
+                t["status"] = "closed_win" if t.get("pnl", 0) >= 0 else "closed_loss"
+                print(f"  [时间止损] {t['symbol']} 持 {_th:.0f}h 仅 {_tr:+.2f}R，撤")
             else:
                 # ② 止损上移：到 be_at_r(1.5R) 保本、到 lock_at_r(3R) 锁 1R（预测方向没变才移）
                 _r = abs(t["tp1"] - t["entry"]) / max(1e-12, abs(t["stop0"] - t["entry"])) if t.get("tp1") else 1.0
@@ -6963,6 +7185,200 @@ def _manual_close(cfg: dict, syms: str, dry_run: bool = False) -> int:
             print(f"[平仓] 群推送失败（{err}），待播报也写不进去（{err2}）")
     print(txt)
     return 0
+
+
+def _time_stop_hit(t: dict, px: float, cfg: dict) -> tuple[float, float] | None:
+    """时间止损：持有够久还没走出方向，就撤（CHIP 从没摸到 tp1，裸持到期亏 59.41u 的教训）。
+
+    触发条件：持有 >= time_stop_hours（默认 24h）且浮盈 < time_stop_min_r（默认 0.3R）。
+    趋势单 6 小时就能走出 1R 以上（STRN 做多 6h +108u），24h 还趴着说明入场时点不对，
+    继续拿着只是把仓位和额度白白占住，还会磨到 TTL 变成「到期平仓」的裸亏。
+    """
+    f = cfg["filters"]
+    hours = float(f.get("time_stop_hours", 24) or 0)
+    min_r = float(f.get("time_stop_min_r", 0.3) or 0)
+    if hours <= 0:
+        return None
+    _ts = t.get("filled_at") or t.get("opened_at")
+    try:
+        t0 = datetime.fromisoformat(str(_ts)).timestamp()
+    except (TypeError, ValueError):
+        return None
+    held = (time.time() - t0) / 3600.0
+    if held < hours:
+        return None
+    entry = float(t.get("entry") or 0.0)
+    stop0 = float(t.get("stop0") or t.get("stop") or 0.0)
+    if entry <= 0 or stop0 <= 0 or abs(stop0 - entry) <= 0:
+        return None
+    prog = (px - entry) if t.get("dir") == "做多" else (entry - px)
+    r_mult = prog / abs(stop0 - entry)
+    if r_mult >= min_r:
+        return None
+    return held, r_mult
+
+
+_BLOCK_KEYS = [
+    ("妖币筛选", "妖币前置淘汰"), ("股票筛选", "股票前置淘汰"),
+    ("不到", "胜率不达标"), ("费率", "费率拥挤"), ("没放量", "消息无放量"),
+    ("插针", "插针影线"), ("上影", "插针影线"), ("下影", "插针影线"),
+    ("均线", "均线位置"), ("20MA", "均线位置"), ("未平仓", "同币已持仓"),
+    ("冷却", "冷却期"), ("挂单", "挂单池排队"), ("排队", "排队"),
+    ("BTC", "大盘急跌"), ("冲突", "长短周期冲突"), ("诱多", "诱多风险"),
+    ("诱空", "诱空风险"), ("派发", "庄家派发"),
+]
+
+
+def _block_key(block: str) -> str:
+    b = str(block or "")
+    for kw, key in _BLOCK_KEYS:
+        if kw in b:
+            return key
+    return (b.split("：")[0][:12] or "其他")
+
+
+def _block_log_from_stats(cands: list) -> None:
+    """把「被拦下的候选」落盘：以前空跑轮只留 analysed=8/cands=[]，看不到为什么。"""
+    if _DRY:
+        return
+    rows = [c for c in (cands or []) if isinstance(c, dict) and c.get("block")]
+    if not rows:
+        return
+    try:
+        os.makedirs(DATA_DIR, exist_ok=True)
+        seen = set()
+        if os.path.exists(BLOCK_LOG_PATH):
+            with open(BLOCK_LOG_PATH, encoding="utf-8") as fh:
+                for ln in fh:
+                    try:
+                        seen.add(json.loads(ln).get("k"))
+                    except Exception:  # noqa: BLE001
+                        continue
+        ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        add = []
+        for c in rows:
+            k = f"{c.get('sym')}|{ts[:13]}"
+            if k in seen:
+                continue
+            seen.add(k)
+            add.append({"k": k, "ts": ts, "sym": c.get("sym"), "dir": c.get("dir"),
+                        "fc": c.get("fc"), "wr": c.get("wr"),
+                        "block": str(c.get("block") or "")[:80]})
+        if add:
+            with open(BLOCK_LOG_PATH, "a", encoding="utf-8") as fh:
+                for r in add:
+                    fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+            print(f"  [拦截] 记录 {len(add)} 条被拦候选 → blocks.jsonl")
+    except Exception as err:  # noqa: BLE001
+        print(f"  [warn] 写拦截日志失败：{err}")
+
+
+def _block_audit(cfg: dict, dry_run: bool = False) -> None:
+    """给「没做的单」也做归因：拦下之后 4 小时走了多少，用同一把尺子量拦截质量。
+
+    只看做过的单，永远不知道「观望」这条规则是在保护还是在误杀。
+    """
+    if not os.path.exists(BLOCK_LOG_PATH):
+        return
+    try:
+        with open(BLOCK_AUDIT_PATH, encoding="utf-8") as fh:
+            d = json.load(fh)
+    except Exception:  # noqa: BLE001
+        d = {}
+    done = set(d.get("done") or [])
+    agg = d.get("by_reason") or {}
+    now = time.time()
+    todo = []
+    with open(BLOCK_LOG_PATH, encoding="utf-8") as fh:
+        for ln in fh:
+            try:
+                r = json.loads(ln)
+            except Exception:  # noqa: BLE001
+                continue
+            if r.get("k") in done:
+                continue
+            try:
+                t0 = datetime.strptime(r["ts"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp()
+            except (KeyError, TypeError, ValueError):
+                continue
+            if now - t0 < 4 * 3600:
+                continue
+            todo.append((t0, r))
+    if not todo:
+        return
+    todo.sort(key=lambda x: x[0])
+    _n = 0
+    for t0, r in todo[:8]:
+        sym = str(r.get("sym") or "")
+        if not sym:
+            continue
+        try:
+            kl = fetch_klines(cfg, sym, "1h", 24)
+        except Exception:  # noqa: BLE001
+            kl = []
+        if not kl:
+            continue
+        p0 = p4 = None
+        for b in kl:
+            try:
+                bts = float(b[0]) / 1000.0
+            except (TypeError, ValueError, IndexError):
+                continue
+            if p0 is None:
+                if bts >= t0:
+                    p0 = float(b[4])
+            elif bts >= t0 + 4 * 3600:
+                p4 = float(b[4])
+                break
+        if not p0 or not p4:
+            continue
+        mv = (p4 / p0 - 1) * 100.0
+        _d = str(r.get("dir") or "")
+        if _d not in ("做多", "做空"):
+            _d = {"看多": "做多", "看空": "做空", "多": "做多", "空": "做空"}.get(str(r.get("fc") or ""), "")
+        edge = mv if _d == "做多" else (-mv if _d == "做空" else 0.0)
+        key = _block_key(r.get("block") or "")
+        a = agg.setdefault(key, {"n": 0, "sum_abs": 0.0, "sum_edge": 0.0, "n_dir": 0})
+        a["n"] += 1
+        a["sum_abs"] += abs(mv)
+        if _d in ("做多", "做空"):
+            a["n_dir"] += 1
+            a["sum_edge"] += edge
+        done.add(r.get("k"))
+        _n += 1
+    if not _n:
+        return
+    d["by_reason"] = agg
+    d["done"] = list(done)[-4000:]
+    d["updated_at"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
+    if not dry_run:
+        try:
+            os.makedirs(DATA_DIR, exist_ok=True)
+            with open(BLOCK_AUDIT_PATH, "w", encoding="utf-8") as fh:
+                json.dump(d, fh, ensure_ascii=False, indent=1)
+        except Exception as err:  # noqa: BLE001
+            print(f"  [warn] 写拦截质量失败：{err}")
+    print(f"  [拦截质量] 回检 {_n} 条被拦候选（拦后 4h 走势）")
+
+
+def _block_quality_lines(limit: int = 3) -> list[str]:
+    """复盘里贴一行拦截质量：哪些「观望」理由其实在误杀。"""
+    try:
+        with open(BLOCK_AUDIT_PATH, encoding="utf-8") as fh:
+            d = json.load(fh)
+    except Exception:  # noqa: BLE001
+        return []
+    agg = d.get("by_reason") or {}
+    rows = [(k, v) for k, v in agg.items() if isinstance(v, dict) and v.get("n")]
+    if not rows:
+        return []
+    rows.sort(key=lambda x: -x[1]["n"])
+    bits = []
+    for k, v in rows[:limit]:
+        n = v.get("n") or 0
+        avg = (v.get("sum_abs") or 0.0) / n if n else 0.0
+        bits.append(f"{k} {n} 次｜拦后 4h 平均振幅 {avg:.1f}%")
+    return ["🧪 拦截质量（" + "；".join(bits) + "）"]
 
 
 def main() -> int:
@@ -7228,6 +7644,7 @@ def main() -> int:
     # 直接 return 0，止盈1 一直没记账，该锁的 +5.9u 没落袋——结算放在筛选之后就是漏账的根因。
     global _RUNLOG_ON
     _RUNLOG_ON = True
+    _block_audit(cfg, args.dry_run)
     rep, sim_events = sim_round(cfg, args.dry_run)
     # 每轮先按各币自己的亏损样本更新它的参数（连亏降仓/冷却、止损太紧放宽），
     # 再进筛选与下单——同一轮里用旧参数下单、下一轮才生效，等于晚 15 分钟。
@@ -7275,6 +7692,7 @@ def main() -> int:
         cfg["filters"]["_equity_now"] = _led_eq
         print(f"实时权益 {_led_eq:.2f}u → 单笔下单 {_led_eq * float(cfg['filters'].get('order_margin_pct', 10.0)) / 100.0:.1f}u")
     kept: list[dict] = []
+    _rej: list[dict] = []          # 被妖币/股票前置筛选淘汰的，原因也要留痕
     for h in hits:
         h["btc"] = btc
         assess_security(h, cfg, market_map)
@@ -7285,6 +7703,8 @@ def main() -> int:
         _lab = "股票筛选" if h.get("is_stock") else "妖币筛选"
         if not ok:
             print(f"  [{_lab}] 淘汰 {h['symbol']}：{why}")
+            _rej.append({"symbol": h["symbol"], "st_dir": h.get("st_dir"),
+                         "winrate": h.get("winrate"), "_block": f"{_lab}淘汰：{why}"})
             continue
         print(f"  [{_lab}] 通过 {h['symbol']}：{why}")
         # 多周期庄家行为放在前置筛选之后：它要额外拉 1d K 线，
@@ -7302,6 +7722,8 @@ def main() -> int:
         kept.append(h)
         print(f"  {h['symbol']}: 风控={h['risk_level']} | {h.get('news', '')[:40]}")
     hits = kept
+    if _rej:
+        RUN_STATS["_all"] = list(hits) + _rej
 
     # 优势位挂单池（主人第四条）：先看池里有没有成交/过期，再把新的优质位置加进去
     _led_adv = sim_load()
@@ -7321,9 +7743,10 @@ def main() -> int:
         return 0
 
     # 全量候选留个引用：退出时再统一快照，这样每条都能带上「被哪条规则拦下」
-    RUN_STATS["_all"] = hits
+    RUN_STATS["_all"] = list(hits) + _rej
     RUN_STATS["cands"] = [
-        {"sym": h["symbol"], "dir": h.get("st_dir"), "wr": h.get("winrate")} for h in hits
+        {"sym": h["symbol"], "dir": h.get("st_dir"), "fc": h.get("fc_dir"),
+         "wr": h.get("winrate")} for h in hits
     ]
 
     # 第三层漏斗：胜率门槛 + 方向门槛（不达标不推送，也不写冷却）

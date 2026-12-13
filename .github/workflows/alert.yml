@@ -19,6 +19,9 @@ on:
       list_chats:
         description: "列出机器人所在群（true / false）"
         default: "false"
+      close_symbol:
+        description: "手动平仓指定币种（如 STRNUSDT，留空则正常跑一轮）"
+        default: ""
 
 permissions:
   contents: write         # 允许回写 state.json 用于跨次去重
@@ -64,7 +67,9 @@ jobs:
 
       - name: Run monitor
         run: |
-          if [ "${{ github.event.inputs.list_chats }}" = "true" ]; then
+          if [ -n "${{ github.event.inputs.close_symbol }}" ]; then
+            python main.py --close "${{ github.event.inputs.close_symbol }}"
+          elif [ "${{ github.event.inputs.list_chats }}" = "true" ]; then
             python main.py --list-chats
           elif [ "${{ github.event.inputs.add_to_extra }}" = "true" ]; then
             python main.py --add-to-extra
@@ -90,7 +95,8 @@ jobs:
           # data/symbol_tuned.json 是 per-symbol 调参结果，不回写等于每轮从头算（不致命但白跑）
           # data/orders_audit.jsonl 是审计日志（权限第 5 条），只追加，不回写就只剩本轮那一行
           # data/manual_notice.json 是手动操作待播报队列，不回写会在 repo 里留着旧内容反复播
-          for p in state.json data/runs.jsonl data/sim_trades.json data/pending.json data/attrib.json data/tuned.json data/macro.json data/symbol_tuned.json data/orders_audit.jsonl data/manual_notice.json; do
+          # data/blocks.jsonl + data/block_audit.json 是「被拦下的单」的留痕与 4h 回检（2026-12-14）
+          for p in state.json data/runs.jsonl data/sim_trades.json data/pending.json data/attrib.json data/tuned.json data/macro.json data/symbol_tuned.json data/orders_audit.jsonl data/manual_notice.json data/blocks.jsonl data/block_audit.json; do
             git add "$p" 2>/dev/null || true
           done
           git commit -m "chore: update alert state + run log [skip ci]" || echo "no state change"
