@@ -808,6 +808,9 @@ RUN_STATS: dict = {"skip": True}
 
 def _write_run_log() -> None:
     """进程退出时落一行运行记录（含漏斗各级数量与达标明细）。"""
+    if not _RUNLOG_ON:
+        # 只 import 不跑（单元脚本、--close、--stats）不该在 runs.jsonl 里留空轮
+        return
     st = RUN_STATS
     # 空轮也要落一行：以前 skip 直接 return，复盘只能看到「有候选的轮次」，
     # 于是「没跑到」和「跑到了但没信号」分不清，空窗全被算到 GitHub cron 头上。
@@ -3680,6 +3683,24 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
             f"{f'，杠杆降到 {lev}x 保亏损额不变' if lev < int(hit.get('_lev0') or lev) else ''}）")
         hit["sym_tuned"] = True
 
+    # ---- 2026-12-13 主人口径：止损按「下单金额的百分比」定，止盈按币价 ----
+    # 亏多少 = 下单金额 × stop_loss_pct_of_margin%，所以杠杆不是拍出来的，是解出来的：
+    #   lev = stop_loss_pct_of_margin / 价格止损%
+    # 价格止损仍由结构位/噪声地板/1:1 护栏定（止盈按币价走，不看 u），
+    # 这样「每单最多亏下单金额的 X%」变成恒定风险，不会因为某个币 ATR 大就意外亏一大笔。
+    # 代价：高波动币的杠杆会被压得比较低（止损 30% → 1x），收益也同比缩小——这是主人
+    # 明确要的风险优先口径，旧的「杠杆=max_lev×胜率档」只作为上限参与 min。
+    _risk_m = float(f.get("stop_loss_pct_of_margin", 50.0))
+    if _risk_m > 0 and stop_pct > 0:
+        _lev_r = max(1, int(math.floor(_risk_m / stop_pct)))
+        if _lev_r < lev:
+            _l0 = lev
+            lev = _lev_r
+            hit["plan_lev"] = lev
+            cap_note = (cap_note or "") + (
+                f"（止损 = 下单金额 {_risk_m:.0f}%：价格止损 {stop_pct:.1f}% → 杠杆 {_l0}x→{lev}x）")
+            hit["plan_tp_cap_note"] = cap_note
+
     hit["plan_tp_cap_note"] = cap_note
 
     # ---- 2026-12-13 修时序 bug ----
@@ -4928,6 +4949,27 @@ def select_push(fresh: list[dict], cfg: dict, led: dict, state: dict,
         print(f"  ⚠️ {day_block}，今天不再开新仓")
     elif day_quota <= 0:
         day_block = f"今日已做 {day_used}/{day_cap} 单，额度用完"
+    # 权限第 4 条：硬限额写进代码（不写在文档里靠自觉）。
+    # 单笔 6% / 日 5 单 / 日亏 10% / 同向 3 之外，再卡组合层面的两条：
+    #   总名义敞口（所有未平仓的 保证金×杠杆 之和）≤ 权益 × max_gross_notional_pct%
+    #   单币名义敞口 ≤ 权益 × max_symbol_notional_pct%
+    # 同向 3 单只管「几个赌注」，管不住「每个赌注多大」——2026-12-13 实测四笔持仓
+    # 名义敞口一度到权益 300%，这就是只有单笔限额、没有组合限额的漏洞。
+    gross_cap = float(cfg["filters"].get("max_gross_notional_pct", 200.0))
+    sym_cap = float(cfg["filters"].get("max_symbol_notional_pct", 40.0))
+    gross_now = 0.0
+    sym_now: dict[str, float] = {}
+    for _t0 in led.get("trades") or []:
+        if _t0.get("status") != "open":
+            continue
+        _nm = (float(_t0.get("margin") or 0.0) * float(_t0.get("lev") or 1)
+               * float(_t0.get("remaining", 0.0)) / 100.0)
+        gross_now += _nm
+        sym_now[str(_t0.get("symbol") or "")] = sym_now.get(str(_t0.get("symbol") or ""), 0.0) + _nm
+    if _halted():
+        print("  ⛔ data/TRADING_HALT 存在：只监控、不开新仓（删掉该文件即恢复）")
+        day_quota = 0
+        day_block = "Kill switch 生效中（data/TRADING_HALT）"
     have = open_by_dir(led)
     picked: list[dict] = []
     queued: list[dict] = []
@@ -5003,6 +5045,24 @@ def select_push(fresh: list[dict], cfg: dict, led: dict, state: dict,
             print(f"  排队待入 {h['symbol']}（{d} 胜率 {h.get('winrate', 0)}%）："
                   f"{d} 已有 {have.get(d, 0)} 个未平仓，上限 {cap}")
             continue
+        # 组合限额：总名义敞口 / 单币名义敞口
+        _need = float(h.get("plan_margin_u") or 0.0) * float(h.get("plan_lev") or 1)
+        if gross_cap > 0 and eq_now > 0 and _need > 0:
+            _gcap_u = eq_now * gross_cap / 100.0
+            if gross_now + _need > _gcap_u + 1e-9:
+                h["_block"] = (f"排队：总名义敞口 {gross_now + _need:.0f}u 超上限 "
+                               f"{_gcap_u:.0f}u（{gross_cap:.0f}% 权益）")
+                queued.append(h)
+                print(f"  排队待入 {_sym}（{d} 胜率 {h.get('winrate', 0)}%）：{h['_block']}")
+                continue
+        if sym_cap > 0 and eq_now > 0 and _need > 0:
+            _scap_u = eq_now * sym_cap / 100.0
+            if sym_now.get(_sym, 0.0) + _need > _scap_u + 1e-9:
+                h["_block"] = (f"排队：{_sym} 名义敞口 {sym_now.get(_sym, 0.0) + _need:.0f}u 超上限 "
+                               f"{_scap_u:.0f}u（{sym_cap:.0f}% 权益）")
+                queued.append(h)
+                print(f"  排队待入 {_sym}（{d} 胜率 {h.get('winrate', 0)}%）：{h['_block']}")
+                continue
         _bits = []
         if h.get("_sym_tag") == "反手":
             _bits.append(f"🔁 反手单（{_flip_h:.0f}h 内刚平了反方向，门槛抬到 {_wrf:.0f}%）")
@@ -5040,7 +5100,8 @@ def daily_realized_pnl(led: dict) -> float:
     today = datetime.now(TZ_CN).strftime("%Y-%m-%d")
     total = 0.0
     for t in led.get("trades") or []:
-        if t.get("status") not in ("closed_win", "closed_loss"):
+        # 手动平仓（closed_manual）也是真金白银的亏损，必须进日亏熔断口径
+        if not str(t.get("status") or "").startswith("closed"):
             continue
         if str(t.get("closed_at") or "")[:10] == today:
             total += float(t.get("pnl") or 0.0)
@@ -5099,6 +5160,15 @@ def _fmt_signed(v: float | None, digits: int = 1) -> str:
 # 永远不知道自己错在哪。
 # ---------------------------------------------------------------------------
 SIM_PATH = os.path.join(DATA_DIR, "sim_trades.json")
+# 权限第 5 条：审计日志（只追加，每轮回写，可 git 追溯）
+AUDIT_PATH = os.path.join(DATA_DIR, "orders_audit.jsonl")
+# 权限第 6 条：Kill switch（文件存在 = 只监控不开仓，删掉即恢复）
+HALT_PATH = os.path.join(DATA_DIR, "TRADING_HALT")
+# 手动操作的待播报队列：本地没有 LARK 凭证时，先把话存下来，下一轮 Actions 播出去
+NOTICE_PATH = os.path.join(DATA_DIR, "manual_notice.json")
+_NOTICE_ROUND: list[str] = []
+_DRY = False   # --dry-run 时连审计日志也不写（空跑不该留下「动过钱」的痕迹）
+_RUNLOG_ON = False   # 只有真正跑了一轮才写 runs.jsonl（import 这个模块不该留下空轮记录）
 SIM_START = 1000.0
 
 
@@ -5141,6 +5211,7 @@ def _sim_close_leg(t: dict, pct: float, px: float, why: str) -> float:
     t.setdefault("fills", []).append({"pct": round(pct, 1), "px": px, "why": why, "pnl": round(pnl, 2)})
     t["remaining"] = round(t.get("remaining", 0.0) - pct, 1)
     t["pnl"] = round(t.get("pnl", 0.0) + pnl, 2)
+    _audit("close_leg", t, px, pct, why)
     return pnl
 
 
@@ -5465,6 +5536,9 @@ def sim_open(hit: dict, cfg: dict, led: dict) -> dict | None:
     # 2026-12-13 主人指出「同一个币两个相反方向的单子」：旧逻辑只挡同方向，
     # 于是 STRN 空 08:02 平掉、19:04 又开多，账面上是两次独立机会，
     # 实际是同一个赌注押了两遍，而且第二遍还是反着押。同币同时持双向更是纯送手续费。
+    if _halted():
+        print(f"  [KILL] data/TRADING_HALT 存在，{hit['symbol']} 不开新仓（只监控）")
+        return None
     _op = _sym_open_any(led, hit["symbol"])
     if _op:
         print(f"  [模拟] {hit['symbol']} 已有未平仓 {_op.get('dir')}，不再开 {d}")
@@ -5534,6 +5608,9 @@ def sim_open(hit: dict, cfg: dict, led: dict) -> dict | None:
             print(f"  [预测止盈] {t['symbol']} 支撑位反抽概率 {float(_bp):.0f}% ≥40%，"
                   f"止盈设在 {fmt_price(t['tp_bounce'])}")
     led["trades"].append(t)
+    _audit("open", t, float(entry), 100.0,
+           f"胜率 {hit.get('winrate')}% · {hit.get('stage')} · 计划亏 "
+           f"{hit.get('plan_loss_u')}u（价格止损 {hit.get('plan_loss_pct')}%）")
     print(f"  [模拟开仓] {t['symbol']} {d} {lev}x 入场 {fmt_price(entry)} 止损 {fmt_price(stop)} "
           f"保证金 {margin:.1f}u 名义 {margin * lev:.0f}u")
     return t
@@ -5886,6 +5963,9 @@ def sim_report_due(events: list[dict], cfg: dict, state: dict) -> bool:
     群里 7 条复盘对 1 条信号，信号被复盘刷掉了。复盘的价值在「有结果」，
     没有结果的时候把同一份持仓状态重复播 7 遍没有信息量。
     """
+    # 有待播报的手动操作 → 不管有没有了结事件、是不是战报时间，都要推出去
+    if _NOTICE_ROUND:
+        return True
     now = datetime.now(TZ_CN)
     today = now.strftime("%Y-%m-%d")
     hour = int(float((cfg.get("filters") or {}).get("sim_daily_report_hour", 8) or 8))
@@ -5911,6 +5991,21 @@ def sim_round(cfg: dict, dry_run: bool = False) -> tuple[str, list[dict]]:
     _open_n = sum(1 for t in led["trades"] if t.get("status") == "open")
     print(f"  [模拟] 总资金 {led['equity']:.2f}u ｜ 未平仓 {_open_n} 单 ｜ 本轮了结 {len(events)} 单")
     rep = sim_report(events, led, cfg)
+    # 手动操作（如主人指令砍仓）的播报：本地推不出去时存过盘，这里补进去并强制推一条
+    _nt = _notice_take()
+    if _nt:
+        rep = (rep + "\n\n" + "\n\n".join(_nt)) if rep else "\n\n".join(_nt)
+    # 主人 2026-12-13：总仓位翻 10 倍时提醒他给币安 Key 上实盘（只提醒一次，写进账本防重复）
+    _mult = float((cfg.get("filters") or {}).get("live_api_reminder_mult", 10.0))
+    _st_eq = float(led.get("start_equity") or SIM_START)
+    if (_mult > 0 and _st_eq > 0 and not led.get("live_reminded")
+            and float(led.get("equity") or 0.0) >= _st_eq * _mult):
+        led["live_reminded"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
+        _line = (f"🔔 **总仓位已翻 {_mult:.0f} 倍**（{_st_eq:.0f}u → {led['equity']:.0f}u）："
+                 f"模拟盘验证够了，可以把币安 API Key 给我上实盘（只读+合约交易、禁提币、IP 白名单、子账户小额）。")
+        rep = (rep + "\n" + _line) if rep else _line
+        if not dry_run:
+            sim_save(led)
     if rep:
         for _ln in rep.split("\n"):
             print("  " + _ln)
@@ -6697,6 +6792,168 @@ def cli_forecast(cfg: dict, sym: str) -> int:
     return 0
 
 
+def _audit(event: str, t: dict, px: float = 0.0, pct: float = 0.0, extra: str = "") -> None:
+    """审计日志：每个「动钱」的动作落一行 JSONL，只追加不改写。
+
+    主人 2026-12-13 要求的权限第 5 条。真实盘接上之后，这份日志是唯一能对账的东西：
+    什么时候、哪个币、什么方向、多少量、什么价、什么杠杆、为什么、当时权益多少。
+    写失败只 warn 不抛，绝不能让记账失败拖死整轮监控。
+    """
+    if _DRY:
+        return
+    try:
+        os.makedirs(DATA_DIR, exist_ok=True)
+        row = {
+            "ts": datetime.now(TZ_CN).isoformat(timespec="seconds"),
+            "event": event,
+            "mode": "sim",
+            "trade_id": t.get("id"),
+            "symbol": t.get("symbol"),
+            "dir": t.get("dir"),
+            "lev": t.get("lev"),
+            "margin": t.get("margin"),
+            "size": t.get("size"),
+            "px": px,
+            "pct": pct,
+            "stop": t.get("stop"),
+            "tp1": t.get("tp1"),
+            "remaining": t.get("remaining"),
+            "why": extra,
+        }
+        with open(AUDIT_PATH, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+    except OSError as err:  # noqa: BLE001
+        print(f"  [warn] 审计日志写入失败：{err}")
+
+
+def _halted() -> bool:
+    """权限第 6 条 Kill switch：data/TRADING_HALT 存在 → 不开新仓，但照样盯盘/复盘/推消息。"""
+    return os.path.exists(HALT_PATH)
+
+
+def _notice_take() -> list[str]:
+    """取走待播报的手动操作（读一次就删，保证只播一次），并让本轮强制推一条。"""
+    global _NOTICE_ROUND
+    try:
+        with open(NOTICE_PATH, "r", encoding="utf-8") as fh:
+            rows = json.load(fh)
+        # 不删文件、清成空数组：删掉的话 Actions 回写的 `git add` 会因为路径不存在
+        # 直接跳过，repo 里留着旧内容 → 下一轮又播一遍。
+        # 空跑只读不清：否则本地跑一次 --dry-run 就把待播报吞了，群里永远收不到。
+        if not _DRY:
+            with open(NOTICE_PATH, "w", encoding="utf-8") as fh:
+                fh.write("[]")
+    except (OSError, ValueError, json.JSONDecodeError):
+        return []
+    if not isinstance(rows, list):
+        return []
+    out = [str(r.get("text") or "") for r in rows if isinstance(r, dict) and r.get("text")]
+    _NOTICE_ROUND = out
+    return out
+
+
+def _manual_close(cfg: dict, syms: str, dry_run: bool = False) -> int:
+    """按市价平掉指定币的未平仓模拟单（主人手动指令，例如「最小亏损时立马砍」）。
+
+    口径：平掉剩余全部仓位，状态记 closed_manual（复盘/统计算它，归因写成主人指令，
+    不再让自动归因去猜），然后按和 sim_round 完全一样的方式重算权益/峰值/统计，落盘推群。
+    """
+    led = sim_load()
+    want = [s.strip().upper() for s in (syms or "").split(",") if s.strip()]
+    if not want:
+        print("没给币种，例：python main.py --close MONUSDT")
+        return 2
+    try:
+        tickers = fetch_tickers(cfg)
+    except Exception as err:  # noqa: BLE001
+        print(f"[平仓] 拉行情失败，取不到现价：{err}")
+        return 2
+    px_map: dict[str, float] = {}
+    for tk in tickers or []:
+        _s = str(tk.get("symbol") or "").upper()
+        try:
+            px_map[_s] = float(tk.get("lastPrice") or 0.0)
+        except (TypeError, ValueError):
+            pass
+    lines: list[str] = []
+    closed_n = 0
+    for w in want:
+        t = None
+        for cand in led.get("trades") or []:
+            if cand.get("status") != "open":
+                continue
+            _s = str(cand.get("symbol") or "").upper()
+            _b = str(cand.get("base") or "").upper()
+            if _s == w or _s == w + "USDT" or _b == w:
+                t = cand
+                break
+        if not t:
+            print(f"[平仓] {w} 没有未平仓的模拟单")
+            lines.append(f"⚪ {w}：账本里没有未平仓单")
+            continue
+        px = px_map.get(str(t.get("symbol") or "").upper()) or float(t.get("last_px") or 0.0)
+        if px <= 0:
+            print(f"[平仓] {t.get('symbol')} 取不到现价，跳过（不平在瞎价上）")
+            lines.append(f"⚠️ {t.get('symbol')}：取不到现价，未平")
+            continue
+        _rem = float(t.get("remaining", 0.0))
+        pnl = _sim_close_leg(t, _rem, px, "手动平仓（主人指令：最小亏损立即砍）")
+        t["status"] = "closed_manual"
+        t["closed_at"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
+        t["last_px"] = px
+        t["exit_px"] = px
+        t["attr_line"] = (
+            f"归因：主人指令平仓，不等止损（平在 {fmt_price(px)}，浮亏转实亏 {pnl:+.2f}u；"
+            f"止损位 {fmt_price(float(t.get('stop') or 0))} 未触发）")
+        t["attr_done"] = True
+        _audit("close_manual", t, px, _rem, "主人指令：最小亏损立即砍")
+        closed_n += 1
+        _mg = float(t.get("margin") or 0.0)
+        _loss_pct = (pnl / _mg * 100.0) if _mg else 0.0
+        print(f"[平仓] {t.get('symbol')} {t.get('dir')} {t.get('lev')}x 平在 {fmt_price(px)} "
+              f"→ {pnl:+.2f}u（下单金额的 {_loss_pct:+.1f}%）")
+        lines.append(f"{'✅' if pnl >= 0 else '🔴'} **{t.get('base')}** {t.get('dir')} {t.get('lev')}x "
+                     f"已手动平仓 ｜ 平仓价 {fmt_price(px)} ｜ **{pnl:+.2f}u**"
+                     f"（下单金额的 {_loss_pct:+.1f}%）")
+    if not closed_n:
+        return 1
+    realized = sum(float(x.get("pnl") or 0.0) for x in led.get("trades") or [])
+    led["equity"] = round(float(led.get("start_equity", SIM_START)) + realized, 2)
+    led["peak"] = round(max(float(led.get("peak") or 0.0), led["equity"]), 2)
+    st = {"n": 0, "win": 0, "loss": 0, "be": 0, "pnl": 0.0}
+    for x in led.get("trades") or []:
+        if not str(x.get("status") or "").startswith("closed"):
+            continue
+        st["n"] += 1
+        _p = float(x.get("pnl") or 0.0)
+        st["pnl"] = round(st["pnl"] + _p, 2)
+        st["win" if _p > 0 else ("loss" if _p < 0 else "be")] += 1
+    led["stats"] = st
+    if dry_run:
+        print("[dry-run] 不写账本、不推送")
+        return 0
+    sim_save(led)
+    _start = float(led.get("start_equity", SIM_START))
+    _ret = (led["equity"] / _start - 1) * 100.0 if _start else 0.0
+    txt = ("✂️ **手动平仓**\n━━━━━━━━━━━━━━━━━━\n" + "\n".join(lines) +
+           f"\n━━━━━━━━━━━━━━━━━━\n总资金 **{led['equity']:.2f}u**（{_ret:+.1f}%）"
+           f"　｜　累计 **{st['n']}** 单：胜 {st['win']} / 负 {st['loss']} / 平 {st['be']}")
+    try:
+        push_text(txt, cfg)
+    except Exception as err:  # noqa: BLE001
+        # 本地/无凭证环境推不出去：存成待播报，下一轮 Actions 会强制推一条
+        try:
+            os.makedirs(DATA_DIR, exist_ok=True)
+            with open(NOTICE_PATH, "w", encoding="utf-8") as fh:
+                json.dump([{"ts": datetime.now(TZ_CN).isoformat(timespec="seconds"),
+                            "text": txt}], fh, ensure_ascii=False)
+            print(f"[平仓] 群推送失败（{err}），已存 data/manual_notice.json，下一轮 Actions 播报")
+        except OSError as err2:  # noqa: BLE001
+            print(f"[平仓] 群推送失败（{err}），待播报也写不进去（{err2}）")
+    print(txt)
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="山寨币异动监控 → 飞书推送 v2")
     parser.add_argument("--dry-run", action="store_true", help="只打印，不推送、不写状态")
@@ -6718,7 +6975,11 @@ def main() -> int:
                         help="手动记一条宏观消息（按鹰鸽词典打分入库，如联储官员讲话）")
     parser.add_argument("--macro-show", action="store_true", help="打印当前鹰鸽姿态与证据")
     parser.add_argument("--macro-reset", action="store_true", help="清空宏观证据池（回到中性）")
+    parser.add_argument("--close", metavar="SYMBOL",
+                        help="按市价手动平掉该币的未平仓模拟单（可逗号分隔多个），写归因并推群")
     args = parser.parse_args()
+    global _DRY
+    _DRY = bool(args.dry_run)
 
     if args.stats:
         return show_stats(args.stats)
@@ -6728,6 +6989,9 @@ def main() -> int:
         cfg["enrich"]["coingecko_enabled"] = False
         cfg["enrich"]["goplus_enabled"] = False
         cfg["enrich"]["news_enabled"] = False
+
+    if args.close:
+        return _manual_close(cfg, args.close, args.dry_run)
 
     if args.macro_note:
         _added = _macro_scan([(args.macro_note, "手动")])
@@ -6951,6 +7215,8 @@ def main() -> int:
     # 模拟账本结算必须跑在任何「本轮没信号就 return」之前：
     # 2026-12-12 STRN 90 分空单 tp1（0.07001）在 06:15 触及，之后连续两轮粗筛 0 命中、
     # 直接 return 0，止盈1 一直没记账，该锁的 +5.9u 没落袋——结算放在筛选之后就是漏账的根因。
+    global _RUNLOG_ON
+    _RUNLOG_ON = True
     rep, sim_events = sim_round(cfg, args.dry_run)
     # 每轮先按各币自己的亏损样本更新它的参数（连亏降仓/冷却、止损太紧放宽），
     # 再进筛选与下单——同一轮里用旧参数下单、下一轮才生效，等于晚 15 分钟。
