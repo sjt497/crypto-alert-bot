@@ -367,3 +367,4 @@
 {"ts": "2026-12-13T19:58:22Z", "coarse": 114, "triggered": 13, "analysed": 8, "min_wr": 75, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "MONUSDT", "dir": "观望", "wr": 66, "block": "观望：有消息没放量，警惕诱多"}], "push": []}
 {"ts": "2026-12-13T20:31:28Z", "coarse": 114, "triggered": 11, "analysed": 5, "min_wr": 0, "gated": 0, "pushed": 0, "empty": true, "cands": [], "push": []}
 {"ts": "2026-12-13T20:45:57Z", "coarse": 114, "triggered": 10, "analysed": 5, "min_wr": 75, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "STRNUSDT", "dir": "观望", "wr": 72, "block": "观望：费率 -0.177% 空头极度拥挤，做空易被轧空"}], "push": []}
+{"ts": "2026-12-13T21:01:41Z", "coarse": 114, "triggered": 9, "analysed": 5, "min_wr": 75, "gated": 0, "pushed": 0, "empty": false, "cands": [{"sym": "STRNUSDT", "dir": "观望", "wr": 72, "block": "观望：持仓量 5m +32.3%（Gate）但现货没放量，疑似空头挤压/诱多"}], "push": []}

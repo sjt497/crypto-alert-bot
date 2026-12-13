@@ -911,7 +911,9 @@
    "eta_tp1": null,
    "last_bar_ts": 1797180300000,
    "last_px": 0.005797,
-   "closed_at": "2026-12-14T00:50:03+08:00"
+   "closed_at": "2026-12-14T00:50:03+08:00",
+   "attr_line": "归因：到期平仓：止盈1 之后没保护，裸持到期限 ｜ 持仓期最多顺 +2.1% / 逆 -7.4% ｜ 出局后 4h 又顺 +3.3%",
+   "attr_done": true
   },
   {
    "id": "MONUSDT-20261213T0341",
@@ -1028,8 +1030,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797193800000,
-   "last_px": 0.07239
+   "last_bar_ts": 1797194700000,
+   "last_px": 0.07245
   },
   {
    "id": "XDPUSDT-20261213T1640",
@@ -1081,9 +1083,9 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797193800000,
-   "signs_skip": 45,
-   "last_px": 0.009938
+   "last_bar_ts": 1797194700000,
+   "signs_skip": 46,
+   "last_px": 0.01
   }
  ],
  "stats": {
