@@ -5,8 +5,10 @@
 {"k": "XPLUSDT|2026-12-13T22", "ts": "2026-12-13T22:55:43Z", "sym": "XPLUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2 < 20（对倒不够凶）"}
 {"k": "ZAMAUSDT|2026-12-13T22", "ts": "2026-12-13T22:55:43Z", "sym": "ZAMAUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5 < 20（对倒不够凶）"}
 {"k": "TNSRUSDT|2026-12-13T22", "ts": "2026-12-13T22:55:43Z", "sym": "TNSRUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 19.9 < 20（对倒不够凶）"}
-{"k": "XDPUSDT|2026-12-13T23", "ts": "2026-12-13T23:20:05Z", "sym": "XDPUSDT", "dir": "观望", "fc": null, "wr": 80, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
-{"k": "XPLUSDT|2026-12-13T23", "ts": "2026-12-13T23:20:05Z", "sym": "XPLUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4 < 20（对倒不够凶）"}
-{"k": "TNSRUSDT|2026-12-13T23", "ts": "2026-12-13T23:20:05Z", "sym": "TNSRUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 19.7 < 20（对倒不够凶）"}
-{"k": "UNIUSDT|2026-12-13T23", "ts": "2026-12-13T23:20:05Z", "sym": "UNIUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0 < 20（对倒不够凶）"}
-{"k": "ZAMAUSDT|2026-12-13T23", "ts": "2026-12-13T23:20:05Z", "sym": "ZAMAUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5 < 20（对倒不够凶）"}
+{"k": "XDPUSDT|2026-12-13T23", "ts": "2026-12-13T23:11:12Z", "sym": "XDPUSDT", "dir": "观望", "fc": null, "wr": 80, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
+{"k": "XPLUSDT|2026-12-13T23", "ts": "2026-12-13T23:11:12Z", "sym": "XPLUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.3 < 20（对倒不够凶）"}
+{"k": "TNSRUSDT|2026-12-13T23", "ts": "2026-12-13T23:11:12Z", "sym": "TNSRUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 19.7 < 20（对倒不够凶）"}
+{"k": "UNIUSDT|2026-12-13T23", "ts": "2026-12-13T23:11:12Z", "sym": "UNIUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0 < 20（对倒不够凶）"}
+{"k": "ZAMAUSDT|2026-12-13T23", "ts": "2026-12-13T23:11:12Z", "sym": "ZAMAUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5 < 20（对倒不够凶）"}
+{"k": "WLDUSDT|2026-12-13T23", "ts": "2026-12-13T23:30:00Z", "sym": "WLDUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4 < 20（对倒不够凶）"}
+{"k": "CASHCATUSDT|2026-12-13T23", "ts": "2026-12-13T23:30:00Z", "sym": "CASHCATUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5 < 20（对倒不够凶）"}
