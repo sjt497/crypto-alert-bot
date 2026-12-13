@@ -1,5 +1,5 @@
 {
- "equity": 1105.19,
+ "equity": 1090.56,
  "start_equity": 1000.0,
  "peak": 1174.56,
  "resets": 0,
@@ -881,14 +881,21 @@
     40,
     30
    ],
-   "remaining": 100.0,
+   "remaining": 0.0,
    "opened_at": "2026-12-13T00:33:40+08:00",
    "opened_ts": 1797093220386,
-   "status": "open",
+   "status": "closed_loss",
    "filled": true,
    "filled_at": 1797093220386,
-   "fills": [],
-   "pnl": 0.0,
+   "fills": [
+    {
+     "pct": 100.0,
+     "px": 0.005742,
+     "why": "到期平仓（1D）",
+     "pnl": -14.63
+    }
+   ],
+   "pnl": -14.63,
    "stage": "起爆期",
    "winrate": 88,
    "hold": "1D",
@@ -902,8 +909,9 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797179400000,
-   "last_px": 0.005797
+   "last_bar_ts": 1797180300000,
+   "last_px": 0.005797,
+   "closed_at": "2026-12-14T00:50:03+08:00"
   },
   {
    "id": "MONUSDT-20261213T0341",
@@ -1020,8 +1028,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797179400000,
-   "last_px": 0.07452
+   "last_bar_ts": 1797180300000,
+   "last_px": 0.07348
   },
   {
    "id": "XDPUSDT-20261213T1640",
@@ -1073,16 +1081,16 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797179400000,
-   "signs_skip": 29,
-   "last_px": 0.009976
+   "last_bar_ts": 1797180300000,
+   "signs_skip": 30,
+   "last_px": 0.010007
   }
  ],
  "stats": {
-  "n": 15,
+  "n": 16,
   "win": 10,
-  "loss": 5,
+  "loss": 6,
   "be": 0,
-  "pnl": 105.19
+  "pnl": 90.56
  }
 }
