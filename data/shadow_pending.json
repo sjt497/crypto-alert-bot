@@ -34,7 +34,9 @@
   "ts": "2026-12-14T09:19:12Z",
   "h": 12,
   "due": "2026-12-14T12:15:00Z",
-  "ret": null
+  "ret": 12.678,
+  "hit": true,
+  "px_due": 0.15696
  },
  "INITUSDT|break_20h|1797246000000": {
   "sym": "INITUSDT",

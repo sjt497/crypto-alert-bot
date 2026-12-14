@@ -203,3 +203,10 @@
 {"k": "CROUSDT|2026-12-14T11", "ts": "2026-12-14T11:31:40Z", "sym": "CROUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 7.7 < 20（对倒不够凶）"}
 {"k": "MAGICUSDT|2026-12-14T11", "ts": "2026-12-14T11:31:40Z", "sym": "MAGICUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.1 < 20（对倒不够凶）"}
 {"k": "RAVEUSDT|2026-12-14T11", "ts": "2026-12-14T11:50:48Z", "sym": "RAVEUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 4.2 < 20（对倒不够凶）"}
+{"k": "HEIUSDT|2026-12-14T12", "ts": "2026-12-14T12:50:12Z", "sym": "HEIUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 11.2 < 20（对倒不够凶）"}
+{"k": "CROUSDT|2026-12-14T12", "ts": "2026-12-14T12:50:12Z", "sym": "CROUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 8.3 < 20（对倒不够凶）"}
+{"k": "TAOUSDT|2026-12-14T12", "ts": "2026-12-14T12:50:12Z", "sym": "TAOUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8 < 20（对倒不够凶）"}
+{"k": "ANTHROPICUSDT|2026-12-14T12", "ts": "2026-12-14T12:50:12Z", "sym": "ANTHROPICUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "CASHCATUSDT|2026-12-14T12", "ts": "2026-12-14T12:50:12Z", "sym": "CASHCATUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4 < 20（对倒不够凶）"}
+{"k": "ASTERUSDT|2026-12-14T12", "ts": "2026-12-14T12:50:12Z", "sym": "ASTERUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3 < 20（对倒不够凶）"}
+{"k": "UVXYUSDT|2026-12-14T12", "ts": "2026-12-14T12:50:12Z", "sym": "UVXYUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7 < 20（对倒不够凶）"}

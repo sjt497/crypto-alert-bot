@@ -1119,26 +1119,6 @@
    "macro": -42.3
   }
  },
- "NESUSDT|4h": {
-  "sym": "NESUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 48,
-  "px": 0.1025,
-  "ts": "2026-12-14T08:31:58Z",
-  "due": "2026-12-14T12:32:01Z",
-  "cap": false,
-  "factors": {
-   "mom": 65.1,
-   "ma": 0.0,
-   "vol": 54.5,
-   "oi": 3.8,
-   "news": 0.0,
-   "btc": -27.2,
-   "fund": 70.0,
-   "macro": -42.1
-  }
- },
  "NESUSDT|1d": {
   "sym": "NESUSDT",
   "tf": "1d",
@@ -1457,46 +1437,6 @@
    "btc": -42.8,
    "fund": -2.0,
    "macro": -42.0
-  }
- },
- "INITUSDT|1h": {
-  "sym": "INITUSDT",
-  "tf": "1h",
-  "dir": "震荡",
-  "conf": 47,
-  "px": 0.14819,
-  "ts": "2026-12-14T11:22:02Z",
-  "due": "2026-12-14T12:22:05Z",
-  "cap": false,
-  "factors": {
-   "mom": -33.6,
-   "ma": 0.0,
-   "vol": 38.8,
-   "oi": 1.7,
-   "news": 0.0,
-   "btc": -32.5,
-   "fund": 2.9,
-   "macro": -41.6
-  }
- },
- "INITUSDT|15m": {
-  "sym": "INITUSDT",
-  "tf": "15m",
-  "dir": "看多",
-  "conf": 55,
-  "px": 0.1627,
-  "ts": "2026-12-14T11:41:22Z",
-  "due": "2026-12-14T11:56:21Z",
-  "cap": false,
-  "factors": {
-   "mom": 49.5,
-   "ma": 40.0,
-   "vol": 53.2,
-   "oi": 1.8,
-   "news": 0.0,
-   "btc": -32.5,
-   "fund": 5.5,
-   "macro": -41.5
   }
  }
 }
