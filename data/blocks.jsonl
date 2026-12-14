@@ -197,3 +197,8 @@
 {"k": "XPLUSDT|2026-12-14T11", "ts": "2026-12-14T11:01:34Z", "sym": "XPLUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.8 < 20（对倒不够凶）"}
 {"k": "WLFIUSDT|2026-12-14T11", "ts": "2026-12-14T11:16:55Z", "sym": "WLFIUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9 < 20（对倒不够凶）"}
 {"k": "AAVEUSDT|2026-12-14T11", "ts": "2026-12-14T11:16:55Z", "sym": "AAVEUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6 < 20（对倒不够凶）"}
+{"k": "INITUSDT|2026-12-14T11", "ts": "2026-12-14T11:31:40Z", "sym": "INITUSDT", "dir": "观望", "fc": null, "wr": 68, "block": "观望：等回踩（单根 5m 已涨 14.3%，追进去容易被套）"}
+{"k": "MRVLUSDT|2026-12-14T11", "ts": "2026-12-14T11:31:40Z", "sym": "MRVLUSDT", "dir": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $4.71M < $5.00M（流动性不够，滑点大）"}
+{"k": "PIUSDT|2026-12-14T11", "ts": "2026-12-14T11:31:40Z", "sym": "PIUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 11.6 < 20（对倒不够凶）"}
+{"k": "CROUSDT|2026-12-14T11", "ts": "2026-12-14T11:31:40Z", "sym": "CROUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 7.7 < 20（对倒不够凶）"}
+{"k": "MAGICUSDT|2026-12-14T11", "ts": "2026-12-14T11:31:40Z", "sym": "MAGICUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.1 < 20（对倒不够凶）"}
