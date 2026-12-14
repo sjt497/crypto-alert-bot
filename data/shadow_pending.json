@@ -235,7 +235,9 @@
   "ts": "2026-12-14T15:08:54Z",
   "h": 8,
   "due": "2026-12-14T17:00:00Z",
-  "ret": null
+  "ret": -0.214,
+  "hit": true,
+  "px_due": 60.7
  },
  "NVDAUSDT|ema_stack_dn|1797259500000": {
   "sym": "NVDAUSDT",
@@ -246,7 +248,9 @@
   "ts": "2026-12-14T15:09:11Z",
   "h": 8,
   "due": "2026-12-14T17:00:00Z",
-  "ret": null
+  "ret": -0.902,
+  "hit": true,
+  "px_due": 126.31
  },
  "AAPLUSDT|ema_stack_dn|1797263100000": {
   "sym": "AAPLUSDT",
@@ -268,6 +272,28 @@
   "ts": "2026-12-14T16:23:18Z",
   "h": 8,
   "due": "2026-12-14T18:15:00Z",
+  "ret": null
+ },
+ "DOODUSDT|ema_stack_up|1797266700000": {
+  "sym": "DOODUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.001114,
+  "ts": "2026-12-14T17:08:15Z",
+  "h": 8,
+  "due": "2026-12-14T19:00:00Z",
+  "ret": null
+ },
+ "DOODUSDT|break_20h|1797266700000": {
+  "sym": "DOODUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 0.001114,
+  "ts": "2026-12-14T17:08:15Z",
+  "h": 12,
+  "due": "2026-12-14T20:00:00Z",
   "ret": null
  }
 }
