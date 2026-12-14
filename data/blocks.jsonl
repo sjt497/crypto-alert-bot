@@ -133,3 +133,5 @@
 {"k": "CXMTUSDT|2026-12-14T04", "ts": "2026-12-14T04:02:42Z", "sym": "CXMTUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8 < 20（对倒不够凶）"}
 {"k": "ZECUSDT|2026-12-14T04", "ts": "2026-12-14T04:02:42Z", "sym": "ZECUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.5 < 20（对倒不够凶）"}
 {"k": "FARTCOINUSDT|2026-12-14T04", "ts": "2026-12-14T04:02:42Z", "sym": "FARTCOINUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3 < 20（对倒不够凶）"}
+{"k": "EDENUSDT|2026-12-14T04", "ts": "2026-12-14T04:17:05Z", "sym": "EDENUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘率 72% < 90%（大户持仓占比 72.0%；Vol/OI 106.5）"}
+{"k": "CAPUSDT|2026-12-14T04", "ts": "2026-12-14T04:17:05Z", "sym": "CAPUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.0 < 20（对倒不够凶）"}

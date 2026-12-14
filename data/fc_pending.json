@@ -820,26 +820,6 @@
    "macro": -43.3
   }
  },
- "RIVERUSDT|15m": {
-  "sym": "RIVERUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 66,
-  "px": 0.9564,
-  "ts": "2026-12-14T03:37:31Z",
-  "due": "2026-12-14T03:52:30Z",
-  "cap": false,
-  "factors": {
-   "mom": -68.8,
-   "ma": -80.5,
-   "vol": -59.8,
-   "oi": 15.2,
-   "news": 0.0,
-   "btc": 4.6,
-   "fund": -2.0,
-   "macro": -43.1
-  }
- },
  "RIVERUSDT|1h": {
   "sym": "RIVERUSDT",
   "tf": "1h",
@@ -1017,26 +997,6 @@
    "news": 0.0,
    "btc": 4.6,
    "fund": -2.0,
-   "macro": -43.1
-  }
- },
- "INITUSDT|15m": {
-  "sym": "INITUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 69,
-  "px": 0.12194,
-  "ts": "2026-12-14T03:37:36Z",
-  "due": "2026-12-14T03:52:34Z",
-  "cap": false,
-  "factors": {
-   "mom": -79.7,
-   "ma": -100.0,
-   "vol": -57.8,
-   "oi": 0.3,
-   "news": 0.0,
-   "btc": 4.6,
-   "fund": 5.8,
    "macro": -43.1
   }
  },
