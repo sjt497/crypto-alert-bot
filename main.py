@@ -238,6 +238,8 @@ DEFAULTS: dict[str, Any] = {
         #   纯「只挂结构位」成交率掉到 61%，虽然留下的单期望最高，但会漏掉四成信号，
         #   和「必须能成交」冲突，所以现价腿保底 30%。
         "entry_leg2_pct": 70.0,        # 第二腿（结构位）占的仓位%；剩 30% 现价腿保成交
+        "pullback_min_prob": 45.0,     # 回归（回踩/反抽）概率低于此值 → 第二腿不挂，现价 100% 进
+        "pullback_depth_cap_pct": 12.0,  # 第二腿最深等多少（按 0.382/0.5/0.618 回归位算，超过就压回）
         "entry_min_gap_pct": 0.25,     # 第二腿至少离现价这么远，否则不算价格优势
         "entry_gap_cap_pct": 1.6,      # 第二腿最深不超过这个距离（再深基本等不到）
         # 2026-12-12 第 4 天复盘：STRN 90 分、第二腿挂 1.6% 深处（0.07816）从未触及，
@@ -3732,6 +3734,120 @@ def signed(v: float) -> str:
     return f"{v:+.0f}" if v else "0"
 
 
+def _pullback_bias(hit: dict, direction: str, f: dict | None = None) -> dict:
+    """极值之后，价格更可能「回踩/反抽回来」还是「顺着继续走」？
+
+    主人 2026-12-15（WOO 案例）：高点 0.01589、回踩到 0.014 几，挂单却挂在 0.01578
+    —— 贴着极值 0.7%，二次回踩根本不会精确回到那里，成交即被套。所以挂单价必须先算
+    「极值之后预期回归的幅度」，再判「回归概率 vs 延续概率」：延续概率高就别挂，摆一个
+    必然不成交的单等于没有第二腿。
+
+    返回 {ok, prob(回归概率 0-100), ratio(0.382/0.5/0.618), lo, hi(本段摆动区间), why}
+    """
+    f = f or {}
+    out = {"ok": False, "prob": 50, "ratio": 0.382, "lo": 0.0, "hi": 0.0, "why": ""}
+    price = float(hit.get("price") or 0.0)
+    k = hit.get("_k15") or []
+    if price <= 0 or len(k) < 6:
+        return out
+    seg = k[-20:]
+    highs = [float(b[2]) for b in seg]
+    lows = [float(b[3]) for b in seg]
+    if direction == "做多":
+        i0 = min(range(len(seg)), key=lambda i: lows[i])
+        lo, hi = lows[i0], max(highs[i0:])
+    else:
+        i0 = max(range(len(seg)), key=lambda i: highs[i])
+        hi, lo = highs[i0], min(lows[i0:])
+    if hi <= lo:
+        return out
+
+    atr = float(hit.get("atr5m") or 0.0) or price * 0.004
+    ma20 = float(hit.get("ma20_5m") or 0.0)
+    cp = float(hit.get("close_pos") or 0.5)
+    us = float(hit.get("upper_shadow") or 0.0)
+    ls = float(hit.get("lower_shadow") or 0.0)
+    vr = float(hit.get("vol_ratio_5m") or 0.0)
+    p = 50.0
+    why: list[str] = []
+
+    # ① 乖离：离 20MA 越远，回来的概率越高（顺着方向算，做空取负号）
+    if ma20 > 0:
+        dev = (price / ma20 - 1) * 100.0
+        d = dev if direction == "做多" else -dev
+        p += max(-18.0, min(24.0, d * 6.0))
+        if abs(d) >= 1.0:
+            why.append(f"离 15m 20MA {d:+.1f}%")
+
+    # ② 收盘位置 + 影线：收在弱端、上/下影长 = 那一脚已经有人跑了
+    if direction == "做多":
+        p += (0.5 - cp) * 36.0
+        p += min(18.0, max(0.0, us * 1.5))
+        if us >= 1.0:
+            why.append(f"上影 {us:.1f}%")
+    else:
+        p += (cp - 0.5) * 36.0
+        p += min(18.0, max(0.0, ls * 1.5))
+        if ls >= 1.0:
+            why.append(f"下影 {ls:.1f}%")
+
+    # ③ 连续同向根数：连涨/连跌越久，回一脚的概率越高
+    streak = 0
+    for b in reversed(k[-6:]):
+        up = float(b[4]) >= float(b[1])
+        if (direction == "做多") == up:
+            streak += 1
+        else:
+            break
+    if streak >= 3:
+        p += min(15.0, (streak - 2) * 5.0)
+        why.append(f"连{'涨' if direction == '做多' else '跌'} {streak} 根")
+
+    # ④ 高位缩量 / 低位缩量：量不跟，回归概率更高
+    if vr and vr < 0.8:
+        near_ext = (price >= hi - 0.3 * atr) if direction == "做多" else (price <= lo + 0.3 * atr)
+        if near_ext:
+            p += 8.0
+            why.append("高位缩量" if direction == "做多" else "低位缩量")
+
+    # ⑤ 放量突破且收在强势端：这是「延续」不是「回归」，别等那一脚
+    brk = hit.get("breakout_1h") if direction == "做多" else hit.get("breakdown_1h")
+    v1h = float(hit.get("vol_ratio_1h") or 0.0)
+    if brk and v1h >= 1.5 and ((direction == "做多" and cp >= 0.75) or (direction == "做空" and cp <= 0.25)):
+        p -= 18.0
+        why.append("放量突破收在强势端")
+
+    p = max(5.0, min(95.0, p))
+    ratio = 0.618 if p >= 68 else (0.5 if p >= 55 else 0.382)
+    thr = float(f.get("pullback_min_prob", 45.0))
+    out.update({"ok": p >= thr, "prob": round(p), "ratio": ratio, "lo": lo, "hi": hi,
+                "why": "、".join(why) or "量价无异常"})
+    return out
+
+
+def _retrace_px(pb: dict, direction: str, price: float, min_gap_pct: float):
+    """把「回归位」钉在现价的正确一侧：38% 位已经被穿过，就退到 62%/75%/85%。
+
+    价格常常已经走过了浅档回归位（比如做多时已经跌破 38% 回踩位），这时候还按 38% 挂
+    就等于挂在现价上方（做多）/下方（做空），只能靠 min_gap 硬夹——又变回「贴现价」。
+    所以逐档往深试，都不成立说明价格已到区间另一端，这时候挂单没有优势，返回 None。
+    """
+    lo, hi = float(pb["lo"]), float(pb["hi"])
+    span = hi - lo
+    if span <= 0:
+        return None
+    for r in (float(pb["ratio"]), 0.5, 0.618, 0.75, 0.85):
+        if direction == "做多":
+            px = hi - r * span
+            if px <= price * (1 - min_gap_pct / 100.0):
+                return px, r
+        else:
+            px = lo + r * span
+            if px >= price * (1 + min_gap_pct / 100.0):
+                return px, r
+    return None
+
+
 def _entry_zone(hit: dict, direction: str, f: dict, sup: float = 0.0, res: float = 0.0) -> tuple[float, float, str]:
     """反抽/回踩挂单区（第二腿）：挂在结构位上，不贴现价。返回 (下沿, 上沿, 依据)。
 
@@ -3745,6 +3861,12 @@ def _entry_zone(hit: dict, direction: str, f: dict, sup: float = 0.0, res: float
         第一触价 = 锚点回退 0.15 ATR，但至少离现价 entry_min_gap_pct（0.25%），
         最深不超过 entry_gap_cap_pct（1.6%）——再深就是等一个不来的回踩。
       这一腿只占一半仓位（另一半现价先成交），所以「等不到」不会变成空手。
+
+    2026-12-15 改（主人：极值位挂单太极限）：结构锚点常常就贴在极值/现价上，
+    回踩幅度只有 0.25%~1.6%，而真实回踩往往一步到 3%~8%，成交即被套。现在改为：
+      先判「回归概率 vs 延续概率」（_pullback_bias）→ 延续概率高就不挂这一腿；
+      挂单价按「本段摆动幅度的 0.382/0.5/0.618/0.75/0.85 回归位」算，
+      深度下限 0.5×ATR15、上限 2×ATR15（1 小时走得到的量级）。
     """
     price = float(hit["price"])
     atr = float(hit.get("atr5m") or 0.0) or price * 0.004
@@ -3766,57 +3888,65 @@ def _entry_zone(hit: dict, direction: str, f: dict, sup: float = 0.0, res: float
         sw_hi = max(float(b[2]) for b in _seg)
         sw_lo = min(float(b[3]) for b in _seg)
 
+    # ---- 2026-12-15 主人：极值位挂单太极限 ----
+    # WOO：高点 0.01589、回踩到 0.014 几，第二腿却挂在 0.01578（贴极值 0.7%），
+    # 二次回踩不会精确回到贴着极值的位置，成交即被套。改成三步：
+    #   ① 先判「回归概率 vs 延续概率」，延续概率高 → 第二腿不成立（现价 100% 进）；
+    #   ② 挂单价按「极值之后预期回归的幅度」算（0.382/0.5/0.618 × 本段摆动幅度）；
+    #   ③ 深度下限 0.25% → 0.5×ATR15，上限由回撤位决定（最高 pullback_depth_cap_pct）。
+    pb = _pullback_bias(hit, direction, f)
+    hit["pb_prob"] = pb.get("prob")
+    hit["pb_ratio"] = pb.get("ratio")
+    hit["pb_why"] = pb.get("why")
+    if not pb.get("ok"):
+        hit["no_pullback"] = True
+        hit["plan_entry_low"] = price
+        hit["plan_entry_high"] = price
+        _w = "回踩" if direction == "做多" else "反抽"
+        return 0.0, 0.0, (f"{pb.get('why')} → 等不到{_w}（回归概率 {pb.get('prob')}%），"
+                          f"不挂第二腿，现价 100% 进")
+    depth_min_pct = min(max(0.4, 0.5 * atr / price * 100.0), cap_gap * 100.0)
+    swing_pct = (pb["hi"] - pb["lo"]) / price * 100.0
+    # 上限还要受「1 小时内走得到」约束：第二腿 TTL 只有 60 分钟，
+    # 等一个 10% 的深回踩等于这一腿永远不成交（2×ATR15 是 1 小时量级）
+    _reach = max(1.6, 2.0 * atr / price * 100.0)
+    depth_cap_pct = max(cap_gap * 100.0,
+                        min(swing_pct * pb["ratio"],
+                            float(f.get("pullback_depth_cap_pct", 12.0)), _reach))
+    _rp = _retrace_px(pb, direction, price, depth_min_pct)
+    if _rp is None:
+        hit["no_pullback"] = True
+        hit["plan_entry_low"] = price
+        hit["plan_entry_high"] = price
+        _w = "回踩" if direction == "做多" else "反抽"
+        return 0.0, 0.0, (f"价格已走到本段另一端（{pb['lo']:.6g}–{pb['hi']:.6g}），"
+                          f"再等{_w}就是追单，不挂第二腿，现价 100% 进")
+    pull, _r = _rp
+    hit["pb_ratio_used"] = _r
     if direction == "做多":
-        cands = [x for x in (sup, ma20, sw_lo, lo2) if 0 < x < price * (1 - min_gap)]
-        if cands:
-            anchor = max(cands)          # 最近的支撑：回踩到这里就该有人接
-            if sup and abs(anchor - sup) < 1e-12:
-                why = "关键支撑"
-            elif ma20 and abs(anchor - ma20) < 1e-12:
-                why = "15m 20MA"
-            elif sw_lo and abs(anchor - sw_lo) < 1e-12:
-                why = "近 6 根低点"
-            else:
-                why = "2h 低点"
-        else:
-            anchor, why = price * (1 - min_gap), "无近端支撑"
-        near = min(anchor + 0.15 * atr, price * (1 - min_gap))   # 第一触价（上沿）
-        cap_px = price * (1 - cap_gap)
-        clamped = near < cap_px
-        if clamped:
-            near = cap_px
+        # 结构位（真有人接的地方）比纯斐波那契靠谱，但也必须在最小深度之外、且比回归位更靠现价
+        _sup_c = [x for x in (sup, ma20, sw_lo)
+                  if pull < x < price * (1 - depth_min_pct / 100.0)]
+        if _sup_c:
+            pull = min(_sup_c, key=lambda x: abs(x - pull))
+        near = max(pull, price * (1 - depth_cap_pct / 100.0))
+        near = min(near, price * (1 - depth_min_pct / 100.0))
         far = near - width
-        ag = (1 - anchor / price) * 100.0
-        basis = (f"{why}距 {ag:.2f}%" if cands else f"{why}，按最小回踩 {min_gap * 100:.2f}%")
-        if clamped:
-            basis += f"，结构位在 -{ag:.2f}% 太深，挂在上限 -{cap_gap * 100:.1f}%"
-        return far, near, basis
+        ag = (1 - near / price) * 100.0
+        return far, near, (f"回踩 {_r * 100:.0f}% 位距 {ag:.2f}%"
+                           f"（摆动 {swing_pct:.1f}%、回归概率 {pb['prob']}%：{pb['why']}）")
 
-    # 做空：锚点必须在现价上方
-    cands = [x for x in (res, ma20, sw_hi, hi2) if x > price * (1 + min_gap)]
-    if cands:
-        anchor = min(cands)              # 最近的阻力：反抽到这里就该被压回
-        if res and abs(anchor - res) < 1e-12:
-            why = "关键阻力"
-        elif ma20 and abs(anchor - ma20) < 1e-12:
-            why = "15m 20MA"
-        elif sw_hi and abs(anchor - sw_hi) < 1e-12:
-            why = "近 6 根高点"
-        else:
-            why = "2h 高点"
-    else:
-        anchor, why = price * (1 + min_gap), "无近端阻力"
-    near = max(anchor - 0.15 * atr, price * (1 + min_gap))       # 第一触价（下沿）
-    cap_px = price * (1 + cap_gap)
-    clamped = near > cap_px
-    if clamped:
-        near = cap_px
+    # 做空：反抽位 = 本段低点往上让出 ratio 的摆动幅度
+    _res_c = [x for x in (res, ma20, sw_hi)
+              if pull < x < price * (1 + depth_cap_pct / 100.0)]
+    if _res_c:
+        pull = min(_res_c, key=lambda x: abs(x - pull))
+    near = min(pull, price * (1 + depth_cap_pct / 100.0))
+    near = max(near, price * (1 + depth_min_pct / 100.0))
     far = near + width
-    ag = (anchor / price - 1) * 100.0
-    basis = (f"{why}距 {ag:.2f}%" if cands else f"{why}，按最小反抽 {min_gap * 100:.2f}%")
-    if clamped:
-        basis += f"，结构位在 +{ag:.2f}% 太深，挂在上限 +{cap_gap * 100:.1f}%"
-    return near, far, basis
+    ag = (near / price - 1) * 100.0
+    return near, far, (f"反抽 {_r * 100:.0f}% 位距 {ag:.2f}%"
+                       f"（摆动 {swing_pct:.1f}%、回归概率 {pb['prob']}%：{pb['why']}）")
 
 
 def _key_levels(hit: dict, direction: str) -> tuple[float, float, str]:
@@ -3908,20 +4038,25 @@ def _short_term(hit: dict, cfg: dict) -> tuple[str, str]:
     hit["plan_entry_now"] = price
     _leg2 = float(f.get("entry_leg2_pct", 70.0))
     _leg1 = 100.0 - _leg2
-    if direction == "做多":
+    _w0 = "回踩" if direction == "做多" else "反抽"
+    if z_high <= 0 or z_low <= 0:
+        # 回归概率不够：第二腿不成立，别摆一个「挂单 0–0」的空区间
+        how = f"现价 100% 进，不等{_w0}（{basis}）"
+    elif direction == "做多":
         how = f"现价先挂 {_leg1:.0f}%，回踩到 {fmt_price(z_high)} 再补 {_leg2:.0f}%"
-        chase = f"放量站稳 {fmt_price(res)} 才算右侧确认，可直接追；跌破 {fmt_price(sup)} 结构走坏，撤单"
     else:
         how = f"现价先挂 {_leg1:.0f}%，反抽到 {fmt_price(z_low)} 再补 {_leg2:.0f}%"
+    if direction == "做多":
+        chase = f"放量站稳 {fmt_price(res)} 才算右侧确认，可直接追；跌破 {fmt_price(sup)} 结构走坏，撤单"
+    else:
         chase = f"放量站上 {fmt_price(res)} 就撤单（结构转强）；跌破 {fmt_price(sup)} 才确认右侧"
     # 止损 / 止盈 / 杠杆都要等胜率算完才能定（杠杆 = max_lev × 胜率档比例），
     # 而胜率要等量价/合约/消息/位置四块算完才知道，所以这里只备料，
     # 由 _finalize_plan 在胜率出来后统一算完并拼成 st_plan。
     hit["_plan_parts"] = {"level_txt": level_txt, "how": how, "chase": chase, "reason": reason}
-    return direction, (
-        f"挂单 {fmt_price(z_low)}–{fmt_price(z_high)}（{basis}）"
-        f"｜{level_txt}｜{how}｜{chase}｜{reason}"
-    )
+    _zone_txt = (f"挂单 {fmt_price(z_low)}–{fmt_price(z_high)}（{basis}）"
+                 if z_high > 0 and z_low > 0 else f"现价进（{basis}）")
+    return direction, (f"{_zone_txt}｜{level_txt}｜{how}｜{chase}｜{reason}")
 
 
 def _finalize_plan(hit: dict, cfg: dict) -> None:
@@ -4063,6 +4198,9 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
     # 铁证：CORE 88 分、MON 85 分的第二腿都精确挂在 -1.60%。
     # 胜率到这里已经定了，用同一套结构锚点重算一次第二腿深度。
     if not hit.get("_zone_done"):
+        # 胜率出来后重算一次第二腿：先把上一次的「不挂第二腿」标记清掉，
+        # 否则一次误判会把 70% 仓位永久压成现价腿
+        hit.pop("no_pullback", None)
         _sup2, _res2, _ = _key_levels(hit, direction)
         _zl2, _zh2, _zb2 = _entry_zone(hit, direction, f, _sup2, _res2)
         _ol = float(hit.get("plan_entry_low") or 0.0)
@@ -4075,7 +4213,7 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
             _tgt = _zh2 if direction == "做多" else _zl2
             _l2 = float(f.get("entry_leg2_pct", 70.0))
             _p2["how"] = (f"现价先挂 {100 - _l2:.0f}%，{_w2}到 {fmt_price(_tgt)} 再补 {_l2:.0f}%"
-                          f"（胜率 {hit.get('winrate')}% 走紧凑档，不再等深回踩）")
+                          f"（按极值后回归位挂，不再贴现价）")
             hit["_plan_parts"] = _p2
             print(f"  [第二腿修正] {hit.get('symbol')} 胜率 {hit.get('winrate')}% → "
                   f"{fmt_price(_ol)}–{fmt_price(_oh)} 改为 {fmt_price(_zl2)}–{fmt_price(_zh2)}")
@@ -4099,6 +4237,18 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
     if weak and f.get("entry_weak_leg2_only", True):
         leg2_pct = max(leg2_pct, float(f.get("entry_extend_leg2_pct", 90.0)))
         hit["plan_entry_note"] = "已走完一段，大头等反抽"
+    # 回归概率不够（价格更可能顺着走）：第二腿不挂，全额现价进——
+    # 摆一个等不到的回踩单，等于 70% 仓位永远不成交（主人 2026-12-15）
+    if hit.get("no_pullback"):
+        # 做空例外：反抽概率低 + 已经走完一段 = 追空，样本里这一档 4h 期望 -0.52%、
+        # 胜率 36%（卖在坑底），这种不做，不是把 70% 挪到现价上硬追
+        if direction == "做空" and weak:
+            hit["st_dir"] = "观望"
+            hit["st_plan"] = (f"观望（反抽概率只有 {hit.get('pb_prob')}%，等不到反抽；"
+                              f"且价格已走完一段，追空容易卖在坑底，宁可不做）")
+            return
+        leg2_pct = 0.0
+        hit["plan_entry_note"] = (hit.get("plan_entry_note") or "") + "回归概率低，不挂第二腿"
     leg2_pct = max(0.0, min(100.0, leg2_pct))
     leg1_pct = 100.0 - leg2_pct
     hit["plan_entry_leg1_pct"] = round(leg1_pct, 0)
@@ -4209,7 +4359,9 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
 
     head = hit.get("st_head") or ""
     _word = "回踩" if direction == "做多" else "反抽"
-    if leg1_pct > 0:
+    if leg2_pct <= 0:
+        _entry_txt = f"现价 100% 进（{_word}概率低，不挂第二腿）"
+    elif leg1_pct > 0:
         _entry_txt = (f"挂单 {fmt_price(now_px)}（现价 {leg1_pct:.0f}%）"
                       f"+ {_word} {fmt_price(deep_px)}（{leg2_pct:.0f}%）")
     else:
@@ -6957,6 +7109,65 @@ def explain_symbol(raw_sym: str, cfg: dict) -> int:
     return 0
 
 
+def _adv_pullback_px(hit: dict, direction: str, px: float, stop: float, tgt: float,
+                     adv: dict, f: dict):
+    """优势位挂单别贴在极值上：按「极值之后预期反抽/回踩的位置」把挂单价拉回合理区。
+
+    主人 2026-12-15（WOO）：高点 0.01589、回踩到 0.014 几，却把单子挂在 0.01578
+    —— 贴极值 0.7%，二次回归不会精确到那里。原来的 adv 直接取「20 日极值 ×0.999/×1.001」，
+    本质是等价格二次打到历史极值，成交概率极低，成交了也常是刚破位。
+    规则：回归概率够（≥pullback_min_prob）才挂，挂在 38%~85% 回归位；不够/回归位已失效
+    就返回 None = 这单不成立。返回 (px, stop, tgt, rr, note) 或 None。
+    """
+    price = float(hit.get("price") or 0.0)
+    if price <= 0 or px <= 0:
+        return None
+    pb = _pullback_bias(hit, direction, f)
+    hit["pb_prob"] = pb.get("prob")
+    hit["pb_ratio"] = pb.get("ratio")
+    hit["pb_why"] = pb.get("why")
+    if not pb.get("ok"):
+        print(f"  [挂单池] {hit.get('symbol')} 回归概率只有 {pb.get('prob')}%（{pb.get('why')}）"
+              f"→ 优势位挂单不成立，不摆必然不成交的单")
+        return None
+    min_gap_pct = float(f.get("entry_min_gap_pct", 0.25))
+    _rp = _retrace_px(pb, direction, price, min_gap_pct)
+    if _rp is None:
+        print(f"  [挂单池] {hit.get('symbol')} 价格已在区间另一端"
+              f"（{pb['lo']:.6g}–{pb['hi']:.6g}）→ 优势位挂单不成立")
+        return None
+    want, _ru = _rp
+    hit["pb_ratio_used"] = _ru
+    atr_d = price * float(adv.get("atr_d_pct") or 0.0) / 100.0
+    lo, hi = float(pb["lo"]), float(pb["hi"])
+    if direction == "做空":
+        # 不许贴极值：离本段高点至少 0.2 日 ATR（贴上去等于等一个「刚破位」的成交）
+        new_px = want
+        if atr_d > 0:
+            new_px = min(new_px, hi - 0.2 * atr_d)
+        if new_px < price * (1 + min_gap_pct / 100.0):
+            return None
+        new_stop = new_px + (stop - px)           # 止损距离不变
+        if not (new_stop > new_px > tgt * 1.0005):
+            return None
+        rr = (new_px - tgt) / max(1e-9, new_stop - new_px)
+        note = f"反抽 {_ru * 100:.0f}% 位（回归概率 {pb['prob']}%）"
+    else:
+        new_px = want
+        if atr_d > 0:
+            new_px = max(new_px, lo + 0.2 * atr_d)
+        if new_px > price * (1 - min_gap_pct / 100.0):
+            return None
+        new_stop = new_px - (px - stop)
+        if not (new_stop < new_px < tgt * 0.9995):
+            return None
+        rr = (tgt - new_px) / max(1e-9, new_px - new_stop)
+        note = f"回踩 {_ru * 100:.0f}% 位（回归概率 {pb['prob']}%）"
+    if rr < float(f.get("adv_min_rr", 1.0)):
+        return None
+    return new_px, new_stop, tgt, round(rr, 1), note
+
+
 # ============ 优势位挂单池（2026-12-11 新增）============
 # 主人第四条：买在优势位，可以挂一周到一个月等成交，盈亏比 1:1 是底线、1:10000 是上限，最多挂 5 单。
 # 做法：预测模型给出「近 20 日极值 + 结构止损 + 远端目标」，够底线就进池挂着，
@@ -7100,6 +7311,12 @@ def pending_round(cfg: dict, led: dict, tickers: list, hits: list, dry_run: bool
         px, stop, tgt = float(x["px"]), float(x["stop"]), float(x["tgt"])
         if (h["st_dir"] == "做空" and not (stop > px > tgt)) or (h["st_dir"] == "做多" and not (stop < px < tgt)):
             continue
+        # 极值位挂单太极限（主人 2026-12-15）：按预期反抽/回踩位把价格拉回合理区，
+        # 回归概率不够就整单不成立
+        _adj = _adv_pullback_px(h, h["st_dir"], px, stop, tgt, adv, f)
+        if _adj is None:
+            continue
+        px, stop, tgt, rr, _pb_note = _adj
         ttl = min(int(adv.get("ttl_days") or 7), int(f.get("adv_ttl_days", 30)))
         # 持仓档位按「走到目标要多久」算（远端目标不能按 1D 到期平掉）
         hold = x.get("hold") or {"分钟级": "1D", "小时级": "1D", "日内级": "3D", "周级": "1W",
@@ -7115,12 +7332,13 @@ def pending_round(cfg: dict, led: dict, tickers: list, hits: list, dry_run: bool
             "ttl_days": ttl, "status": "pending",
             "created_at": datetime.now(TZ_CN).isoformat(timespec="seconds"),
             "created_ts": now_ms,
-            "why": f"{h.get('fc_key')} {h.get('fc_dir')} {h.get('fc_conf')}%，结构位 {fmt_price(px)}，1:{rr:.0f}",
+            "why": (f"{h.get('fc_key')} {h.get('fc_dir')} {h.get('fc_conf')}%，{_pb_note} "
+                    f"{fmt_price(px)}，1:{rr:.0f}"),
         })
         have.add(h["symbol"])
         live.append(orders[-1])
         notes.append(f"📌 新增优势位挂单：**{h['symbol']}** {h['st_dir']} @{fmt_price(px)}"
-                     f"（离现价 {float(x.get('dist') or 0):+.1f}%，1:{rr:.0f}，挂 {ttl} 天）")
+                     f"（{_pb_note}，离现价 {(px / float(h['price']) - 1) * 100:+.1f}%，1:{rr:.0f}，挂 {ttl} 天）")
 
     d["orders"] = orders[-80:]
     if not dry_run:
