@@ -220,3 +220,6 @@
 {"k": "BTWUSDT|2026-12-14T13", "ts": "2026-12-14T13:20:11Z", "sym": "BTWUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4 < 20（对倒不够凶）"}
 {"k": "LITEUSDT|2026-12-14T13", "ts": "2026-12-14T13:20:11Z", "sym": "LITEUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4 < 20（对倒不够凶）"}
 {"k": "CASHCATUSDT|2026-12-14T13", "ts": "2026-12-14T13:20:11Z", "sym": "CASHCATUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4 < 20（对倒不够凶）"}
+{"k": "MSTRUSDT|2026-12-14T13", "ts": "2026-12-14T13:34:51Z", "sym": "MSTRUSDT", "dir": "观望", "fc": null, "wr": 66, "block": "观望：胜率 66% 不到 70%，没有止损档，不做"}
+{"k": "OUSDT|2026-12-14T13", "ts": "2026-12-14T13:34:51Z", "sym": "OUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 4.8 < 20（对倒不够凶）"}
+{"k": "ZHIPUUSDT|2026-12-14T13", "ts": "2026-12-14T13:34:51Z", "sym": "ZHIPUUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 11.0 < 20（对倒不够凶）"}

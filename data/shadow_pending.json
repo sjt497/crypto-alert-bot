@@ -48,5 +48,16 @@
   "h": 12,
   "due": "2026-12-14T14:15:00Z",
   "ret": null
+ },
+ "MSTRUSDT|ema_stack_dn|1797253200000": {
+  "sym": "MSTRUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 60.12,
+  "ts": "2026-12-14T13:26:47Z",
+  "h": 8,
+  "due": "2026-12-14T15:15:00Z",
+  "ret": null
  }
 }
