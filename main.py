@@ -5128,10 +5128,10 @@ def _score_sides(hit: dict) -> tuple[int, int, list[str], list[str]]:
         why_s.append(f"4h 破 20 根低点（量 {hit.get('vol_ratio_1h', 0):.1f}×）")
     if "短线异动（5m放量）" in types:
         lp += 2
-        why_l.append(f"5m 放量 {hit.get('vol_ratio_5m', 0):.1f}× 拉升 {hit.get('change_5m', 0):+.1f}%")
+        why_l.append(f"15m 放量 {hit.get('vol_ratio_5m', 0):.1f}× 拉升 {hit.get('change_5m', 0):+.1f}%")
     if "短线砸盘（5m放量）" in types:
         sp += 2
-        why_s.append(f"5m 放量 {hit.get('vol_ratio_5m', 0):.1f}× 砸盘 {hit.get('change_5m', 0):+.1f}%")
+        why_s.append(f"15m 放量 {hit.get('vol_ratio_5m', 0):.1f}× 砸盘 {hit.get('change_5m', 0):+.1f}%")
     if "放量下跌" in types:
         sp += 2
         why_s.append(f"15m 放量下跌 {hit['change_15m']:+.1f}%")
@@ -8331,7 +8331,7 @@ def main() -> int:
     for h in hits:
         print(
             f"  {h['symbol']:14s} 15m {h['change_15m']:+6.2f}%  24h {h['change_24h']:+7.2f}%"
-            f"  量比 {h['vol_ratio']:.2f}  5m {h.get('vol_ratio_5m', 0):.1f}×  类型 {'/'.join(h['types'])}"
+            f"  量比 {h['vol_ratio']:.2f}  15m {h.get('vol_ratio_5m', 0):.1f}×  类型 {'/'.join(h['types'])}"
         )
 
     if not hits:
