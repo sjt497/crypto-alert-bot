@@ -210,3 +210,10 @@
 {"k": "CASHCATUSDT|2026-12-14T12", "ts": "2026-12-14T12:50:12Z", "sym": "CASHCATUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4 < 20（对倒不够凶）"}
 {"k": "ASTERUSDT|2026-12-14T12", "ts": "2026-12-14T12:50:12Z", "sym": "ASTERUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3 < 20（对倒不够凶）"}
 {"k": "UVXYUSDT|2026-12-14T12", "ts": "2026-12-14T12:50:12Z", "sym": "UVXYUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7 < 20（对倒不够凶）"}
+{"k": "EDENUSDT|2026-12-14T13", "ts": "2026-12-14T13:05:43Z", "sym": "EDENUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘率 69% < 90%（大户持仓占比 68.9%；Vol/OI 75.8）"}
+{"k": "HEIUSDT|2026-12-14T13", "ts": "2026-12-14T13:05:43Z", "sym": "HEIUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 11.1 < 20（对倒不够凶）"}
+{"k": "CAPUSDT|2026-12-14T13", "ts": "2026-12-14T13:05:43Z", "sym": "CAPUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.3 < 20（对倒不够凶）"}
+{"k": "CROUSDT|2026-12-14T13", "ts": "2026-12-14T13:05:43Z", "sym": "CROUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 8.3 < 20（对倒不够凶）"}
+{"k": "TAOUSDT|2026-12-14T13", "ts": "2026-12-14T13:05:43Z", "sym": "TAOUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8 < 20（对倒不够凶）"}
+{"k": "NBISUSDT|2026-12-14T13", "ts": "2026-12-14T13:05:43Z", "sym": "NBISUSDT", "dir": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $3.08M < $5.00M（流动性不够，滑点大）"}
+{"k": "ANTHROPICUSDT|2026-12-14T13", "ts": "2026-12-14T13:05:43Z", "sym": "ANTHROPICUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
