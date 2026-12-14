@@ -14,3 +14,10 @@
 {"k": "CASHCATUSDT|2026-12-13T23", "ts": "2026-12-13T23:40:21Z", "sym": "CASHCATUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5 < 20（对倒不够凶）"}
 {"k": "KORUUSDT|2026-12-13T23", "ts": "2026-12-13T23:55:58Z", "sym": "KORUUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.6 < 20（对倒不够凶）"}
 {"k": "ALLOUSDT|2026-12-13T23", "ts": "2026-12-13T23:55:58Z", "sym": "ALLOUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 9.7 < 20（对倒不够凶）"}
+{"k": "XDPUSDT|2026-12-14T00", "ts": "2026-12-14T00:07:24Z", "sym": "XDPUSDT", "dir": "观望", "fc": null, "wr": 80, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
+{"k": "KORUUSDT|2026-12-14T00", "ts": "2026-12-14T00:07:24Z", "sym": "KORUUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.7 < 20（对倒不够凶）"}
+{"k": "ZAMAUSDT|2026-12-14T00", "ts": "2026-12-14T00:07:24Z", "sym": "ZAMAUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5 < 20（对倒不够凶）"}
+{"k": "CASHCATUSDT|2026-12-14T00", "ts": "2026-12-14T00:07:24Z", "sym": "CASHCATUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5 < 20（对倒不够凶）"}
+{"k": "UNIUSDT|2026-12-14T00", "ts": "2026-12-14T00:07:24Z", "sym": "UNIUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0 < 20（对倒不够凶）"}
+{"k": "WLDUSDT|2026-12-14T00", "ts": "2026-12-14T00:07:24Z", "sym": "WLDUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4 < 20（对倒不够凶）"}
+{"k": "TNSRUSDT|2026-12-14T00", "ts": "2026-12-14T00:07:24Z", "sym": "TNSRUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 19.6 < 20（对倒不够凶）"}
