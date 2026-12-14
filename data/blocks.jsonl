@@ -88,3 +88,7 @@
 {"k": "AVGOUSDT|2026-12-14T02", "ts": "2026-12-14T02:14:53Z", "sym": "AVGOUSDT", "dir": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $3.02M < $5.00M（流动性不够，滑点大）"}
 {"k": "PEPEUSDT|2026-12-14T02", "ts": "2026-12-14T02:14:53Z", "sym": "PEPEUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.3 < 20（对倒不够凶）"}
 {"k": "SPCXUSDT|2026-12-14T02", "ts": "2026-12-14T02:14:53Z", "sym": "SPCXUSDT", "dir": null, "fc": null, "wr": null, "block": "股票筛选淘汰：Vol/OI 0.1 过低（几乎没换手，死水）"}
+{"k": "EDENUSDT|2026-12-14T02", "ts": "2026-12-14T02:29:53Z", "sym": "EDENUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘率 73% < 90%（大户持仓占比 73.3%；Vol/OI 119.9）"}
+{"k": "STRKUSDT|2026-12-14T02", "ts": "2026-12-14T02:29:53Z", "sym": "STRKUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘率 90% < 90%（大户持仓占比 89.5%；Vol/OI 21.9）"}
+{"k": "ICPUSDT|2026-12-14T02", "ts": "2026-12-14T02:29:53Z", "sym": "ICPUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6 < 20（对倒不够凶）"}
+{"k": "INTCUSDT|2026-12-14T02", "ts": "2026-12-14T02:29:53Z", "sym": "INTCUSDT", "dir": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $2.11M < $5.00M（流动性不够，滑点大）"}
