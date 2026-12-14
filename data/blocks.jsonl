@@ -169,3 +169,6 @@
 {"k": "ARBUSDT|2026-12-14T08", "ts": "2026-12-14T08:25:47Z", "sym": "ARBUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7 < 20（对倒不够凶）"}
 {"k": "QUANTUSDT|2026-12-14T08", "ts": "2026-12-14T08:25:47Z", "sym": "QUANTUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
 {"k": "APTUSDT|2026-12-14T08", "ts": "2026-12-14T08:25:47Z", "sym": "APTUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0 < 20（对倒不够凶）"}
+{"k": "NESUSDT|2026-12-14T08", "ts": "2026-12-14T08:41:20Z", "sym": "NESUSDT", "dir": "观望", "fc": null, "wr": 62, "block": "观望：价格仍在 15m 20 均线下方，右侧没成立"}
+{"k": "ZETAUSDT|2026-12-14T08", "ts": "2026-12-14T08:41:20Z", "sym": "ZETAUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.5 < 20（对倒不够凶）"}
+{"k": "SAPIENUSDT|2026-12-14T08", "ts": "2026-12-14T08:41:20Z", "sym": "SAPIENUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘率 75% < 90%（大户持仓占比 75.3%；Vol/OI 48.0）"}
