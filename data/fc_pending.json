@@ -3439,26 +3439,6 @@
    "macro": -33.7
   }
  },
- "SAPIENUSDT|15m": {
-  "sym": "SAPIENUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 62,
-  "px": 0.03823,
-  "ts": "2026-12-14T22:02:51Z",
-  "due": "2026-12-14T22:17:50Z",
-  "cap": false,
-  "factors": {
-   "mom": -15.3,
-   "ma": -88.6,
-   "vol": -17.5,
-   "oi": 1.9,
-   "news": 0.0,
-   "btc": -30.2,
-   "fund": 35.0,
-   "macro": -33.5
-  }
- },
  "SAPIENUSDT|1h": {
   "sym": "SAPIENUSDT",
   "tf": "1h",
@@ -3477,6 +3457,26 @@
    "btc": -30.2,
    "fund": 35.0,
    "macro": -33.5
+  }
+ },
+ "SAPIENUSDT|15m": {
+  "sym": "SAPIENUSDT",
+  "tf": "15m",
+  "dir": "看空",
+  "conf": 61,
+  "px": 0.03813,
+  "ts": "2026-12-14T22:30:54Z",
+  "due": "2026-12-14T22:45:53Z",
+  "cap": false,
+  "factors": {
+   "mom": -9.4,
+   "ma": -89.9,
+   "vol": -17.7,
+   "oi": 1.4,
+   "news": 0.0,
+   "btc": -30.2,
+   "fund": 35.0,
+   "macro": -33.4
   }
  }
 }
