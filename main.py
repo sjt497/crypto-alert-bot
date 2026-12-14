@@ -7618,7 +7618,7 @@ def _fc_tune(aud: dict, cfg: dict, dry_run: bool = False) -> None:
         for tf, w in out.items()))
 
 
-def _fc_audit(cfg: dict, dry_run: bool = False) -> dict:
+def _fc_audit(cfg: dict, dry_run: bool = False, show: bool = True) -> dict:
     """到期回检：真实走了哪个方向，预测对了没有；累计每周期准确率与因子边缘。"""
     global _FC_TUNED_LOADED
     if not _FC_TUNED_LOADED:
@@ -7720,6 +7720,7 @@ def _fc_audit(cfg: dict, dry_run: bool = False) -> dict:
             print(f"  [warn] 写预测回检失败：{err}")
     if done:
         _fc_tune(aud, cfg, dry_run)
+    if done and show:
         for _ln in _fc_quality_lines():
             print("  " + _ln.replace("━━━━━━━━━━━━━━━━━━", "").replace("**", ""))
     return aud
@@ -7900,9 +7901,10 @@ def main() -> int:
         return live_check(cfg)
 
     if args.forecast_audit:
-        _fc_audit(cfg, dry_run=False)
-        for _ln in _fc_quality_lines():
-            print(_ln.replace("━━━━━━━━━━━━━━━━━━", ""))
+        _fc_audit(cfg, dry_run=False, show=False)
+        _rows = [x for x in _fc_quality_lines() if not x.lstrip().startswith("━")]
+        for _ln in (_rows or ["（还没有到期样本：先等 15m/1h 的预测到期回检）"]):
+            print(_ln.replace("**", ""))
         return 0
 
     if args.close:
