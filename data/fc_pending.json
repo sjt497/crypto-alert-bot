@@ -1,25 +1,4 @@
 {
- "STRNUSDT|4h": {
-  "sym": "STRNUSDT",
-  "tf": "4h",
-  "dir": "看空",
-  "conf": 50,
-  "px": 0.07294,
-  "ts": "2026-12-14T00:08:07Z",
-  "due": "2026-12-14T04:08:10Z",
-  "cap": false,
-  "factors": {
-   "mom": -22.6,
-   "ma": -100.0,
-   "vol": 11.2,
-   "oi": 13.5,
-   "news": 18.0,
-   "btc": -42.3,
-   "fund": 70.0,
-   "macro": -37.7,
-   "heat": -14.0
-  }
- },
  "INITUSDT|4h": {
   "sym": "INITUSDT",
   "tf": "4h",
@@ -1018,6 +997,26 @@
    "btc": 4.6,
    "fund": 5.8,
    "macro": -43.1
+  }
+ },
+ "RIVERUSDT|15m": {
+  "sym": "RIVERUSDT",
+  "tf": "15m",
+  "dir": "看空",
+  "conf": 72,
+  "px": 0.9673,
+  "ts": "2026-12-14T04:17:47Z",
+  "due": "2026-12-14T04:32:45Z",
+  "cap": false,
+  "factors": {
+   "mom": -76.8,
+   "ma": -83.9,
+   "vol": -60.0,
+   "oi": 11.9,
+   "news": 0.0,
+   "btc": -42.9,
+   "fund": -2.4,
+   "macro": -42.9
   }
  }
 }
