@@ -142,3 +142,8 @@
 {"k": "CAPUSDT|2026-12-14T05", "ts": "2026-12-14T05:56:26Z", "sym": "CAPUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.9 < 20（对倒不够凶）"}
 {"k": "OUSDT|2026-12-14T05", "ts": "2026-12-14T05:56:26Z", "sym": "OUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.5 < 20（对倒不够凶）"}
 {"k": "DRAMUSDT|2026-12-14T05", "ts": "2026-12-14T05:56:26Z", "sym": "DRAMUSDT", "dir": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股休市（美东 00:48），不新开仓"}
+{"k": "RIVERUSDT|2026-12-14T06", "ts": "2026-12-14T06:11:07Z", "sym": "RIVERUSDT", "dir": "观望", "fc": null, "wr": 54, "block": "观望：多空证据打平，等方向明朗"}
+{"k": "ZHIPUUSDT|2026-12-14T06", "ts": "2026-12-14T06:11:07Z", "sym": "ZHIPUUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 6.2 < 20（对倒不够凶）"}
+{"k": "MINIMAXUSDT|2026-12-14T06", "ts": "2026-12-14T06:11:07Z", "sym": "MINIMAXUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘率 45% < 90%（大户持仓占比 44.8%；Vol/OI 26.2）"}
+{"k": "OUSDT|2026-12-14T06", "ts": "2026-12-14T06:11:07Z", "sym": "OUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.6 < 20（对倒不够凶）"}
+{"k": "CAPUSDT|2026-12-14T06", "ts": "2026-12-14T06:11:07Z", "sym": "CAPUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.9 < 20（对倒不够凶）"}
