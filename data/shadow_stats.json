@@ -17,13 +17,13 @@
   "break_20h": {
    "n": 14,
    "hits": 2,
-   "ret_sum": -17.7979,
+   "ret_sum": -17.977,
    "long_n": 14,
    "short_n": 0
   }
  },
  "all": {
   "n": 27,
-  "ret_sum": -52.173
+  "ret_sum": -52.3521
  }
 }
