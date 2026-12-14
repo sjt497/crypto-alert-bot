@@ -237,5 +237,16 @@
   "h": 8,
   "due": "2026-12-14T17:00:00Z",
   "ret": null
+ },
+ "AAPLUSDT|ema_stack_dn|1797263100000": {
+  "sym": "AAPLUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 337.46,
+  "ts": "2026-12-14T16:04:11Z",
+  "h": 8,
+  "due": "2026-12-14T18:00:00Z",
+  "ret": null
  }
 }
