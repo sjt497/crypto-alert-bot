@@ -295,5 +295,27 @@
   "h": 12,
   "due": "2026-12-14T20:00:00Z",
   "ret": null
+ },
+ "DOODUSDT|ema_stack_up|1797267600000": {
+  "sym": "DOODUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.001117,
+  "ts": "2026-12-14T17:20:00Z",
+  "h": 8,
+  "due": "2026-12-14T19:15:00Z",
+  "ret": null
+ },
+ "DOODUSDT|break_20h|1797267600000": {
+  "sym": "DOODUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 0.001117,
+  "ts": "2026-12-14T17:20:00Z",
+  "h": 12,
+  "due": "2026-12-14T20:15:00Z",
+  "ret": null
  }
 }

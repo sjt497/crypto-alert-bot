@@ -322,3 +322,8 @@
 {"k": "WIFUSDT|2026-12-14T17", "ts": "2026-12-14T17:17:54Z", "sym": "WIFUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.4 < 20（对倒不够凶）"}
 {"k": "VIRTUALUSDT|2026-12-14T17", "ts": "2026-12-14T17:17:54Z", "sym": "VIRTUALUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6 < 20（对倒不够凶）"}
 {"k": "GRAMUSDT|2026-12-14T17", "ts": "2026-12-14T17:17:54Z", "sym": "GRAMUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8 < 20（对倒不够凶）"}
+{"k": "INITUSDT|2026-12-14T17", "ts": "2026-12-14T17:28:12Z", "sym": "INITUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 67, "block": "观望：等反抽（单根 5m 已跌 10.5%，追空容易被打脸）"}
+{"k": "SOXLUSDT|2026-12-14T17", "ts": "2026-12-14T17:28:12Z", "sym": "SOXLUSDT", "dir": "观望", "dir_raw": "做空", "fc": null, "wr": 50, "block": "观望：胜率 50% 不到 70%，没有止损档，不做"}
+{"k": "SHELLUSDT|2026-12-14T17", "ts": "2026-12-14T17:28:12Z", "sym": "SHELLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 5.0 < 20（对倒不够凶）"}
+{"k": "MIRAUSDT|2026-12-14T17", "ts": "2026-12-14T17:28:12Z", "sym": "MIRAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 13.5 < 20（对倒不够凶）"}
+{"k": "ARMUSDT|2026-12-14T17", "ts": "2026-12-14T17:28:12Z", "sym": "ARMUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $3.49M < $5.00M（流动性不够，滑点大）"}
