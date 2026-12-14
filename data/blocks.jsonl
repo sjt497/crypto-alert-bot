@@ -333,9 +333,8 @@
 {"k": "RAVEUSDT|2026-12-14T18", "ts": "2026-12-14T18:26:47Z", "sym": "RAVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 4.8 < 20（对倒不够凶）"}
 {"k": "NIGHTUSDT|2026-12-14T18", "ts": "2026-12-14T18:26:47Z", "sym": "NIGHTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 6.7 < 20（对倒不够凶）"}
 {"k": "SHELLUSDT|2026-12-14T18", "ts": "2026-12-14T18:41:14Z", "sym": "SHELLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 5.4 < 20（对倒不够凶）"}
-{"k": "LTCUSDT|2026-12-14T18", "ts": "2026-12-14T18:55:54Z", "sym": "LTCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3 < 20（对倒不够凶）"}
-{"k": "MIRAUSDT|2026-12-14T19", "ts": "2026-12-14T19:14:02Z", "sym": "MIRAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 14.9 < 20（对倒不够凶）"}
-{"k": "LTCUSDT|2026-12-14T19", "ts": "2026-12-14T19:14:02Z", "sym": "LTCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3 < 20（对倒不够凶）"}
-{"k": "SHELLUSDT|2026-12-14T19", "ts": "2026-12-14T19:14:02Z", "sym": "SHELLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 5.3 < 20（对倒不够凶）"}
-{"k": "UVXYUSDT|2026-12-14T19", "ts": "2026-12-14T19:14:02Z", "sym": "UVXYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.8 < 20（对倒不够凶）"}
-{"k": "RAVEUSDT|2026-12-14T19", "ts": "2026-12-14T19:14:02Z", "sym": "RAVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 4.8 < 20（对倒不够凶）"}
+{"k": "DOODUSDT|2026-12-14T19", "ts": "2026-12-14T19:04:47Z", "sym": "DOODUSDT", "dir": "观望", "dir_raw": "做多", "fc": null, "wr": 62, "block": "观望：胜率 62% 不到 70%，没有止损档，不做"}
+{"k": "LTCUSDT|2026-12-14T19", "ts": "2026-12-14T19:04:47Z", "sym": "LTCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4 < 20（对倒不够凶）"}
+{"k": "SHELLUSDT|2026-12-14T19", "ts": "2026-12-14T19:04:47Z", "sym": "SHELLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 5.4 < 20（对倒不够凶）"}
+{"k": "RAVEUSDT|2026-12-14T19", "ts": "2026-12-14T19:04:47Z", "sym": "RAVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 4.8 < 20（对倒不够凶）"}
+{"k": "MIRAUSDT|2026-12-14T19", "ts": "2026-12-14T19:04:47Z", "sym": "MIRAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 14.9 < 20（对倒不够凶）"}
