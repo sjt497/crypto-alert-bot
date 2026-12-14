@@ -327,3 +327,8 @@
 {"k": "SHELLUSDT|2026-12-14T17", "ts": "2026-12-14T17:37:31Z", "sym": "SHELLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 4.9 < 20（对倒不够凶）"}
 {"k": "MIRAUSDT|2026-12-14T17", "ts": "2026-12-14T17:37:31Z", "sym": "MIRAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 13.7 < 20（对倒不够凶）"}
 {"k": "ARMUSDT|2026-12-14T17", "ts": "2026-12-14T17:37:31Z", "sym": "ARMUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $3.64M < $5.00M（流动性不够，滑点大）"}
+{"k": "DOODUSDT|2026-12-14T18", "ts": "2026-12-14T18:26:47Z", "sym": "DOODUSDT", "dir": "观望", "dir_raw": "做多", "fc": null, "wr": 67, "block": "观望：胜率 67% 不到 70%，没有止损档，不做"}
+{"k": "STRKUSDT|2026-12-14T18", "ts": "2026-12-14T18:26:47Z", "sym": "STRKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘率 89% < 90%（大户持仓占比 88.7%；Vol/OI 33.7）"}
+{"k": "MIRAUSDT|2026-12-14T18", "ts": "2026-12-14T18:26:47Z", "sym": "MIRAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 14.1 < 20（对倒不够凶）"}
+{"k": "RAVEUSDT|2026-12-14T18", "ts": "2026-12-14T18:26:47Z", "sym": "RAVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 4.8 < 20（对倒不够凶）"}
+{"k": "NIGHTUSDT|2026-12-14T18", "ts": "2026-12-14T18:26:47Z", "sym": "NIGHTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 6.7 < 20（对倒不够凶）"}
