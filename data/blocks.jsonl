@@ -290,3 +290,8 @@
 {"k": "ZHONGJIUSDT|2026-12-14T16", "ts": "2026-12-14T16:12:38Z", "sym": "ZHONGJIUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 10.9 < 20（对倒不够凶）"}
 {"k": "COHRUSDT|2026-12-14T16", "ts": "2026-12-14T16:12:38Z", "sym": "COHRUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.5 < 20（对倒不够凶）"}
 {"k": "GRAMUSDT|2026-12-14T16", "ts": "2026-12-14T16:12:38Z", "sym": "GRAMUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7 < 20（对倒不够凶）"}
+{"k": "NESUSDT|2026-12-14T16", "ts": "2026-12-14T16:32:06Z", "sym": "NESUSDT", "dir": "观望", "dir_raw": "做多", "fc": null, "wr": 66, "block": "观望：胜率 66% 不到 70%，没有止损档，不做"}
+{"k": "OUSDT|2026-12-14T16", "ts": "2026-12-14T16:32:06Z", "sym": "OUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 7.7 < 20（对倒不够凶）"}
+{"k": "SNDKUSDT|2026-12-14T16", "ts": "2026-12-14T16:32:06Z", "sym": "SNDKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 6.5 < 20（对倒不够凶）"}
+{"k": "CROUSDT|2026-12-14T16", "ts": "2026-12-14T16:32:06Z", "sym": "CROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 11.4 < 20（对倒不够凶）"}
+{"k": "LABUSDT|2026-12-14T16", "ts": "2026-12-14T16:32:06Z", "sym": "LABUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.3 < 20（对倒不够凶）"}

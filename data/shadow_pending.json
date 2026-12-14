@@ -248,5 +248,16 @@
   "h": 8,
   "due": "2026-12-14T18:00:00Z",
   "ret": null
+ },
+ "NESUSDT|ema_stack_up|1797264000000": {
+  "sym": "NESUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.111,
+  "ts": "2026-12-14T16:23:18Z",
+  "h": 8,
+  "due": "2026-12-14T18:15:00Z",
+  "ret": null
  }
 }
