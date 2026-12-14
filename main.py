@@ -136,7 +136,9 @@ DEFAULTS: dict[str, Any] = {
         # 单日亏损熔断：当日已了结的单子亏到该比例（相对当日起始权益）就停手。
         # 价格止损 10-30% × 杠杆 3-5x → 单笔亏 5%~9% 权益（权益 1000u 下 50~90u）。
         # 所以熔断线设 10%：连错 1-2 单就停手，别把一天做成一场赌博。
+        # 单日亏损熔断（2026-12-14 主人：模拟盘取消，接实盘时再加回来）
         "max_daily_loss_pct": 10.0,
+        "daily_loss_cap_live_only": True,
         "queue_ttl_hours": 4,             # 排队超过这么久没等到位置就作废（价格早就跑了）
         # ---- 2026-12-13 权限第 4 条：硬限额写进代码 ----
         # 同向 3 单只管「几个赌注」，管不住「每个赌注多大」：实测四笔持仓名义敞口
@@ -1057,6 +1059,13 @@ def live_check(cfg: dict) -> int:
         print("  [实盘] 当前无持仓")
     print("  [实盘] 保险栓 LIVE_ARMED：%s" % ("已就位" if os.path.exists(LIVE_ARM_PATH) else "未放置（不会真发单）"))
     return 0
+
+
+def _live_mode(cfg: dict) -> bool:
+    """是否处于真发单状态：live_enabled + LIVE_ARMED 两道闸同时成立。
+    只读用途（决定风控档位开不开），不改变下单判断本身。"""
+    f = cfg.get("filters") or {}
+    return bool(f.get("live_enabled")) and os.path.exists(LIVE_ARM_PATH)
 
 
 def live_place(cfg: dict, symbol: str, side: str, qty: float, price=None,
@@ -5325,17 +5334,24 @@ def select_push(fresh: list[dict], cfg: dict, led: dict, state: dict,
     # 单日亏损熔断：每日 5 单 × 单笔亏 6%~9% 权益 = 最坏 -30%~-45%，熔断线 10%（连错 1-2 单）。
     # 每日单量限制了次数，但没限制「最坏一天亏多少」，这条补上。
     loss_cap = float(cfg["filters"].get("max_daily_loss_pct", 10.0))
+    # 2026-12-14 主人：模拟盘取消单日上限，接实盘时再启用。
+    # 理由：模拟盘要跑大量样本调参数，一天亏 10% 就停手等于把数据采集掐断；
+    # 真金白银阶段这条必须开着（下面 live 判定用两道闸，改配置也不会误放开）。
+    if bool(cfg["filters"].get("daily_loss_cap_live_only", True)) and not _live_mode(cfg):
+        loss_cap = 0.0
     day_pnl = daily_realized_pnl(led)
     eq_now = float(led.get("equity") or 0.0)
     day_start_eq = eq_now - day_pnl
     day_loss_pct = (-day_pnl / day_start_eq * 100.0) if (day_pnl < 0 and day_start_eq > 0) else 0.0
     day_block = ""
-    if day_loss_pct >= loss_cap:
+    if loss_cap > 0 and day_loss_pct >= loss_cap:
         day_quota = 0
         day_block = f"今日已亏 {day_loss_pct:.1f}% 触及单日上限 {loss_cap:.0f}%"
         print(f"  ⚠️ {day_block}，今天不再开新仓")
     elif day_quota <= 0:
         day_block = f"今日已做 {day_used}/{day_cap} 单，额度用完"
+    elif loss_cap <= 0 and day_loss_pct > 0:
+        print(f"  [模拟盘] 今日已亏 {day_loss_pct:.1f}%，单日上限只在实盘生效，继续开仓")
     # 权限第 4 条：硬限额写进代码（不写在文档里靠自觉）。
     # 单笔 6% / 日 5 单 / 日亏 10% / 同向 3 之外，再卡组合层面的两条：
     #   总名义敞口（所有未平仓的 保证金×杠杆 之和）≤ 权益 × max_gross_notional_pct%
