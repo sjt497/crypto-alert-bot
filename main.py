@@ -7653,7 +7653,13 @@ def _fc_audit(cfg: dict, dry_run: bool = False, show: bool = True) -> dict:
         if not sym or tf not in FC_HORIZON_D:
             pend.pop(k, None)
             continue
-        iv, lim = (("1h", 500) if tf in ("15m", "1h", "4h", "1d") else ("4h", 700))
+        # 15m 必须用 15m K 线判：用 1h 收盘价等于提前看到未来 40 分钟，准确率会假高
+        if tf == "15m":
+            iv, lim = "15m", 500
+        elif tf in ("1h", "4h", "1d"):
+            iv, lim = "1h", 500
+        else:
+            iv, lim = "4h", 700
         try:
             bars = fetch_klines(cfg, sym, iv, lim)
         except Exception as err:  # noqa: BLE001
