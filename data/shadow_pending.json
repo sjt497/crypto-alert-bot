@@ -349,5 +349,16 @@
   "ret": -2.954,
   "hit": false,
   "px_due": 0.001084
+ },
+ "ORCLUSDT|ema_stack_dn|1797280200000": {
+  "sym": "ORCLUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 98.3,
+  "ts": "2026-12-14T20:50:25Z",
+  "h": 8,
+  "due": "2026-12-14T22:45:00Z",
+  "ret": null
  }
 }
