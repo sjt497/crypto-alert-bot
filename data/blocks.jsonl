@@ -147,3 +147,7 @@
 {"k": "MINIMAXUSDT|2026-12-14T06", "ts": "2026-12-14T06:11:07Z", "sym": "MINIMAXUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘率 45% < 90%（大户持仓占比 44.8%；Vol/OI 26.2）"}
 {"k": "OUSDT|2026-12-14T06", "ts": "2026-12-14T06:11:07Z", "sym": "OUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.6 < 20（对倒不够凶）"}
 {"k": "CAPUSDT|2026-12-14T06", "ts": "2026-12-14T06:11:07Z", "sym": "CAPUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.9 < 20（对倒不够凶）"}
+{"k": "MONUSDT|2026-12-14T06", "ts": "2026-12-14T06:26:49Z", "sym": "MONUSDT", "dir": "观望", "fc": null, "wr": 99, "block": "观望：观望（盈亏比 0.00:1 < 2.0:1：止盈2 只有 20.0%、止损 -1"}
+{"k": "TRUMPUSDT|2026-12-14T06", "ts": "2026-12-14T06:26:49Z", "sym": "TRUMPUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.1 < 20（对倒不够凶）"}
+{"k": "GRASSUSDT|2026-12-14T06", "ts": "2026-12-14T06:26:49Z", "sym": "GRASSUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.5 < 20（对倒不够凶）"}
+{"k": "FARTCOINUSDT|2026-12-14T06", "ts": "2026-12-14T06:26:49Z", "sym": "FARTCOINUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3 < 20（对倒不够凶）"}
