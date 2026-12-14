@@ -3159,26 +3159,6 @@
    "macro": -40.4
   }
  },
- "SAPIENUSDT|15m": {
-  "sym": "SAPIENUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 60,
-  "px": 0.0382,
-  "ts": "2026-12-14T20:38:51Z",
-  "due": "2026-12-14T20:53:50Z",
-  "cap": false,
-  "factors": {
-   "mom": -52.9,
-   "ma": -93.0,
-   "vol": 16.3,
-   "oi": 2.9,
-   "news": 0.0,
-   "btc": -20.3,
-   "fund": 35.0,
-   "macro": -33.8
-  }
- },
  "SAPIENUSDT|1h": {
   "sym": "SAPIENUSDT",
   "tf": "1h",
