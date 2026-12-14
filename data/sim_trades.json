@@ -1094,10 +1094,10 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797262200000,
-   "signs_skip": 97,
-   "last_px": 0.009199,
-   "peak_px": 0.009185
+   "last_bar_ts": 1797263100000,
+   "signs_skip": 98,
+   "last_px": 0.009486,
+   "peak_px": 0.009136
   }
  ],
  "stats": {
