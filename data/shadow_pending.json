@@ -60,7 +60,9 @@
   "ts": "2026-12-14T14:56:28Z",
   "h": 8,
   "due": "2026-12-14T16:45:00Z",
-  "ret": null
+  "ret": -6.104,
+  "hit": false,
+  "px_due": 15.83
  },
  "SNXXUSDT|break_20h|1797258600000": {
   "sym": "SNXXUSDT",
@@ -93,7 +95,9 @@
   "ts": "2026-12-14T14:57:08Z",
   "h": 8,
   "due": "2026-12-14T16:45:00Z",
-  "ret": null
+  "ret": -3.21,
+  "hit": false,
+  "px_due": 153.16
  },
  "MRVLUSDT|break_20h|1797258600000": {
   "sym": "MRVLUSDT",
@@ -115,7 +119,9 @@
   "ts": "2026-12-14T14:57:13Z",
   "h": 8,
   "due": "2026-12-14T16:45:00Z",
-  "ret": null
+  "ret": -2.563,
+  "hit": false,
+  "px_due": 773.03
  },
  "MUUSDT|break_20h|1797258600000": {
   "sym": "MUUSDT",
@@ -148,7 +154,9 @@
   "ts": "2026-12-14T14:57:56Z",
   "h": 8,
   "due": "2026-12-14T16:45:00Z",
-  "ret": null
+  "ret": -1.564,
+  "hit": false,
+  "px_due": 362.44
  },
  "TSLAUSDT|break_20h|1797258600000": {
   "sym": "TSLAUSDT",
@@ -170,7 +178,9 @@
   "ts": "2026-12-14T14:58:03Z",
   "h": 8,
   "due": "2026-12-14T16:45:00Z",
-  "ret": null
+  "ret": -1.513,
+  "hit": false,
+  "px_due": 145.81
  },
  "SPCXUSDT|break_20h|1797258600000": {
   "sym": "SPCXUSDT",

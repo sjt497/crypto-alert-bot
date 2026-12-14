@@ -298,3 +298,12 @@
 {"k": "WOOUSDT|2026-12-14T16", "ts": "2026-12-14T16:47:29Z", "sym": "WOOUSDT", "dir": "观望", "dir_raw": "做空", "fc": null, "wr": 62, "block": "观望：挂单 0.012562–0.012674（近 6 根高点距 0.79%）｜阻力 "}
 {"k": "EDENUSDT|2026-12-14T16", "ts": "2026-12-14T16:47:29Z", "sym": "EDENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘率 73% < 90%（大户持仓占比 73.3%；Vol/OI 70.7）"}
 {"k": "PENGUUSDT|2026-12-14T16", "ts": "2026-12-14T16:47:29Z", "sym": "PENGUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3 < 20（对倒不够凶）"}
+{"k": "NESUSDT|2026-12-14T17", "ts": "2026-12-14T17:00:52Z", "sym": "NESUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 63, "block": "观望：持仓量 5m +15.5%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "UVXYUSDT|2026-12-14T17", "ts": "2026-12-14T17:00:52Z", "sym": "UVXYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4 < 20（对倒不够凶）"}
+{"k": "HEIUSDT|2026-12-14T17", "ts": "2026-12-14T17:00:52Z", "sym": "HEIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 11.7 < 20（对倒不够凶）"}
+{"k": "EDENUSDT|2026-12-14T17", "ts": "2026-12-14T17:00:52Z", "sym": "EDENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘率 72% < 90%（大户持仓占比 72.4%；Vol/OI 73.2）"}
+{"k": "PENGUUSDT|2026-12-14T17", "ts": "2026-12-14T17:00:52Z", "sym": "PENGUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3 < 20（对倒不够凶）"}
+{"k": "UPUSDT|2026-12-14T17", "ts": "2026-12-14T17:00:52Z", "sym": "UPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.6 < 20（对倒不够凶）"}
+{"k": "RAVEUSDT|2026-12-14T17", "ts": "2026-12-14T17:00:52Z", "sym": "RAVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 4.5 < 20（对倒不够凶）"}
+{"k": "CROUSDT|2026-12-14T17", "ts": "2026-12-14T17:00:52Z", "sym": "CROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 11.5 < 20（对倒不够凶）"}
+{"k": "CXMTUSDT|2026-12-14T17", "ts": "2026-12-14T17:00:52Z", "sym": "CXMTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4 < 20（对倒不够凶）"}
