@@ -216,6 +216,8 @@ DEFAULTS: dict[str, Any] = {
         "fc_audit_max": 8,
         "fc_tune_min_n": 24,
         "fc_tune_cooldown_h": 72.0,
+        # 影子因子（2026-12-14）：因子信号只记账、不参与打分，攒够实时样本再谈给权重
+        "shadow_factors_enabled": True,
         # 目标可达性：止盈1 不超过 24h 振幅 × 2.5
         "tp_amp_cap_mult": 2.5,
         # 股票代币天花板：正股一天走不到 20%+，按 24h 振幅夹住。
@@ -4684,6 +4686,10 @@ def assess_forecast(hit: dict, cfg: dict) -> None:
     # 预测一出来就记账（不是等下单才记）：没成交的预测也是样本，否则只统计「做了的单」，
     # 准确率会被「只做自己爱做的方向」污染，永远看不到真实基线。
     _fc_log(hit, fc)
+    try:
+        _shadow_log(hit, cfg)          # 影子模式：只记账，不影响胜率/下单
+    except Exception as err:  # noqa: BLE001
+        print(f"  [warn] 影子因子记账失败：{err}")
     # 与「适合这个币的交易周期」对应的那一档预测，才是这次交易的判据
     key = TF_KEY.get(fc.get("best_tf") or "", "4h")
     r = (fc.get("horizons") or {}).get(key) or {}
@@ -6371,6 +6377,7 @@ def sim_report(events: list[dict], led: dict, cfg: dict | None = None) -> str:
     if lines:
         lines.extend(_block_quality_lines())
         lines.extend(_fc_quality_lines())
+        lines.extend(_shadow_lines())
     return "\n".join(lines)
 
 
@@ -7542,6 +7549,223 @@ def _fc_log(hit: dict, fc: dict) -> None:
         print(f"  [warn] 写预测账本失败：{err}")
 
 
+SHADOW_PATH = os.path.join(DATA_DIR, "shadow_pending.json")
+SHADOW_STATS_PATH = os.path.join(DATA_DIR, "shadow_stats.json")
+SHADOW_KEEP = 3000              # 影子账本最多留多少条（超了按时间裁最老的）
+_SHADOW_BARS: dict = {}         # 本轮 15m K 线缓存（一个进程只跑一轮，不必过期）
+
+
+def _shadow_on(cfg: dict) -> bool:
+    return bool(factor_lib) and bool((cfg.get("filters") or {}).get("shadow_factors_enabled", True))
+
+
+def _shadow_log(hit: dict, cfg: dict) -> None:
+    """影子模式（2026-12-14 主人确认）：因子信号照实记账，但绝不参与胜率/预测/下单。
+
+    为什么单独记一遍：因子回测是「拿历史 K 线重放」，实盘是「当下这根 K 线」——
+    两者差着实时性、数据源、滑点。先攒几周实时样本，命中率站得住，再谈给权重。
+    """
+    if not _shadow_on(cfg):
+        return
+    sym = hit.get("symbol")
+    try:
+        px = float(hit.get("price") or 0.0)
+    except (TypeError, ValueError):
+        px = 0.0
+    if not sym or px <= 0:
+        return
+    bars = _SHADOW_BARS.get(sym)
+    if bars is None:
+        try:
+            bars = fetch_klines(cfg, sym, "15m", 220)
+        except Exception:  # noqa: BLE001
+            bars = []
+        _SHADOW_BARS[sym] = bars
+    if len(bars) < 80:
+        return
+    # 用「最后一根已收线」的 15m，不用还在走的那根：未收线的量只有半截，vol_z 永远不达标，
+    # 影子信号会系统性偏少（回测也是按收盘价判的，口径必须一致）。
+    i = len(bars) - 2
+    try:
+        sig_ms = int(float(bars[i][0]))
+        px = float(bars[i][4])
+    except (TypeError, ValueError, IndexError):
+        return
+    now = datetime.now(timezone.utc)
+    now_s = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    try:
+        with open(SHADOW_PATH, encoding="utf-8") as fh:
+            pend = json.load(fh)
+        if not isinstance(pend, dict):
+            pend = {}
+    except Exception:  # noqa: BLE001
+        pend = {}
+    added = 0
+    for fx in factor_lib.all_factors():
+        if str(fx.get("tf") or "15m") != "15m":
+            continue
+        try:
+            sc = factor_lib.score_at(fx, bars, i)
+        except Exception:  # noqa: BLE001
+            continue
+        if sc == 0:
+            continue
+        name = str(fx.get("name") or "")
+        if not name:
+            continue
+        # 同一 币+因子+小时 只留一条：同一根 15m 被反复扫到不该算成多个样本
+        key = f"{sym}|{name}|{sig_ms}"
+        if key in pend and (pend.get(key) or {}).get("ret") is None:
+            continue
+        h = int(fx.get("horizon") or 8)
+        pend[key] = {
+            "sym": sym, "f": name, "dir": "多" if sc > 0 else "空",
+            "score": round(float(sc), 2), "px": px, "ts": now_s, "h": h,
+            # 到期 = 信号那根收线 + h 根 15m（回测口径：close[i] → close[i+h]）
+            "due": datetime.fromtimestamp((sig_ms + (h + 1) * 900000) / 1000.0,
+                                          tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "ret": None,
+        }
+        added += 1
+    if not added:
+        return
+    if len(pend) > SHADOW_KEEP:
+        _old = sorted(pend, key=lambda x: str((pend.get(x) or {}).get("ts") or ""))
+        for k in _old[:len(pend) - SHADOW_KEEP]:
+            pend.pop(k, None)
+    try:
+        os.makedirs(DATA_DIR, exist_ok=True)
+        with open(SHADOW_PATH, "w", encoding="utf-8") as fh:
+            json.dump(pend, fh, ensure_ascii=False, indent=1)
+        print(f"  [影子因子] {sym} 记 {added} 条（只记录，不参与下单）")
+    except Exception as err:  # noqa: BLE001
+        print(f"  [warn] 写影子因子账本失败：{err}")
+
+
+def _shadow_audit(cfg: dict, dry_run: bool = False, maxn: int | None = None) -> dict:
+    """结算到期影子样本：用真实 15m K 线判因子方向对错，累计每个因子的命中率与平均收益。"""
+    if not _shadow_on(cfg):
+        return {}
+    try:
+        with open(SHADOW_PATH, encoding="utf-8") as fh:
+            pend = json.load(fh)
+        if not isinstance(pend, dict):
+            pend = {}
+    except Exception:  # noqa: BLE001
+        return {}
+    try:
+        with open(SHADOW_STATS_PATH, encoding="utf-8") as fh:
+            st = json.load(fh)
+        if not isinstance(st, dict):
+            st = {}
+    except Exception:  # noqa: BLE001
+        st = {}
+    by_f = st.setdefault("by_factor", {})
+    st.setdefault("all", {"n": 0, "ret_sum": 0.0})
+    now_s = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    limit = int(maxn if maxn is not None else (cfg["filters"].get("fc_audit_max", 8) or 8))
+    done = 0
+    for key in sorted([k for k, v in pend.items() if (v or {}).get("ret") is None],
+                      key=lambda x: str((pend.get(x) or {}).get("due") or "")):
+        if done >= limit:
+            break
+        e = pend.get(key) or {}
+        due = str(e.get("due") or "")
+        if not due or due > now_s:
+            continue
+        sym = e.get("sym")
+        try:
+            px = float(e.get("px") or 0.0)
+        except (TypeError, ValueError):
+            px = 0.0
+        if not sym or px <= 0:
+            e["ret"] = 0.0
+            continue
+        try:
+            due_ms = int(datetime.strptime(due, "%Y-%m-%dT%H:%M:%SZ")
+                         .replace(tzinfo=timezone.utc).timestamp() * 1000)
+        except ValueError:
+            e["ret"] = 0.0
+            continue
+        bars = _SHADOW_BARS.get(sym)
+        if bars is None:
+            try:
+                bars = fetch_klines(cfg, sym, "15m", 220)
+            except Exception:  # noqa: BLE001
+                bars = []
+            _SHADOW_BARS[sym] = bars
+        if len(bars) < 20:
+            continue
+        c1 = 0.0
+        for b in bars:
+            try:
+                if int(float(b[0])) >= due_ms:
+                    c1 = float(b[4])
+                    break
+            except (TypeError, ValueError, IndexError):
+                continue
+        if c1 <= 0:
+            continue                      # 还没走到到期那根，下一轮再算
+        ret = (c1 / px - 1.0) * 100.0
+        want_long = (e.get("dir") != "空")
+        hit = (ret > 0.2) if want_long else (ret < -0.2)
+        e["ret"] = round(ret, 3)
+        e["hit"] = bool(hit)
+        e["px_due"] = c1
+        al = st["all"]
+        al["n"] = int(al.get("n") or 0) + 1
+        al["ret_sum"] = round(float(al.get("ret_sum") or 0.0) + ret, 4)
+        d = by_f.setdefault(str(e.get("f") or "?"),
+                            {"n": 0, "hits": 0, "ret_sum": 0.0, "long_n": 0, "short_n": 0})
+        d["n"] = int(d.get("n") or 0) + 1
+        d["hits"] = int(d.get("hits") or 0) + (1 if hit else 0)
+        d["ret_sum"] = round(float(d.get("ret_sum") or 0.0) + ret, 4)
+        if want_long:
+            d["long_n"] = int(d.get("long_n") or 0) + 1
+        else:
+            d["short_n"] = int(d.get("short_n") or 0) + 1
+        done += 1
+    if not dry_run:
+        try:
+            os.makedirs(DATA_DIR, exist_ok=True)
+            with open(SHADOW_PATH, "w", encoding="utf-8") as fh:
+                json.dump(pend, fh, ensure_ascii=False, indent=1)
+            with open(SHADOW_STATS_PATH, "w", encoding="utf-8") as fh:
+                json.dump(st, fh, ensure_ascii=False, indent=1)
+        except Exception as err:  # noqa: BLE001
+            print(f"  [warn] 写影子因子统计失败：{err}")
+    if done:
+        print(f"  [影子因子] 结算 {done} 条")
+    return st
+
+
+def _shadow_lines(min_n: int = 10) -> list[str]:
+    """影子因子成绩单：只用来判断「够不够格给权重」，不影响任何下单逻辑。"""
+    if not os.path.exists(SHADOW_STATS_PATH):
+        return []
+    try:
+        with open(SHADOW_STATS_PATH, encoding="utf-8") as fh:
+            st = json.load(fh)
+        by_f = (st or {}).get("by_factor") or {}
+        al = (st or {}).get("all") or {}
+    except Exception:  # noqa: BLE001
+        return []
+    rows = [(k, v) for k, v in by_f.items() if int((v or {}).get("n") or 0) > 0]
+    if not rows:
+        return []
+    rows.sort(key=lambda kv: -int(kv[1].get("n") or 0))
+    al_n = int(al.get("n") or 0)
+    base = (float(al.get("ret_sum") or 0.0) / al_n) if al_n else 0.0
+    parts = []
+    for name, v in rows[:5]:
+        n = int(v.get("n") or 0)
+        acc = float(v.get("hits") or 0) / n * 100.0 if n else 0.0
+        avg = float(v.get("ret_sum") or 0.0) / n if n else 0.0
+        flag = "" if n >= min_n else "·样本少"
+        parts.append(f"{name} {acc:.0f}%(n={n}{flag}) 均收{avg:+.2f}% 超额{avg - base:+.2f}%")
+    return ["🧪 影子因子（15m，只记录不参与下单）：" + "｜".join(parts)]
+
+
 def _fc_ms(ts: str) -> int:
     try:
         return int(datetime.strptime(str(ts), "%Y-%m-%dT%H:%M:%SZ")
@@ -8046,6 +8270,8 @@ def main() -> int:
                         help="实盘自检（只读）：余额/能否下单/是否误开提币，未配 Key 时只提示")
     parser.add_argument("--forecast-audit", action="store_true",
                         help="回检到期预测并打印每个周期的方向准确率/因子边缘（预测参数迭代用）")
+    parser.add_argument("--shadow-audit", action="store_true",
+                        help="结算到期影子因子样本并打印各因子实时命中率（只记录，不影响下单）")
     parser.add_argument("--factor-list", action="store_true", help="列因子库（名称/周期/公式说明/分数）")
     parser.add_argument("--factor-add", metavar="描述或公式",
                         help="新增因子：给中文描述自动翻公式，或直接给公式（如 \"close > ema(20) and vol_z(20) > 1.5\"）")
@@ -8075,6 +8301,12 @@ def main() -> int:
 
     if args.factor_list:
         return factor_cmd_list()
+
+    if args.shadow_audit:
+        _shadow_audit(cfg, dry_run=False, maxn=400)
+        for _ln in (_shadow_lines() or ["（还没有到期影子样本：等 15m×horizon 到点再跑一次）"]):
+            print(_ln.replace("**", ""))
+        return 0
 
     if args.factor_add:
         return factor_cmd_add(args)
@@ -8319,6 +8551,7 @@ def main() -> int:
     _block_audit(cfg, args.dry_run)
     # 先回检到期预测 + 迭代权重，再进本轮预测：这样新权重当轮就生效，不用等下一轮
     _fc_audit(cfg, args.dry_run)
+    _shadow_audit(cfg, args.dry_run)
     rep, sim_events = sim_round(cfg, args.dry_run)
     # 每轮先按各币自己的亏损样本更新它的参数（连亏降仓/冷却、止损太紧放宽），
     # 再进筛选与下单——同一轮里用旧参数下单、下一轮才生效，等于晚 15 分钟。

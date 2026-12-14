@@ -302,6 +302,8 @@ filters:
   fc_audit_max: 8                 # 每轮最多回检几条到期预测（控请求量）
   fc_tune_min_n: 24               # 单周期样本达到多少条才允许自动调权重
   fc_tune_cooldown_h: 72.0        # 权重迭代冷却小时数（防过拟合到最近几笔）
+  # 影子因子（2026-12-14）：因子信号只记账、不参与打分，攒够实时样本再谈给权重
+  shadow_factors_enabled: true
   tp_amp_cap_mult: 2.5            # 可达性：止盈1 不超过 24h 振幅 × 该值
   tp_amp_mult: 0.5                # 股票代币旧止盈天花板（已被 stock_tp_amp_mult 取代，保留兼容）
   tp_min_pct: 0.8                 # 止盈距离下限
