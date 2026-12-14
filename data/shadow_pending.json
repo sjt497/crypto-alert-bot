@@ -8,7 +8,9 @@
   "ts": "2026-12-14T07:37:44Z",
   "h": 8,
   "due": "2026-12-14T09:30:00Z",
-  "ret": null
+  "ret": -2.352,
+  "hit": true,
+  "px_due": 0.05604
  },
  "MONUSDT|ema_stack_up|1797232500000": {
   "sym": "MONUSDT",
@@ -19,7 +21,9 @@
   "ts": "2026-12-14T07:37:57Z",
   "h": 8,
   "due": "2026-12-14T09:30:00Z",
-  "ret": null
+  "ret": -0.891,
+  "hit": false,
+  "px_due": 0.00745
  },
  "INITUSDT|break_20h|1797238800000": {
   "sym": "INITUSDT",

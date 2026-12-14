@@ -186,3 +186,12 @@
 {"k": "HEIUSDT|2026-12-14T09", "ts": "2026-12-14T09:28:51Z", "sym": "HEIUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 8.0 < 20（对倒不够凶）"}
 {"k": "ZAMAUSDT|2026-12-14T09", "ts": "2026-12-14T09:28:51Z", "sym": "ZAMAUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6 < 20（对倒不够凶）"}
 {"k": "XPLUSDT|2026-12-14T09", "ts": "2026-12-14T09:28:51Z", "sym": "XPLUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.7 < 20（对倒不够凶）"}
+{"k": "OUSDT|2026-12-14T11", "ts": "2026-12-14T11:01:34Z", "sym": "OUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.6 < 20（对倒不够凶）"}
+{"k": "UMAUSDT|2026-12-14T11", "ts": "2026-12-14T11:01:34Z", "sym": "UMAUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 5.1 < 20（对倒不够凶）"}
+{"k": "UVXYUSDT|2026-12-14T11", "ts": "2026-12-14T11:01:34Z", "sym": "UVXYUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5 < 20（对倒不够凶）"}
+{"k": "SNDKUSDT|2026-12-14T11", "ts": "2026-12-14T11:01:34Z", "sym": "SNDKUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.9 < 20（对倒不够凶）"}
+{"k": "TAOUSDT|2026-12-14T11", "ts": "2026-12-14T11:01:34Z", "sym": "TAOUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7 < 20（对倒不够凶）"}
+{"k": "SKHYUSDT|2026-12-14T11", "ts": "2026-12-14T11:01:34Z", "sym": "SKHYUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.7 < 20（对倒不够凶）"}
+{"k": "ANTHROPICUSDT|2026-12-14T11", "ts": "2026-12-14T11:01:34Z", "sym": "ANTHROPICUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "ASTERUSDT|2026-12-14T11", "ts": "2026-12-14T11:01:34Z", "sym": "ASTERUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3 < 20（对倒不够凶）"}
+{"k": "XPLUSDT|2026-12-14T11", "ts": "2026-12-14T11:01:34Z", "sym": "XPLUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.8 < 20（对倒不够凶）"}
