@@ -217,3 +217,6 @@
 {"k": "TAOUSDT|2026-12-14T13", "ts": "2026-12-14T13:05:43Z", "sym": "TAOUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8 < 20（对倒不够凶）"}
 {"k": "NBISUSDT|2026-12-14T13", "ts": "2026-12-14T13:05:43Z", "sym": "NBISUSDT", "dir": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $3.08M < $5.00M（流动性不够，滑点大）"}
 {"k": "ANTHROPICUSDT|2026-12-14T13", "ts": "2026-12-14T13:05:43Z", "sym": "ANTHROPICUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "BTWUSDT|2026-12-14T13", "ts": "2026-12-14T13:20:11Z", "sym": "BTWUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4 < 20（对倒不够凶）"}
+{"k": "LITEUSDT|2026-12-14T13", "ts": "2026-12-14T13:20:11Z", "sym": "LITEUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4 < 20（对倒不够凶）"}
+{"k": "CASHCATUSDT|2026-12-14T13", "ts": "2026-12-14T13:20:11Z", "sym": "CASHCATUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4 < 20（对倒不够凶）"}
