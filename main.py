@@ -4148,7 +4148,10 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
     # ---- 盈亏比闸门（2026-12-14 主人：盈利要大于或者远远大于亏损）----
     # 用真实止损距离算，不用「计划止损%」的展示值：赢面（止盈2）覆盖不了输面的单子，
     # 做一百次也只是把手续费和滑点喂给交易所。
-    _rr = (tp2_pct / sl_pct) if sl_pct > 0 else 0.0
+    # sl_pct 是带符号的（做多为负、做空为正），盈亏比只看距离，必须取绝对值，
+    # 否则所有做多单的 rr 都会算成 0、被闸门全拦成观望（12-14 首次上线就踩到）
+    _sl_abs = abs(sl_pct)
+    _rr = (tp2_pct / _sl_abs) if _sl_abs > 0 else 0.0
     hit["plan_rr"] = round(_rr, 2)
     hit["plan_rr_txt"] = f"{_rr:.2f}:1"
     _min_rr = float(f.get("min_rr", 2.0) or 0.0)
@@ -4156,7 +4159,7 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
         hit["st_dir"] = "观望"
         hit["st_plan"] = (
             f"观望（盈亏比 {_rr:.2f}:1 < {_min_rr:.1f}:1：止盈2 只有 {tp2_pct:.1f}%、"
-            f"止损 {sl_pct:.1f}%，赢面不够覆盖输面，宁可不做）")
+            f"止损 {_sl_abs:.1f}%，赢面不够覆盖输面，宁可不做）")
         hit["rr_block"] = round(_rr, 2)
         print(f"  [盈亏比] {hit.get('symbol')} {direction} {_rr:.2f}:1 不到 {_min_rr:.1f}:1 → 观望")
         return
