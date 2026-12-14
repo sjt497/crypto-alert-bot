@@ -139,3 +139,6 @@
 {"k": "OUSDT|2026-12-14T04", "ts": "2026-12-14T04:40:04Z", "sym": "OUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.0 < 20（对倒不够凶）"}
 {"k": "ENAUSDT|2026-12-14T04", "ts": "2026-12-14T04:40:04Z", "sym": "ENAUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6 < 20（对倒不够凶）"}
 {"k": "ZHONGJIUSDT|2026-12-14T04", "ts": "2026-12-14T04:40:04Z", "sym": "ZHONGJIUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 9.0 < 20（对倒不够凶）"}
+{"k": "CAPUSDT|2026-12-14T05", "ts": "2026-12-14T05:56:26Z", "sym": "CAPUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.9 < 20（对倒不够凶）"}
+{"k": "OUSDT|2026-12-14T05", "ts": "2026-12-14T05:56:26Z", "sym": "OUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.5 < 20（对倒不够凶）"}
+{"k": "DRAMUSDT|2026-12-14T05", "ts": "2026-12-14T05:56:26Z", "sym": "DRAMUSDT", "dir": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股休市（美东 00:48），不新开仓"}
