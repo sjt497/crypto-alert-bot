@@ -172,3 +172,4 @@
 {"k": "NESUSDT|2026-12-14T08", "ts": "2026-12-14T08:41:20Z", "sym": "NESUSDT", "dir": "观望", "fc": null, "wr": 62, "block": "观望：价格仍在 15m 20 均线下方，右侧没成立"}
 {"k": "ZETAUSDT|2026-12-14T08", "ts": "2026-12-14T08:41:20Z", "sym": "ZETAUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.5 < 20（对倒不够凶）"}
 {"k": "SAPIENUSDT|2026-12-14T08", "ts": "2026-12-14T08:41:20Z", "sym": "SAPIENUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘率 75% < 90%（大户持仓占比 75.3%；Vol/OI 48.0）"}
+{"k": "AAVEUSDT|2026-12-14T08", "ts": "2026-12-14T08:55:41Z", "sym": "AAVEUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7 < 20（对倒不够凶）"}
