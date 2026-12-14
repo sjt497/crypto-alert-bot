@@ -15,15 +15,15 @@
    "short_n": 0
   },
   "break_20h": {
-   "n": 1,
-   "hits": 1,
-   "ret_sum": 12.6777,
-   "long_n": 1,
+   "n": 2,
+   "hits": 2,
+   "ret_sum": 25.8696,
+   "long_n": 2,
    "short_n": 0
   }
  },
  "all": {
-  "n": 3,
-  "ret_sum": 9.4341
+  "n": 4,
+  "ret_sum": 22.626
  }
 }
