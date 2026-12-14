@@ -173,3 +173,11 @@
 {"k": "ZETAUSDT|2026-12-14T08", "ts": "2026-12-14T08:41:20Z", "sym": "ZETAUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.5 < 20（对倒不够凶）"}
 {"k": "SAPIENUSDT|2026-12-14T08", "ts": "2026-12-14T08:41:20Z", "sym": "SAPIENUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘率 75% < 90%（大户持仓占比 75.3%；Vol/OI 48.0）"}
 {"k": "AAVEUSDT|2026-12-14T08", "ts": "2026-12-14T08:55:41Z", "sym": "AAVEUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7 < 20（对倒不够凶）"}
+{"k": "NESUSDT|2026-12-14T09", "ts": "2026-12-14T09:10:19Z", "sym": "NESUSDT", "dir": "观望", "fc": null, "wr": 63, "block": "观望：持仓量 5m +7.8%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "EDENUSDT|2026-12-14T09", "ts": "2026-12-14T09:10:19Z", "sym": "EDENUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘率 68% < 90%（大户持仓占比 68.1%；Vol/OI 98.8）"}
+{"k": "WOOUSDT|2026-12-14T09", "ts": "2026-12-14T09:10:19Z", "sym": "WOOUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 16.8 < 20（对倒不够凶）"}
+{"k": "SAPIENUSDT|2026-12-14T09", "ts": "2026-12-14T09:10:19Z", "sym": "SAPIENUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘率 78% < 90%（大户持仓占比 78.2%；Vol/OI 58.8）"}
+{"k": "ATUSDT|2026-12-14T09", "ts": "2026-12-14T09:10:19Z", "sym": "ATUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘率 85% < 90%（大户持仓占比 84.8%；Vol/OI 31.1）"}
+{"k": "APTUSDT|2026-12-14T09", "ts": "2026-12-14T09:10:19Z", "sym": "APTUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0 < 20（对倒不够凶）"}
+{"k": "ZETAUSDT|2026-12-14T09", "ts": "2026-12-14T09:10:19Z", "sym": "ZETAUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.4 < 20（对倒不够凶）"}
+{"k": "LITUSDT|2026-12-14T09", "ts": "2026-12-14T09:10:19Z", "sym": "LITUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4 < 20（对倒不够凶）"}
