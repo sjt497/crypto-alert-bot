@@ -376,6 +376,32 @@ def apply_macro_weight(w: dict, key: str) -> dict:
     return w
 
 
+# 权重自迭代（2026-12-14）：main 每轮把 data/fc_tuned.json 注进来。
+# 依据是「预测到期后真实走了哪个方向」——某个因子在事后上涨的样本里平均给正分、
+# 在事后下跌的样本里平均给负分，就是有效因子，加权；反过来就是噪声，减权。
+_WEIGHT_OVERRIDES: dict = {}
+
+
+def set_weight_overrides(d) -> None:
+    global _WEIGHT_OVERRIDES
+    try:
+        _WEIGHT_OVERRIDES = dict(d or {})
+    except (TypeError, ValueError):
+        _WEIGHT_OVERRIDES = {}
+
+
+def _weights_for(key: str) -> dict:
+    w = dict(WEIGHTS.get(key) or {})
+    for k, v in (_WEIGHT_OVERRIDES.get(key) or {}).items():
+        if k not in w:
+            continue
+        try:
+            w[k] = max(0.0, float(v))
+        except (TypeError, ValueError):
+            pass
+    return w
+
+
 def _factor_macro(now: datetime | None = None):
     """宏观因子：返回 (分数, 说明)。日历给「事件风险折价」，鹰鸽姿态给「方向」。
 
@@ -587,7 +613,7 @@ def build_new_coin(cfg, hit, series_bars, price):
             "fund": f_fund if f_fund is not None else 0.0,
             "macro": f_macro, "heat": f_heat,
         }
-        w = apply_macro_weight(dict(WEIGHTS[key]), key)
+        w = apply_macro_weight(_weights_for(key), key)
         w["heat"] = 20.0                       # 新币：社区/项目热度单独算 20 分权重
         wsum = sum(v for k, v in w.items() if v > 0) or 1
         score = sum(w[k] * factors[k] for k in w) / wsum
@@ -601,6 +627,8 @@ def build_new_coin(cfg, hit, series_bars, price):
         d = "看多" if score > 10 else ("看空" if score < -10 else "震荡")
         out[key] = {
             "dir": d, "conf": round(conf), "score": round(score, 1),
+            # 因子分原样带出去：到期回检时才能算「这个因子在事后涨/跌的样本里给对了没有」
+            "factors": {fk: round(float(fv), 1) for fk, fv in factors.items()},
             "sup": sup, "res": res, "exp": round(exp_pct, 2),
             "ma": ma_tag, "label": label, "tf_class": tf_class,
             "why": f"动量 {f_mom:+.0f}/均线 {f_ma:+.0f}/量能 {f_vol:+.0f}"
@@ -722,7 +750,7 @@ def build(cfg, hit, fetch_klines, verbose: bool = False):
             "fund": f_fund if f_fund is not None else 0.0,
             "macro": f_macro,
         }
-        w = apply_macro_weight(dict(WEIGHTS[key]), key)
+        w = apply_macro_weight(_weights_for(key), key)
         wsum = sum(v for k, v in w.items() if v > 0) or 1
         score = sum(w[k] * factors[k] for k in w) / wsum
 
@@ -745,6 +773,8 @@ def build(cfg, hit, fetch_klines, verbose: bool = False):
             d = "震荡"
         out[key] = {
             "dir": d, "conf": round(conf), "score": round(score, 1),
+            # 因子分原样带出去：到期回检时才能算「这个因子在事后涨/跌的样本里给对了没有」
+            "factors": {fk: round(float(fv), 1) for fk, fv in factors.items()},
             "sup": sup, "res": res, "exp": round(exp_pct, 2),
             "ma": ma_tag, "label": label, "tf_class": tf_class,
             "why": f"动量 {f_mom:+.0f}/均线 {f_ma:+.0f}/量能 {f_vol:+.0f}"

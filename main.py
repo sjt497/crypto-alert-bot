@@ -200,6 +200,15 @@ DEFAULTS: dict[str, Any] = {
         "max_lev_default": 10.0,          # 查不到该币最大杠杆时兜底
         # 止盈 = 止损的 R 倍数：止盈1 = 1R、止盈2 = 2R（R = 价格止损%），盈亏比 1:1 / 1:2。
         "tp_r_multiples": [1.0, 2.0],
+        # 盈亏比闸门（2026-12-14 主人：盈利要远大于亏损）：止盈2 距离 ÷ 止损距离 < min_rr 直接观望
+        "min_rr": 2.0,
+        # 峰值回撤止盈：浮盈先到 giveback_arm_r 个 R 才启用；从峰值回吐 giveback_pct% 就全平
+        "giveback_arm_r": 2.0,
+        "giveback_pct": 40.0,
+        # 预测准确率闭环：每轮最多回检几条 / 单周期调参样本门槛 / 权重迭代冷却小时
+        "fc_audit_max": 8,
+        "fc_tune_min_n": 24,
+        "fc_tune_cooldown_h": 72.0,
         # 目标可达性：止盈1 不超过 24h 振幅 × 2.5
         "tp_amp_cap_mult": 2.5,
         # 股票代币天花板：正股一天走不到 20%+，按 24h 振幅夹住。
@@ -952,6 +961,25 @@ RUN_STATS: dict = {"skip": True}
 BINANCE_FUT_PROD = "https://fapi.binance.com"
 BINANCE_FUT_TEST = "https://testnet.binancefuture.com"
 LIVE_ARM_PATH = os.path.join(DATA_DIR, "LIVE_ARMED")
+
+# ---------------------------------------------------------------------------
+# 预测准确率闭环（2026-12-14 主人：每个周期的方向准确率都要能被证据检验、参数要迭代）
+#   1) 每轮把 10 个周期的预测落盘 data/fc_pending.json（每个 币+周期 只留一条未结算的）
+#   2) 到期用真实 K 线回检方向 → data/fc_audit.json（每周期命中率 + 每因子在对错两侧的贡献）
+#   3) 样本够（默认 24）就按因子边缘调该周期权重 → data/fc_tuned.json（72h 冷却，删即回滚）
+# ---------------------------------------------------------------------------
+FC_PENDING_PATH = os.path.join(DATA_DIR, "fc_pending.json")
+FC_AUDIT_PATH = os.path.join(DATA_DIR, "fc_audit.json")
+FC_TUNED_PATH = os.path.join(DATA_DIR, "fc_tuned.json")
+FC_TFS = ["15m", "1h", "4h", "1d", "3d", "1w", "1M", "3M", "6M", "1Y"]
+FC_HORIZON_D = {"15m": 0.0104, "1h": 0.0417, "4h": 0.1667, "1d": 1.0, "3d": 3.0,
+                "1w": 7.0, "1M": 30.0, "3M": 90.0, "6M": 180.0, "1Y": 365.0}
+# 月以上的预测也得能在有生之年被检验一次：到期窗口最长压到 30 天，标 cap=true 单独看
+FC_MAX_WAIT_D = 30.0
+# 死区：到期涨跌小于这个幅度算「没走出方向」，判「震荡」的算对，判方向的算错
+FC_DEADBAND = {"15m": 0.4, "1h": 0.8, "4h": 1.5, "1d": 2.5, "3d": 4.0,
+               "1w": 6.0, "1M": 10.0, "3M": 12.0, "6M": 15.0, "1Y": 20.0}
+_FC_TUNED_LOADED = False
 
 
 def _binance_keys(cfg: dict):
@@ -4073,6 +4101,23 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
     hit["plan_loss_pct"] = round(stop_pct, 1)
 
     base_px = avg_px
+    # ---- 止盈吸附结构位（2026-12-14 主人：不是「我设多少就是多少」，要按行情结构定档）----
+    # 1R 的机械目标只是骨架，真正的止盈要挂在市场认的价位上（近 20 根极值/20MA/前高前低）。
+    # 只吸附 0.6~1.6 倍距离的档位：更近的结构位会把盈亏比做坏，更远的等于没吸附。
+    _tp1_nominal = tp1_pct
+    try:
+        _supS, _resS, _ = _key_levels(hit, direction)
+    except Exception:  # noqa: BLE001
+        _supS = _resS = 0.0
+    _lvl = float((_resS if direction == "做多" else _supS) or 0.0)
+    if _lvl > 0 and base_px > 0 and ((_lvl > base_px) if direction == "做多" else (_lvl < base_px)):
+        _d_pct = abs(_lvl / base_px - 1) * 100
+        if 0.6 * _tp1_nominal <= _d_pct <= 1.6 * _tp1_nominal:
+            tp1_pct = round(_d_pct, 2)
+            tp2_pct = max(tp2_pct, tp1_pct * 2.0)   # 结构位把 1R 拉近了，2R 跟着抬，保住 2:1
+            cap_note = (cap_note or "") + (
+                f"（止盈1 吸附结构位 {fmt_price(_lvl)}：{_tp1_nominal:.1f}%→{tp1_pct:.1f}%）")
+            hit["plan_tp_cap_note"] = cap_note
     if direction == "做多":
         hit["plan_tp1"] = base_px * (1 + tp1_pct / 100)
         hit["plan_tp2"] = base_px * (1 + tp2_pct / 100)
@@ -4083,6 +4128,22 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
     hit["plan_tp2_pct"] = round(tp2_pct, 2)
     hit["plan_tp1_u"] = round(margin_u * lev * tp1_pct / 100.0, 1)
     hit["plan_tp2_u"] = round(margin_u * lev * tp2_pct / 100.0, 1)
+
+    # ---- 盈亏比闸门（2026-12-14 主人：盈利要大于或者远远大于亏损）----
+    # 用真实止损距离算，不用「计划止损%」的展示值：赢面（止盈2）覆盖不了输面的单子，
+    # 做一百次也只是把手续费和滑点喂给交易所。
+    _rr = (tp2_pct / sl_pct) if sl_pct > 0 else 0.0
+    hit["plan_rr"] = round(_rr, 2)
+    hit["plan_rr_txt"] = f"{_rr:.2f}:1"
+    _min_rr = float(f.get("min_rr", 2.0) or 0.0)
+    if _min_rr > 0 and _rr < _min_rr - 1e-6:
+        hit["st_dir"] = "观望"
+        hit["st_plan"] = (
+            f"观望（盈亏比 {_rr:.2f}:1 < {_min_rr:.1f}:1：止盈2 只有 {tp2_pct:.1f}%、"
+            f"止损 {sl_pct:.1f}%，赢面不够覆盖输面，宁可不做）")
+        hit["rr_block"] = round(_rr, 2)
+        print(f"  [盈亏比] {hit.get('symbol')} {direction} {_rr:.2f}:1 不到 {_min_rr:.1f}:1 → 观望")
+        return
 
     # 持有周期：止盈1 距离 ÷ 日振幅估几天能到（1.5 天内 1D、5 天内 3D、更久 1W）
     days = (tp1_pct / (amp24 * 0.6)) if amp24 > 0 else 3.0
@@ -4601,6 +4662,9 @@ def assess_forecast(hit: dict, cfg: dict) -> None:
     hit["fc"] = fc
     if not fc.get("ok"):
         return
+    # 预测一出来就记账（不是等下单才记）：没成交的预测也是样本，否则只统计「做了的单」，
+    # 准确率会被「只做自己爱做的方向」污染，永远看不到真实基线。
+    _fc_log(hit, fc)
     # 与「适合这个币的交易周期」对应的那一档预测，才是这次交易的判据
     key = TF_KEY.get(fc.get("best_tf") or "", "4h")
     r = (fc.get("horizons") or {}).get(key) or {}
@@ -5699,6 +5763,37 @@ def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
                         t["status"] = "closed_win"
                         t["closed_at"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
                         break
+            # ---- 峰值回撤止盈（2026-12-14 主人：方向对了让它跑，出现反抽迹象才止盈）----
+            # 机制：记录这笔单「最有利的那个价」（多=最高价，空=最低价），换算成 R。
+            # 浮盈到过 giveback_arm_r（默认 2R）之后才启用，从峰值回吐 giveback_pct（默认 40%）
+            # 就在当根收盘平掉剩余全部仓位 —— 这是「一不对立马止盈」，不等下一根 K 线。
+            # 与 10EMA 追踪不冲突：行情真结束，先被这条扫出来，回吐更少。
+            if t.get("status") == "open" and t.get("remaining", 0) > 0:
+                _best = float(t.get("peak_px") or 0.0)
+                if _is_long:
+                    _best = max(_best, hi) if _best > 0 else hi
+                else:
+                    _best = min(_best, lo) if _best > 0 else lo
+                t["peak_px"] = _best
+                _ent0 = float(t["entry"])
+                _st0 = float(t.get("stop0") or t["stop"] or 0.0)
+                _r0 = abs(_ent0 - _st0)
+                if _r0 > 0 and _best > 0:
+                    _max_r = ((_best - _ent0) if _is_long else (_ent0 - _best)) / _r0
+                    _cl_now = float(bar[4])
+                    _cur_r = ((_cl_now - _ent0) if _is_long else (_ent0 - _cl_now)) / _r0
+                    _arm_r = float(cfg["filters"].get("giveback_arm_r", 2.0) or 0.0)
+                    _gb_pct = float(cfg["filters"].get("giveback_pct", 40.0) or 0.0)
+                    if _max_r >= _arm_r > 0 and _gb_pct > 0 and _cur_r < _max_r:
+                        _gb = (_max_r - _cur_r) / _max_r * 100.0
+                        if _gb >= _gb_pct:
+                            _sim_close_leg(
+                                t, t.get("remaining", 0.0), _cl_now,
+                                f"回撤止盈（峰值 {_max_r:.1f}R → 现在 {_cur_r:.1f}R，回吐 {_gb:.0f}%）")
+                            t["status"] = "closed_win" if t.get("pnl", 0) >= 0 else "closed_loss"
+                            t["closed_at"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
+                            print(f"  [回撤止盈] {t['symbol']} 峰值 {_max_r:.1f}R 回吐 {_gb:.0f}% → 全平")
+                            break
             # 庄家出货迹象：有浮盈时命中 2 条以上（长上影 / 放量滞涨 / 连阴量增）
             # 就提前平仓出局 —— 高位派发经常一根 K 线把浮盈全吐回去，等不到止损也等不到止盈。
             if t.get("status") == "open" and t.get("remaining", 0) > 0 and not t.get("signs_done"):
@@ -6256,6 +6351,7 @@ def sim_report(events: list[dict], led: dict, cfg: dict | None = None) -> str:
     # 复盘有内容时，才顺带贴「拦截质量」：只解释做过的单，永远不知道观望在保护还是误杀
     if lines:
         lines.extend(_block_quality_lines())
+        lines.extend(_fc_quality_lines())
     return "\n".join(lines)
 
 
@@ -7384,6 +7480,274 @@ def _block_log_from_stats(cands: list) -> None:
         print(f"  [warn] 写拦截日志失败：{err}")
 
 
+def _fc_log(hit: dict, fc: dict) -> None:
+    """把一份预测的 10 个周期全部记账（同一 币+周期 只留一条未结算的，避免重复样本）。"""
+    sym = hit.get("symbol")
+    try:
+        px = float(fc.get("price") or hit.get("price") or 0.0)
+    except (TypeError, ValueError):
+        px = 0.0
+    if not sym or px <= 0:
+        return
+    try:
+        with open(FC_PENDING_PATH, encoding="utf-8") as fh:
+            pend = json.load(fh)
+        if not isinstance(pend, dict):
+            pend = {}
+    except Exception:  # noqa: BLE001
+        pend = {}
+    now = datetime.now(timezone.utc)
+    now_s = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    for tf in FC_TFS:
+        r = (fc.get("horizons") or {}).get(tf) or {}
+        if r.get("dir") not in ("看多", "看空", "震荡"):
+            continue
+        k = f"{sym}|{tf}"
+        old = pend.get(k) or {}
+        if old and str(old.get("due") or "") > now_s:
+            continue
+        full = float(FC_HORIZON_D.get(tf, 1.0))
+        due_d = min(full, FC_MAX_WAIT_D)
+        pend[k] = {
+            "sym": sym, "tf": tf, "dir": r.get("dir"), "conf": r.get("conf"),
+            "px": px, "ts": now_s,
+            "due": (now + timedelta(days=due_d)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "cap": bool(due_d < full - 1e-9),
+            "factors": r.get("factors") or {},
+        }
+    try:
+        os.makedirs(DATA_DIR, exist_ok=True)
+        with open(FC_PENDING_PATH, "w", encoding="utf-8") as fh:
+            json.dump(pend, fh, ensure_ascii=False, indent=1)
+    except Exception as err:  # noqa: BLE001
+        print(f"  [warn] 写预测账本失败：{err}")
+
+
+def _fc_ms(ts: str) -> int:
+    try:
+        return int(datetime.strptime(str(ts), "%Y-%m-%dT%H:%M:%SZ")
+                   .replace(tzinfo=timezone.utc).timestamp() * 1000)
+    except (TypeError, ValueError):
+        return 0
+
+
+def _fc_load_tuned() -> None:
+    """把 data/fc_tuned.json 注入 forecast.py（删掉这个文件即回滚到原始权重）。"""
+    global _FC_TUNED_LOADED
+    _FC_TUNED_LOADED = True
+    if forecast_mod is None:
+        return
+    try:
+        with open(FC_TUNED_PATH, encoding="utf-8") as fh:
+            t = json.load(fh)
+    except Exception:  # noqa: BLE001
+        return
+    bt = (t or {}).get("by_tf") or {}
+    if not bt:
+        return
+    forecast_mod.set_weight_overrides(bt)
+    print("  [预测权重] 已加载 data/fc_tuned.json：" +
+          "、".join(f"{k}({len(v)} 因子)" for k, v in bt.items()))
+
+
+def _fc_tune(aud: dict, cfg: dict, dry_run: bool = False) -> None:
+    """按因子边缘迭代权重：因子在事后上涨的样本里平均给正分 = 有效，加权重；反之减权重。"""
+    f = cfg.get("filters") or {}
+    min_n = int(f.get("fc_tune_min_n", 24) or 24)
+    cool_h = float(f.get("fc_tune_cooldown_h", 72) or 0.0)
+    if forecast_mod is None:
+        return
+    try:
+        with open(FC_TUNED_PATH, encoding="utf-8") as fh:
+            tuned = json.load(fh) or {}
+    except Exception:  # noqa: BLE001
+        tuned = {}
+    last = str(tuned.get("ts") or "")
+    if last and cool_h > 0:
+        _lm = _fc_ms(last)
+        if _lm and (time.time() * 1000 - _lm) < cool_h * 3600_000:
+            return
+    by_tf = aud.get("by_tf") or {}
+    by_f = aud.get("by_factor") or {}
+    out = {}
+    for tf in FC_TFS:
+        st = by_tf.get(tf) or {}
+        n_tf = int(st.get("n") or 0)
+        if n_tf < min_n:
+            continue
+        base = dict(forecast_mod.WEIGHTS.get(tf) or {})
+        if not base:
+            continue
+        ft = by_f.get(tf) or {}
+        new = {}
+        for k, w0 in base.items():
+            d = ft.get(k) or {}
+            n = int(d.get("n") or 0)
+            w1 = float(w0)
+            if n >= 12:
+                edge = float(d.get("s") or 0.0) / n      # 因子分 × 真实方向 的均值
+                if w0 <= 0:
+                    # 原本没权重（如短周期的宏观）但边缘确实为正 → 给一档，别让它永远上不了桌
+                    if edge >= 3.0 and n >= 20:
+                        w1 = min(8.0, edge)
+                elif abs(edge) >= 2.0:
+                    # edge 10 分 ≈ 权重 ±25%（封顶 ±30%），样本越多越敢动
+                    adj = max(-0.30, min(0.30, edge / 40.0 * min(1.0, n / 40.0)))
+                    w1 = w0 * (1.0 + adj)
+            new[k] = max(0.0, min(60.0, round(w1, 2)))
+        # 归一化回 100（权重口径不变，只改相对大小）
+        s = sum(new.values())
+        if s <= 0:
+            continue
+        new = {k: round(v * 100.0 / s, 2) for k, v in new.items()}
+        if any(abs(new[k] - float(base[k])) > 0.5 for k in base):
+            out[tf] = new
+    if not out:
+        return
+    doc = {"ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+           "by_tf": out, "note": "由 fc_audit 的因子边缘自动生成，删掉本文件即回滚"}
+    if not dry_run:
+        try:
+            with open(FC_TUNED_PATH, "w", encoding="utf-8") as fh:
+                json.dump(doc, fh, ensure_ascii=False, indent=1)
+        except Exception as err:  # noqa: BLE001
+            print(f"  [warn] 写预测权重失败：{err}")
+    forecast_mod.set_weight_overrides(out)
+    print("  [预测权重] 已迭代：" + "、".join(
+        f"{tf}({', '.join(f'{k} {forecast_mod.WEIGHTS[tf][k]}→{v}' for k, v in w.items())})"
+        for tf, w in out.items()))
+
+
+def _fc_audit(cfg: dict, dry_run: bool = False) -> dict:
+    """到期回检：真实走了哪个方向，预测对了没有；累计每周期准确率与因子边缘。"""
+    global _FC_TUNED_LOADED
+    if not _FC_TUNED_LOADED:
+        _fc_load_tuned()
+    f = cfg.get("filters") or {}
+    maxn = int(f.get("fc_audit_max", 8) or 8)
+    try:
+        with open(FC_PENDING_PATH, encoding="utf-8") as fh:
+            pend = json.load(fh)
+        if not isinstance(pend, dict):
+            pend = {}
+    except Exception:  # noqa: BLE001
+        pend = {}
+    try:
+        with open(FC_AUDIT_PATH, encoding="utf-8") as fh:
+            aud = json.load(fh)
+        if not isinstance(aud, dict):
+            aud = {}
+    except Exception:  # noqa: BLE001
+        aud = {}
+    by_tf = aud.setdefault("by_tf", {})
+    by_f = aud.setdefault("by_factor", {})
+    now_s = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    done = 0
+    for k in sorted(pend.keys(), key=lambda x: str((pend.get(x) or {}).get("due") or "")):
+        if done >= maxn:
+            break
+        e = pend.get(k) or {}
+        if str(e.get("due") or "") > now_s:
+            continue
+        sym, tf = e.get("sym"), e.get("tf")
+        if not sym or tf not in FC_HORIZON_D:
+            pend.pop(k, None)
+            continue
+        iv, lim = (("1h", 500) if tf in ("15m", "1h", "4h", "1d") else ("4h", 700))
+        try:
+            bars = fetch_klines(cfg, sym, iv, lim)
+        except Exception as err:  # noqa: BLE001
+            print(f"  [预测回检] {sym} 取 K 线失败：{err}")
+            continue
+        if not bars:
+            continue
+        due_ms = _fc_ms(e.get("due"))
+        px0 = float(e.get("px") or 0.0)
+        px1 = None
+        for b in bars:
+            try:
+                bts = int(b[0])
+            except (TypeError, ValueError, IndexError):
+                continue
+            if bts <= due_ms:
+                px1 = float(b[4])
+            else:
+                break
+        if px1 is None or px0 <= 0:
+            continue                     # 目标那根 K 线还没出来，下轮再算
+        ret = (px1 / px0 - 1.0) * 100.0
+        band = float(FC_DEADBAND.get(tf, 2.0))
+        real = "涨" if ret > band else ("跌" if ret < -band else "平")
+        pred = str(e.get("dir") or "")
+        ok = (real == "涨") if pred == "看多" else ((real == "跌") if pred == "看空" else (real == "平"))
+        s = by_tf.setdefault(tf, {"n": 0, "hit": 0, "miss": 0, "flat": 0, "ret_sum": 0.0})
+        s["n"] = int(s.get("n") or 0) + 1
+        s["hit" if ok else "miss"] = int(s.get("hit" if ok else "miss") or 0) + 1
+        if real == "平":
+            s["flat"] = int(s.get("flat") or 0) + 1
+        s["ret_sum"] = round(float(s.get("ret_sum") or 0.0) + ret, 3)
+        s["acc"] = round(int(s["hit"]) / max(1, int(s["n"])) * 100, 1)
+        s["ts"] = now_s
+        sign = 1 if real == "涨" else (-1 if real == "跌" else 0)
+        if sign:
+            ft = by_f.setdefault(tf, {})
+            for fk, fv in (e.get("factors") or {}).items():
+                try:
+                    fv = float(fv)
+                except (TypeError, ValueError):
+                    continue
+                if abs(fv) < 1e-9:
+                    continue
+                d = ft.setdefault(fk, {"n": 0, "s": 0.0})
+                d["n"] = int(d.get("n") or 0) + 1
+                d["s"] = round(float(d.get("s") or 0.0) + fv * sign, 2)
+        aud.setdefault("recent", []).append(
+            {"k": k, "dir": pred, "real": real, "ret": round(ret, 2), "ok": bool(ok), "ts": now_s})
+        aud["recent"] = aud["recent"][-300:]
+        pend.pop(k, None)
+        done += 1
+    aud["updated"] = now_s
+    if done:
+        print(f"  [预测回检] 结算 {done} 条到期预测")
+    if done and not dry_run:
+        try:
+            os.makedirs(DATA_DIR, exist_ok=True)
+            with open(FC_PENDING_PATH, "w", encoding="utf-8") as fh:
+                json.dump(pend, fh, ensure_ascii=False, indent=1)
+            with open(FC_AUDIT_PATH, "w", encoding="utf-8") as fh:
+                json.dump(aud, fh, ensure_ascii=False, indent=1)
+        except Exception as err:  # noqa: BLE001
+            print(f"  [warn] 写预测回检失败：{err}")
+    if done:
+        _fc_tune(aud, cfg, dry_run)
+        for _ln in _fc_quality_lines():
+            print("  " + _ln.replace("━━━━━━━━━━━━━━━━━━", "").replace("**", ""))
+    return aud
+
+
+def _fc_quality_lines() -> list[str]:
+    """复盘里那一行：每个周期的方向准确率（括号是样本数）。没有样本就不吹牛。"""
+    try:
+        with open(FC_AUDIT_PATH, encoding="utf-8") as fh:
+            aud = json.load(fh) or {}
+    except Exception:  # noqa: BLE001
+        return []
+    by_tf = aud.get("by_tf") or {}
+    rows = []
+    for tf in FC_TFS:
+        st = by_tf.get(tf) or {}
+        n = int(st.get("n") or 0)
+        if n < 1:
+            continue
+        acc = float(st.get("acc") or 0.0)
+        mark = "✅" if acc >= 90 else ("🟡" if acc >= 60 else "🔴")
+        rows.append(f"{tf} {acc:.0f}%{mark}({n})")
+    if not rows:
+        return []
+    return ["━━━━━━━━━━━━━━━━━━",
+            "🎯 **预测方向准确率**（到期回检，括号=样本）　" + "　".join(rows)]
+
+
 def _block_audit(cfg: dict, dry_run: bool = False) -> None:
     """给「没做的单」也做归因：拦下之后 4 小时走了多少，用同一把尺子量拦截质量。
 
@@ -7515,6 +7879,8 @@ def main() -> int:
     parser.add_argument("--macro-reset", action="store_true", help="清空宏观证据池（回到中性）")
     parser.add_argument("--live-check", action="store_true",
                         help="实盘自检（只读）：余额/能否下单/是否误开提币，未配 Key 时只提示")
+    parser.add_argument("--forecast-audit", action="store_true",
+                        help="回检到期预测并打印每个周期的方向准确率/因子边缘（预测参数迭代用）")
     parser.add_argument("--close", metavar="SYMBOL",
                         help="按市价手动平掉该币的未平仓模拟单（可逗号分隔多个），写归因并推群")
     args = parser.parse_args()
@@ -7532,6 +7898,12 @@ def main() -> int:
 
     if args.live_check:
         return live_check(cfg)
+
+    if args.forecast_audit:
+        _fc_audit(cfg, dry_run=False)
+        for _ln in _fc_quality_lines():
+            print(_ln.replace("━━━━━━━━━━━━━━━━━━", ""))
+        return 0
 
     if args.close:
         return _manual_close(cfg, args.close, args.dry_run)
@@ -7761,6 +8133,8 @@ def main() -> int:
     global _RUNLOG_ON
     _RUNLOG_ON = True
     _block_audit(cfg, args.dry_run)
+    # 先回检到期预测 + 迭代权重，再进本轮预测：这样新权重当轮就生效，不用等下一轮
+    _fc_audit(cfg, args.dry_run)
     rep, sim_events = sim_round(cfg, args.dry_run)
     # 每轮先按各币自己的亏损样本更新它的参数（连亏降仓/冷却、止损太紧放宽），
     # 再进筛选与下单——同一轮里用旧参数下单、下一轮才生效，等于晚 15 分钟。
