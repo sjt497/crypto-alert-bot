@@ -215,27 +215,5 @@
   "h": 12,
   "due": "2026-12-14T17:45:00Z",
   "ret": null
- },
- "MSTRUSDT|ema_stack_dn|1797259500000": {
-  "sym": "MSTRUSDT",
-  "f": "ema_stack_dn",
-  "dir": "空",
-  "score": -2.0,
-  "px": 60.83,
-  "ts": "2026-12-14T15:08:54Z",
-  "h": 8,
-  "due": "2026-12-14T17:00:00Z",
-  "ret": null
- },
- "NVDAUSDT|ema_stack_dn|1797259500000": {
-  "sym": "NVDAUSDT",
-  "f": "ema_stack_dn",
-  "dir": "空",
-  "score": -2.0,
-  "px": 127.46,
-  "ts": "2026-12-14T15:09:11Z",
-  "h": 8,
-  "due": "2026-12-14T17:00:00Z",
-  "ret": null
  }
 }

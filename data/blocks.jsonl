@@ -265,12 +265,9 @@
 {"k": "AKEUSDT|2026-12-14T15", "ts": "2026-12-14T15:07:00Z", "sym": "AKEUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4 < 20（对倒不够凶）"}
 {"k": "ZECUSDT|2026-12-14T15", "ts": "2026-12-14T15:07:00Z", "sym": "ZECUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.4 < 20（对倒不够凶）"}
 {"k": "CAPUSDT|2026-12-14T15", "ts": "2026-12-14T15:07:00Z", "sym": "CAPUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 4.5 < 20（对倒不够凶）"}
-{"k": "WOOUSDT|2026-12-14T15", "ts": "2026-12-14T15:17:44Z", "sym": "WOOUSDT", "dir": "观望", "fc": null, "wr": 52, "block": "观望：费率 -0.386% 空头极度拥挤，做空易被轧空"}
-{"k": "NESUSDT|2026-12-14T15", "ts": "2026-12-14T15:17:44Z", "sym": "NESUSDT", "dir": "观望", "fc": null, "wr": 61, "block": "观望：持仓量 5m +13.2%（Gate）但现货没放量，疑似空头挤压/诱多"}
-{"k": "OUSDT|2026-12-14T15", "ts": "2026-12-14T15:17:44Z", "sym": "OUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 6.6 < 20（对倒不够凶）"}
-{"k": "HOODUSDT|2026-12-14T15", "ts": "2026-12-14T15:17:44Z", "sym": "HOODUSDT", "dir": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $2.52M < $5.00M（流动性不够，滑点大）"}
-{"k": "AMZNUSDT|2026-12-14T15", "ts": "2026-12-14T15:17:44Z", "sym": "AMZNUSDT", "dir": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $3.39M < $5.00M（流动性不够，滑点大）"}
-{"k": "ZHIPUUSDT|2026-12-14T15", "ts": "2026-12-14T15:17:44Z", "sym": "ZHIPUUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 11.3 < 20（对倒不够凶）"}
-{"k": "CFXUSDT|2026-12-14T15", "ts": "2026-12-14T15:37:38Z", "sym": "CFXUSDT", "dir": "观望", "fc": null, "wr": 54, "block": "观望：费率 -0.139% 空头极度拥挤，做空易被轧空"}
-{"k": "BASEDUSDT|2026-12-14T15", "ts": "2026-12-14T15:37:38Z", "sym": "BASEDUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 10.4 < 20（对倒不够凶）"}
-{"k": "GRAMUSDT|2026-12-14T15", "ts": "2026-12-14T15:37:38Z", "sym": "GRAMUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7 < 20（对倒不够凶）"}
+{"k": "WOOUSDT|2026-12-14T15", "ts": "2026-12-14T15:27:39Z", "sym": "WOOUSDT", "dir": "观望", "fc": null, "wr": 52, "block": "观望：费率 -0.339% 空头极度拥挤，做空易被轧空"}
+{"k": "CFXUSDT|2026-12-14T15", "ts": "2026-12-14T15:27:39Z", "sym": "CFXUSDT", "dir": "观望", "fc": null, "wr": 55, "block": "观望：费率 -0.139% 空头极度拥挤，做空易被轧空"}
+{"k": "BASEDUSDT|2026-12-14T15", "ts": "2026-12-14T15:27:39Z", "sym": "BASEDUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 10.0 < 20（对倒不够凶）"}
+{"k": "OUSDT|2026-12-14T15", "ts": "2026-12-14T15:27:39Z", "sym": "OUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 6.7 < 20（对倒不够凶）"}
+{"k": "GRAMUSDT|2026-12-14T15", "ts": "2026-12-14T15:27:39Z", "sym": "GRAMUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7 < 20（对倒不够凶）"}
+{"k": "HOODUSDT|2026-12-14T15", "ts": "2026-12-14T15:47:26Z", "sym": "HOODUSDT", "dir": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $2.91M < $5.00M（流动性不够，滑点大）"}
