@@ -119,3 +119,17 @@
 {"k": "ENAUSDT|2026-12-14T03", "ts": "2026-12-14T03:48:32Z", "sym": "ENAUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5 < 20（对倒不够凶）"}
 {"k": "HYPEUSDT|2026-12-14T03", "ts": "2026-12-14T03:48:32Z", "sym": "HYPEUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4 < 20（对倒不够凶）"}
 {"k": "CXMTUSDT|2026-12-14T03", "ts": "2026-12-14T03:48:32Z", "sym": "CXMTUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8 < 20（对倒不够凶）"}
+{"k": "INITUSDT|2026-12-14T04", "ts": "2026-12-14T04:02:42Z", "sym": "INITUSDT", "dir": "观望", "fc": null, "wr": 56, "block": "观望：等反抽（单根 5m 已跌 9.0%，追空容易被打脸）"}
+{"k": "RIVERUSDT|2026-12-14T04", "ts": "2026-12-14T04:02:42Z", "sym": "RIVERUSDT", "dir": "观望", "fc": null, "wr": 61, "block": "观望：15m 振幅 11.2% 却收在区间 27% 位置，插针风险"}
+{"k": "PONSUSDT|2026-12-14T04", "ts": "2026-12-14T04:02:42Z", "sym": "PONSUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0 < 20（对倒不够凶）"}
+{"k": "ZAMAUSDT|2026-12-14T04", "ts": "2026-12-14T04:02:42Z", "sym": "ZAMAUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6 < 20（对倒不够凶）"}
+{"k": "ZROUSDT|2026-12-14T04", "ts": "2026-12-14T04:02:42Z", "sym": "ZROUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4 < 20（对倒不够凶）"}
+{"k": "TIAUSDT|2026-12-14T04", "ts": "2026-12-14T04:02:42Z", "sym": "TIAUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8 < 20（对倒不够凶）"}
+{"k": "SUIUSDT|2026-12-14T04", "ts": "2026-12-14T04:02:42Z", "sym": "SUIUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6 < 20（对倒不够凶）"}
+{"k": "TRUMPUSDT|2026-12-14T04", "ts": "2026-12-14T04:02:42Z", "sym": "TRUMPUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.9 < 20（对倒不够凶）"}
+{"k": "HYPEUSDT|2026-12-14T04", "ts": "2026-12-14T04:02:42Z", "sym": "HYPEUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4 < 20（对倒不够凶）"}
+{"k": "SHIBUSDT|2026-12-14T04", "ts": "2026-12-14T04:02:42Z", "sym": "SHIBUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.8 < 20（对倒不够凶）"}
+{"k": "XRPUSDT|2026-12-14T04", "ts": "2026-12-14T04:02:42Z", "sym": "XRPUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8 < 20（对倒不够凶）"}
+{"k": "CXMTUSDT|2026-12-14T04", "ts": "2026-12-14T04:02:42Z", "sym": "CXMTUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8 < 20（对倒不够凶）"}
+{"k": "ZECUSDT|2026-12-14T04", "ts": "2026-12-14T04:02:42Z", "sym": "ZECUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.5 < 20（对倒不够凶）"}
+{"k": "FARTCOINUSDT|2026-12-14T04", "ts": "2026-12-14T04:02:42Z", "sym": "FARTCOINUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3 < 20（对倒不够凶）"}
