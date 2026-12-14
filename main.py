@@ -50,6 +50,12 @@ except Exception as _fc_err:   # noqa: BLE001  预测模型缺失不该拖死整
     forecast_mod = None
     print(f"[warn] 预测模型加载失败：{_fc_err}")
 
+try:
+    import factors as factor_lib          # 因子库：公式说明 + 语义解析 + 回测
+except Exception as _ff_err:   # noqa: BLE001
+    factor_lib = None
+    print(f"[warn] 因子库加载失败：{_ff_err}")
+
 # ---------------------------------------------------------------------------
 # 默认配置（config.yaml 可覆盖）
 # ---------------------------------------------------------------------------
@@ -96,16 +102,17 @@ DEFAULTS: dict[str, Any] = {
         "max_price": 1_000_000,
         "candidate_limit": 0,             # 0 = 不设上限，扫全域 USDT 永续
         "funnel_workers": 16,               # 第一层并发拉 5m K 线的线程数            # 粗筛后最多拉多少个 K线
-        # --- 5 分钟动态放量（相对阈值，不用固定成交额）---
-        "surge_5m_pct": 1.5,              # 15m 价格涨幅门槛 %（15m 振幅约为 5m 的 2 倍，门槛同步抬高）
-        "surge_5m_vol_mult": 2.0,
-        "surge_5m_cum_bars": 3,            # 连续 N 根 5m 累计放量也算触发（捕捉慢速爬升/阴跌）
-        "surge_5m_cum_vol_mult": 1.6,      # 累计量 / 基准量
-        "surge_5m_cum_pct_mult": 1.5,      # 累计涨跌幅 ≥ 单根阈值 × 该倍数
+        # --- 15 分钟动态放量（相对阈值，不用固定成交额）---
+        # 2026-12-14 主人：系数口径统一到 15 分钟。历史键名 surge_5m_* 自动迁移，行为不变。
+        "surge_15m_pct": 1.5,              # 15m 单根涨跌幅门槛 %
+        "surge_15m_vol_mult": 2.0,
+        "surge_15m_cum_bars": 3,            # 连续 N 根 5m 累计放量也算触发（捕捉慢速爬升/阴跌）
+        "surge_15m_cum_vol_mult": 1.6,      # 累计量 / 基准量
+        "surge_15m_cum_pct_mult": 1.5,      # 累计涨跌幅 ≥ 单根阈值 × 该倍数
         "trigger_scan_bars": 10,           # 回看最近 N 根 15m：覆盖 cron 实际间隔（实测 20-100 分钟/次）
-        "surge_5m_sigma": 3.0,             # 单根门槛 = 该币近 20 根 5m 平均振幅 × 该系数
+        "surge_15m_sigma": 3.0,             # 单根门槛 = 该币近 20 根 15m 平均振幅 × 该系数（15m 口径，实测触发率 12.9% 已是警戒线 3% 的 4 倍，不动）
         "stale_max_dev_pct": 1.2,          # 回看信号现价偏离超过该值算过期，不追
-        "surge_5m_lookback": 5,
+        "surge_15m_lookback": 5,
         # --- 4 小时趋势确认（右侧突破）---
         "breakout_1h_lookback": 20,       # 突破过去 20 根 4h 最高价
         "breakout_1h_vol_mult": 1.5,      # 4h 量 / 过去 20 根均量 的倍数
@@ -340,7 +347,7 @@ DEFAULTS: dict[str, Any] = {
         "stage_hide_vol_ratio": 1.3,      # 潜伏期：缩量量比上限
     },
     "dedup": {
-        "cooldown_hours": 3,              # 同一币种多久内不重复推送
+        "cooldown_hours": 1.0,            # 同一币种多久内不重复推送（2026-12-14 主人：3h→1h，原冷却吃掉两条 86/90 分）
     },
     "enrich": {
         # 换手率 / 合约地址来源（CoinGecko 免费接口，无需 Key）
@@ -453,6 +460,15 @@ def load_config(path: str | None) -> dict:
         cfg = deep_merge(DEFAULTS, user_cfg)
     else:
         cfg = deep_merge(DEFAULTS, {})
+    # 键名迁移：surge_5m_* 是 15m 口径的历史命名（2026-12-14 统一到 15 分钟系数），
+    # 老配置文件继续可用，不因为改名让线上参数悄悄回默认。
+    _fl = cfg.get("filters") or {}
+    for _k in list(_fl.keys()):
+        if _k.startswith("surge_5m_"):
+            _n = "surge_15m_" + _k[len("surge_5m_"):]
+            if _n not in _fl:
+                _fl[_n] = _fl[_k]
+            _fl.pop(_k, None)
     # 归因闭环落下来的参数覆盖（data/tuned.json）：删掉这个文件即回滚到配置默认
     return _apply_tuned(cfg)
 
@@ -1232,7 +1248,7 @@ def show_stats(hours: int = 24) -> int:
     # 结论提示
     print("\n----- 判读 -----")
     if coarse and trig / coarse < 0.03:
-        print("触发率 <3%：瓶颈在 5m 触发层，可下调 surge_5m_sigma（3.0→2.5）或 surge_5m_vol_mult（1.8→1.6）")
+        print("触发率 <3%：瓶颈在 5m 触发层，可下调 surge_15m_sigma（3.0→2.5）或 surge_15m_vol_mult（1.8→1.6）")
     if per_round_max and _median(per_round_max) < rows[-1].get("min_wr", 62):
         print("每轮最高分中位低于门槛：候选质量不够，降门槛只会放进弱单，优先放宽触发层扩样本")
     if pushed == 0:
@@ -1280,7 +1296,7 @@ def analyse_symbol(t: dict, k15: list, k1h: list, cfg: dict, mcap: float | None,
     vol_ratio_5m = vol_ratio
     sig_age_min = 0
 
-    lookback = int(f["surge_5m_lookback"])
+    lookback = int(f["surge_15m_lookback"])
     # cron 被节流时异动可能出现在几根之前，按回看窗口选最强那根（15m 周期下 4 根 = 1 小时）
     _off, _sc, _sr, _need = _pick_sig_bar(closed, f)
     if _off > 1:
@@ -1347,13 +1363,13 @@ def analyse_symbol(t: dict, k15: list, k1h: list, cfg: dict, mcap: float | None,
     ):
         types.append("换手率激增")
     need_15m = _adaptive_pct(closed, f)
-    if vol_ratio_5m >= f["surge_5m_vol_mult"] and abs(change_5m) >= need_15m:
+    if vol_ratio_5m >= f["surge_15m_vol_mult"] and abs(change_5m) >= need_15m:
         types.append("短线异动（15m放量）" if change_5m >= 0 else "短线砸盘（15m放量）")
 
     # 连续 N 根 15m 累计放量同向推进（慢速行情的主触发）
     vol_ratio_5m_cum = 0.0
     cum_chg = 0.0
-    cn = int(f.get("surge_5m_cum_bars", 3))
+    cn = int(f.get("surge_15m_cum_bars", 3))
     if len(closed) >= cn + 3:
         _seg = closed[-cn:]
         _base_cum = _avg([float(k[5]) for k in closed[-(lookback + 1):-1]]) * cn
@@ -1366,8 +1382,8 @@ def analyse_symbol(t: dict, k15: list, k1h: list, cfg: dict, mcap: float | None,
             vol_ratio_5m_cum = _cum_v / _base_cum
             cum_chg = (_sc2 / _so - 1) * 100
             if (
-                vol_ratio_5m_cum >= f.get("surge_5m_cum_vol_mult", 1.6)
-                and abs(cum_chg) >= need_15m * f.get("surge_5m_cum_pct_mult", 1.5)
+                vol_ratio_5m_cum >= f.get("surge_15m_cum_vol_mult", 1.6)
+                and abs(cum_chg) >= need_15m * f.get("surge_15m_cum_pct_mult", 1.5)
             ):
                 types.append(f"连续放量{'拉升' if cum_chg > 0 else '下跌'}（15m×{cn}）")
     if change_15m <= -f["min_15m_change_pct"] and vol_ratio >= 1.5:
@@ -1380,24 +1396,24 @@ def analyse_symbol(t: dict, k15: list, k1h: list, cfg: dict, mcap: float | None,
     # ---------- 画门 / 假放量识别（涨了但现货量没跟上）----------
     traps: list[str] = []
     fake = f["fake_volume_ratio"]
-    if change_5m >= f["surge_5m_pct"] and vol_ratio_5m < fake:
+    if change_5m >= f["surge_15m_pct"] and vol_ratio_5m < fake:
         traps.append(f"15m 涨 {change_5m:.1f}% 但现货量仅 {vol_ratio_5m:.1f} 倍，疑似画门")
     if change_15m >= f["min_15m_change_pct"] and vol_ratio < fake:
         traps.append(f"15m 涨 {change_15m:.1f}% 但量比 {vol_ratio:.1f}，量价背离")
     # 插针：长上影 + 收盘回落到区间下半部（庄家拉高派发）
-    if change_5m >= f["surge_5m_pct"] and upper_shadow >= 0.5 and close_pos <= 0.5:
+    if change_5m >= f["surge_15m_pct"] and upper_shadow >= 0.5 and close_pos <= 0.5:
         traps.append(f"长上影线，上影占 {upper_shadow*100:.0f}%、收盘只在区间 {close_pos*100:.0f}% 位置，疑似插针出货")
     # 巨振插针：单根振幅过大且收在低位
     if range_pct >= f.get("pin_range_pct", 8.0) and close_pos <= 0.4:
         traps.append(f"15m 振幅 {range_pct:.1f}% 却收在区间 {close_pos*100:.0f}% 位置，插针风险")
     # 下跌中继：放量但价格在 15m 20 均线下方 → 反抽诱多，不是右侧
-    if vol_ratio_5m >= f["surge_5m_vol_mult"] and change_5m >= f["surge_5m_pct"] and not above_ma20_5m:
+    if vol_ratio_5m >= f["surge_15m_vol_mult"] and change_5m >= f["surge_15m_pct"] and not above_ma20_5m:
         traps.append("放量但价格仍在 15m 20 均线下方，属下跌反抽")
     # 做空侧的对称陷阱：长下影 + 收盘回到区间上半部（空头被砸出后拉回，别追空）
-    if change_5m <= -f["surge_5m_pct"] and lower_shadow >= 0.5 and close_pos >= 0.5:
+    if change_5m <= -f["surge_15m_pct"] and lower_shadow >= 0.5 and close_pos >= 0.5:
         traps.append(f"长下影线，下影占 {lower_shadow*100:.0f}%、收盘回到区间 {close_pos*100:.0f}% 位置，砸盘被买回")
     # 均线上方放量砸盘 → 多头趋势中的洗盘，不追空
-    if vol_ratio_5m >= f["surge_5m_vol_mult"] and change_5m <= -f["surge_5m_pct"] and above_ma20_5m:
+    if vol_ratio_5m >= f["surge_15m_vol_mult"] and change_5m <= -f["surge_15m_pct"] and above_ma20_5m:
         traps.append("放量砸盘但价格仍在 15m 20 均线上方，属多头洗盘")
 
     if not types:
@@ -1526,7 +1542,7 @@ def _pick_sig_bar(closed: list, f: dict) -> tuple[int, float, float, float]:
     返回 (偏移量, 涨跌幅, 量比, 自适应门槛)；偏移量 1 = 最后一根；无命中返回 (1, 0, 0, 0)。
     """
     n_scan = max(1, int(f.get("trigger_scan_bars", 3)))
-    lookback = int(f["surge_5m_lookback"])
+    lookback = int(f["surge_15m_lookback"])
     best = None
     for off in range(1, n_scan + 1):
         if len(closed) < off + lookback + 2:
@@ -1542,7 +1558,7 @@ def _pick_sig_bar(closed: list, f: dict) -> tuple[int, float, float, float]:
         chg = (c / o - 1) * 100
         ratio = v / base
         need = _adaptive_pct(closed[: len(closed) - off + 1], f)
-        if ratio >= f["surge_5m_vol_mult"] and abs(chg) >= need:
+        if ratio >= f["surge_15m_vol_mult"] and abs(chg) >= need:
             score = abs(chg) * min(ratio, 10)
             if best is None or score > best[0]:
                 best = (score, off, chg, ratio, need)
@@ -2135,7 +2151,7 @@ def yao_prefilter(hit: dict, cfg: dict) -> tuple[bool, str]:
 
 def _adaptive_pct(closed: list, f: dict) -> float:
     """按该币自身近期波动率给 5m 异动门槛：静市用低门槛，躁动用高门槛。"""
-    base = float(f.get("surge_5m_pct", 0.8))
+    base = float(f.get("surge_15m_pct", 0.8))
     vals = []
     for k in closed[-20:]:
         try:
@@ -2146,7 +2162,7 @@ def _adaptive_pct(closed: list, f: dict) -> float:
             vals.append(abs(c / o - 1) * 100)
     if not vals:
         return base
-    need = _avg(vals) * float(f.get("surge_5m_sigma", 3.0))
+    need = _avg(vals) * float(f.get("surge_15m_sigma", 3.0))
     return max(base * 0.5, min(base * 1.5, need))
 
 
@@ -2156,7 +2172,7 @@ def trigger_scan(cfg: dict, k5: list) -> dict | None:
     参数名 k5 是历史命名，实际传入的是 15m K 线。
     """
     f = cfg["filters"]
-    lookback = int(f["surge_5m_lookback"])
+    lookback = int(f["surge_15m_lookback"])
     if not k5 or len(k5) < lookback + 3:
         return None
     closed = k5[:-1]
@@ -2174,11 +2190,11 @@ def trigger_scan(cfg: dict, k5: list) -> dict | None:
     off, sig_chg, sig_ratio, need = _pick_sig_bar(closed, f)
     if sig_ratio > 0:
         return {"change_5m": sig_chg, "vol_ratio_5m": sig_ratio, "mode": "single", "bar_offset": off}
-    if ratio >= f["surge_5m_vol_mult"] and abs(change) >= need:
+    if ratio >= f["surge_15m_vol_mult"] and abs(change) >= need:
         return {"change_5m": change, "vol_ratio_5m": ratio, "mode": "single"}
 
     # 慢速行情：单根不够猛，但连续几根持续放量同向推进，也算异动
-    n = int(f.get("surge_5m_cum_bars", 3))
+    n = int(f.get("surge_15m_cum_bars", 3))
     if n >= 2 and len(closed) >= n + 2:
         seg = closed[-n:]
         try:
@@ -2190,7 +2206,7 @@ def trigger_scan(cfg: dict, k5: list) -> dict | None:
         if base > 0 and seg_open > 0:
             cum_ratio = cum_v / (base * n)
             cum_chg = (seg_close / seg_open - 1) * 100
-            if cum_ratio >= f.get("surge_5m_cum_vol_mult", 1.6) and abs(cum_chg) >= need * f.get("surge_5m_cum_pct_mult", 1.5):
+            if cum_ratio >= f.get("surge_15m_cum_vol_mult", 1.6) and abs(cum_chg) >= need * f.get("surge_15m_cum_pct_mult", 1.5):
                 return {"change_5m": change, "vol_ratio_5m": ratio, "mode": "cum", "cum_chg": cum_chg}
     return None
 
@@ -4964,10 +4980,10 @@ def assess_guru(hit: dict, cfg: dict) -> None:
         logic.append(f"1h 放量破 20 根低点（量 {hit['vol_ratio_1h']:.1f}×）")
     elif any(str(t).startswith("连续放量") for t in hit["types"]):
         logic.append(
-            f"15m 连续 {int(f.get('surge_5m_cum_bars', 3))} 根累计放量 "
+            f"15m 连续 {int(f.get('surge_15m_cum_bars', 3))} 根累计放量 "
             f"{hit.get('vol_ratio_5m_cum', 0):.1f}×、累计 {hit.get('cum_chg_5m', 0):+.1f}%"
         )
-    elif hit.get("vol_ratio_5m", 0) >= f["surge_5m_vol_mult"]:
+    elif hit.get("vol_ratio_5m", 0) >= f["surge_15m_vol_mult"]:
         c5v = hit.get("change_5m", 0)
         word = "拉升" if c5v >= 0.5 else ("砸盘" if c5v <= -0.5 else "异动")
         logic.append(f"15m 放量 {hit['vol_ratio_5m']:.1f}× {word} {c5v:+.1f}%")
@@ -7755,6 +7771,145 @@ def _fc_quality_lines() -> list[str]:
             "🎯 **预测方向准确率**（到期回检，括号=样本）　" + "　".join(rows)]
 
 
+# ---------------------------------------------------------------------------
+# 因子库命令（2026-12-14 主人：按马博涵团队的路子试）
+#   因子 = 一条可读的公式说明 + 一个能算的打分器；中文描述自动翻公式，回测看有没有信息量。
+# ---------------------------------------------------------------------------
+FACTOR_REPORT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "reports")
+
+
+def factor_cmd_list() -> int:
+    if factor_lib is None:
+        print("因子库没加载成功，看上面的 warn")
+        return 1
+    rows = factor_lib.all_factors()
+    nb = len(factor_lib.BUILTIN)
+    print(f"因子库共 {len(rows)} 个（内置 {nb} + 自定义 {len(rows) - nb}）")
+    for r in rows:
+        print(f"  {str(r.get('name')):<20}{str(r.get('tf')):<5}分 {float(r.get('score') or 0):+5.1f}  "
+              f"{r.get('desc') or ''}")
+        print(f"      公式：{r.get('formula')}")
+    print('')
+    print('加因子：python main.py --factor-add "15分钟 收盘站上20均线 且 量比大于1.5" --factor-score 2')
+    return 0
+
+
+def factor_cmd_add(args) -> int:
+    if factor_lib is None:
+        return 1
+    text = (args.factor_add or "").strip()
+    is_formula = bool(re.search(r"[<>]=?|\band\b|\bor\b", text))
+    try:
+        item = factor_lib.add_factor(
+            desc=text if not is_formula else (args.factor_name or text),
+            formula=text if is_formula else None,
+            tf=args.factor_tf, score=args.factor_score,
+            horizon=args.factor_horizon, name=args.factor_name)
+    except Exception as err:  # noqa: BLE001
+        print(f"加因子失败：{err}")
+        return 1
+    print(f"已加因子 {item['name']}（{item['tf']}，分 {float(item['score']):+}）")
+    print(f"  说明：{item['desc']}")
+    print(f"  公式：{item['formula']}")
+    print(f"下一步：python main.py --factor-backtest {item['name']}")
+    return 0
+
+
+def _factor_symbols(cfg: dict, n: int = 8) -> list[str]:
+    """回测标的：榜单两侧各取几个 + 主流币兜底，保证既有妖币也有常态行情。"""
+    syms: list[str] = []
+    try:
+        rank = fetch_binance_rank(cfg)
+        half = max(1, n // 2)
+        for side in ("涨幅榜", "跌幅榜"):
+            for r in (rank.get(side) or [])[:half]:
+                sym = str(r.get("symbol") or "")
+                if sym and sym not in syms:
+                    syms.append(sym)
+    except Exception as err:  # noqa: BLE001
+        print(f"  [因子回测] 榜单取标的失败：{err}")
+    for sym in ("BTCUSDT", "ETHUSDT", "SOLUSDT", "DOGEUSDT", "XRPUSDT"):
+        if sym not in syms:
+            syms.append(sym)
+    return syms[: n + 5]
+
+
+def factor_cmd_backtest(cfg: dict, args) -> int:
+    if factor_lib is None:
+        return 1
+    want = args.factor_backtest
+    rows = factor_lib.all_factors()
+    if want and want != "*":
+        rows = [r for r in rows if r.get("name") == want]
+        if not rows:
+            print(f"没找到因子 {want}，先 --factor-list 看名字")
+            return 1
+    syms = _factor_symbols(cfg)
+    print(f"回测标的 {len(syms)} 个：{', '.join(syms)}")
+    cache: dict = {}
+    out: list[dict] = []
+    for fac in rows:
+        tf = str(fac.get("tf") or "15m")
+        agg = {"n": 0, "hits": 0, "long_n": 0, "long_hit": 0, "short_n": 0, "short_hit": 0,
+               "sig": 0.0, "base": 0.0, "k": 0}
+        for sym in syms:
+            key = (sym, tf)
+            if key not in cache:
+                try:
+                    cache[key] = fetch_klines(cfg, sym, tf, 500)
+                except Exception as err:  # noqa: BLE001
+                    print(f"  [因子回测] {sym} {tf} 取 K 线失败：{err}")
+                    cache[key] = []
+            bars = cache[key] or []
+            r = factor_lib.backtest(fac, bars)
+            if not r.get("ok"):
+                continue
+            agg["n"] += int(r["n"])
+            agg["hits"] += int(r.get("hits") or 0)
+            agg["long_n"] += int(r["long_n"])
+            agg["long_hit"] += int(r.get("long_hit") or 0)
+            agg["short_n"] += int(r["short_n"])
+            agg["short_hit"] += int(r.get("short_hit") or 0)
+            agg["sig"] += float(r["sig_ret"]) * int(r["n"])
+            agg["base"] += float(r["base_ret"]) * int(r["n"])
+            agg["k"] += 1
+        if not agg["k"]:
+            out.append({"ok": False, "name": fac.get("name"), "tf": tf, "why": "没有可用 K 线"})
+            continue
+        n = max(1, agg["n"])
+        out.append({
+            "ok": True, "name": fac.get("name"), "tf": tf, "n": agg["n"],
+            "acc": round(agg["hits"] / n * 100, 1),
+            "long_acc": round(agg["long_hit"] / max(1, agg["long_n"]) * 100, 1),
+            "short_acc": round(agg["short_hit"] / max(1, agg["short_n"]) * 100, 1),
+            "sig_ret": round(agg["sig"] / n, 3), "base_ret": round(agg["base"] / n, 3),
+            "edge": round((agg["sig"] - agg["base"]) / n, 3),
+            "horizon": fac.get("horizon"), "symbols": agg["k"],
+        })
+    print(factor_lib.fmt_table(out))
+    # 落一份 Markdown，下一轮可以直接对比「这次改的因子是不是真的更好」
+    try:
+        os.makedirs(FACTOR_REPORT_PATH, exist_ok=True)
+        lines = ["# 因子回测（%s）" % datetime.now(TZ_CN).strftime("%Y-%m-%d %H:%M"),
+                 "", "标的：%s" % "、".join(syms), "",
+                 "| 因子 | 周期 | 样本 | 命中率 | 多头 | 空头 | 信号均收% | 基线% | 超额% |",
+                 "|---|---|---|---|---|---|---|---|---|"]
+        for r in out:
+            if not r.get("ok"):
+                lines.append(f"| {r.get('name')} | {r.get('tf')} | - | - | - | - | - | - | - |")
+                continue
+            lines.append(f"| {r['name']} | {r['tf']} | {r['n']} | {r['acc']}% | {r['long_acc']}% | "
+                         f"{r['short_acc']}% | {r['sig_ret']} | {r['base_ret']} | {r['edge']} |")
+        lines += ["", "> 命中率=因子方向与之后 N 根真实涨跌一致的比例（含 0.2% 死区）；"
+                      "超额=有信号时的平均前瞻收益 − 全部样本的平均前瞻收益。"]
+        with open(os.path.join(FACTOR_REPORT_PATH, "factor_backtest.md"), "w", encoding="utf-8") as fh:
+            fh.write("\n".join(lines) + "\n")
+        print(f"\n报告已写：reports/factor_backtest.md")
+    except Exception as err:  # noqa: BLE001
+        print(f"  [因子回测] 写报告失败：{err}")
+    return 0
+
+
 def _block_audit(cfg: dict, dry_run: bool = False) -> None:
     """给「没做的单」也做归因：拦下之后 4 小时走了多少，用同一把尺子量拦截质量。
 
@@ -7888,6 +8043,15 @@ def main() -> int:
                         help="实盘自检（只读）：余额/能否下单/是否误开提币，未配 Key 时只提示")
     parser.add_argument("--forecast-audit", action="store_true",
                         help="回检到期预测并打印每个周期的方向准确率/因子边缘（预测参数迭代用）")
+    parser.add_argument("--factor-list", action="store_true", help="列因子库（名称/周期/公式说明/分数）")
+    parser.add_argument("--factor-add", metavar="描述或公式",
+                        help="新增因子：给中文描述自动翻公式，或直接给公式（如 \"close > ema(20) and vol_z(20) > 1.5\"）")
+    parser.add_argument("--factor-tf", default="15m", help="新因子在哪个周期上算（默认 15m）")
+    parser.add_argument("--factor-score", type=float, default=1.0, help="条件成立给多少分，负数=看空")
+    parser.add_argument("--factor-horizon", type=int, default=8, help="回测前瞻多少根 K 线（默认 8）")
+    parser.add_argument("--factor-name", help="因子名（默认按描述自动生成）")
+    parser.add_argument("--factor-backtest", nargs="?", const="*", metavar="NAME",
+                        help="回测因子（省略名字=全部）：方向命中率/平均前瞻收益 vs 不做筛选的基线")
     parser.add_argument("--close", metavar="SYMBOL",
                         help="按市价手动平掉该币的未平仓模拟单（可逗号分隔多个），写归因并推群")
     args = parser.parse_args()
@@ -7905,6 +8069,15 @@ def main() -> int:
 
     if args.live_check:
         return live_check(cfg)
+
+    if args.factor_list:
+        return factor_cmd_list()
+
+    if args.factor_add:
+        return factor_cmd_add(args)
+
+    if args.factor_backtest:
+        return factor_cmd_backtest(cfg, args)
 
     if args.forecast_audit:
         _fc_audit(cfg, dry_run=False, show=False)

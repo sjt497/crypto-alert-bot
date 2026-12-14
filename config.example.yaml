@@ -99,15 +99,15 @@ filters:
   candidate_limit: 0             # 0 = 不设上限，扫全域 USDT 永续
 
   # --- 15m 动态放量（基准 = 前 5 根 15m 均量）---
-  surge_5m_pct: 1.5               # 15m 单根涨跌幅门槛 %（15m 振幅约为 5m 的 2 倍）
-  surge_5m_vol_mult: 2.0          # 当前 15m 量 ≥ 前 5 根均量的 2 倍
-  surge_5m_cum_bars: 3            # 连续 N 根累计放量也算触发（捕捉慢速爬升/阴跌）
-  surge_5m_cum_vol_mult: 1.6      # 连续 N 根累计量 / 基准量 门槛
-  surge_5m_cum_pct_mult: 1.5      # 连续 N 根累计涨跌幅 ≥ 单根门槛 × 该倍数
-  surge_5m_lookback: 5
+  surge_15m_pct: 1.5               # 15m 单根涨跌幅门槛 %
+  surge_15m_vol_mult: 2.0          # 当前 15m 量 ≥ 前 5 根均量的 2 倍
+  surge_15m_cum_bars: 3            # 连续 N 根累计放量也算触发（捕捉慢速爬升/阴跌）
+  surge_15m_cum_vol_mult: 1.6      # 连续 N 根累计量 / 基准量 门槛
+  surge_15m_cum_pct_mult: 1.5      # 连续 N 根累计涨跌幅 ≥ 单根门槛 × 该倍数
+  surge_15m_lookback: 5
   stale_max_dev_pct: 1.2          # 回看信号现价偏离超过该值算过期，不追
   trigger_scan_bars: 10           # 回看最近 N 根 15m：覆盖 cron 实际间隔（实测 20-100 分钟/次）
-  surge_5m_sigma: 3.0             # 自适应：门槛 = 该币近 20 根 15m 平均振幅 × 该系数（下限 0.4%、上限 1.2%）
+  surge_15m_sigma: 3.0             # 15m 口径：门槛 = 该币近 20 根 15m 平均振幅 × 该系数（实测触发率 12.9%，已是警戒线 4 倍，暂不动）
 
   # --- 1h 右侧突破（基准 = 过去 20 根 1h）---
   breakout_1h_lookback: 20
@@ -317,7 +317,7 @@ filters:
   low_liquidity_winrate_bump: 5   # 深夜时段胜率门槛 +5
 
 dedup:
-  cooldown_hours: 3              # 同一币种多久内不重复推送
+  cooldown_hours: 1.0              # 同一币种多久内不重复推送
 
 enrich:
   # 换手率与合约地址来源（CoinGecko 免费接口，无需 Key，约 30 次/分钟）
