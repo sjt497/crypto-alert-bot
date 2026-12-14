@@ -1148,6 +1148,7 @@ def _write_run_log() -> None:
         if _all:
             rec["cands"] = [
                 {"sym": h.get("symbol"), "dir": h.get("st_dir"), "wr": h.get("winrate"),
+                 "dir_raw": h.get("st_dir_raw"),
                  "rk": h.get("rank_side") or "", "block": h.get("_block") or ""}
                 for h in _all
             ]
@@ -4762,6 +4763,9 @@ def assess_guru(hit: dict, cfg: dict) -> None:
     # 先定方向，后面的每个维度都要和方向比对（顺势加分、逆势归零）
     hit["st_dir"], hit["st_plan"] = _short_term(hit, cfg)
     direction = hit["st_dir"]
+    # 原始方向单独留一份：后面「长短期冲突/妖币铁律」会把 st_dir 改成观望，
+    # 覆盖掉之后就再也算不出「如果按原方向做，4h 后是赚还是亏」—— 拦截质量回检全靠它
+    hit["st_dir_raw"] = direction
 
     daily = fetch_daily_stats(cfg, hit["symbol"])
     pos = None
@@ -7497,6 +7501,17 @@ _BLOCK_KEYS = [
 
 def _block_key(block: str) -> str:
     b = str(block or "")
+    # 「观望」类要先看决定性的否决理由：这类 block 是「观望：<完整计划文本>」，
+    # 计划文本里几乎都有「挂单 …/15m 20MA」，不先判就全被归到「挂单池排队」，
+    # 复盘时看不出到底是长短期冲突、庄家派发还是右侧没成立在拦单。
+    if b.startswith("观望"):
+        for kw, key in (("冲突", "长短周期冲突"), ("派发", "庄家派发"),
+                        ("盈亏比", "盈亏比不足"), ("右侧没成立", "右侧没成立"),
+                        ("等回踩", "不追高"), ("不追高", "不追高"),
+                        ("不追杀", "不追高"), ("均线", "均线位置"),
+                        ("20MA", "均线位置")):
+            if kw in b:
+                return key
     for kw, key in _BLOCK_KEYS:
         if kw in b:
             return key
@@ -7528,7 +7543,7 @@ def _block_log_from_stats(cands: list) -> None:
                 continue
             seen.add(k)
             add.append({"k": k, "ts": ts, "sym": c.get("sym"), "dir": c.get("dir"),
-                        "fc": c.get("fc"), "wr": c.get("wr"),
+                        "dir_raw": c.get("dir_raw"), "fc": c.get("fc"), "wr": c.get("wr"),
                         "block": str(c.get("block") or "")[:80]})
         if add:
             with open(BLOCK_LOG_PATH, "a", encoding="utf-8") as fh:
@@ -8231,6 +8246,10 @@ def _block_audit(cfg: dict, dry_run: bool = False) -> None:
             continue
         mv = (p4 / p0 - 1) * 100.0
         _d = str(r.get("dir") or "")
+        # 被判观望的单子 st_dir 已经变成「观望」，但它原本是有方向的（做多/做空计划都算好了）。
+        # 不拿 dir_raw 兜底，观望类拦截就永远 n_dir=0，永远证明不了「这条规则在误杀」。
+        if _d not in ("做多", "做空"):
+            _d = str(r.get("dir_raw") or "")
         if _d not in ("做多", "做空"):
             _d = {"看多": "做多", "看空": "做空", "多": "做多", "空": "做空"}.get(str(r.get("fc") or ""), "")
         edge = mv if _d == "做多" else (-mv if _d == "做空" else 0.0)
@@ -8685,8 +8704,8 @@ def main() -> int:
     # 全量候选留个引用：退出时再统一快照，这样每条都能带上「被哪条规则拦下」
     RUN_STATS["_all"] = list(hits) + _rej
     RUN_STATS["cands"] = [
-        {"sym": h["symbol"], "dir": h.get("st_dir"), "fc": h.get("fc_dir"),
-         "wr": h.get("winrate")} for h in hits
+        {"sym": h["symbol"], "dir": h.get("st_dir"), "dir_raw": h.get("st_dir_raw"),
+         "fc": h.get("fc_dir"), "wr": h.get("winrate")} for h in hits
     ]
 
     # 第三层漏斗：胜率门槛 + 方向门槛（不达标不推送，也不写冷却）
