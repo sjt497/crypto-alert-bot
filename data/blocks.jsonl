@@ -181,3 +181,8 @@
 {"k": "APTUSDT|2026-12-14T09", "ts": "2026-12-14T09:10:19Z", "sym": "APTUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0 < 20（对倒不够凶）"}
 {"k": "ZETAUSDT|2026-12-14T09", "ts": "2026-12-14T09:10:19Z", "sym": "ZETAUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.4 < 20（对倒不够凶）"}
 {"k": "LITUSDT|2026-12-14T09", "ts": "2026-12-14T09:10:19Z", "sym": "LITUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4 < 20（对倒不够凶）"}
+{"k": "INITUSDT|2026-12-14T09", "ts": "2026-12-14T09:28:51Z", "sym": "INITUSDT", "dir": "观望", "fc": null, "wr": 66, "block": "观望：胜率 66% 不到 70%，没有止损档，不做"}
+{"k": "ACTUSDT|2026-12-14T09", "ts": "2026-12-14T09:28:51Z", "sym": "ACTUSDT", "dir": "观望", "fc": null, "wr": 69, "block": "观望：胜率 69% 不到 70%，没有止损档，不做"}
+{"k": "HEIUSDT|2026-12-14T09", "ts": "2026-12-14T09:28:51Z", "sym": "HEIUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 8.0 < 20（对倒不够凶）"}
+{"k": "ZAMAUSDT|2026-12-14T09", "ts": "2026-12-14T09:28:51Z", "sym": "ZAMAUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6 < 20（对倒不够凶）"}
+{"k": "XPLUSDT|2026-12-14T09", "ts": "2026-12-14T09:28:51Z", "sym": "XPLUSDT", "dir": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.7 < 20（对倒不够凶）"}
