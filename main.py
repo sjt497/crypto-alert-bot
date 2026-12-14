@@ -130,6 +130,9 @@ DEFAULTS: dict[str, Any] = {
         # 执行不了，而且一根大阳线会同时打掉全部止损。同方向最多挂 3 个，其余排队等位。
         "max_same_dir_open": 3,           # 同方向最多几个未平仓（账本口径）
         "max_new_per_round": 2,           # 单轮最多新开几个，宁可排队也别一次灌满
+        # 模拟盘放开档位（2026-12-15 主人：跑样本冲 100000u）；实盘一律读上面原值
+        "max_new_per_round_sim": 3,
+        "max_trades_per_day_sim": 10,
         # 每日做单总量：一天最多 5 单，用完就停，不看信号多少。
         # 胜率不变时，交易次数翻倍只会让手续费、滑点和情绪成本翻倍。
         "max_trades_per_day": 5,
@@ -1066,6 +1069,20 @@ def _live_mode(cfg: dict) -> bool:
     只读用途（决定风控档位开不开），不改变下单判断本身。"""
     f = cfg.get("filters") or {}
     return bool(f.get("live_enabled")) and os.path.exists(LIVE_ARM_PATH)
+
+
+def _eff_sim(cfg: dict, key: str, default=None):
+    """风控档位的「模拟盘覆盖值」：模拟盘读 <key>_sim，实盘一律读 <key>。
+
+    2026-12-15 主人：模拟盘要跑大量样本冲到 100000u，日单量/单轮/回撤三档都要放开；
+    实盘原样保留（真金白银时这些闸必须关着）。判据只看 _live_mode 两道闸，不看配置改名。
+    """
+    f = cfg.get("filters") or {}
+    if not _live_mode(cfg):
+        v = f.get(f"{key}_sim")
+        if v is not None:
+            return v
+    return f.get(key, default)
 
 
 def live_place(cfg: dict, symbol: str, side: str, qty: float, price=None,
@@ -5297,7 +5314,7 @@ def _drawdown_tier(led: dict, cfg: dict) -> tuple[float, int, float, str]:
     f = cfg["filters"]
     base_cap = int(f.get("max_same_dir_open", 3))
     base_wr = float(f.get("push_min_winrate", 70))
-    tiers = f.get("drawdown_tiers") or [
+    tiers = (_eff_sim(cfg, "drawdown_tiers", None) or []) or [
         [10.0, 2, 0.0, "回撤一档：同方向降到 2 个"],
         [20.0, 1, 72.0, "回撤二档：同方向 1 个 + 门槛 72%"],
         [30.0, 0, 0.0, "回撤三档：停止开新仓"],
@@ -5327,8 +5344,8 @@ def select_push(fresh: list[dict], cfg: dict, led: dict, state: dict,
     """
     cap = int(cfg["filters"].get("max_same_dir_open", 3)) if dir_cap is None else int(dir_cap)
     wr_floor = float(cfg["filters"].get("push_min_winrate", 70)) if min_wr is None else float(min_wr)
-    round_cap = int(cfg["filters"].get("max_new_per_round", 2))
-    day_cap = int(cfg["filters"].get("max_trades_per_day", 5))
+    round_cap = int(_eff_sim(cfg, "max_new_per_round", 2))
+    day_cap = int(_eff_sim(cfg, "max_trades_per_day", 5))
     day_used = trades_today(led)
     day_quota = max(0, day_cap - day_used)
     # 单日亏损熔断：每日 5 单 × 单笔亏 6%~9% 权益 = 最坏 -30%~-45%，熔断线 10%（连错 1-2 单）。
@@ -8754,10 +8771,10 @@ def main() -> int:
     _led0 = sim_load()
     _have = open_by_dir(_led0)
     _dd, _dcap, _dwr, _dlabel = _drawdown_tier(_led0, cfg)
-    _day_cap = int(cfg["filters"].get("max_trades_per_day", 5))
+    _day_cap = int(_eff_sim(cfg, "max_trades_per_day", 5))
     _day_used = trades_today(_led0)
     print(f"  未平仓：做多 {_have.get('做多', 0)} 个 / 做空 {_have.get('做空', 0)} 个"
-          f"（同方向上限 {_dcap}，单轮上限 {cfg['filters'].get('max_new_per_round', 2)}，"
+          f"（同方向上限 {_dcap}，单轮上限 {_eff_sim(cfg, 'max_new_per_round', 2)}，"
           f"今日已做 {_day_used}/{_day_cap} 单）"
           f"｜账户回撤 {_dd:.1f}%")
     if _day_used >= _day_cap:
