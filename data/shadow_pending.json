@@ -229,7 +229,9 @@
   "ts": "2026-12-14T14:58:32Z",
   "h": 12,
   "due": "2026-12-14T17:45:00Z",
-  "ret": null
+  "ret": -3.928,
+  "hit": false,
+  "px_due": 59.68
  },
  "NVDAUSDT|break_20h|1797258600000": {
   "sym": "NVDAUSDT",
@@ -240,7 +242,9 @@
   "ts": "2026-12-14T14:58:37Z",
   "h": 12,
   "due": "2026-12-14T17:45:00Z",
-  "ret": null
+  "ret": -2.933,
+  "hit": false,
+  "px_due": 125.09
  },
  "MSTRUSDT|ema_stack_dn|1797259500000": {
   "sym": "MSTRUSDT",
@@ -277,7 +281,9 @@
   "ts": "2026-12-14T16:04:11Z",
   "h": 8,
   "due": "2026-12-14T18:00:00Z",
-  "ret": null
+  "ret": -1.12,
+  "hit": true,
+  "px_due": 333.68
  },
  "NESUSDT|ema_stack_up|1797264000000": {
   "sym": "NESUSDT",
@@ -288,7 +294,9 @@
   "ts": "2026-12-14T16:23:18Z",
   "h": 8,
   "due": "2026-12-14T18:15:00Z",
-  "ret": null
+  "ret": -9.73,
+  "hit": false,
+  "px_due": 0.1002
  },
  "DOODUSDT|ema_stack_up|1797266700000": {
   "sym": "DOODUSDT",
