@@ -383,3 +383,18 @@
 {"k": "ORCLUSDT|2026-12-14T21", "ts": "2026-12-14T21:48:10Z", "sym": "ORCLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股盘后（美东 16:39），只管理已有仓位不新开，不新开仓"}
 {"k": "ZHONGJIUSDT|2026-12-14T21", "ts": "2026-12-14T21:48:10Z", "sym": "ZHONGJIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 12.2 < 20（对倒不够凶）"}
 {"k": "MINIMAXUSDT|2026-12-14T21", "ts": "2026-12-14T21:48:10Z", "sym": "MINIMAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘率 46% < 90%（大户持仓占比 45.8%；Vol/OI 34.3）"}
+{"k": "SAPIENUSDT|2026-12-14T22", "ts": "2026-12-14T22:10:53Z", "sym": "SAPIENUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 64, "block": "观望：持仓量 5m +117.1%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "SENTUSDT|2026-12-14T22", "ts": "2026-12-14T22:10:53Z", "sym": "SENTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 9.2 < 20（对倒不够凶）"}
+{"k": "MIRAUSDT|2026-12-14T22", "ts": "2026-12-14T22:10:53Z", "sym": "MIRAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘率 88% < 90%（大户持仓占比 88.3%；Vol/OI 23.0）"}
+{"k": "BEUSDT|2026-12-14T22", "ts": "2026-12-14T22:10:53Z", "sym": "BEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.9 < 20（对倒不够凶）"}
+{"k": "CASHCATUSDT|2026-12-14T22", "ts": "2026-12-14T22:10:53Z", "sym": "CASHCATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4 < 20（对倒不够凶）"}
+{"k": "CAPUSDT|2026-12-14T22", "ts": "2026-12-14T22:10:53Z", "sym": "CAPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 5.9 < 20（对倒不够凶）"}
+{"k": "SKHYUSDT|2026-12-14T22", "ts": "2026-12-14T22:10:53Z", "sym": "SKHYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.1 < 20（对倒不够凶）"}
+{"k": "ZECUSDT|2026-12-14T22", "ts": "2026-12-14T22:10:53Z", "sym": "ZECUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.4 < 20（对倒不够凶）"}
+{"k": "SKHYNIXUSDT|2026-12-14T22", "ts": "2026-12-14T22:10:53Z", "sym": "SKHYNIXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.4 < 20（对倒不够凶）"}
+{"k": "CBRSUSDT|2026-12-14T22", "ts": "2026-12-14T22:10:53Z", "sym": "CBRSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.2 < 20（对倒不够凶）"}
+{"k": "MINIMAXUSDT|2026-12-14T22", "ts": "2026-12-14T22:10:53Z", "sym": "MINIMAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘率 46% < 90%（大户持仓占比 45.8%；Vol/OI 34.3）"}
+{"k": "ZHONGJIUSDT|2026-12-14T22", "ts": "2026-12-14T22:10:53Z", "sym": "ZHONGJIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 12.0 < 20（对倒不够凶）"}
+{"k": "ZAMAUSDT|2026-12-14T22", "ts": "2026-12-14T22:10:53Z", "sym": "ZAMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4 < 20（对倒不够凶）"}
+{"k": "NIGHTUSDT|2026-12-14T22", "ts": "2026-12-14T22:10:53Z", "sym": "NIGHTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 7.5 < 20（对倒不够凶）"}
+{"k": "EWYUSDT|2026-12-14T22", "ts": "2026-12-14T22:10:53Z", "sym": "EWYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 5.0 < 20（对倒不够凶）"}
