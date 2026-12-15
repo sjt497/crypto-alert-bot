@@ -671,9 +671,9 @@
   "ts": "2026-12-15T12:50:49Z",
   "h": 12,
   "due": "2026-12-15T15:45:00Z",
-  "ret": 0.497,
+  "ret": 0.248,
   "hit": true,
-  "px_due": 766.85
+  "px_due": 764.95
  },
  "MSTRUSDT|break_20h|1797337800000": {
   "sym": "MSTRUSDT",
@@ -684,9 +684,9 @@
   "ts": "2026-12-15T12:52:19Z",
   "h": 12,
   "due": "2026-12-15T15:45:00Z",
-  "ret": -3.07,
+  "ret": -3.171,
   "hit": false,
-  "px_due": 57.46
+  "px_due": 57.4
  },
  "CRCLUSDT|break_20h|1797337800000": {
   "sym": "CRCLUSDT",
@@ -710,9 +710,9 @@
   "ts": "2026-12-15T12:54:27Z",
   "h": 12,
   "due": "2026-12-15T15:45:00Z",
-  "ret": -3.222,
+  "ret": -3.572,
   "hit": false,
-  "px_due": 44.16
+  "px_due": 44.0
  },
  "WETUSDT|ema_stack_dn|1797340500000": {
   "sym": "WETUSDT",
@@ -723,9 +723,9 @@
   "ts": "2026-12-15T13:36:28Z",
   "h": 8,
   "due": "2026-12-15T15:30:00Z",
-  "ret": -2.003,
+  "ret": -2.1,
   "hit": true,
-  "px_due": 0.03033
+  "px_due": 0.0303
  },
  "SOXLUSDT|ema_stack_dn|1797341400000": {
   "sym": "SOXLUSDT",
@@ -736,9 +736,9 @@
   "ts": "2026-12-15T13:50:49Z",
   "h": 8,
   "due": "2026-12-15T15:45:00Z",
-  "ret": -0.887,
+  "ret": -1.615,
   "hit": true,
-  "px_due": 31.3
+  "px_due": 31.07
  },
  "MUUSDT|ema_stack_up|1797341400000": {
   "sym": "MUUSDT",
@@ -749,9 +749,9 @@
   "ts": "2026-12-15T13:51:22Z",
   "h": 8,
   "due": "2026-12-15T15:45:00Z",
-  "ret": 1.317,
+  "ret": 1.066,
   "hit": true,
-  "px_due": 766.85
+  "px_due": 764.95
  },
  "DRAMUSDT|ema_stack_dn|1797341400000": {
   "sym": "DRAMUSDT",
@@ -762,9 +762,9 @@
   "ts": "2026-12-15T13:51:31Z",
   "h": 8,
   "due": "2026-12-15T15:45:00Z",
-  "ret": 0.153,
+  "ret": 0.127,
   "hit": false,
-  "px_due": 39.35
+  "px_due": 39.34
  },
  "ARMUSDT|ema_stack_up|1797345000000": {
   "sym": "ARMUSDT",
@@ -909,26 +909,26 @@
   "due": "2026-12-15T17:45:00Z",
   "ret": null
  },
- "CRCLUSDT|ema_stack_dn|1797346800000": {
-  "sym": "CRCLUSDT",
-  "f": "ema_stack_dn",
-  "dir": "空",
-  "score": -2.0,
-  "px": 40.96,
-  "ts": "2026-12-15T15:28:31Z",
+ "MEMEUSDT|oversold_bounce|1797350400000": {
+  "sym": "MEMEUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.0003526,
+  "ts": "2026-12-15T16:16:22Z",
   "h": 8,
-  "due": "2026-12-15T17:15:00Z",
+  "due": "2026-12-15T18:15:00Z",
   "ret": null
  },
- "NVDAUSDT|ema_stack_dn|1797346800000": {
-  "sym": "NVDAUSDT",
-  "f": "ema_stack_dn",
-  "dir": "空",
-  "score": -2.0,
-  "px": 120.57,
-  "ts": "2026-12-15T15:28:50Z",
+ "PUMPUSDT|oversold_bounce|1797351300000": {
+  "sym": "PUMPUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.002293,
+  "ts": "2026-12-15T16:42:55Z",
   "h": 8,
-  "due": "2026-12-15T17:15:00Z",
+  "due": "2026-12-15T18:30:00Z",
   "ret": null
  }
 }
