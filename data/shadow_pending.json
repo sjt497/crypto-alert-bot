@@ -373,16 +373,5 @@
   "h": 8,
   "due": "2026-12-15T01:00:00Z",
   "ret": null
- },
- "GMTUSDT|oversold_bounce|1797290100000": {
-  "sym": "GMTUSDT",
-  "f": "oversold_bounce",
-  "dir": "多",
-  "score": 1.0,
-  "px": 0.004145,
-  "ts": "2026-12-14T23:41:15Z",
-  "h": 8,
-  "due": "2026-12-15T01:30:00Z",
-  "ret": null
  }
 }
