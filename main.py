@@ -4801,14 +4801,30 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
     # ---- 每单必须带三样东西（主人 2026-12-15）----
     # ① 周期级别（这笔按哪个时间级别的信号开）② 预计盈利时间（到止盈1）
     # ③ 方向概率 + 反向概率（空 30% = 多 70%，互补，不许两头都给高概率）
-    _tfl = {"分钟级": "15m", "小时级": "1h", "日内级": "4h", "周级": "日线",
-            "月级": "周线", "季度级": "月线", "半年级": "月线", "年级": "年线",
-            "1D": "日内", "3D": "3 天", "1W": "一周", "1M": "一月", "3M": "一季"}
-    hit["tf_label"] = _tfl.get(hit.get("fc_tf") or "",
-                               hit.get("fc_tf") or (hit.get("plan_hold") or "1D"))
+    #
+    # 2026-12-15 晚 主人第二次点：标签和预计时间必须自洽。
+    # 旧写法 tf_label 直接取 _classify_tf 的波动率分类——日波动 20% 的币被判「分钟级」
+    # → 卡片写「15m 级」，可 days = 止盈距离/日振幅 算出来是 2 天，同一行又写「预计 48 小时」。
+    # 标 15 分钟却要等两天，这个标签就是骗自己的。现在改成：写多少小时就标什么级别，
+    # 级别由预计天数反推；预计时间给区间不给点值（预测不可能精确到小时）。
+    if days <= 0.4:
+        _tf_key = "4h"
+    elif days <= 1.6:
+        _tf_key = "1d"
+    elif days <= 4.5:
+        _tf_key = "3d"
+    elif days <= 12:
+        _tf_key = "1w"
+    else:
+        _tf_key = "1M"
+    hit["tf_label"] = _tf_key
     _hours = max(0.5, float(hit.get("plan_days_est") or 0.0) * 24.0)
     hit["eta_hours"] = round(_hours, 1)
-    hit["eta_txt"] = f"{_hours:.0f} 小时" if _hours < 24 else f"{_hours / 24:.1f} 天"
+    _lo, _hi = _hours * 0.6, _hours * 1.6
+    if _hi < 24:
+        hit["eta_txt"] = f"{max(0.5, _lo):.0f}~{_hi:.0f} 小时"
+    else:
+        hit["eta_txt"] = f"{_lo / 24:.1f}~{_hi / 24:.1f} 天"
     hit["dir_prob"] = int(round(wr))
     hit["dir_prob_opp"] = int(round(100 - wr))
     hit["loss_prob"] = hit["dir_prob_opp"]
