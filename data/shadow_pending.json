@@ -788,9 +788,9 @@
   "ts": "2026-12-15T14:51:51Z",
   "h": 12,
   "due": "2026-12-15T17:45:00Z",
-  "ret": -0.435,
+  "ret": -0.298,
   "hit": false,
-  "px_due": 160.27
+  "px_due": 160.49
  },
  "ORCLUSDT|ema_stack_up|1797345000000": {
   "sym": "ORCLUSDT",
@@ -814,9 +814,9 @@
   "ts": "2026-12-15T14:51:56Z",
   "h": 12,
   "due": "2026-12-15T17:45:00Z",
-  "ret": 0.845,
+  "ret": 0.892,
   "hit": true,
-  "px_due": 108.56
+  "px_due": 108.61
  },
  "AAOIUSDT|ema_stack_dn|1797345000000": {
   "sym": "AAOIUSDT",
@@ -853,9 +853,9 @@
   "ts": "2026-12-15T14:52:59Z",
   "h": 12,
   "due": "2026-12-15T17:45:00Z",
-  "ret": -0.634,
+  "ret": -0.647,
   "hit": false,
-  "px_due": 151.96
+  "px_due": 151.94
  },
  "MUUSDT|ema_stack_up|1797345000000": {
   "sym": "MUUSDT",
@@ -879,9 +879,9 @@
   "ts": "2026-12-15T14:53:44Z",
   "h": 12,
   "due": "2026-12-15T17:45:00Z",
-  "ret": 0.306,
-  "hit": true,
-  "px_due": 768.29
+  "ret": 0.12,
+  "hit": false,
+  "px_due": 766.87
  },
  "TSLAUSDT|ema_stack_up|1797345000000": {
   "sym": "TSLAUSDT",
@@ -905,9 +905,9 @@
   "ts": "2026-12-15T14:54:11Z",
   "h": 12,
   "due": "2026-12-15T17:45:00Z",
-  "ret": -2.351,
+  "ret": -2.375,
   "hit": false,
-  "px_due": 369.22
+  "px_due": 369.13
  },
  "AVGOUSDT|ema_stack_up|1797345000000": {
   "sym": "AVGOUSDT",
@@ -931,9 +931,9 @@
   "ts": "2026-12-15T14:54:25Z",
   "h": 12,
   "due": "2026-12-15T17:45:00Z",
-  "ret": -1.607,
+  "ret": -1.739,
   "hit": false,
-  "px_due": 52.06
+  "px_due": 51.99
  },
  "MEMEUSDT|oversold_bounce|1797350400000": {
   "sym": "MEMEUSDT",
@@ -944,7 +944,9 @@
   "ts": "2026-12-15T16:16:22Z",
   "h": 8,
   "due": "2026-12-15T18:15:00Z",
-  "ret": null
+  "ret": 1.22,
+  "hit": true,
+  "px_due": 0.0003569
  },
  "PUMPUSDT|oversold_bounce|1797351300000": {
   "sym": "PUMPUSDT",
@@ -955,6 +957,17 @@
   "ts": "2026-12-15T16:42:55Z",
   "h": 8,
   "due": "2026-12-15T18:30:00Z",
+  "ret": null
+ },
+ "SAPIENUSDT|ema_stack_dn|1797357600000": {
+  "sym": "SAPIENUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.03927,
+  "ts": "2026-12-15T18:19:14Z",
+  "h": 8,
+  "due": "2026-12-15T20:15:00Z",
   "ret": null
  }
 }
