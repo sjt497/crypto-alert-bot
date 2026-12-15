@@ -1,5 +1,5 @@
 {
- "equity": 955.5,
+ "equity": 963.44,
  "start_equity": 1000.0,
  "peak": 1174.56,
  "resets": 0,
@@ -1073,14 +1073,21 @@
     30,
     50
    ],
-   "remaining": 100.0,
+   "remaining": 0.0,
    "opened_at": "2026-12-13T16:40:17+08:00",
    "opened_ts": 1797151217692,
-   "status": "open",
+   "status": "closed_manual",
    "filled": true,
    "filled_at": 1797151217692,
-   "fills": [],
-   "pnl": 0.0,
+   "fills": [
+    {
+     "pct": 100.0,
+     "px": 0.009339,
+     "why": "手动平仓（主人指令：最小亏损立即砍）",
+     "pnl": 7.94
+    }
+   ],
+   "pnl": 7.94,
    "stage": "潜伏期",
    "winrate": 79,
    "hold": "3D",
@@ -1096,15 +1103,19 @@
    "eta_tp1": null,
    "last_bar_ts": 1797308100000,
    "signs_skip": 148,
-   "last_px": 0.009397,
-   "peak_px": 0.009136
+   "last_px": 0.009339,
+   "peak_px": 0.009136,
+   "closed_at": "2026-12-15T12:52:24+08:00",
+   "exit_px": 0.009339,
+   "attr_line": "归因：主人指令平仓，不等止损（平在 0.009339，浮亏转实亏 +7.94u；止损位 0.012753 未触发）",
+   "attr_done": true
   }
  ],
  "stats": {
-  "n": 17,
-  "win": 10,
+  "n": 18,
+  "win": 11,
   "loss": 7,
   "be": 0,
-  "pnl": -44.5
+  "pnl": -36.56
  }
 }
