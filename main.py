@@ -429,8 +429,24 @@ HOLD_HOURS = {"1D": 24, "3D": 72, "1W": 168, "1M": 720, "3M": 2160, "6M": 4320, 
 
 # 「适合的交易周期」→ 拿哪一档预测当判据
 TF_KEY = {
-    "分钟级": "15m", "小时级": "1h", "日内级": "4h", "周级": "1w",
-    "月级": "1M", "季度级": "3M", "半年级": "6M", "年级": "1Y",
+    # 2026-12-15 主人：去掉 15 分钟做单，交易周期只保留 4h/1d/1w/1M 四档
+    "4h": "4h", "1d": "1d", "1w": "1w", "1M": "1M",
+    # 兼容旧值：历史 fc_pending / 账本里存的是老标签，回检时还要能读
+    "分钟级": "4h", "小时级": "4h", "日内级": "4h",
+    "周级": "1w", "月级": "1M", "季度级": "1M", "半年级": "1M", "年级": "1M",
+}
+
+# 交易周期参数（与 forecast.CYCLE_TABLE 保持一致）：
+# 目标/止损 = 日振幅 × 该档系数；hold_h 时间止损上限；ttl_min 第二腿挂单有效期。
+CYCLE_TABLE = {
+    "4h": {"tp": 0.60, "stop": 0.35, "hold_h": 24,  "ttl_min": 240,
+           "label": "4 小时", "span": "10~24 小时"},
+    "1d": {"tp": 1.20, "stop": 0.70, "hold_h": 72,  "ttl_min": 1440,
+           "label": "1 天",   "span": "1~3 天"},
+    "1w": {"tp": 2.60, "stop": 1.50, "hold_h": 168, "ttl_min": 2880,
+           "label": "1 周",   "span": "3~7 天"},
+    "1M": {"tp": 5.50, "stop": 3.20, "hold_h": 720, "ttl_min": 5760,
+           "label": "1 个月", "span": "2~4 周"},
 }  # 统一按北京时间显示，避免 runner 用 UTC 差 8 小时
 STATE_FILE = Path(__file__).with_name("state.json")
 SESSION = requests.Session()
@@ -4566,6 +4582,37 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
             tp1_pct = cap1
             tp2_pct = min(tp2_pct, cap1 * 2)
             cap_note = "（受日振幅限制）"
+    # ---- 2026-12-15 主人：按交易周期定目标，不再按「100−胜率」定 ----
+    # 周期由 _classify_tf 给出（4h/1d/1w/1M），目标和止损都取「日振幅 × 该档系数」。
+    # 这样目标距离和持有时间天生自洽：4h 档目标 0.6 个日振幅，24h 时间止损内大概率能到；
+    # 旧口径 76% 胜率反推出 24% 止损、24% 目标，而 4h 实际波动中位只有 3.1%，
+    # 等于要求价格在 7.7 个 4h 周期里一路不回头——两笔实盘就卡在这里。
+    _cyc = str(hit.get("fc_tf") or "")
+    if _cyc not in CYCLE_TABLE:
+        _cyc = "4h"
+    _cp = CYCLE_TABLE[_cyc]
+    hit["plan_cycle"] = _cyc
+    hit["plan_cycle_label"] = _cp["label"]
+    hit["plan_cycle_span"] = _cp["span"]
+    hit["plan_max_hold_h"] = _cp["hold_h"]
+    hit["plan_leg2_ttl_min"] = _cp["ttl_min"]
+    if amp24 > 0:
+        _os2, _ot2 = stop_pct, tp1_pct
+        # 夹住上下限：日振幅 30% 的币走 1M 档算出来是「止损 96% / 目标 165%」，
+        # 止损 96% 等于归零，目标 165% 等于不设目标。止损收到 30%（股票 35%）后，
+        # 目标按同档盈亏比回推，保证 rr 不变。
+        _s_raw = amp24 * float(_cp["stop"])
+        _s_cap = 35.0 if hit.get("is_stock") else 30.0
+        _s_floor = max(1.0 if hit.get("is_stock") else 0.8, 2.0 * atr15_pct)
+        stop_pct = round(max(_s_floor, min(_s_raw, _s_cap)), 2)
+        tp1_pct = round(stop_pct / float(_cp["stop"]) * float(_cp["tp"]), 2)
+        tp2_pct = round(tp1_pct * 1.8, 2)
+        cap_note = (f"（{_cp['label']}档：日振幅 {amp24:.1f}% → 止损 {stop_pct:.1f}%、"
+                    f"目标1 {tp1_pct:.1f}%、目标2 {tp2_pct:.1f}%；"
+                    f"旧口径为 {_os2:.1f}%/{_ot2:.1f}%）")
+        print(f"  [周期定档] {hit.get('symbol')} {_cyc} 振幅 {amp24:.1f}% → "
+              f"止损 {_os2:.1f}%→{stop_pct:.1f}%、目标1 {_ot2:.1f}%→{tp1_pct:.1f}%")
+
     floor_pct = float(f.get("tp_min_pct", 0.8))
     tp1_pct = max(floor_pct, tp1_pct)
     tp2_pct = max(tp1_pct * 1.2, tp2_pct)
@@ -4646,7 +4693,8 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
         _zl2, _zh2, _zb2 = _entry_zone(hit, direction, f, _sup2, _res2)
         _ol = float(hit.get("plan_entry_low") or 0.0)
         _oh = float(hit.get("plan_entry_high") or 0.0)
-        if abs(_zl2 - _ol) > 1e-12 or abs(_zh2 - _oh) > 1e-12:
+        if _zl2 > 0 and _zh2 > 0 and (
+                abs(_zl2 - _ol) > 1e-12 or abs(_zh2 - _oh) > 1e-12):
             hit["plan_entry_low"], hit["plan_entry_high"] = _zl2, _zh2
             hit["plan_basis"] = _zb2
             _p2 = hit.get("_plan_parts") or {}
@@ -4746,6 +4794,11 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
     except Exception:  # noqa: BLE001
         _supS = _resS = 0.0
     _lvl = float((_resS if direction == "做多" else _supS) or 0.0)
+    # 2026-12-15：结构位吸附只给 4h / 1d 两档用。
+    # _key_levels 给的是近 2 小时 / 24 小时极值，拿它当周线、月线的目标位是把长周期做成了短周期
+    # ——实测 1w 档目标 5.2% 被 2 小时低点压回 4.0%，1M 档也一样。长周期目标只按振幅定。
+    if _cyc not in ("4h", "1d"):
+        _lvl = 0.0
     if _lvl > 0 and base_px > 0 and ((_lvl > base_px) if direction == "做多" else (_lvl < base_px)):
         _d_pct = abs(_lvl / base_px - 1) * 100
         if 0.6 * _tp1_nominal <= _d_pct <= 1.6 * _tp1_nominal:
@@ -4784,17 +4837,11 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
         print(f"  [盈亏比] {hit.get('symbol')} {direction} {_rr:.2f}:1 不到 {_min_rr:.1f}:1 → 观望")
         return
 
-    # 持有周期：止盈1 距离 ÷ 日振幅估几天能到（1.5 天内 1D、5 天内 3D、更久 1W）
-    days = (tp1_pct / (amp24 * 0.6)) if amp24 > 0 else 3.0
+    # 持有周期：目标距离 ÷ 日振幅（一天走完一个日振幅的速度），得出预计天数
+    days = (tp1_pct / amp24) if amp24 > 0 else 3.0
     stage = hit.get("stage") or "观察期"
-    if hit.get("is_stock"):
-        hold = "1D"
-    elif stage == "起爆期" and days <= 1.5:
-        hold = "1D"
-    elif days <= 5:
-        hold = "3D"
-    else:
-        hold = "1W"
+    # 2026-12-15 主人：持有档直接跟交易周期走，不再按天数二次推断
+    hold = {"4h": "1D", "1d": "3D", "1w": "1W", "1M": "1M"}.get(_cyc, "3D")
     hit["plan_hold"] = hold
     hit["plan_days_est"] = round(days, 1)
 
@@ -4807,22 +4854,15 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
     # → 卡片写「15m 级」，可 days = 止盈距离/日振幅 算出来是 2 天，同一行又写「预计 48 小时」。
     # 标 15 分钟却要等两天，这个标签就是骗自己的。现在改成：写多少小时就标什么级别，
     # 级别由预计天数反推；预计时间给区间不给点值（预测不可能精确到小时）。
-    if days <= 0.4:
-        _tf_key = "4h"
-    elif days <= 1.6:
-        _tf_key = "1d"
-    elif days <= 4.5:
-        _tf_key = "3d"
-    elif days <= 12:
-        _tf_key = "1w"
-    else:
-        _tf_key = "1M"
-    hit["tf_label"] = _tf_key
+    # 周期标签直接用交易周期档（4h/1d/1w/1M）：目标已经是按周期定的，两者必然自洽。
+    # 反过来用 days 推周期，会在目标被振幅上限压过时推出一个假的短周期。
+    hit["tf_label"] = _cyc
     _hours = max(0.5, float(hit.get("plan_days_est") or 0.0) * 24.0)
     hit["eta_hours"] = round(_hours, 1)
     _lo, _hi = _hours * 0.6, _hours * 1.6
-    if _hi < 24:
-        hit["eta_txt"] = f"{max(0.5, _lo):.0f}~{_hi:.0f} 小时"
+    # 4h 档的持有期本来就在一天以内，用「天」显示会出现「0.4~1.1 天」这种读不顺的写法
+    if _cyc == "4h" or _hi < 24:
+        hit["eta_txt"] = f"{max(0.5, _lo):.0f}~{min(_hi, 24):.0f} 小时"
     else:
         hit["eta_txt"] = f"{_lo / 24:.1f}~{_hi / 24:.1f} 天"
     hit["dir_prob"] = int(round(wr))
@@ -4840,13 +4880,17 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
                       f"+ {_word} {fmt_price(deep_px)}（{leg2_pct:.0f}%）")
     else:
         _entry_txt = f"挂单 {fmt_price(deep_px)}（只等{_word}，不追现价）"
+    # 第二腿挂单有效期按交易周期给（4h 档 4 小时、1d 档 24 小时、1w 档 48 小时、1M 档 4 天）
+    _ttl_min = int(hit.get("plan_leg2_ttl_min") or f.get("order_ttl_min", 60))
+    _ttl_txt = (f"挂单 {_ttl_min} 分钟" if _ttl_min < 120
+                else f"挂单 {_ttl_min / 60:.0f} 小时")
     txt = (
         f"{_entry_txt}（{hit.get('plan_basis') or ''}）"
         f"｜止损 {fmt_price(stop)}（{sl_pct:+.1f}% → 亏 {hit['plan_loss_u']:.0f}u）{hit.get('plan_tp_cap_note') or ''}"
         f"｜{parts.get('level_txt', '')}｜{parts.get('how', '')}｜{parts.get('chase', '')}"
-        f"｜{hit['tf_label']} 级｜预计 {hit['eta_txt']}到止盈1"
+        f"｜{hit['tf_label']} 级入场｜预计 {hit['eta_txt']}到止盈1"
         f"｜{'多' if direction == '做多' else '空'} {hit['dir_prob']}% / 反向 {hit['dir_prob_opp']}%"
-        f"｜挂单 {int(f.get('order_ttl_min', 60))} 分钟不成交就撤｜{parts.get('reason', '')}"
+        f"｜{_ttl_txt}不成交就撤｜{parts.get('reason', '')}"
     )
     hit["st_plan"] = (head + "｜" + txt) if head else txt
 
@@ -5354,6 +5398,26 @@ def assess_forecast(hit: dict, cfg: dict) -> None:
     hit["fc_tf"] = fc.get("best_tf")
     hit["fc_tf_why"] = fc.get("best_tf_why")
     hit["fc_bounce"] = fc.get("bounce_prob")
+
+    # ---- 2026-12-15 主人：长周期定方向，短周期只找位 ----
+    # 1 周 + 1 日两档都跟本次方向相反 → 直接观望，不做。
+    # 依据：271 条回检里 1h 看多 0/7、4h 看多 4/15，全是逆着大周期做多被埋。
+    _hz0 = fc.get("horizons") or {}
+    _h1w = (_hz0.get("1w") or {}).get("dir")
+    _h1d = (_hz0.get("1d") or {}).get("dir")
+    hit["fc_1w"] = _h1w
+    hit["fc_1d"] = _h1d
+    if hit.get("st_dir") in ("做多", "做空"):
+        _want0 = "看多" if hit["st_dir"] == "做多" else "看空"
+        _res_cnt = sum(1 for _x in (_h1w, _h1d) if _x == _want0)
+        _opp_cnt = sum(1 for _x in (_h1w, _h1d) if _x in ("看多", "看空") and _x != _want0)
+        hit["fc_resonance"] = _res_cnt
+        if _opp_cnt >= 2:
+            hit["st_dir"] = "观望"
+            hit["st_plan"] = (f"观望（1周{_h1w}、1日{_h1d}，都跟{_want0}相反："
+                              f"逆大周期不做）")
+            hit["res_block"] = True
+            print(f"  [共振] {hit.get('symbol')} 1w={_h1w} 1d={_h1d} vs {_want0} → 观望")
 
     d = hit.get("st_dir")
     if d in ("做多", "做空"):
@@ -6437,7 +6501,12 @@ def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
                     print(f"  [模拟补仓] {t['symbol']} {'回踩' if _is_long else '反抽'}到 "
                           f"{fmt_price(_deep)} 补 {_w2:.0f}%，均价 {fmt_price(t['entry'])}")
                     continue
-                if _ts - start_ts > _ttl_ms:
+                # 2026-12-15：第二腿有效期按交易周期给（4h 单 4 小时、1d 单 24 小时…）。
+                # 旧口径统一 60 分，比价格走到结构位的时间还短——MEME 第二腿挂在 0.0003624，
+                # 过期后价格才跌到 0.0003551，等于白挂一张单。
+                _ttl2_ms = int(float(t.get("leg2_ttl_min")
+                                     or cfg["filters"].get("order_ttl_min", 60))) * 60_000
+                if _ts - start_ts > _ttl2_ms:
                     _lg["expired"] = True
 
             # 同一根 K 线内先判止损（最坏假设），避免高估胜率
@@ -6448,14 +6517,9 @@ def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
                 t["status"] = "closed_loss" if why == "止损" else "closed_win"
                 t["closed_at"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
                 break
-            # 预测止盈：反抽概率 ≥40% 时，价格摸到支撑/阻力那一档就全平（不贪 2R）
-            _tpb = t.get("tp_bounce")
-            if _tpb and t.get("remaining", 0) > 0:
-                if (_is_long and hi >= _tpb) or ((not _is_long) and lo <= _tpb):
-                    _sim_close_leg(t, t.get("remaining", 0.0), _tpb, "预测止盈（支撑位大幅反抽概率≥40%）")
-                    t["status"] = "closed_win" if t.get("pnl", 0) >= 0 else "closed_loss"
-                    t["closed_at"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
-                    break
+            # 2026-12-15：预测止盈（摸到支撑/阻力就全平）已删除。
+            # 它是「1 分钟级」出口，会让 4h/1d 单在 0.8% 的波动里就了结，
+            # 与「按预测持有到目标」直接冲突。现在只认 TP1/TP2/移动止盈/止损/时间止损。
             if t.get("remaining", 0) > 0 and not t.get("tp1_done"):
                 reached = (hi >= t["tp1"]) if _is_long else (lo <= t["tp1"])
                 if reached:
@@ -6705,20 +6769,14 @@ def sim_open(hit: dict, cfg: dict, led: dict) -> dict | None:
         },
         "tf_class": hit.get("fc_tf"),
         "eta_tp1": hit.get("fc_eta_tp1"),
+        # 2026-12-15：这笔按哪个周期做、最多持多久、第二腿挂多久（全部由周期档决定）
+        "plan_cycle": hit.get("plan_cycle"),
+        "cycle_span": hit.get("plan_cycle_span"),
+        "max_hold_h": hit.get("plan_max_hold_h"),
+        "leg2_ttl_min": hit.get("plan_leg2_ttl_min"),
     }
-    # 支撑位反抽概率 ≥40% → 在支撑/阻力那一档提前止盈，不等 1R/2R
-    _bp = hit.get("fc_bounce")
-    _fcx = hit.get("fc") or {}
-    if _bp is not None and float(_bp) >= 40:
-        _sup = _fcx.get("support") or 0
-        _res = _fcx.get("resist") or 0
-        if d == "做空" and _sup and float(tp2) < _sup < float(entry):
-            t["tp_bounce"] = round(float(_sup), 10)
-        elif d == "做多" and _res and float(entry) < _res < float(tp2):
-            t["tp_bounce"] = round(float(_res), 10)
-        if t.get("tp_bounce"):
-            print(f"  [预测止盈] {t['symbol']} 支撑位反抽概率 {float(_bp):.0f}% ≥40%，"
-                  f"止盈设在 {fmt_price(t['tp_bounce'])}")
+    # 2026-12-15：不再设 tp_bounce（预测止盈出口已删）。
+    # 反抽概率 ≥40% 现在只作为「第二腿挂不挂」的判断依据，不再用来提前平仓。
     led["trades"].append(t)
     _audit("open", t, float(entry), 100.0,
            f"胜率 {hit.get('winrate')}% · {hit.get('stage')} · 计划亏 "
@@ -7942,8 +8000,6 @@ def monitor_positions(cfg: dict, led: dict, minutes: float, dry_run: bool = Fals
             # ① 先判止损/止盈（最坏假设优先）；分批止盈1 没走过就先补上，别把 20% 那份也按 tp2 记
             _p1 = min(float((t.get("tp_split") or [30])[0]), t.get("remaining", 0.0))
             _tp1_hit = (not _is_long and px <= t["tp1"]) or (_is_long and px >= t["tp1"])
-            _tpb = t.get("tp_bounce")
-            _tpb_hit = bool(_tpb) and ((not _is_long and px <= _tpb) or (_is_long and px >= _tpb))
             if (not _is_long and px >= t["stop"]) or (_is_long and px <= t["stop"]):
                 _sim_close_leg(t, t.get("remaining", 0.0), t["stop"], "盘中止损（1 分钟级）")
                 t["status"] = "closed_loss" if t["stop"] == t.get("stop0") else "closed_win"
@@ -7953,10 +8009,10 @@ def monitor_positions(cfg: dict, led: dict, minutes: float, dry_run: bool = Fals
                     t["tp1_done"] = True
                 _sim_close_leg(t, t.get("remaining", 0.0), t["tp2"], "盘中止盈2（1 分钟级）")
                 t["status"] = "closed_win"
-            elif _tpb_hit and not t.get("tp_bounce_done"):
-                _sim_close_leg(t, t.get("remaining", 0.0), float(_tpb), "盘中预测止盈（1 分钟级）")
-                t["tp_bounce_done"] = True
-                t["status"] = "closed_win" if t.get("pnl", 0) >= 0 else "closed_loss"
+            # 2026-12-15 主人：删掉「盘中预测止盈」这个 1 分钟级出口。
+            # 铁证 AAOIUSDT：22:55 开空，22:59 摸到 15m 支撑位就全平，4 分钟赚 0.31u（0.8%），
+            # 而同一张单 TP1 定的是 -14.1%。目标写着跌 14%、实际操作跌 0.8% 就跑，
+            # 等于把「按预测持有到目标」这条主线自己废掉。
             elif _tp1_hit and not t.get("tp1_done") and _p1 > 0:
                 _sim_close_leg(t, _p1, t["tp1"], "盘中止盈1（1 分钟级）")
                 t["tp1_done"] = True
@@ -8250,7 +8306,9 @@ def _time_stop_hit(t: dict, px: float, cfg: dict) -> tuple[float, float] | None:
     继续拿着只是把仓位和额度白白占住，还会磨到 TTL 变成「到期平仓」的裸亏。
     """
     f = cfg["filters"]
-    hours = float(f.get("time_stop_hours", 24) or 0)
+    # 2026-12-15：时间止损跟着交易周期走（4h 单 24h、1d 单 72h、1w 单 168h、1M 单 720h），
+    # 否则 4h 单和 1M 单共用同一个 12h 上限，长周期单还没走出来就被时间砍掉。
+    hours = float(t.get("max_hold_h") or f.get("time_stop_hours", 24) or 0)
     min_r = float(f.get("time_stop_min_r", 0.3) or 0)
     if hours <= 0:
         return None
