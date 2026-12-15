@@ -550,7 +550,9 @@
   "ts": "2026-12-15T10:13:44Z",
   "h": 8,
   "due": "2026-12-15T12:00:00Z",
-  "ret": null
+  "ret": -1.102,
+  "hit": false,
+  "px_due": 0.000377
  },
  "MEMEUSDT|break_20h|1797327900000": {
   "sym": "MEMEUSDT",

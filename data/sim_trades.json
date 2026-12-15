@@ -1160,9 +1160,9 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797335100000,
+   "last_bar_ts": 1797336000000,
    "peak_px": 0.03052,
-   "last_px": 0.03115
+   "last_px": 0.03124
   },
   {
    "id": "MEMEUSDT-20261215T1818",
@@ -1177,7 +1177,8 @@
    "leg2": {
     "px": 0.0003624,
     "w": 70.0,
-    "filled": false
+    "filled": false,
+    "expired": true
    },
    "stop": 0.0002665668,
    "stop0": 0.0002665668,
@@ -1213,8 +1214,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_px": 0.0003807,
-   "last_bar_ts": 1797335100000,
+   "last_px": 0.0003766,
+   "last_bar_ts": 1797336000000,
    "peak_px": 0.0003872
   }
  ],
