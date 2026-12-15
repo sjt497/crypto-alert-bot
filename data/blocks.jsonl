@@ -1199,3 +1199,5 @@
 {"k": "XRPUSDT|2026-12-15T22", "ts": "2026-12-15T22:01:58Z", "sym": "XRPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 14% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "SUIUSDT|2026-12-15T22", "ts": "2026-12-15T22:01:58Z", "sym": "SUIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 14% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "ARKUSDT|2026-12-15T22", "ts": "2026-12-15T22:01:58Z", "sym": "ARKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 89%（自身 30 日中位 97%，0.918× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "RIVERUSDT|2026-12-15T22", "ts": "2026-12-15T22:21:40Z", "sym": "RIVERUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.5（基线 0.90，2.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SOXSUSDT|2026-12-15T22", "ts": "2026-12-15T22:21:40Z", "sym": "SOXSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.9（基线 5.12，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
