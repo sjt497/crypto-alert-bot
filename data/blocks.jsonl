@@ -526,12 +526,18 @@
 {"k": "MEMEUSDT|2026-12-15T01", "ts": "2026-12-15T01:56:15Z", "sym": "MEMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.9 < 20（对倒不够凶）"}
 {"k": "MINIMAXUSDT|2026-12-15T01", "ts": "2026-12-15T01:56:15Z", "sym": "MINIMAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘率 42% < 90%（大户持仓占比 41.8%；Vol/OI 27.2）"}
 {"k": "LABUSDT|2026-12-15T01", "ts": "2026-12-15T01:56:15Z", "sym": "LABUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.0 < 20（对倒不够凶）"}
-{"k": "RIVERUSDT|2026-12-15T02", "ts": "2026-12-15T02:16:52Z", "sym": "RIVERUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 50, "block": "观望：价格仍在 15m 20 均线下方，右侧没成立"}
-{"k": "CASHCATUSDT|2026-12-15T02", "ts": "2026-12-15T02:16:52Z", "sym": "CASHCATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5 < 20（对倒不够凶）"}
-{"k": "ZHIPUUSDT|2026-12-15T02", "ts": "2026-12-15T02:16:52Z", "sym": "ZHIPUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 11.5 < 20（对倒不够凶）"}
-{"k": "ASTERUSDT|2026-12-15T02", "ts": "2026-12-15T02:16:52Z", "sym": "ASTERUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5 < 20（对倒不够凶）"}
-{"k": "MINIMAXUSDT|2026-12-15T02", "ts": "2026-12-15T02:16:52Z", "sym": "MINIMAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘率 41% < 90%（大户持仓占比 41.0%；Vol/OI 26.9）"}
-{"k": "UNITREEUSDT|2026-12-15T02", "ts": "2026-12-15T02:16:52Z", "sym": "UNITREEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.0 < 20（对倒不够凶）"}
-{"k": "JUPUSDT|2026-12-15T02", "ts": "2026-12-15T02:16:52Z", "sym": "JUPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 5.3 < 20（对倒不够凶）"}
-{"k": "GRAMUSDT|2026-12-15T02", "ts": "2026-12-15T02:16:52Z", "sym": "GRAMUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.5 < 20（对倒不够凶）"}
-{"k": "LABUSDT|2026-12-15T02", "ts": "2026-12-15T02:16:52Z", "sym": "LABUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.0 < 20（对倒不够凶）"}
+{"k": "RIVERUSDT|2026-12-15T02", "ts": "2026-12-15T02:07:22Z", "sym": "RIVERUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 50, "block": "观望：价格仍在 15m 20 均线下方，右侧没成立"}
+{"k": "MEMEUSDT|2026-12-15T02", "ts": "2026-12-15T02:07:22Z", "sym": "MEMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 4.8 < 20（对倒不够凶）"}
+{"k": "MINIMAXUSDT|2026-12-15T02", "ts": "2026-12-15T02:07:22Z", "sym": "MINIMAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘率 42% < 90%（大户持仓占比 41.8%；Vol/OI 26.3）"}
+{"k": "LABUSDT|2026-12-15T02", "ts": "2026-12-15T02:07:22Z", "sym": "LABUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.0 < 20（对倒不够凶）"}
+{"k": "ZHIPUUSDT|2026-12-15T02", "ts": "2026-12-15T02:07:22Z", "sym": "ZHIPUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 10.9 < 20（对倒不够凶）"}
+{"k": "UNITREEUSDT|2026-12-15T02", "ts": "2026-12-15T02:07:22Z", "sym": "UNITREEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.0 < 20（对倒不够凶）"}
+{"k": "JUPUSDT|2026-12-15T02", "ts": "2026-12-15T02:07:22Z", "sym": "JUPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 5.3 < 20（对倒不够凶）"}
+{"k": "AIAUSDT|2026-12-15T02", "ts": "2026-12-15T02:26:51Z", "sym": "AIAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 13.2 < 20（对倒不够凶）"}
+{"k": "DOODUSDT|2026-12-15T02", "ts": "2026-12-15T02:26:51Z", "sym": "DOODUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "WLFIUSDT|2026-12-15T02", "ts": "2026-12-15T02:26:51Z", "sym": "WLFIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "CFXUSDT|2026-12-15T02", "ts": "2026-12-15T02:26:51Z", "sym": "CFXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "CASHCATUSDT|2026-12-15T02", "ts": "2026-12-15T02:26:51Z", "sym": "CASHCATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5 < 20（对倒不够凶）"}
+{"k": "ASTERUSDT|2026-12-15T02", "ts": "2026-12-15T02:26:51Z", "sym": "ASTERUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "GRAMUSDT|2026-12-15T02", "ts": "2026-12-15T02:26:51Z", "sym": "GRAMUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "EWYUSDT|2026-12-15T02", "ts": "2026-12-15T02:26:51Z", "sym": "EWYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
