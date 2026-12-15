@@ -523,3 +523,6 @@
 {"k": "ZHIPUUSDT|2026-12-15T01", "ts": "2026-12-15T01:41:53Z", "sym": "ZHIPUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 12.1 < 20（对倒不够凶）"}
 {"k": "KORUUSDT|2026-12-15T01", "ts": "2026-12-15T01:41:53Z", "sym": "KORUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 12.9 < 20（对倒不够凶）"}
 {"k": "JUPUSDT|2026-12-15T01", "ts": "2026-12-15T01:41:53Z", "sym": "JUPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 5.3 < 20（对倒不够凶）"}
+{"k": "MEMEUSDT|2026-12-15T01", "ts": "2026-12-15T01:56:15Z", "sym": "MEMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.9 < 20（对倒不够凶）"}
+{"k": "MINIMAXUSDT|2026-12-15T01", "ts": "2026-12-15T01:56:15Z", "sym": "MINIMAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘率 42% < 90%（大户持仓占比 41.8%；Vol/OI 27.2）"}
+{"k": "LABUSDT|2026-12-15T01", "ts": "2026-12-15T01:56:15Z", "sym": "LABUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.0 < 20（对倒不够凶）"}
