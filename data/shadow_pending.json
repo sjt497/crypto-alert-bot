@@ -463,7 +463,9 @@
   "ts": "2026-12-15T09:27:20Z",
   "h": 8,
   "due": "2026-12-15T11:15:00Z",
-  "ret": null
+  "ret": -3.544,
+  "hit": false,
+  "px_due": 0.04083
  },
  "ACTUSDT|break_20h|1797325200000": {
   "sym": "ACTUSDT",
@@ -496,7 +498,9 @@
   "ts": "2026-12-15T09:27:43Z",
   "h": 8,
   "due": "2026-12-15T11:15:00Z",
-  "ret": null
+  "ret": -7.015,
+  "hit": true,
+  "px_due": 0.14699
  },
  "MEMEUSDT|oversold_bounce|1797325200000": {
   "sym": "MEMEUSDT",
@@ -507,7 +511,9 @@
   "ts": "2026-12-15T09:29:15Z",
   "h": 8,
   "due": "2026-12-15T11:15:00Z",
-  "ret": null
+  "ret": 8.25,
+  "hit": true,
+  "px_due": 0.0003792
  },
  "MEMEUSDT|ema_stack_up|1797327000000": {
   "sym": "MEMEUSDT",
