@@ -3659,46 +3659,6 @@
    "macro": -33.1
   }
  },
- "MIRAUSDT|4h": {
-  "sym": "MIRAUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 54,
-  "px": 0.02889,
-  "ts": "2026-12-15T03:52:50Z",
-  "due": "2026-12-15T07:52:53Z",
-  "cap": false,
-  "factors": {
-   "mom": 30.9,
-   "ma": 100.0,
-   "vol": -60.0,
-   "oi": 14.7,
-   "news": 0.0,
-   "btc": -39.6,
-   "fund": 70.0,
-   "macro": -38.4
-  }
- },
- "KAITOUSDT|4h": {
-  "sym": "KAITOUSDT",
-  "tf": "4h",
-  "dir": "看空",
-  "conf": 73,
-  "px": 0.1059,
-  "ts": "2026-12-15T03:53:05Z",
-  "due": "2026-12-15T07:53:07Z",
-  "cap": false,
-  "factors": {
-   "mom": -66.4,
-   "ma": -88.7,
-   "vol": -48.8,
-   "oi": -11.1,
-   "news": 0.0,
-   "btc": -39.6,
-   "fund": -2.0,
-   "macro": -38.4
-  }
- },
  "KAITOUSDT|1d": {
   "sym": "KAITOUSDT",
   "tf": "1d",
