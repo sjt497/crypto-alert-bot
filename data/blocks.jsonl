@@ -655,3 +655,4 @@
 {"k": "SAPIENUSDT|2026-12-15T08", "ts": "2026-12-15T08:33:12Z", "sym": "SAPIENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 93%（自身 30 日中位 98%，0.945× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "MANTRAUSDT|2026-12-15T08", "ts": "2026-12-15T08:33:12Z", "sym": "MANTRAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 85%（自身 30 日中位 98%，0.869× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "ACTUSDT|2026-12-15T08", "ts": "2026-12-15T08:33:12Z", "sym": "ACTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 83%（自身 30 日中位 94%，0.885× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "QUANTUSDT|2026-12-15T08", "ts": "2026-12-15T08:47:55Z", "sym": "QUANTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
