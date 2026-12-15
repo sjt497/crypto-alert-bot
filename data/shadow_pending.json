@@ -552,5 +552,16 @@
   "h": 12,
   "due": "2026-12-15T13:00:00Z",
   "ret": null
+ },
+ "MEMEUSDT|ema_stack_up|1797328800000": {
+  "sym": "MEMEUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.0003708,
+  "ts": "2026-12-15T10:28:24Z",
+  "h": 8,
+  "due": "2026-12-15T12:15:00Z",
+  "ret": null
  }
 }
