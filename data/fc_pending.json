@@ -3859,46 +3859,6 @@
    "macro": -33.1
   }
  },
- "RIVERUSDT|15m": {
-  "sym": "RIVERUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 62,
-  "px": 0.8915,
-  "ts": "2026-12-15T01:33:43Z",
-  "due": "2026-12-15T01:48:42Z",
-  "cap": false,
-  "factors": {
-   "mom": -43.2,
-   "ma": -20.4,
-   "vol": -4.9,
-   "oi": -24.2,
-   "news": 0.0,
-   "btc": -42.2,
-   "fund": -8.8,
-   "macro": -38.8
-  }
- },
- "MIRAUSDT|15m": {
-  "sym": "MIRAUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 61,
-  "px": 0.03,
-  "ts": "2026-12-15T01:33:51Z",
-  "due": "2026-12-15T01:48:49Z",
-  "cap": false,
-  "factors": {
-   "mom": -65.0,
-   "ma": -100.0,
-   "vol": 15.9,
-   "oi": 28.4,
-   "news": 0.0,
-   "btc": -42.2,
-   "fund": 70.0,
-   "macro": -38.8
-  }
- },
  "MIRAUSDT|1h": {
   "sym": "MIRAUSDT",
   "tf": "1h",
@@ -3917,6 +3877,26 @@
    "btc": -42.2,
    "fund": 70.0,
    "macro": -38.8
+  }
+ },
+ "RIVERUSDT|15m": {
+  "sym": "RIVERUSDT",
+  "tf": "15m",
+  "dir": "看空",
+  "conf": 59,
+  "px": 0.8962,
+  "ts": "2026-12-15T01:59:21Z",
+  "due": "2026-12-15T02:14:19Z",
+  "cap": false,
+  "factors": {
+   "mom": -24.7,
+   "ma": -21.0,
+   "vol": 6.1,
+   "oi": -28.6,
+   "news": 0.0,
+   "btc": -42.2,
+   "fund": -6.8,
+   "macro": -38.7
   }
  }
 }
