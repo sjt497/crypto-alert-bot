@@ -238,8 +238,9 @@ DEFAULTS: dict[str, Any] = {
         #   纯「只挂结构位」成交率掉到 61%，虽然留下的单期望最高，但会漏掉四成信号，
         #   和「必须能成交」冲突，所以现价腿保底 30%。
         "entry_leg2_pct": 70.0,        # 第二腿（结构位）占的仓位%；剩 30% 现价腿保成交
-        "pullback_min_prob": 45.0,     # 回归（回踩/反抽）概率低于此值 → 第二腿不挂，现价 100% 进
-        "pullback_depth_cap_pct": 12.0,  # 第二腿最深等多少（按 0.382/0.5/0.618 回归位算，超过就压回）
+        "pullback_min_prob": 58.0,     # 回归概率低于此值 = 挂上去大概率是亏的（低概率等于亏损），不挂第二腿
+        "pullback_depth_cap_pct": 12.0,  # 第二腿最深等多少（按概率+前高算的连续回归位，超过就压回）
+        "conflict_min_rr": 1.5,        # 长短期冲突：两边盈亏比都低于此值才观望，否则按高的那边做
         "entry_min_gap_pct": 0.25,     # 第二腿至少离现价这么远，否则不算价格优势
         "entry_gap_cap_pct": 1.6,      # 第二腿最深不超过这个距离（再深基本等不到）
         # 2026-12-12 第 4 天复盘：STRN 90 分、第二腿挂 1.6% 深处（0.07816）从未触及，
@@ -291,7 +292,7 @@ DEFAULTS: dict[str, Any] = {
         # ---- 优势位挂单池（挂在高点/低点，等一周到一个月）----
         "adv_enabled": True,
         "adv_max_orders": 5,            # 主人定的：最多挂 5 单
-        "adv_min_rr": 1.0,              # 盈亏比底线 1:1（上限 1:10000，区间内都可以）
+        "adv_min_rr": 1.5,              # 优势位挂单盈亏比底线 1:1.5（1:1 只是不亏，赚不到钱）
         "cg_trending_enabled": True,    # 新币评估：CoinGecko 热搜（社区热度）
         "cg_profile_enabled": True,     # 新币评估：项目底细（官网/推特/电报，每币只拉一次）
         "adv_min_conf": 60,             # 预测把握度门槛
@@ -3753,12 +3754,21 @@ def _pullback_bias(hit: dict, direction: str, f: dict | None = None) -> dict:
     seg = k[-20:]
     highs = [float(b[2]) for b in seg]
     lows = [float(b[3]) for b in seg]
+    # 本段摆动 = 起点极值 → 之后的另一端极值；prev = 极值之前的那个摆动点（做多=上一高点，
+    # 做空=上一低点）。主人 2026-12-15：档位要按「上一高点 + 回归概率」定，因为回踩第一站
+    # 几乎总是前高（前高转支撑），而不是一个拍出来的斐波那契比例。
     if direction == "做多":
         i0 = min(range(len(seg)), key=lambda i: lows[i])
-        lo, hi = lows[i0], max(highs[i0:])
+        lo = lows[i0]
+        ih = max(range(i0, len(seg)), key=lambda i: highs[i])
+        hi = highs[ih]
+        prev = max(highs[i0:ih]) if ih > i0 else hi
     else:
         i0 = max(range(len(seg)), key=lambda i: highs[i])
-        hi, lo = highs[i0], min(lows[i0:])
+        hi = highs[i0]
+        il = min(range(i0, len(seg)), key=lambda i: lows[i])
+        lo = lows[il]
+        prev = min(lows[i0:il]) if il > i0 else lo
     if hi <= lo:
         return out
 
@@ -3818,9 +3828,25 @@ def _pullback_bias(hit: dict, direction: str, f: dict | None = None) -> dict:
         why.append("放量突破收在强势端")
 
     p = max(5.0, min(95.0, p))
-    ratio = 0.618 if p >= 68 else (0.5 if p >= 55 else 0.382)
-    thr = float(f.get("pullback_min_prob", 45.0))
-    out.update({"ok": p >= thr, "prob": round(p), "ratio": ratio, "lo": lo, "hi": hi,
+    # 档位不再死跳 0.382/0.5/0.618：回归概率连续映射到深度（40%→0.24、95%→0.78），
+    # 再用「上一高点」把落点夹在前高的 0.55~1.25 倍区间——概率只决定踩在前高之上还是之下，
+    # 不让它飘到一个结构上没人接的位置（主人 2026-12-15：参数太粗糙）。
+    ratio = 0.24 + 0.52 * (p - 40.0) / 55.0
+    span = hi - lo
+    r_prev = ((hi - prev) / span) if direction == "做多" else ((prev - lo) / span)
+    if 0.05 <= r_prev <= 0.95:
+        ratio = max(ratio, 0.55 * r_prev)
+        ratio = min(ratio, 1.25 * r_prev)
+        why.append(f"前{'高' if direction == '做多' else '低'} {fmt_price(prev)}")
+    # 现价已经回踩掉的比例：档位不能比它还浅（挂上去在现价上方/下方，等于没挂），
+    # 也不能太深（超过 0.85 说明价格已在区间另一端，由 _retrace_px 返回 None 处理）
+    r_now = ((hi - price) / span) if direction == "做多" else ((price - lo) / span)
+    if 0.0 <= r_now <= 1.0:
+        ratio = max(ratio, r_now + 0.06)
+    ratio = max(0.18, min(0.85, ratio))
+    thr = float(f.get("pullback_min_prob", 58.0))
+    out.update({"ok": p >= thr, "prob": round(p), "ratio": round(ratio, 3),
+                "lo": lo, "hi": hi, "prev": prev, "r_prev": round(r_prev, 3),
                 "why": "、".join(why) or "量价无异常"})
     return out
 
@@ -3836,7 +3862,11 @@ def _retrace_px(pb: dict, direction: str, price: float, min_gap_pct: float):
     span = hi - lo
     if span <= 0:
         return None
-    for r in (float(pb["ratio"]), 0.5, 0.618, 0.75, 0.85):
+    # 首档 = 概率+前高算出来的回归位；该位已被价格穿过就按 0.12 一档往深退，
+    # 退到 85% 还不成立 = 价格已在区间另一端（挂上去等于追单）
+    _r0 = float(pb["ratio"])
+    _seq = sorted({round(min(0.88, _r0 + d), 3) for d in (0.0, 0.12, 0.24, 0.36)} | {0.75, 0.85})
+    for r in _seq:
         if direction == "做多":
             px = hi - r * span
             if px <= price * (1 - min_gap_pct / 100.0):
@@ -3925,7 +3955,8 @@ def _entry_zone(hit: dict, direction: str, f: dict, sup: float = 0.0, res: float
     hit["pb_ratio_used"] = _r
     if direction == "做多":
         # 结构位（真有人接的地方）比纯斐波那契靠谱，但也必须在最小深度之外、且比回归位更靠现价
-        _sup_c = [x for x in (sup, ma20, sw_lo)
+        # 前高（pb.prev）也算结构位：回踩第一站常在前高，而不是一个纯斐波那契数
+        _sup_c = [x for x in (sup, ma20, sw_lo, float(pb.get("prev") or 0.0))
                   if pull < x < price * (1 - depth_min_pct / 100.0)]
         if _sup_c:
             pull = min(_sup_c, key=lambda x: abs(x - pull))
@@ -3937,7 +3968,7 @@ def _entry_zone(hit: dict, direction: str, f: dict, sup: float = 0.0, res: float
                            f"（摆动 {swing_pct:.1f}%、回归概率 {pb['prob']}%：{pb['why']}）")
 
     # 做空：反抽位 = 本段低点往上让出 ratio 的摆动幅度
-    _res_c = [x for x in (res, ma20, sw_hi)
+    _res_c = [x for x in (res, ma20, sw_hi, float(pb.get("prev") or 0.0))
               if pull < x < price * (1 + depth_cap_pct / 100.0)]
     if _res_c:
         pull = min(_res_c, key=lambda x: abs(x - pull))
@@ -3964,6 +3995,71 @@ def _key_levels(hit: dict, direction: str) -> tuple[float, float, str]:
         res = hi2
     sup = lo2 if lo2 < price else float(hit.get("lo_24h") or price * 0.98)
     return sup, res, f"阻力 {fmt_price(res)}（{'前低转阻力' if hit.get('breakdown_1h') else '2h 高点'}）/ 支撑 {fmt_price(sup)}"
+
+
+def _side_rr(hit: dict, direction: str, f: dict) -> tuple[float, float, str]:
+    """单向盈亏比估算（长短期冲突裁决用）：结构止损 vs 结构目标。
+
+    主人 2026-12-15：一个币长短期方向相反时，不要一律观望，直接比两边赔率——
+    哪个方向盈亏比高就挂哪个，冲突自然消失。
+    口径必须是「交易上真实的赔率」：止损放在 2h 结构位外侧 0.3 ATR（贴着现价的结构位
+    不算数，风险至少 0.8 ATR），目标用对面 2h 极值；目标比 0.5R 还近就用 2.5R 兜底。
+    不能用「胜率档 18% 止损」去比，那样结构目标永远只有 0.3~0.5R，两边都会算成 1.0 平局。
+    返回 (rr, 目标价, 文本)
+    """
+    price = float(hit.get("price") or 0.0)
+    if price <= 0:
+        return 0.0, 0.0, f"{direction} 数据缺失"
+    atr = float(hit.get("atr5m") or 0.0) or price * 0.004
+    try:
+        sup, res, _ = _key_levels(hit, direction)
+    except Exception:  # noqa: BLE001
+        sup = res = 0.0
+    if direction == "做多":
+        sl = (sup - 0.3 * atr) if (0 < sup < price) else (price - 2.0 * atr)
+        risk = max(price - sl, 0.8 * atr)
+        tgt = res if res > price + 0.5 * risk else 0.0
+        reward = max(0.0, tgt - price) if tgt > 0 else 0.0
+    else:
+        sl = (res + 0.3 * atr) if (res > price) else (price + 2.0 * atr)
+        risk = max(sl - price, 0.8 * atr)
+        tgt = sup if (0 < sup < price - 0.5 * risk) else 0.0
+        reward = max(0.0, price - tgt) if tgt > 0 else 0.0
+    # 目标比 0.5R 还近（结构位就在脚下）= 这个方向没有空间，直接算 0 分，
+    # 不许用「ATR 兜底 2.5R」把它撑成高赔率——那等于凭空造出一个目标
+    rr = reward / max(1e-9, risk)
+    if tgt <= 0:
+        return 0.0, 0.0, f"{direction} 空间不足（对面结构位就在 {fmt_price(res if direction == '做多' else sup)} 附近）"
+    return round(rr, 2), tgt, (f"{direction} 1:{rr:.2f}"
+                               f"（止损 {fmt_price(sl)} / 目标 {fmt_price(tgt)}）")
+
+
+def _rebuild_plan_parts(hit: dict, direction: str, f: dict) -> None:
+    """冲突裁决换了方向之后，短期那套入场文本已经作废，按新方向重拼一遍。"""
+    sup, res, level_txt = _key_levels(hit, direction)
+    z_low, z_high, basis = _entry_zone(hit, direction, f, sup, res)
+    price = float(hit["price"])
+    hit["plan_entry_low"], hit["plan_entry_high"] = z_low, z_high
+    hit["plan_basis"] = basis
+    hit["plan_entry_now"] = price
+    _leg2 = float(f.get("entry_leg2_pct", 70.0))
+    _leg1 = 100.0 - _leg2
+    _w0 = "回踩" if direction == "做多" else "反抽"
+    if z_high <= 0 or z_low <= 0:
+        how = f"现价 100% 进，不等{_w0}（{basis}）"
+    elif direction == "做多":
+        how = f"现价先挂 {_leg1:.0f}%，回踩到 {fmt_price(z_high)} 再补 {_leg2:.0f}%"
+    else:
+        how = f"现价先挂 {_leg1:.0f}%，反抽到 {fmt_price(z_low)} 再补 {_leg2:.0f}%"
+    if direction == "做多":
+        chase = f"放量站稳 {fmt_price(res)} 才算右侧确认，可直接追；跌破 {fmt_price(sup)} 结构走坏，撤单"
+    else:
+        chase = f"放量站上 {fmt_price(res)} 就撤单（结构转强）；跌破 {fmt_price(sup)} 才确认右侧"
+    hit["_plan_parts"] = {
+        "level_txt": level_txt, "how": how, "chase": chase,
+        "reason": f"长短期冲突按盈亏比裁决：选{direction}（{hit.get('conflict') or ''}）",
+    }
+    hit["_zone_done"] = False
 
 
 def _stop_from_zone(z_low: float, z_high: float, direction: str, hit: dict, f: dict) -> tuple[float, float]:
@@ -4357,7 +4453,24 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
     hit["plan_hold"] = hold
     hit["plan_days_est"] = round(days, 1)
 
+    # ---- 每单必须带三样东西（主人 2026-12-15）----
+    # ① 周期级别（这笔按哪个时间级别的信号开）② 预计盈利时间（到止盈1）
+    # ③ 方向概率 + 反向概率（空 30% = 多 70%，互补，不许两头都给高概率）
+    _tfl = {"分钟级": "15m", "小时级": "1h", "日内级": "4h", "周级": "日线",
+            "月级": "周线", "季度级": "月线", "半年级": "月线", "年级": "年线",
+            "1D": "日内", "3D": "3 天", "1W": "一周", "1M": "一月", "3M": "一季"}
+    hit["tf_label"] = _tfl.get(hit.get("fc_tf") or "",
+                               hit.get("fc_tf") or (hit.get("plan_hold") or "1D"))
+    _hours = max(0.5, float(hit.get("plan_days_est") or 0.0) * 24.0)
+    hit["eta_hours"] = round(_hours, 1)
+    hit["eta_txt"] = f"{_hours:.0f} 小时" if _hours < 24 else f"{_hours / 24:.1f} 天"
+    hit["dir_prob"] = int(round(wr))
+    hit["dir_prob_opp"] = int(round(100 - wr))
+    hit["loss_prob"] = hit["dir_prob_opp"]
+
     head = hit.get("st_head") or ""
+    if hit.get("conflict_resolved"):
+        head = f"⚖️ 长短期冲突按盈亏比选{direction}"
     _word = "回踩" if direction == "做多" else "反抽"
     if leg2_pct <= 0:
         _entry_txt = f"现价 100% 进（{_word}概率低，不挂第二腿）"
@@ -4370,6 +4483,8 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
         f"{_entry_txt}（{hit.get('plan_basis') or ''}）"
         f"｜止损 {fmt_price(stop)}（{sl_pct:+.1f}% → 亏 {hit['plan_loss_u']:.0f}u）{hit.get('plan_tp_cap_note') or ''}"
         f"｜{parts.get('level_txt', '')}｜{parts.get('how', '')}｜{parts.get('chase', '')}"
+        f"｜{hit['tf_label']} 级｜预计 {hit['eta_txt']}到止盈1"
+        f"｜{'多' if direction == '做多' else '空'} {hit['dir_prob']}% / 反向 {hit['dir_prob_opp']}%"
         f"｜挂单 {int(f.get('order_ttl_min', 60))} 分钟不成交就撤｜{parts.get('reason', '')}"
     )
     hit["st_plan"] = (head + "｜" + txt) if head else txt
@@ -5146,8 +5261,31 @@ def assess_guru(hit: dict, cfg: dict) -> None:
         (hit["lt_dir"] == "看多" and hit["st_dir"] == "做空")
         or (hit["lt_dir"] == "看空" and hit["st_dir"] == "做多")
     ):
-        hit["conflict"] = f"长期{hit['lt_dir']}（{hit['lt_stage']}）与短期{hit['st_dir']}方向冲突"
-        hit["st_dir"] = "观望"
+        # 2026-12-15 主人：长短期打架就比盈亏比，谁高做谁，别一律观望。
+        # 「长期吸筹/派发」是阶段判断，不等于这一笔的交易方向——它只能通过赔率参与决策。
+        _st_side = hit["st_dir"]
+        _lt_side = "做多" if hit["lt_dir"] == "看多" else "做空"
+        _rr_st, _t_st, _txt_st = _side_rr(hit, _st_side, f)
+        _rr_lt, _t_lt, _txt_lt = _side_rr(hit, _lt_side, f)
+        hit["conflict_rr"] = {_st_side: _rr_st, _lt_side: _rr_lt}
+        _cmin = float(f.get("conflict_min_rr", 1.5))
+        if max(_rr_st, _rr_lt) >= _cmin:
+            _pick = _st_side if _rr_st >= _rr_lt else _lt_side
+            _pw = "短期" if _pick == _st_side else "长期"
+            hit["conflict"] = (f"长期{hit['lt_dir']}（{hit['lt_stage']}）vs 短期{_st_side}"
+                               f" → 按盈亏比选{_pick}（{_pw}：{_txt_st if _pick == _st_side else _txt_lt}"
+                               f"，另一边 {min(_rr_st, _rr_lt):.2f}）")
+            hit["conflict_pick"] = _pick
+            hit["conflict_resolved"] = True
+            if _pick != _st_side:
+                hit["st_dir"] = _pick
+                hit["st_dir_switched"] = True
+                _rebuild_plan_parts(hit, _pick, f)
+        else:
+            hit["conflict"] = (f"长期{hit['lt_dir']}（{hit['lt_stage']}）与短期{_st_side}方向冲突，"
+                               f"两边盈亏比都不够（{_st_side} {_rr_st:.2f} / {_lt_side} {_rr_lt:.2f}"
+                               f" < {_cmin:.1f}）")
+            hit["st_dir"] = "观望"
     # 股票代币整段重算：妖币那套控盘/对倒指标对它全是噪声
     if _is_stock(hit.get("base") or ""):
         _stock_assess(hit, cfg)
@@ -5198,12 +5336,16 @@ def assess_guru(hit: dict, cfg: dict) -> None:
         logic.append("、".join(notes))
     stage_word = "吸筹" if hit["lt_dir"] == "看多" else "派发"
     if hit["st_dir"] == "观望":
-        if hit.get("conflict"):
+        if hit.get("conflict") and not hit.get("conflict_resolved"):
             logic.append(f"{hit['conflict']}，强制观望")
+        elif hit.get("conflict_resolved"):
+            logic.append(f"{hit['conflict']}，但胜率 {hit.get('winrate')}% 不到门槛，不做")
         else:
             logic.append(f"庄家{stage_word}迹象，但短期不满足入场条件，观望")
     # 「长期吸筹 + 短期做空」这一对在上面的冲突规则里已经被改成观望，走不到这里；
     # 唯一能带着反方向活下来的是「长期下跌 + 短期做多」的起爆期反转（_yao_reversal）。
+    elif hit.get("conflict_resolved"):
+        logic.append(f"{hit['conflict']}，按赔率高的那边做")
     elif hit["lt_dir"] == "看空" and hit["st_dir"] == "做多":
         logic.append("高位派发阶段的超跌反抽，多头只能短打，不宜恋战")
     elif hit["st_dir"] == "做多":
@@ -6686,6 +6828,13 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
             if _fc.get("degraded"):
                 lines.append(f"　　（{_fc['degraded']}）")
         lines.append("周期：日内1D / 3天3D / 一周1W")
+        # 每单必须标清：按哪个级别开的、多久到止盈1、反方向概率多大（主人 2026-12-15）
+        if h.get("tf_label") or h.get("dir_prob") is not None:
+            _dd = "多" if d == "做多" else ("空" if d == "做空" else "方向")
+            _pb = (f" ｜ {_dd} **{h.get('dir_prob')}%** / 反向 **{h.get('dir_prob_opp')}%**"
+                   f"（亏概率 {h.get('loss_prob')}%）") if h.get("dir_prob") is not None else ""
+            lines.append(f"🏷️ 级别 **{h.get('tf_label') or '—'}** ｜ 预计 **{h.get('eta_txt') or '—'}**"
+                         f" 到止盈1{_pb}")
         lines.append(SEP)
 
         if d in ("做多", "做空"):
@@ -7098,7 +7247,8 @@ def explain_symbol(raw_sym: str, cfg: dict) -> int:
     print(f"  ⑨ 结论 {hit.get('st_dir')}｜{hit.get('st_plan')}")
     print(f"  逻辑：{hit.get('logic')}")
     print(f"  明细：{hit.get('winrate_detail')}")
-    _blk = hit.get("sm_block") or hit.get("conflict") or (
+    _blk = hit.get("sm_block") or (
+        (hit.get("conflict") or "") if hit.get("st_dir") == "观望" else "") or (
         "" if hit.get("st_dir") != "观望" else "短期条件不足（见上）")
     if _blk:
         print(f"  → 会被判观望的原因：{_blk}")
@@ -7163,7 +7313,7 @@ def _adv_pullback_px(hit: dict, direction: str, px: float, stop: float, tgt: flo
             return None
         rr = (tgt - new_px) / max(1e-9, new_px - new_stop)
         note = f"回踩 {_ru * 100:.0f}% 位（回归概率 {pb['prob']}%）"
-    if rr < float(f.get("adv_min_rr", 1.0)):
+    if rr < float(f.get("adv_min_rr", 1.5)):
         return None
     return new_px, new_stop, tgt, round(rr, 1), note
 
@@ -7304,7 +7454,7 @@ def pending_round(cfg: dict, led: dict, tickers: list, hits: list, dry_run: bool
         x = adv.get(side) or {}
         rr = float(x.get("rr") or 0)
         conf = float(h.get("fc_conf") or 0)
-        if rr < float(f.get("adv_min_rr", 1.0)) or conf < float(f.get("adv_min_conf", 60)):
+        if rr < float(f.get("adv_min_rr", 1.5)) or conf < float(f.get("adv_min_conf", 60)):
             continue
         if abs(float(x.get("dist") or 0)) > float(f.get("adv_max_dist_pct", 40.0)):
             continue
@@ -7330,15 +7480,24 @@ def pending_round(cfg: dict, led: dict, tickers: list, hits: list, dry_run: bool
             "lev": int(h.get("plan_lev") or 3), "bounce": h.get("fc_bounce"),
             "sup": fc.get("support"), "res": fc.get("resist"),
             "ttl_days": ttl, "status": "pending",
+            # 每单都要能读出「按哪个级别开的 / 多久到止盈 / 亏的概率多大」（主人 2026-12-15）
+            "tf_label": h.get("tf_label"), "eta": h.get("eta_txt"),
+            "dir_prob": h.get("dir_prob"), "loss_prob": h.get("loss_prob"),
+            "pb_prob": h.get("pb_prob"), "pb_ratio": h.get("pb_ratio_used"),
+            "conflict": h.get("conflict") or "",
             "created_at": datetime.now(TZ_CN).isoformat(timespec="seconds"),
             "created_ts": now_ms,
             "why": (f"{h.get('fc_key')} {h.get('fc_dir')} {h.get('fc_conf')}%，{_pb_note} "
-                    f"{fmt_price(px)}，1:{rr:.0f}"),
+                    f"{fmt_price(px)}，1:{rr:.0f}｜{h.get('tf_label') or '—'} 级"
+                    f"｜预计 {h.get('eta_txt') or '—'}｜亏概率 {h.get('loss_prob') or '—'}%"),
         })
         have.add(h["symbol"])
         live.append(orders[-1])
         notes.append(f"📌 新增优势位挂单：**{h['symbol']}** {h['st_dir']} @{fmt_price(px)}"
-                     f"（{_pb_note}，离现价 {(px / float(h['price']) - 1) * 100:+.1f}%，1:{rr:.0f}，挂 {ttl} 天）")
+                     f"（{_pb_note}，离现价 {(px / float(h['price']) - 1) * 100:+.1f}%，1:{rr:.0f}，挂 {ttl} 天"
+                     f"｜{h.get('tf_label') or '—'} 级｜预计 {h.get('eta_txt') or '—'} 到止盈"
+                     f"｜{'多' if h['st_dir'] == '做多' else '空'} {h.get('dir_prob') or '—'}%"
+                     f"（亏概率 {h.get('loss_prob') or '—'}%））")
 
     d["orders"] = orders[-80:]
     if not dry_run:
