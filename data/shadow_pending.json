@@ -971,5 +971,27 @@
   "h": 8,
   "due": "2026-12-15T20:15:00Z",
   "ret": null
+ },
+ "TRUTHUSDT|ema_stack_up|1797361200000": {
+  "sym": "TRUTHUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.006244,
+  "ts": "2026-12-15T19:26:33Z",
+  "h": 8,
+  "due": "2026-12-15T21:15:00Z",
+  "ret": null
+ },
+ "BRUSDT|oversold_bounce|1797363000000": {
+  "sym": "BRUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.31718,
+  "ts": "2026-12-15T19:54:58Z",
+  "h": 8,
+  "due": "2026-12-15T21:45:00Z",
+  "ret": null
  }
 }
