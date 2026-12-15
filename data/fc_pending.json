@@ -3879,26 +3879,6 @@
    "macro": -38.4
   }
  },
- "SAPIENUSDT|1h": {
-  "sym": "SAPIENUSDT",
-  "tf": "1h",
-  "dir": "震荡",
-  "conf": 44,
-  "px": 0.0403,
-  "ts": "2026-12-15T04:11:15Z",
-  "due": "2026-12-15T05:11:18Z",
-  "cap": false,
-  "factors": {
-   "mom": 28.9,
-   "ma": 0.0,
-   "vol": -19.2,
-   "oi": 4.2,
-   "news": 0.0,
-   "btc": -37.5,
-   "fund": 70.0,
-   "macro": -38.3
-  }
- },
  "SAPIENUSDT|4h": {
   "sym": "SAPIENUSDT",
   "tf": "4h",
@@ -3917,26 +3897,6 @@
    "btc": -37.5,
    "fund": 70.0,
    "macro": -38.3
-  }
- },
- "CFXUSDT|15m": {
-  "sym": "CFXUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 56,
-  "px": 0.0279,
-  "ts": "2026-12-15T04:54:57Z",
-  "due": "2026-12-15T05:09:55Z",
-  "cap": false,
-  "factors": {
-   "mom": -47.3,
-   "ma": 60.0,
-   "vol": -60.0,
-   "oi": 4.1,
-   "news": 0.0,
-   "btc": -37.5,
-   "fund": 35.0,
-   "macro": -38.2
   }
  },
  "CFXUSDT|1h": {
@@ -3977,6 +3937,86 @@
    "btc": -37.5,
    "fund": 35.0,
    "macro": -38.2
+  }
+ },
+ "INITUSDT|15m": {
+  "sym": "INITUSDT",
+  "tf": "15m",
+  "dir": "震荡",
+  "conf": 40,
+  "px": 0.16378,
+  "ts": "2026-12-15T05:24:33Z",
+  "due": "2026-12-15T05:39:31Z",
+  "cap": false,
+  "factors": {
+   "mom": 23.6,
+   "ma": 20.6,
+   "vol": -12.3,
+   "oi": -7.9,
+   "news": 0.0,
+   "btc": -84.8,
+   "fund": -2.0,
+   "macro": -38.1
+  }
+ },
+ "INITUSDT|1h": {
+  "sym": "INITUSDT",
+  "tf": "1h",
+  "dir": "看空",
+  "conf": 61,
+  "px": 0.16378,
+  "ts": "2026-12-15T05:24:33Z",
+  "due": "2026-12-15T06:24:35Z",
+  "cap": false,
+  "factors": {
+   "mom": -38.9,
+   "ma": 0.0,
+   "vol": -19.4,
+   "oi": -7.9,
+   "news": 0.0,
+   "btc": -84.8,
+   "fund": -2.0,
+   "macro": -38.1
+  }
+ },
+ "INITUSDT|4h": {
+  "sym": "INITUSDT",
+  "tf": "4h",
+  "dir": "震荡",
+  "conf": 46,
+  "px": 0.16378,
+  "ts": "2026-12-15T05:24:33Z",
+  "due": "2026-12-15T09:24:35Z",
+  "cap": false,
+  "factors": {
+   "mom": -48.2,
+   "ma": 100.0,
+   "vol": 4.1,
+   "oi": -7.9,
+   "news": 0.0,
+   "btc": -84.8,
+   "fund": -2.0,
+   "macro": -38.1
+  }
+ },
+ "INITUSDT|1d": {
+  "sym": "INITUSDT",
+  "tf": "1d",
+  "dir": "震荡",
+  "conf": 44,
+  "px": 0.16378,
+  "ts": "2026-12-15T05:24:33Z",
+  "due": "2026-12-16T05:24:33Z",
+  "cap": false,
+  "factors": {
+   "mom": 74.2,
+   "ma": 40.0,
+   "vol": 48.9,
+   "oi": -7.9,
+   "news": 0.0,
+   "btc": -84.8,
+   "fund": -2.0,
+   "macro": -38.1
   }
  }
 }
