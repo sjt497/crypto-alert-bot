@@ -541,3 +541,4 @@
 {"k": "ASTERUSDT|2026-12-15T02", "ts": "2026-12-15T02:26:51Z", "sym": "ASTERUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
 {"k": "GRAMUSDT|2026-12-15T02", "ts": "2026-12-15T02:26:51Z", "sym": "GRAMUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
 {"k": "EWYUSDT|2026-12-15T02", "ts": "2026-12-15T02:26:51Z", "sym": "EWYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "KORUUSDT|2026-12-15T02", "ts": "2026-12-15T02:43:25Z", "sym": "KORUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 12.7 < 20（对倒不够凶）"}
