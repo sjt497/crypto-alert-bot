@@ -1160,9 +1160,9 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797338700000,
+   "last_bar_ts": 1797341400000,
    "peak_px": 0.03052,
-   "last_px": 0.0313
+   "last_px": 0.03087
   },
   {
    "id": "MEMEUSDT-20261215T1818",
@@ -1214,8 +1214,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_px": 0.0003803,
-   "last_bar_ts": 1797338700000,
+   "last_px": 0.0003681,
+   "last_bar_ts": 1797341400000,
    "peak_px": 0.0003872
   }
  ],

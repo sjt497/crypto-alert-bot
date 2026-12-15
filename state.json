@@ -1,7 +1,11 @@
 {
-  "pushed": {
-    "MEMEUSDT": 1797329897.257263
-  },
+  "pushed": {},
   "sim_daily_date": "2026-12-15",
-  "queue": {}
+  "queue": {
+    "WETUSDT": {
+      "dir": "做空",
+      "wr": 72,
+      "ts": 1797341939.1645284
+    }
+  }
 }
