@@ -599,26 +599,6 @@
    "macro": -43.3
   }
  },
- "RIVERUSDT|1d": {
-  "sym": "RIVERUSDT",
-  "tf": "1d",
-  "dir": "看多",
-  "conf": 52,
-  "px": 0.9564,
-  "ts": "2026-12-14T03:37:31Z",
-  "due": "2026-12-15T03:37:31Z",
-  "cap": false,
-  "factors": {
-   "mom": 44.1,
-   "ma": 40.0,
-   "vol": 12.5,
-   "oi": 15.2,
-   "news": 0.0,
-   "btc": 4.6,
-   "fund": -2.0,
-   "macro": -43.1
-  }
- },
  "RIVERUSDT|3d": {
   "sym": "RIVERUSDT",
   "tf": "3d",
@@ -3299,26 +3279,6 @@
    "macro": -33.7
   }
  },
- "GMTUSDT|4h": {
-  "sym": "GMTUSDT",
-  "tf": "4h",
-  "dir": "看空",
-  "conf": 58,
-  "px": 0.004123,
-  "ts": "2026-12-14T23:04:36Z",
-  "due": "2026-12-15T03:04:39Z",
-  "cap": false,
-  "factors": {
-   "mom": -45.9,
-   "ma": -27.4,
-   "vol": -27.4,
-   "oi": -2.7,
-   "news": 0.0,
-   "btc": -30.2,
-   "fund": 70.0,
-   "macro": -33.3
-  }
- },
  "GMTUSDT|1d": {
   "sym": "GMTUSDT",
   "tf": "1d",
@@ -3453,26 +3413,6 @@
    "ma": 0.0,
    "vol": -8.5,
    "oi": -2.7,
-   "news": 0.0,
-   "btc": -30.2,
-   "fund": 70.0,
-   "macro": -33.3
-  }
- },
- "MIRAUSDT|4h": {
-  "sym": "MIRAUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 67,
-  "px": 0.03365,
-  "ts": "2026-12-14T23:07:21Z",
-  "due": "2026-12-15T03:07:24Z",
-  "cap": false,
-  "factors": {
-   "mom": 73.2,
-   "ma": 100.0,
-   "vol": 60.0,
-   "oi": 14.7,
    "news": 0.0,
    "btc": -30.2,
    "fund": 70.0,
@@ -3799,44 +3739,124 @@
    "macro": -33.1
   }
  },
- "RIVERUSDT|15m": {
-  "sym": "RIVERUSDT",
+ "MIRAUSDT|15m": {
+  "sym": "MIRAUSDT",
   "tf": "15m",
   "dir": "看空",
-  "conf": 57,
-  "px": 0.8874,
-  "ts": "2026-12-15T02:35:00Z",
-  "due": "2026-12-15T02:49:58Z",
+  "conf": 64,
+  "px": 0.02896,
+  "ts": "2026-12-15T03:43:34Z",
+  "due": "2026-12-15T03:58:33Z",
   "cap": false,
   "factors": {
-   "mom": 0.3,
-   "ma": -21.3,
-   "vol": -5.8,
-   "oi": -35.4,
+   "mom": -35.9,
+   "ma": -100.0,
+   "vol": -14.5,
+   "oi": 21.9,
    "news": 0.0,
-   "btc": -48.7,
-   "fund": -35.0,
-   "macro": -38.6
+   "btc": -39.6,
+   "fund": 70.0,
+   "macro": -38.4
   }
  },
- "RIVERUSDT|1h": {
-  "sym": "RIVERUSDT",
+ "MIRAUSDT|1h": {
+  "sym": "MIRAUSDT",
   "tf": "1h",
-  "dir": "震荡",
-  "conf": 47,
-  "px": 0.8874,
-  "ts": "2026-12-15T02:35:00Z",
-  "due": "2026-12-15T03:35:02Z",
+  "dir": "看空",
+  "conf": 50,
+  "px": 0.02896,
+  "ts": "2026-12-15T03:43:34Z",
+  "due": "2026-12-15T04:43:37Z",
   "cap": false,
   "factors": {
-   "mom": 12.6,
+   "mom": -60.6,
    "ma": 0.0,
-   "vol": 14.0,
-   "oi": -35.4,
+   "vol": 12.0,
+   "oi": 21.9,
    "news": 0.0,
-   "btc": -48.7,
-   "fund": -35.0,
-   "macro": -38.6
+   "btc": -39.6,
+   "fund": 70.0,
+   "macro": -38.4
+  }
+ },
+ "MIRAUSDT|4h": {
+  "sym": "MIRAUSDT",
+  "tf": "4h",
+  "dir": "看多",
+  "conf": 55,
+  "px": 0.02896,
+  "ts": "2026-12-15T03:43:34Z",
+  "due": "2026-12-15T07:43:37Z",
+  "cap": false,
+  "factors": {
+   "mom": 31.7,
+   "ma": 100.0,
+   "vol": -60.0,
+   "oi": 21.9,
+   "news": 0.0,
+   "btc": -39.6,
+   "fund": 70.0,
+   "macro": -38.4
+  }
+ },
+ "SAPIENUSDT|15m": {
+  "sym": "SAPIENUSDT",
+  "tf": "15m",
+  "dir": "看多",
+  "conf": 57,
+  "px": 0.04007,
+  "ts": "2026-12-15T03:43:52Z",
+  "due": "2026-12-15T03:58:51Z",
+  "cap": false,
+  "factors": {
+   "mom": 68.0,
+   "ma": 29.7,
+   "vol": 53.6,
+   "oi": 4.6,
+   "news": 0.0,
+   "btc": -39.6,
+   "fund": 70.0,
+   "macro": -38.4
+  }
+ },
+ "SAPIENUSDT|1h": {
+  "sym": "SAPIENUSDT",
+  "tf": "1h",
+  "dir": "震荡",
+  "conf": 36,
+  "px": 0.04007,
+  "ts": "2026-12-15T03:43:52Z",
+  "due": "2026-12-15T04:43:55Z",
+  "cap": false,
+  "factors": {
+   "mom": 40.6,
+   "ma": 0.0,
+   "vol": -19.4,
+   "oi": 4.6,
+   "news": 0.0,
+   "btc": -39.6,
+   "fund": 70.0,
+   "macro": -38.4
+  }
+ },
+ "SAPIENUSDT|4h": {
+  "sym": "SAPIENUSDT",
+  "tf": "4h",
+  "dir": "看多",
+  "conf": 53,
+  "px": 0.04007,
+  "ts": "2026-12-15T03:43:52Z",
+  "due": "2026-12-15T07:43:55Z",
+  "cap": false,
+  "factors": {
+   "mom": 65.7,
+   "ma": 100.0,
+   "vol": -60.0,
+   "oi": 4.6,
+   "news": 0.0,
+   "btc": -39.6,
+   "fund": 70.0,
+   "macro": -38.4
   }
  }
 }
