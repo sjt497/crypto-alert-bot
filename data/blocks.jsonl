@@ -1022,3 +1022,4 @@
 {"k": "OPUSDT|2026-12-15T17", "ts": "2026-12-15T17:39:45Z", "sym": "OPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 18% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "XLMUSDT|2026-12-15T17", "ts": "2026-12-15T17:39:45Z", "sym": "XLMUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.41，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "XPLUSDT|2026-12-15T17", "ts": "2026-12-15T17:39:45Z", "sym": "XPLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.09，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ICPUSDT|2026-12-15T17", "ts": "2026-12-15T17:55:10Z", "sym": "ICPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.5（基线 0.35，4.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
