@@ -518,3 +518,8 @@
 {"k": "PONSUSDT|2026-12-15T00", "ts": "2026-12-15T00:31:49Z", "sym": "PONSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7 < 20（对倒不够凶）"}
 {"k": "BCHUSDT|2026-12-15T00", "ts": "2026-12-15T00:31:49Z", "sym": "BCHUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8 < 20（对倒不够凶）"}
 {"k": "ICPUSDT|2026-12-15T00", "ts": "2026-12-15T00:31:49Z", "sym": "ICPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.1 < 20（对倒不够凶）"}
+{"k": "RIVERUSDT|2026-12-15T01", "ts": "2026-12-15T01:41:53Z", "sym": "RIVERUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 50, "block": "观望：价格仍在 15m 20 均线下方，右侧没成立"}
+{"k": "MIRAUSDT|2026-12-15T01", "ts": "2026-12-15T01:41:53Z", "sym": "MIRAUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 51, "block": "观望：多空证据打平，等方向明朗"}
+{"k": "ZHIPUUSDT|2026-12-15T01", "ts": "2026-12-15T01:41:53Z", "sym": "ZHIPUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 12.1 < 20（对倒不够凶）"}
+{"k": "KORUUSDT|2026-12-15T01", "ts": "2026-12-15T01:41:53Z", "sym": "KORUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 12.9 < 20（对倒不够凶）"}
+{"k": "JUPUSDT|2026-12-15T01", "ts": "2026-12-15T01:41:53Z", "sym": "JUPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 5.3 < 20（对倒不够凶）"}
