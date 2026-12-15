@@ -453,5 +453,60 @@
   "ret": 2.72,
   "hit": false,
   "px_due": 0.03135
+ },
+ "SAPIENUSDT|ema_stack_up|1797325200000": {
+  "sym": "SAPIENUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.04233,
+  "ts": "2026-12-15T09:27:20Z",
+  "h": 8,
+  "due": "2026-12-15T11:15:00Z",
+  "ret": null
+ },
+ "ACTUSDT|break_20h|1797325200000": {
+  "sym": "ACTUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 0.007917,
+  "ts": "2026-12-15T09:27:24Z",
+  "h": 12,
+  "due": "2026-12-15T12:15:00Z",
+  "ret": null
+ },
+ "PUMPUSDT|break_20h|1797325200000": {
+  "sym": "PUMPUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 0.002326,
+  "ts": "2026-12-15T09:27:32Z",
+  "h": 12,
+  "due": "2026-12-15T12:15:00Z",
+  "ret": null
+ },
+ "INITUSDT|ema_stack_dn|1797325200000": {
+  "sym": "INITUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.15808,
+  "ts": "2026-12-15T09:27:43Z",
+  "h": 8,
+  "due": "2026-12-15T11:15:00Z",
+  "ret": null
+ },
+ "MEMEUSDT|oversold_bounce|1797325200000": {
+  "sym": "MEMEUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.0003503,
+  "ts": "2026-12-15T09:29:15Z",
+  "h": 8,
+  "due": "2026-12-15T11:15:00Z",
+  "ret": null
  }
 }
