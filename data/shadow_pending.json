@@ -957,7 +957,9 @@
   "ts": "2026-12-15T16:42:55Z",
   "h": 8,
   "due": "2026-12-15T18:30:00Z",
-  "ret": null
+  "ret": 0.698,
+  "hit": true,
+  "px_due": 0.002309
  },
  "SAPIENUSDT|ema_stack_dn|1797357600000": {
   "sym": "SAPIENUSDT",
@@ -968,6 +970,17 @@
   "ts": "2026-12-15T18:19:14Z",
   "h": 8,
   "due": "2026-12-15T20:15:00Z",
+  "ret": null
+ },
+ "TRUTHUSDT|ema_stack_up|1797361200000": {
+  "sym": "TRUTHUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.006244,
+  "ts": "2026-12-15T19:26:33Z",
+  "h": 8,
+  "due": "2026-12-15T21:15:00Z",
   "ret": null
  }
 }

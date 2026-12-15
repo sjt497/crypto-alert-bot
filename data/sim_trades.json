@@ -1160,9 +1160,9 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797358500000,
+   "last_bar_ts": 1797362100000,
    "peak_px": 0.0299,
-   "last_px": 0.03053
+   "last_px": 0.0309
   },
   {
    "id": "MEMEUSDT-20261215T1818",
@@ -1214,8 +1214,8 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_px": 0.000357,
-   "last_bar_ts": 1797358500000,
+   "last_px": 0.0003604,
+   "last_bar_ts": 1797362100000,
    "peak_px": 0.0003872
   },
   {
@@ -1277,7 +1277,9 @@
    "tp_bounce": 31.83,
    "last_px": 31.8,
    "tp_bounce_done": true,
-   "closed_at": "2026-12-15T22:59:45+08:00"
+   "closed_at": "2026-12-15T22:59:45+08:00",
+   "attr_line": "归因：按计划走完 ｜ 持仓期最多顺 +0.0% / 逆 +0.0% ｜ 出局后 4h 又顺 +5.4%",
+   "attr_done": true
   }
  ],
  "stats": {
