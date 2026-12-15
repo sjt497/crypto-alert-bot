@@ -1,5 +1,5 @@
 {
- "equity": 963.44,
+ "equity": 963.75,
  "start_equity": 1000.0,
  "peak": 1174.56,
  "resets": 0,
@@ -1160,9 +1160,9 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797344100000,
-   "peak_px": 0.03052,
-   "last_px": 0.03081
+   "last_bar_ts": 1797345900000,
+   "peak_px": 0.0303,
+   "last_px": 0.03041
   },
   {
    "id": "MEMEUSDT-20261215T1818",
@@ -1214,9 +1214,70 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_px": 0.0003576,
-   "last_bar_ts": 1797344100000,
+   "last_px": 0.0003579,
+   "last_bar_ts": 1797345900000,
    "peak_px": 0.0003872
+  },
+  {
+   "id": "AAOIUSDT-20261215T2255",
+   "symbol": "AAOIUSDT",
+   "base": "AAOI",
+   "name": "AAOI",
+   "is_stock": true,
+   "dir": "做空",
+   "entry": 32.09,
+   "leg1_px": 32.09,
+   "leg1_w": 10.0,
+   "leg2": {
+    "px": 32.45604,
+    "w": 90.0,
+    "filled": false
+   },
+   "stop": 36.30976832,
+   "stop0": 36.30976832,
+   "tp1": 27.550036712799997,
+   "tp2": 22.680637425599997,
+   "lev": 4,
+   "gross_pct": 40.0,
+   "margin": 96.3,
+   "size": 1.20037395,
+   "tp_split": [
+    30,
+    40,
+    30
+   ],
+   "remaining": 0.0,
+   "opened_at": "2026-12-15T22:55:43+08:00",
+   "opened_ts": 1797346543951,
+   "status": "closed_win",
+   "filled": true,
+   "filled_at": 1797346543951,
+   "fills": [
+    {
+     "pct": 100.0,
+     "px": 31.83,
+     "why": "盘中预测止盈（1 分钟级）",
+     "pnl": 0.31
+    }
+   ],
+   "pnl": 0.31,
+   "stage": "起爆期",
+   "winrate": 72,
+   "hold": "1D",
+   "fc": {
+    "key": "15m",
+    "dir": "看空",
+    "conf": 74,
+    "bounce": 47,
+    "sup": 31.83,
+    "res": 46.04
+   },
+   "tf_class": "分钟级",
+   "eta_tp1": null,
+   "tp_bounce": 31.83,
+   "last_px": 31.8,
+   "tp_bounce_done": true,
+   "closed_at": "2026-12-15T22:59:45+08:00"
   }
  ],
  "stats": {
