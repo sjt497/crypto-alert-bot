@@ -1162,3 +1162,17 @@
 {"k": "ARKUSDT|2026-12-15T21", "ts": "2026-12-15T21:05:50Z", "sym": "ARKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 84%（自身 30 日中位 97%，0.871× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "MIRAUSDT|2026-12-15T21", "ts": "2026-12-15T21:05:50Z", "sym": "MIRAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 93%（自身 30 日中位 99%，0.948× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "OPUSDT|2026-12-15T21", "ts": "2026-12-15T21:05:50Z", "sym": "OPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 18% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "NESUSDT|2026-12-15T21", "ts": "2026-12-15T21:19:00Z", "sym": "NESUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.6（基线 0.90，1.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SOXSUSDT|2026-12-15T21", "ts": "2026-12-15T21:19:00Z", "sym": "SOXSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.0（基线 5.12，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SOXLUSDT|2026-12-15T21", "ts": "2026-12-15T21:19:00Z", "sym": "SOXLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股盘后（美东 16:08），只管理已有仓位不新开，不新开仓"}
+{"k": "TQQQUSDT|2026-12-15T21", "ts": "2026-12-15T21:19:00Z", "sym": "TQQQUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股盘后（美东 16:08），只管理已有仓位不新开，不新开仓"}
+{"k": "SQQQUSDT|2026-12-15T21", "ts": "2026-12-15T21:19:00Z", "sym": "SQQQUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.28，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ARMUSDT|2026-12-15T21", "ts": "2026-12-15T21:19:00Z", "sym": "ARMUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $4.93M < $5.00M（流动性不够，滑点大）"}
+{"k": "MRVLUSDT|2026-12-15T21", "ts": "2026-12-15T21:19:00Z", "sym": "MRVLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股盘后（美东 16:08），只管理已有仓位不新开，不新开仓"}
+{"k": "INTCUSDT|2026-12-15T21", "ts": "2026-12-15T21:19:00Z", "sym": "INTCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股盘后（美东 16:08），只管理已有仓位不新开，不新开仓"}
+{"k": "BMNRUSDT|2026-12-15T21", "ts": "2026-12-15T21:19:00Z", "sym": "BMNRUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.48，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ANTHROPICUSDT|2026-12-15T21", "ts": "2026-12-15T21:19:00Z", "sym": "ANTHROPICUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "MUUSDT|2026-12-15T21", "ts": "2026-12-15T21:19:00Z", "sym": "MUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股盘后（美东 16:08），只管理已有仓位不新开，不新开仓"}
+{"k": "NVDAUSDT|2026-12-15T21", "ts": "2026-12-15T21:19:00Z", "sym": "NVDAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：Vol/OI 0.3 过低（几乎没换手，死水）"}
+{"k": "METAUSDT|2026-12-15T21", "ts": "2026-12-15T21:19:00Z", "sym": "METAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股盘后（美东 16:09），只管理已有仓位不新开，不新开仓"}
+{"k": "GOOGLUSDT|2026-12-15T21", "ts": "2026-12-15T21:19:00Z", "sym": "GOOGLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：Vol/OI 0.2 过低（几乎没换手，死水）"}

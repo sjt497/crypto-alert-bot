@@ -973,5 +973,16 @@
   "ret": -2.139,
   "hit": true,
   "px_due": 0.03843
+ },
+ "SAPIENUSDT|oversold_bounce|1797367500000": {
+  "sym": "SAPIENUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.03845,
+  "ts": "2026-12-15T21:10:59Z",
+  "h": 8,
+  "due": "2026-12-15T23:00:00Z",
+  "ret": null
  }
 }
