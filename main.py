@@ -1999,6 +1999,11 @@ def refresh_voi_base(cfg: dict, symbols: list[str], limit: int = 12, ttl: int = 
     return n
 
 
+def _voi_cache_reset() -> None:
+    global _VOI_CACHE
+    _VOI_CACHE = None
+
+
 def _voi_gate(voi: float | None, sym: str, f: dict, cache: dict | None = None) -> tuple[bool, str]:
     """妖币门槛：绝对异动 + 相对自身基线，两条都要；极端刷量（≥20）单独放行。
 
@@ -2324,7 +2329,19 @@ def yao_prefilter(hit: dict, cfg: dict) -> tuple[bool, str]:
         _vf["voi_rel_min"] = float(f.get("voi_rel_min", 3.0)) * 1.3
     if vol_oi is None:
         return False, "OI 数据缺失（拿不到持仓量，无法判断对倒强度）"
-    _vok, _vtxt = _voi_gate(vol_oi, hit.get("symbol") or "", _vf)
+    _sym_v = hit.get("symbol") or ""
+    # 没有基线不能等于「放水到 8」：先现算一次（2 个请求），算不出来才走新币门槛
+    if _voi_base_get(_sym_v) is None:
+        try:
+            _row = _voi_base_calc(cfg, _sym_v)
+            if _row:
+                _c = _voi_base_load()
+                _c[_sym_v] = _row
+                _voi_base_save(_c)
+                _voi_cache_reset()
+        except Exception:  # noqa: BLE001
+            pass
+    _vok, _vtxt = _voi_gate(vol_oi, _sym_v, _vf)
     if not _vok:
         return False, f"{_vtxt} —— 对倒不够凶（要≥基线 {_vf.get('voi_rel_min', 3):.1f} 倍且 Vol/OI≥{_vf.get('voi_floor', 1):.1f}）"
 
