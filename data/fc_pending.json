@@ -3899,26 +3899,6 @@
    "macro": -38.3
   }
  },
- "CFXUSDT|1h": {
-  "sym": "CFXUSDT",
-  "tf": "1h",
-  "dir": "震荡",
-  "conf": 41,
-  "px": 0.0279,
-  "ts": "2026-12-15T04:54:57Z",
-  "due": "2026-12-15T05:55:00Z",
-  "cap": false,
-  "factors": {
-   "mom": 11.0,
-   "ma": 0.0,
-   "vol": 41.3,
-   "oi": 4.1,
-   "news": 0.0,
-   "btc": -37.5,
-   "fund": 35.0,
-   "macro": -38.2
-  }
- },
  "CFXUSDT|4h": {
   "sym": "CFXUSDT",
   "tf": "4h",

@@ -586,3 +586,7 @@
 {"k": "MINIMAXUSDT|2026-12-15T05", "ts": "2026-12-15T05:44:28Z", "sym": "MINIMAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 4.5（基线 2.26，2.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "TIAUSDT|2026-12-15T05", "ts": "2026-12-15T05:44:28Z", "sym": "TIAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4（基线 0.40，3.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "XRPUSDT|2026-12-15T05", "ts": "2026-12-15T05:44:28Z", "sym": "XRPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 14% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "SAPIENUSDT|2026-12-15T05", "ts": "2026-12-15T05:58:10Z", "sym": "SAPIENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 98%，0.887× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "ETCUSDT|2026-12-15T05", "ts": "2026-12-15T05:58:10Z", "sym": "ETCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9（基线 0.16，5.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "WIFUSDT|2026-12-15T05", "ts": "2026-12-15T05:58:10Z", "sym": "WIFUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.3（基线 1.87，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "COINUSDT|2026-12-15T05", "ts": "2026-12-15T05:58:10Z", "sym": "COINUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股休市（美东 00:58），不新开仓"}
