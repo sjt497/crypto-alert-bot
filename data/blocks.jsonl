@@ -581,3 +581,8 @@
 {"k": "ZROUSDT|2026-12-15T05", "ts": "2026-12-15T05:24:39Z", "sym": "ZROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.15，2.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "LINKUSDT|2026-12-15T05", "ts": "2026-12-15T05:27:56Z", "sym": "LINKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 13% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "SUIUSDT|2026-12-15T05", "ts": "2026-12-15T05:27:56Z", "sym": "SUIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 14% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "MEMEUSDT|2026-12-15T05", "ts": "2026-12-15T05:44:28Z", "sym": "MEMEUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 58, "block": "观望：BTC 1h -1.0% 急跌，山寨做多假突破高发"}
+{"k": "ZHIPUUSDT|2026-12-15T05", "ts": "2026-12-15T05:44:28Z", "sym": "ZHIPUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.6（基线 1.16，1.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MINIMAXUSDT|2026-12-15T05", "ts": "2026-12-15T05:44:28Z", "sym": "MINIMAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 4.5（基线 2.26，2.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "TIAUSDT|2026-12-15T05", "ts": "2026-12-15T05:44:28Z", "sym": "TIAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4（基线 0.40，3.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "XRPUSDT|2026-12-15T05", "ts": "2026-12-15T05:44:28Z", "sym": "XRPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 14% < 绝对地板 50%（做市商盘，不是庄盘）"}
