@@ -3501,6 +3501,11 @@ MACRO_HAWK = (
     ("cpi 超预期", 2.0), ("hot inflation", 2.0), ("inflation concern", 2.0),
 )
 MACRO_DOVE = (
+    # 2026-12-15 补：加息周期的「收尾」说法必须先于「加息」被识别，
+    # 否则「市场预期加息在 2027Q1 收尾」会被判成强鹰（只看「加息」两个字）。
+    ("加息周期结束", 2.5), ("加息周期收尾", 2.5),
+    ("结束加息", 2.5), ("加息结束", 2.5), ("完成加息", 2.0),
+    ("收尾", 1.2), ("接近尾声", 1.2),
     ("降息", 2.5), ("鸽派", 3.0), ("dovish", 3.0), ("rate cut", 2.5),
     ("宽松", 2.0), ("qe", 1.5), ("刺激", 1.5),
     ("通胀回落", 2.5), ("通胀降温", 2.5), ("cooling inflation", 2.0),
@@ -3509,7 +3514,12 @@ MACRO_DOVE = (
     ("降息预期升温", 2.5), ("暂停加息", 2.0), ("停止加息", 2.0),
 )
 # 来源权重：联储/官方口径的话比媒体标题更重
-MACRO_SRC_IMP = {"手动": 1.5, "Tree News": 1.2, "FOMC": 1.5}
+MACRO_SRC_IMP = {
+    "手动": 1.5, "FOMC": 1.5, "Tree News": 1.2,
+    # 2026-12-15 加：券商/媒体调查（美银、CME FedWatch 这类）记的是「市场预期」，
+    # 不是官方表态。权重压在 RSS 同档，免得一条调查把一串联储讲话的鹰派分全抵消。
+    "调查": 1.0,
+}
 
 
 def _macro_path() -> Path:
@@ -3537,21 +3547,27 @@ def _macro_save(d: dict) -> None:
 
 
 def _macro_score_text(text: str) -> tuple[float, list[str]]:
-    """返回 (鹰−鸽 净分, 命中词)。先扫鹰派并抹掉，再扫鸽派，避免否定词被反向计分。"""
+    """返回 (鹰−鸽 净分, 命中词)。
+
+    2026-12-15 改：按词长降序统一扫描，不再「先扫完鹰派再扫鸽派」。
+    原因是复合短语必须优先于它的子串——「加息周期结束」是鸽，但旧逻辑会先命中
+    鹰派的「加息」+3.0 并把它抹掉，后半截「周期结束」永远匹配不到，一条
+    「市场预期加息在 2027Q1 收尾」就被判成强鹰。长词优先能同时照顾
+    「不急于降息」「不降息」「降息推迟」这类否定/转折语境。
+    """
     t = (text or "").lower()
-    hawk = dove = 0.0
+    net = 0.0
     hits: list[str] = []
-    for w, wt in MACRO_HAWK:
+    words = sorted(
+        [(w, wt, "鹰") for w, wt in MACRO_HAWK] + [(w, wt, "鸽") for w, wt in MACRO_DOVE],
+        key=lambda x: (-len(x[0]), x[2]),
+    )
+    for w, wt, tag in words:
         if w in t:
-            hawk += wt
-            hits.append("鹰:" + w)
+            net += wt if tag == "鹰" else -wt
+            hits.append(tag + ":" + w)
             t = t.replace(w, " ")
-    for w, wt in MACRO_DOVE:
-        if w in t:
-            dove += wt
-            hits.append("鸽:" + w)
-            t = t.replace(w, " ")
-    return hawk - dove, hits
+    return net, hits
 
 
 def _macro_scan(texts: list[tuple[str, str]], dry_run: bool = False) -> list[dict]:
@@ -9069,6 +9085,9 @@ def main() -> int:
     parser.add_argument("--list-chats", action="store_true", help="列出机器人所在的群及 chat_id")
     parser.add_argument("--macro-note", metavar="TEXT",
                         help="手动记一条宏观消息（按鹰鸽词典打分入库，如联储官员讲话）")
+    parser.add_argument("--macro-src", default="手动", metavar="SRC",
+                        help="配合 --macro-note 用的来源标签，决定权重："
+                             "手动/FOMC=1.5、Tree News=1.2、调查=1.0（默认 手动）")
     parser.add_argument("--macro-show", action="store_true", help="打印当前鹰鸽姿态与证据")
     parser.add_argument("--macro-reset", action="store_true", help="清空宏观证据池（回到中性）")
     parser.add_argument("--live-check", action="store_true",
@@ -9134,7 +9153,7 @@ def main() -> int:
         return _manual_close(cfg, args.close, args.dry_run)
 
     if args.macro_note:
-        _added = _macro_scan([(args.macro_note, "手动")])
+        _added = _macro_scan([(args.macro_note, args.macro_src)])
         if not _added:
             print("这条消息没命中鹰鸽词典（或已记过），姿态不变")
         for e in _added:

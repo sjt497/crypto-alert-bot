@@ -31,6 +31,12 @@ on:
       forecast_audit:
         description: "回检到期预测并打印每个周期方向准确率（true / false）"
         default: "false"
+      macro_note:
+        description: "手动记一条宏观消息（按鹰鸽词典打分入库，如联储讲话/券商调查，留空则跳过）"
+        default: ""
+      macro_src:
+        description: "宏观消息来源标签，决定权重：手动 / FOMC=1.5、Tree News=1.2、调查=1.0"
+        default: "手动"
 
 permissions:
   contents: write         # 允许回写 state.json 用于跨次去重
@@ -78,6 +84,9 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run monitor
+        env:
+          MACRO_NOTE: ${{ github.event.inputs.macro_note }}
+          MACRO_SRC: ${{ github.event.inputs.macro_src }}
         run: |
           if [ "${{ github.event.inputs.forecast_audit }}" = "true" ]; then
             python main.py --forecast-audit
@@ -87,6 +96,8 @@ jobs:
             python main.py --close "${{ github.event.inputs.close_symbol }}"
           elif [ -n "${{ github.event.inputs.cancel_symbol }}" ]; then
             python main.py --cancel "${{ github.event.inputs.cancel_symbol }}"
+          elif [ -n "$MACRO_NOTE" ]; then
+            python main.py --macro-note "$MACRO_NOTE" --macro-src "$MACRO_SRC"
           elif [ "${{ github.event.inputs.list_chats }}" = "true" ]; then
             python main.py --list-chats
           elif [ "${{ github.event.inputs.add_to_extra }}" = "true" ]; then
