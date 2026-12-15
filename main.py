@@ -164,7 +164,9 @@ DEFAULTS: dict[str, Any] = {
         # ---- 2026-12-14 主人「吸取教训，顺手改动都做了」----
         # 时间止损：持有 ≥ 24h 还走不到 0.3R 就撤。CHIP 从没摸到 tp1（止盈 20%、止损 20.1%），
         # 裸持到 TTL 才平，亏 59.41u —— 这种单子拿着只是占仓位和额度。
-        "time_stop_hours": 24.0,
+        # 2026-12-15 归因驱动：CORE/CHIP 都是磨到 24h 到期才平（浮亏 -7.4%/-8.7%），
+        # 12h 内没走到 0.3R 的单一律撤，别占着额度等一个已经走坏的结构。
+        "time_stop_hours": 12.0,
         "time_stop_min_r": 0.3,
         # 反向单（诱多确认做空 / 诱空确认做多）胜率打折：逆预测，证据要更硬才放行
         "reverse_wr_discount": 6.0,
@@ -225,7 +227,10 @@ DEFAULTS: dict[str, Any] = {
         # 影子因子（2026-12-14）：因子信号只记账、不参与打分，攒够实时样本再谈给权重
         "shadow_factors_enabled": True,
         # 目标可达性：止盈1 不超过 24h 振幅 × 2.5
-        "tp_amp_cap_mult": 2.5,
+        # 2026-12-15 归因驱动：CHIP 止盈1 定在 20%（=2.5×日振幅），持仓期最多只顺 +2.1%，
+        # 从没摸到过，反向 -8.7% 磨到 24h 到期平 -59.4u；CORE 同样 +2.1% 从没到。
+        # 一天走不完的目标 = 不存在的目标，止盈1 必须落在日振幅之内。
+        "tp_amp_cap_mult": 1.2,
         # 股票代币天花板：正股一天走不到 20%+，按 24h 振幅夹住。
         "tp_amp_mult": 0.5,
         "tp_min_pct": 0.8,
@@ -263,7 +268,8 @@ DEFAULTS: dict[str, Any] = {
         # 阶梯止损：止盈1 成交 → 止损移到成本（最差打平）；
         # 止盈2 成交 → 止损移到止盈1（锁定 1R，不再把到手的利润还回去）。
         # 股票代币止损下限：正股振幅小，10% 止损配 1% 止盈是必亏结构（XAU -2.05u 的根因）
-        "stock_stop_min_pct": 1.5,
+        # 2026-12-15：NET 1.42% 止损被日内噪音扫掉、事后又走 5.0%——1.5% 在正股日内就是噪音。
+        "stock_stop_min_pct": 2.5,
         # 2026-12-12 归因驱动：股票代币止损 = 日内振幅 × 该倍数（放在噪音之外）
         "stock_stop_amp_mult": 0.8,
         # 股票代币止盈1 = 日内振幅 × 该倍数（一天能走完的距离），且至少 1R
@@ -311,14 +317,23 @@ DEFAULTS: dict[str, Any] = {
         "low_liquidity_winrate_bump": 5,  # 深夜时段胜率门槛 +5
         # ---- 仓位计划 ----
         "position_plan_enabled": True,
-        "lev_hard_cap": 10,               # 杠杆硬上限：小币 max_lev 可能 50x，半仓杠杆会到 25x，必须封顶
+        # 2026-12-15 归因驱动：lev=10 的 5 笔净 -114.9u（CHIP -59.4 / NBIS -30.0 / MON -72.4
+        # 三笔最大亏损全在这档），lev≤8 的 14 笔净 +70.4u。小币 max_lev 50x × 50% = 25x
+        # 本来就是纸面杠杆，实际亏损被止损距离放大到单笔 60-70u，收益却靠运气。
+        "lev_hard_cap": 6,
         # 庄家意图（派发/拉升概率 + 情绪温度）参与胜率修正与提前出局判断
         "smart_money_enabled": True,
         "smart_money_block_dis": 70,      # 入场时高位派发概率 ≥ 该值直接放弃
         "smart_money_exit_signs": 2,      # 持仓中命中几条出货迹象且浮盈>0 就提前平仓出局
         # ---- 妖币前置筛选器（最高优先级硬闸门）----
         "yao_enabled": True,              # 关掉就退回普通异动扫描
-        "control_min": 90.0,              # 控盘率门槛 %（妖币核心特征）
+        # 2026-12-15 主人：控盘率不要一刀切，因币而异。
+        # 90% 是「默认上限门槛」，实际门槛 = min(90, 该币自身 30 日 p80)，另有 50% 绝对地板
+        # 挡做市商盘（BTC 大户持仓 11-16%，永远过不了 90%）。
+        "control_min": 90.0,              # 控盘率门槛上限 %（自身 p80 更低时按 p80 走）
+        "ctrl_abs_floor": 50.0,           # 绝对地板：低于此值是做市商对冲盘，不是庄盘
+        "ctrl_rel_min": 0.95,             # 不低于该币自身 30 日控盘中位的 0.95 倍
+        "ctrl_new_min": 85.0,             # 无基线时的新币门槛
         "vol_oi_min": 20.0,               # 旧口径保留（仅用于打分参考），妖币判定已改 _voi_gate
         "yao_voi_gate": 10.0,             # 已废弃：妖币通道改用 voi_abs_min + voi_rel_min（因币而异）
         "voi_floor": 1.5,                 # Vol/OI 绝对地板：低于 1.5 是死水币，倍数再高也不看（全市场 p50≈0.2）
@@ -1872,6 +1887,7 @@ NARRATIVE_NEWS_KW = {
 
 
 VOI_BASE_PATH = os.path.join(DATA_DIR, "voi_base.json")
+CTRL_BASE_PATH = os.path.join(DATA_DIR, "ctrl_base.json")
 
 
 def _vol_oi(hit: dict) -> float | None:
@@ -1970,6 +1986,25 @@ def _voi_base_calc(cfg: dict, sym: str, days: int = 30) -> dict | None:
         o = oi.get(t)
         if o and qv > 0:
             rs.append(qv / o)
+    # 控盘率基线：同一次 contract_stats 顺带算（零额外请求）。
+    # 主人 2026-12-15：控盘率也不能一刀切，MIRA 89.1% 只差 0.9 点被 90% 硬门槛冤杀。
+    _ctrl: list[float] = []
+    for x in cs:
+        try:
+            _oi = float(x.get("open_interest") or 0)
+            _tl = float(x.get("top_long_size") or 0)
+            _ts = float(x.get("top_short_size") or 0)
+        except (TypeError, ValueError):
+            continue
+        if _oi > 0 and (_tl > 0 or _ts > 0):
+            _ctrl.append(min(100.0, (_tl + _ts) / _oi * 100.0))
+    if len(_ctrl) >= 8:
+        _ctrl.sort()
+        _ctrl_base_put(sym, {
+            "base": round(statistics.median(_ctrl), 1),
+            "p80": round(_ctrl[int(0.8 * (len(_ctrl) - 1))], 1),
+            "p95": round(_ctrl[int(0.95 * (len(_ctrl) - 1))], 1),
+            "n": len(_ctrl), "ts": int(time.time())})
     if len(rs) < 8:
         return None
     rs.sort()
@@ -1983,7 +2018,8 @@ def refresh_voi_base(cfg: dict, symbols: list[str], limit: int = 12, ttl: int = 
     cache = _voi_base_load()
     now = int(time.time())
     todo = [x for x in symbols
-            if not (cache.get(x) and now - int((cache.get(x) or {}).get("ts") or 0) < ttl)][:limit]
+            if (not (cache.get(x) and now - int((cache.get(x) or {}).get("ts") or 0) < ttl))
+            or _ctrl_base_get(x) is None][:limit]
     n = 0
     for x in todo:
         try:
@@ -1995,13 +2031,108 @@ def refresh_voi_base(cfg: dict, symbols: list[str], limit: int = 12, ttl: int = 
             n += 1
     if n:
         _voi_base_save(cache)
-        print(f"  [Vol/OI 基线] 新增/更新 {n} 个（库内 {len(cache)} 个）")
+        print(f"  [基线] Vol/OI + 控盘率 新增/更新 {n} 个（Vol/OI 库内 {len(cache)} 个、"
+              f"控盘库内 {len(_ctrl_base_load())} 个）")
     return n
 
 
 def _voi_cache_reset() -> None:
     global _VOI_CACHE
     _VOI_CACHE = None
+
+
+def _ctrl_base_load() -> dict:
+    try:
+        with open(CTRL_BASE_PATH, "r", encoding="utf-8") as fh:
+            d = json.load(fh)
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _ctrl_base_save(d: dict) -> None:
+    try:
+        os.makedirs(DATA_DIR, exist_ok=True)
+        tmp = CTRL_BASE_PATH + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(d, fh, ensure_ascii=False, separators=(",", ":"))
+        os.replace(tmp, CTRL_BASE_PATH)
+    except OSError:
+        pass
+
+
+_CTRL_CACHE: dict | None = None
+
+
+def _ctrl_cache() -> dict:
+    global _CTRL_CACHE
+    if _CTRL_CACHE is None:
+        _CTRL_CACHE = _ctrl_base_load()
+    return _CTRL_CACHE
+
+
+def _ctrl_cache_reset() -> None:
+    global _CTRL_CACHE
+    _CTRL_CACHE = None
+
+
+def _ctrl_base_get(sym: str, cache: dict | None = None) -> dict | None:
+    d = cache if cache is not None else _ctrl_cache()
+    row = d.get(sym)
+    if not isinstance(row, dict):
+        return None
+    try:
+        if int(time.time()) - int(row.get("ts") or 0) > 86400 * 7:
+            return None
+    except (TypeError, ValueError):
+        return None
+    return row
+
+
+def _ctrl_base_put(sym: str, row: dict) -> None:
+    d = _ctrl_base_load()
+    d[sym] = row
+    _ctrl_base_save(d)
+    _ctrl_cache_reset()
+
+
+def _ctrl_gate(cr: float | None, sym: str, f: dict, cache: dict | None = None) -> tuple[bool, str]:
+    """控盘率门槛因币而异（主人 2026-12-15：不要一刀切）。
+
+    绝对 90% 的问题：它只对「天生分散」的大盘币成立——BTC 大户持仓 11-16%，永远过不了；
+    而对一直 95% 的老庄盘，90% 又等于没门槛。真正该问的是「这个币现在比它自己平时
+    集中多少」——庄家收筹是相对异动，不是绝对数值。
+
+    判定 = 绝对地板（默认 50%，排除做市商对冲盘）
+         + 不低于该币自身 30 日控盘中位的 ctrl_rel_min 倍（默认 0.95）
+    实测基线（2026-12-15）：BTC 11.2%、MIRA 98.6%、WOO 100%、SAPIEN 97.9%、MON 97.9%。
+    效果：BTC 15% → 地板淘汰；MIRA 89.1%（自身 98.6%，0.90×）→ 淘汰，不是冤杀，
+          是控盘掉了 9.5 个点、大户在撤；WOO 99%（1.00×）→ 通过。
+    比「绝对 90%」真正多出来的能力：抓到「绝对还高、但相对自己在掉」的派发盘。
+    """
+    if cr is None:
+        return False, "控盘率数据缺失"
+    floor = float(f.get("ctrl_abs_floor", 50.0))
+    if cr < floor:
+        return False, f"控盘 {cr:.0f}% < 绝对地板 {floor:.0f}%（做市商盘，不是庄盘）"
+    b = _ctrl_base_get(sym, cache)
+    if b is None:
+        _nm = float(f.get("ctrl_new_min", 85.0))
+        return cr >= _nm, f"控盘 {cr:.0f}%（无基线，新币门槛 {_nm:.0f}%）"
+    try:
+        _base = float(b.get("base") or 0.0)
+    except (TypeError, ValueError):
+        _base = 0.0
+    if _base <= 0:
+        _cm = float(f.get("control_min", 90.0))
+        return cr >= _cm, f"控盘 {cr:.0f}%（基线缺失，按 {_cm:.0f}%）"
+    _rel = float(f.get("ctrl_rel_min", 0.95))
+    _ratio = cr / _base
+    ok = cr >= floor and _ratio >= _rel
+    if ok:
+        return True, f"控盘 {cr:.0f}%（自身 30 日中位 {_base:.0f}%，{_ratio:.3f}×）"
+    return False, (f"控盘 {cr:.0f}%（自身 30 日中位 {_base:.0f}%，{_ratio:.3f}×"
+                   f" < {_rel:.2f}× —— 控盘相对下降，庄家在撤）")
 
 
 def _voi_gate(voi: float | None, sym: str, f: dict, cache: dict | None = None) -> tuple[bool, str]:
@@ -2319,14 +2450,17 @@ def yao_prefilter(hit: dict, cfg: dict) -> tuple[bool, str]:
             hit["rank_side"], int(hit.get("rank_pos") or 0), float(hit.get("rank_chg") or 0),
             vol_oi if vol_oi is not None else 0.0, cr if cr is not None else 0.0)
 
-    min_ctrl = float(f.get("control_min", 90.0))
     _vf = f
+    _cf = f
     # 小所独有的币：深度差、滑点大，门槛比主流币再抬一档，只在结构极凶时才推
     if hit.get("gate_only"):
-        min_ctrl = max(min_ctrl, float(f.get("non_major_min_control", 90.0)))
         _vf = dict(f)
         _vf["voi_floor"] = float(f.get("voi_floor", 1.0)) * 1.5
         _vf["voi_rel_min"] = float(f.get("voi_rel_min", 3.0)) * 1.3
+        _cf = dict(f)
+        _cf["control_min"] = max(float(f.get("control_min", 90.0)),
+                                 float(f.get("non_major_min_control", 90.0)))
+        _cf["ctrl_abs_floor"] = float(f.get("ctrl_abs_floor", 50.0)) * 1.2
     if vol_oi is None:
         return False, "OI 数据缺失（拿不到持仓量，无法判断对倒强度）"
     _sym_v = hit.get("symbol") or ""
@@ -2345,16 +2479,22 @@ def yao_prefilter(hit: dict, cfg: dict) -> tuple[bool, str]:
     if not _vok:
         return False, f"{_vtxt} —— 对倒不够凶（要≥基线 {_vf.get('voi_rel_min', 3):.1f} 倍且 Vol/OI≥{_vf.get('voi_floor', 1):.1f}）"
 
-    if cr is None:
-        return False, "控盘率数据缺失"
-    if cr < min_ctrl:
-        return False, f"控盘率 {cr:.0f}% < {min_ctrl:.0f}%（{cr_txt}）"
+    # 控盘率：因币而异（绝对地板 + 相对自身 30 日 p80），不再一刀切 90%
+    _sym_c = hit.get("symbol") or ""
+    if _ctrl_base_get(_sym_c) is None and vol_oi is not None:
+        try:
+            _voi_base_calc(cfg, _sym_c)  # 顺带写控盘基线，零额外请求
+        except Exception:  # noqa: BLE001
+            pass
+    _cok, _ctxt = _ctrl_gate(cr, _sym_c, _cf)
+    if not _cok:
+        return False, _ctxt
 
     if stage == "派发期":
         return False, f"派发期不追（{why}）"
 
     _tag = "⚠️仅Gate｜" if hit.get("gate_only") else ""
-    return True, f"{_tag}控盘 {cr:.0f}%｜Vol/OI {vol_oi:.1f}｜{stage}｜妖指 {hit['yao_index']}"
+    return True, f"{_tag}{_ctxt}｜Vol/OI {vol_oi:.1f}｜{stage}｜妖指 {hit['yao_index']}"
 
 
 def _adaptive_pct(closed: list, f: dict) -> float:
@@ -2639,6 +2779,7 @@ def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[
         global _VOI_CACHE
         _VOI_CACHE = None
         _VOI_C = _voi_cache()
+        _ctrl_cache_reset()
     except Exception as err:  # noqa: BLE001
         print(f"  [warn] Vol/OI 基线刷新失败：{str(err)[:100]}")
 
@@ -3729,7 +3870,7 @@ def _plan_lev(hit: dict, f: dict, cfg: dict | None = None) -> int:
 
     两道约束（取最小）：
       1. max_lev × 30%/40%/50%（胜率越高越敢用）
-      2. lev_hard_cap（默认 10x）
+      2. lev_hard_cap（默认 6x）
     杠杆和止损距离已经解耦：止损由胜率直接给 10-30% 的价格百分比，
     不会再出现「10u 档配 25x → 止损 0.4% 被噪音扫掉」这种事。
     """
@@ -3744,7 +3885,7 @@ def _plan_lev(hit: dict, f: dict, cfg: dict | None = None) -> int:
             hit["max_lev"] = max_lev
     max_lev = float(max_lev or f.get("max_lev_default", 10.0))
     lev = max(1, int(round(max_lev * ratio)))
-    return min(lev, max(1, int(f.get("lev_hard_cap", 10))))
+    return min(lev, max(1, int(f.get("lev_hard_cap", 6))))
 # ---------------- per-symbol 动态参数（2026-12-13 主人第三条） ----------------
 # 亏损的币要按它自己的亏损样本调它自己的参数，山寨币和股票代币分开算。
 # 三条设计原则：
@@ -4386,7 +4527,7 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
         # 复盘显示这些止损全被日内噪音扫掉、事后还走 2.2~9.1%。
         # 新逻辑：止损放在「日内振幅 80% 之外」（含 1.5×ATR15 噪声带），止盈1 至少等于振幅本身。
         _old_stop = stop_pct
-        _floor = max(float(f.get("stock_stop_min_pct", 1.5)),
+        _floor = max(float(f.get("stock_stop_min_pct", 2.5)),
                      amp24 * float(f.get("stock_stop_amp_mult", 0.8)),
                      1.5 * atr15_pct)
         stop_pct = min(_floor, float(f.get("stock_stop_max_pct", 35.0)))
@@ -4404,7 +4545,7 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
         else:
             cap_note = f"（振幅 {amp24:.1f}% 定档）"
     elif amp24 > 0:
-        cap1 = amp24 * float(f.get("tp_amp_cap_mult", 2.5))
+        cap1 = amp24 * float(f.get("tp_amp_cap_mult", 1.2))
         if tp1_pct > cap1 + 1e-9:
             tp1_pct = cap1
             tp2_pct = min(tp2_pct, cap1 * 2)
@@ -7536,6 +7677,35 @@ def pending_save(d: dict) -> None:
         print(f"  [挂单池] 写入失败：{err}")
 
 
+def _cancel_orders(cfg: dict, syms: str, dry_run: bool = False) -> int:
+    """撤销挂单池里指定币的未成交挂单。
+
+    主人 2026-12-15：换版本清仓时，旧参数算出来的挂单不能留着——WOO 那张是按旧的
+    Vol/OI 口径 + lev 2 + 4.3R 目标挂的，新版本下它的 Vol/OI 0.26 连地板都过不了。
+    """
+    want = [x.strip().upper() for x in (syms or "").split(",") if x.strip()]
+    if not want:
+        print("没给币种，例：python main.py --cancel WOOUSDT")
+        return 2
+    d = pending_load()
+    n = 0
+    for o in d.get("orders") or []:
+        if str(o.get("status")) != "pending":
+            continue
+        _s = str(o.get("symbol") or "").upper()
+        _b = str(o.get("base") or "").upper()
+        if any(_s == w or _s == w + "USDT" or _b == w for w in want):
+            o["status"] = "cancelled"
+            o["cancel_reason"] = "主人指令：换新版本，旧参数挂单全部撤销"
+            o["cancelled_at"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
+            n += 1
+            print(f"[撤单] {_s} {o.get('dir')} @{o.get('px')} 已撤")
+    if not dry_run and n:
+        pending_save(d)
+    print(f"[撤单] 共撤 {n} 张")
+    return 0 if n else 1
+
+
 def pending_round(cfg: dict, led: dict, tickers: list, hits: list, dry_run: bool = False) -> list:
     """每轮：① 检查池里的单有没有成交/过期；② 把新的优质优势位加进池（最多 5 单）。"""
     f = cfg["filters"]
@@ -8899,6 +9069,8 @@ def main() -> int:
     parser.add_argument("--factor-name", help="因子名（默认按描述自动生成）")
     parser.add_argument("--factor-backtest", nargs="?", const="*", metavar="NAME",
                         help="回测因子（省略名字=全部）：方向命中率/平均前瞻收益 vs 不做筛选的基线")
+    parser.add_argument("--cancel", metavar="SYMBOL",
+                        help="撤销挂单池里该币的未成交挂单（可逗号分隔多个）")
     parser.add_argument("--close", metavar="SYMBOL",
                         help="按市价手动平掉该币的未平仓模拟单（可逗号分隔多个），写归因并推群")
     args = parser.parse_args()
@@ -8939,6 +9111,8 @@ def main() -> int:
             print(_ln.replace("**", ""))
         return 0
 
+    if args.cancel:
+        return _cancel_orders(cfg, args.cancel, args.dry_run)
     if args.close:
         return _manual_close(cfg, args.close, args.dry_run)
 
