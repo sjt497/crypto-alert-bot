@@ -8,10 +8,10 @@
    "short_n": 10
   },
   "ema_stack_up": {
-   "n": 13,
-   "hits": 2,
-   "ret_sum": -25.4776,
-   "long_n": 13,
+   "n": 14,
+   "hits": 3,
+   "ret_sum": -24.6541,
+   "long_n": 14,
    "short_n": 0
   },
   "break_20h": {
@@ -30,7 +30,7 @@
   }
  },
  "all": {
-  "n": 44,
-  "ret_sum": -52.6684
+  "n": 45,
+  "ret_sum": -51.8449
  }
 }
