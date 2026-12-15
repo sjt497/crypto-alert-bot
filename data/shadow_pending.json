@@ -476,7 +476,9 @@
   "ts": "2026-12-15T09:27:24Z",
   "h": 12,
   "due": "2026-12-15T12:15:00Z",
-  "ret": null
+  "ret": -5.393,
+  "hit": false,
+  "px_due": 0.00749
  },
  "PUMPUSDT|break_20h|1797325200000": {
   "sym": "PUMPUSDT",
@@ -487,7 +489,9 @@
   "ts": "2026-12-15T09:27:32Z",
   "h": 12,
   "due": "2026-12-15T12:15:00Z",
-  "ret": null
+  "ret": 1.161,
+  "hit": true,
+  "px_due": 0.002353
  },
  "INITUSDT|ema_stack_dn|1797325200000": {
   "sym": "INITUSDT",
@@ -574,7 +578,9 @@
   "ts": "2026-12-15T10:28:24Z",
   "h": 8,
   "due": "2026-12-15T12:15:00Z",
-  "ret": null
+  "ret": 2.94,
+  "hit": true,
+  "px_due": 0.0003817
  },
  "TSLAUSDT|ema_stack_up|1797329700000": {
   "sym": "TSLAUSDT",
@@ -607,6 +613,17 @@
   "ts": "2026-12-15T11:10:29Z",
   "h": 8,
   "due": "2026-12-15T13:00:00Z",
+  "ret": null
+ },
+ "WETUSDT|ema_stack_dn|1797336000000": {
+  "sym": "WETUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.03119,
+  "ts": "2026-12-15T12:24:13Z",
+  "h": 8,
+  "due": "2026-12-15T14:15:00Z",
   "ret": null
  }
 }

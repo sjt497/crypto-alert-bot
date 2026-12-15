@@ -768,3 +768,4 @@
 {"k": "XRPUSDT|2026-12-15T12", "ts": "2026-12-15T12:03:21Z", "sym": "XRPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 14% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "ACTUSDT|2026-12-15T12", "ts": "2026-12-15T12:17:44Z", "sym": "ACTUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 66, "block": "观望：不追杀（24h 已跌 29%，低位做空赔率差），等反抽 0.007786"}
 {"k": "HYPEUSDT|2026-12-15T12", "ts": "2026-12-15T12:17:44Z", "sym": "HYPEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.13，4.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "JUPUSDT|2026-12-15T12", "ts": "2026-12-15T12:32:15Z", "sym": "JUPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.48，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
