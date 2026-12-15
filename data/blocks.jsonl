@@ -579,3 +579,5 @@
 {"k": "INITUSDT|2026-12-15T05", "ts": "2026-12-15T05:24:39Z", "sym": "INITUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 63, "block": "观望：不摸顶（24h 涨 50%，没有 4h 破位不做空）"}
 {"k": "MANTRAUSDT|2026-12-15T05", "ts": "2026-12-15T05:24:39Z", "sym": "MANTRAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 83%（自身 30 日中位 98%，0.845× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "ZROUSDT|2026-12-15T05", "ts": "2026-12-15T05:24:39Z", "sym": "ZROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.15，2.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "LINKUSDT|2026-12-15T05", "ts": "2026-12-15T05:27:56Z", "sym": "LINKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 13% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "SUIUSDT|2026-12-15T05", "ts": "2026-12-15T05:27:56Z", "sym": "SUIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 14% < 绝对地板 50%（做市商盘，不是庄盘）"}
