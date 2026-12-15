@@ -1,5 +1,5 @@
 {
- "equity": 963.75,
+ "equity": 965.96,
  "start_equity": 1000.0,
  "peak": 1174.56,
  "resets": 0,
@@ -1139,14 +1139,21 @@
     30,
     50
    ],
-   "remaining": 100.0,
+   "remaining": 0.0,
    "opened_at": "2026-12-15T14:27:14+08:00",
    "opened_ts": 1797316034818,
-   "status": "open",
+   "status": "closed_win",
    "filled": true,
    "filled_at": 1797316034818,
-   "fills": [],
-   "pnl": 0.0,
+   "fills": [
+    {
+     "pct": 100.0,
+     "px": 0.03056,
+     "why": "时间止损（持 17h 只走到 +0.06R）",
+     "pnl": 2.89
+    }
+   ],
+   "pnl": 2.89,
    "stage": "起爆期",
    "winrate": 76,
    "hold": "3D",
@@ -1162,7 +1169,8 @@
    "eta_tp1": null,
    "last_bar_ts": 1797376500000,
    "peak_px": 0.0299,
-   "last_px": 0.03052
+   "last_px": 0.03056,
+   "closed_at": "2026-12-16T07:29:12+08:00"
   },
   {
    "id": "MEMEUSDT-20261215T1818",
@@ -1193,14 +1201,21 @@
     40,
     30
    ],
-   "remaining": 100.0,
+   "remaining": 0.0,
    "opened_at": "2026-12-15T18:18:17+08:00",
    "opened_ts": 1797329897255,
-   "status": "open",
+   "status": "closed_loss",
    "filled": true,
    "filled_at": 1797329897255,
-   "fills": [],
-   "pnl": 0.0,
+   "fills": [
+    {
+     "pct": 100.0,
+     "px": 0.0003628,
+     "why": "时间止损（持 13h 只走到 -0.08R）",
+     "pnl": -0.68
+    }
+   ],
+   "pnl": -0.68,
    "stage": "起爆期",
    "winrate": 73,
    "hold": "1D",
@@ -1214,9 +1229,10 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_px": 0.000362,
+   "last_px": 0.0003628,
    "last_bar_ts": 1797376500000,
-   "peak_px": 0.0003872
+   "peak_px": 0.0003872,
+   "closed_at": "2026-12-16T07:29:12+08:00"
   },
   {
    "id": "AAOIUSDT-20261215T2255",
