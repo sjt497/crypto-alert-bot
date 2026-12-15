@@ -1109,6 +1109,56 @@
    "exit_px": 0.009339,
    "attr_line": "归因：主人指令平仓，不等止损（平在 0.009339，浮亏转实亏 +7.94u；止损位 0.012753 未触发）",
    "attr_done": true
+  },
+  {
+   "id": "WETUSDT-20261215T1427",
+   "symbol": "WETUSDT",
+   "base": "WET",
+   "name": "WET",
+   "is_stock": false,
+   "dir": "做空",
+   "entry": 0.03054,
+   "leg1_px": 0.03054,
+   "leg1_w": 10.0,
+   "leg2": {
+    "px": 0.03108,
+    "w": 90.0,
+    "filled": false
+   },
+   "stop": 0.038472240000000005,
+   "stop0": 0.038472240000000005,
+   "tp1": 0.02357976,
+   "tp2": 0.016133520000000002,
+   "lev": 2,
+   "gross_pct": 20.0,
+   "margin": 96.3,
+   "size": 630.64833006,
+   "tp_split": [
+    20,
+    30,
+    50
+   ],
+   "remaining": 100.0,
+   "opened_at": "2026-12-15T14:27:14+08:00",
+   "opened_ts": 1797316034818,
+   "status": "open",
+   "filled": true,
+   "filled_at": 1797316034818,
+   "fills": [],
+   "pnl": 0.0,
+   "stage": "起爆期",
+   "winrate": 76,
+   "hold": "3D",
+   "fc": {
+    "key": "15m",
+    "dir": "看空",
+    "conf": 70,
+    "bounce": 38,
+    "sup": 0.02693,
+    "res": 0.04344
+   },
+   "tf_class": "分钟级",
+   "eta_tp1": null
   }
  ],
  "stats": {
