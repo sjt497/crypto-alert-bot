@@ -2,8 +2,8 @@
  "by_factor": {
   "ema_stack_dn": {
    "n": 7,
-   "hits": 6,
-   "ret_sum": -4.571,
+   "hits": 5,
+   "ret_sum": -4.4698,
    "long_n": 0,
    "short_n": 7
   },
@@ -24,13 +24,13 @@
   "oversold_bounce": {
    "n": 2,
    "hits": 0,
-   "ret_sum": -4.4506,
+   "ret_sum": -4.1184,
    "long_n": 2,
    "short_n": 0
   }
  },
  "all": {
   "n": 33,
-  "ret_sum": -61.5747
+  "ret_sum": -61.1413
  }
 }
