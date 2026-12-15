@@ -671,7 +671,9 @@
   "ts": "2026-12-15T12:50:49Z",
   "h": 12,
   "due": "2026-12-15T15:45:00Z",
-  "ret": null
+  "ret": 0.497,
+  "hit": true,
+  "px_due": 766.85
  },
  "MSTRUSDT|break_20h|1797337800000": {
   "sym": "MSTRUSDT",
@@ -682,7 +684,9 @@
   "ts": "2026-12-15T12:52:19Z",
   "h": 12,
   "due": "2026-12-15T15:45:00Z",
-  "ret": null
+  "ret": -3.07,
+  "hit": false,
+  "px_due": 57.46
  },
  "CRCLUSDT|break_20h|1797337800000": {
   "sym": "CRCLUSDT",
@@ -693,7 +697,9 @@
   "ts": "2026-12-15T12:54:04Z",
   "h": 12,
   "due": "2026-12-15T15:45:00Z",
-  "ret": null
+  "ret": -5.633,
+  "hit": false,
+  "px_due": 41.04
  },
  "TQQQUSDT|break_20h|1797337800000": {
   "sym": "TQQQUSDT",
@@ -704,7 +710,9 @@
   "ts": "2026-12-15T12:54:27Z",
   "h": 12,
   "due": "2026-12-15T15:45:00Z",
-  "ret": null
+  "ret": -3.222,
+  "hit": false,
+  "px_due": 44.16
  },
  "WETUSDT|ema_stack_dn|1797340500000": {
   "sym": "WETUSDT",
@@ -715,9 +723,9 @@
   "ts": "2026-12-15T13:36:28Z",
   "h": 8,
   "due": "2026-12-15T15:30:00Z",
-  "ret": -2.1,
+  "ret": -2.003,
   "hit": true,
-  "px_due": 0.0303
+  "px_due": 0.03033
  },
  "SOXLUSDT|ema_stack_dn|1797341400000": {
   "sym": "SOXLUSDT",
@@ -728,7 +736,9 @@
   "ts": "2026-12-15T13:50:49Z",
   "h": 8,
   "due": "2026-12-15T15:45:00Z",
-  "ret": null
+  "ret": -0.887,
+  "hit": true,
+  "px_due": 31.3
  },
  "MUUSDT|ema_stack_up|1797341400000": {
   "sym": "MUUSDT",
@@ -739,7 +749,9 @@
   "ts": "2026-12-15T13:51:22Z",
   "h": 8,
   "due": "2026-12-15T15:45:00Z",
-  "ret": null
+  "ret": 1.317,
+  "hit": true,
+  "px_due": 766.85
  },
  "DRAMUSDT|ema_stack_dn|1797341400000": {
   "sym": "DRAMUSDT",
@@ -750,7 +762,9 @@
   "ts": "2026-12-15T13:51:31Z",
   "h": 8,
   "due": "2026-12-15T15:45:00Z",
-  "ret": null
+  "ret": 0.153,
+  "hit": false,
+  "px_due": 39.35
  },
  "ARMUSDT|ema_stack_up|1797345000000": {
   "sym": "ARMUSDT",
@@ -893,6 +907,28 @@
   "ts": "2026-12-15T14:54:25Z",
   "h": 12,
   "due": "2026-12-15T17:45:00Z",
+  "ret": null
+ },
+ "CRCLUSDT|ema_stack_dn|1797346800000": {
+  "sym": "CRCLUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 40.96,
+  "ts": "2026-12-15T15:28:31Z",
+  "h": 8,
+  "due": "2026-12-15T17:15:00Z",
+  "ret": null
+ },
+ "NVDAUSDT|ema_stack_dn|1797346800000": {
+  "sym": "NVDAUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 120.57,
+  "ts": "2026-12-15T15:28:50Z",
+  "h": 8,
+  "due": "2026-12-15T17:15:00Z",
   "ret": null
  }
 }
