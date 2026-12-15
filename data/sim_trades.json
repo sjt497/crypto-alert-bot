@@ -1117,13 +1117,14 @@
    "name": "WET",
    "is_stock": false,
    "dir": "做空",
-   "entry": 0.03054,
+   "entry": 0.031026,
    "leg1_px": 0.03054,
    "leg1_w": 10.0,
    "leg2": {
     "px": 0.03108,
     "w": 90.0,
-    "filled": false
+    "filled": true,
+    "filled_ts": 1797318000000
    },
    "stop": 0.038472240000000005,
    "stop0": 0.038472240000000005,
@@ -1132,7 +1133,7 @@
    "lev": 2,
    "gross_pct": 20.0,
    "margin": 96.3,
-   "size": 630.64833006,
+   "size": 6207.69677045,
    "tp_split": [
     20,
     30,
@@ -1158,7 +1159,10 @@
     "res": 0.04344
    },
    "tf_class": "分钟级",
-   "eta_tp1": null
+   "eta_tp1": null,
+   "last_bar_ts": 1797318000000,
+   "peak_px": 0.03052,
+   "last_px": 0.03131
   }
  ],
  "stats": {
