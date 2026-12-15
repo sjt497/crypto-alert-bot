@@ -3559,26 +3559,6 @@
    "macro": -33.3
   }
  },
- "WETUSDT|4h": {
-  "sym": "WETUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 58,
-  "px": 0.03327,
-  "ts": "2026-12-15T00:15:32Z",
-  "due": "2026-12-15T04:15:35Z",
-  "cap": false,
-  "factors": {
-   "mom": 46.7,
-   "ma": 86.3,
-   "vol": 60.0,
-   "oi": 1.1,
-   "news": 0.0,
-   "btc": -24.4,
-   "fund": 9.6,
-   "macro": -33.1
-  }
- },
  "WETUSDT|1d": {
   "sym": "WETUSDT",
   "tf": "1d",
@@ -3716,26 +3696,6 @@
    "news": 0.0,
    "btc": -24.4,
    "fund": 9.6,
-   "macro": -33.1
-  }
- },
- "RIVERUSDT|4h": {
-  "sym": "RIVERUSDT",
-  "tf": "4h",
-  "dir": "看空",
-  "conf": 52,
-  "px": 0.8912,
-  "ts": "2026-12-15T00:15:41Z",
-  "due": "2026-12-15T04:15:44Z",
-  "cap": false,
-  "factors": {
-   "mom": -57.0,
-   "ma": 0.0,
-   "vol": -13.6,
-   "oi": 13.4,
-   "news": 0.0,
-   "btc": -24.4,
-   "fund": -2.0,
    "macro": -33.1
   }
  },
