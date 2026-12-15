@@ -710,5 +710,38 @@
   "h": 8,
   "due": "2026-12-15T15:30:00Z",
   "ret": null
+ },
+ "SOXLUSDT|ema_stack_dn|1797341400000": {
+  "sym": "SOXLUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 31.58,
+  "ts": "2026-12-15T13:50:49Z",
+  "h": 8,
+  "due": "2026-12-15T15:45:00Z",
+  "ret": null
+ },
+ "MUUSDT|ema_stack_up|1797341400000": {
+  "sym": "MUUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 756.88,
+  "ts": "2026-12-15T13:51:22Z",
+  "h": 8,
+  "due": "2026-12-15T15:45:00Z",
+  "ret": null
+ },
+ "DRAMUSDT|ema_stack_dn|1797341400000": {
+  "sym": "DRAMUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 39.29,
+  "ts": "2026-12-15T13:51:31Z",
+  "h": 8,
+  "due": "2026-12-15T15:45:00Z",
+  "ret": null
  }
 }

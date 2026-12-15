@@ -821,3 +821,31 @@
 {"k": "HBARUSDT|2026-12-15T13", "ts": "2026-12-15T13:04:02Z", "sym": "HBARUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.04，4.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "BRUSDT|2026-12-15T13", "ts": "2026-12-15T13:47:00Z", "sym": "BRUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 88%（自身 30 日中位 96%，0.920× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "PIEVERSEUSDT|2026-12-15T13", "ts": "2026-12-15T13:47:00Z", "sym": "PIEVERSEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.64，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SOXLUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "SOXLUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 66, "block": "观望：放量砸盘但价格仍在 15m 20 均线上方，属多头洗盘"}
+{"k": "XAGUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "XAGUSDT", "dir": "观望", "dir_raw": "做空", "fc": null, "wr": 74, "block": "观望：现价进（前低 42.75 → 等不到反抽（回归概率 35%），不挂第二腿，现价 "}
+{"k": "TQQQUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "TQQQUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 72, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
+{"k": "PUMPUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "PUMPUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 58, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
+{"k": "MUUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "MUUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 70, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
+{"k": "DRAMUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "DRAMUSDT", "dir": "观望", "dir_raw": "做空", "fc": null, "wr": 65, "block": "观望：现价进（量价无异常 → 等不到反抽（回归概率 38%），不挂第二腿，现价 100"}
+{"k": "MEMEUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "MEMEUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 62, "block": "观望：费率 -0.154% 空头极度拥挤，做空易被轧空"}
+{"k": "SAPIENUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "SAPIENUSDT", "dir": "观望", "dir_raw": "做空", "fc": null, "wr": 67, "block": "观望：现价进（连跌 3 根、前低 0.04067 → 等不到反抽（回归概率 46%），"}
+{"k": "RIVERUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "RIVERUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.2（基线 0.90，2.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SOXSUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "SOXSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.3（基线 5.12，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "EDENUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "EDENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 76%（自身 30 日中位 100%，0.760× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "BANKUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "BANKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 92%（自身 30 日中位 98%，0.941× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "KORUUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "KORUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.1（基线 0.73，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "USARUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "USARUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.2（基线 0.48，4.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SQQQUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "SQQQUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.28，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "AAOIUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "AAOIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $4.89M < $5.00M（流动性不够，滑点大）"}
+{"k": "OUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "OUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 82%（自身 30 日中位 95%，0.865× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "MANTRAUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "MANTRAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 92%（自身 30 日中位 98%，0.936× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "OPUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "OPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 18% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "MIRAUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "MIRAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 92%（自身 30 日中位 99%，0.934× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "HYPEUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "HYPEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.13，4.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SUIUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "SUIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 14% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "BCHUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "BCHUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.1（基线 0.18，6.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "OKBUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "OKBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.30，2.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ONDOUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "ONDOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 15% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "LINKUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "LINKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 13% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "XRPUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "XRPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 14% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "SOLUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "SOLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9（基线 0.41，2.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
