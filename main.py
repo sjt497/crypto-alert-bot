@@ -23,6 +23,7 @@ import argparse
 import atexit
 import base64
 import socket
+import statistics
 
 # 全局 socket 兜底超时：任何漏传 timeout 的 HTTP 请求最多卡 25 秒。
 # 不加这个，一次网络抖动就能让 Actions 的 job 挂几小时，把后续所有 cron 全堵在队列里。
@@ -318,8 +319,13 @@ DEFAULTS: dict[str, Any] = {
         # ---- 妖币前置筛选器（最高优先级硬闸门）----
         "yao_enabled": True,              # 关掉就退回普通异动扫描
         "control_min": 90.0,              # 控盘率门槛 %（妖币核心特征）
-        "vol_oi_min": 20.0,               # Vol/OI 硬门槛（>20 倍 = 庄家对倒刷量）
-        "yao_voi_gate": 10.0,             # 妖币通道：Vol/OI 达标即免 15m 异动门槛（潜伏期没异动是常态）
+        "vol_oi_min": 20.0,               # 旧口径保留（仅用于打分参考），妖币判定已改 _voi_gate
+        "yao_voi_gate": 10.0,             # 已废弃：妖币通道改用 voi_abs_min + voi_rel_min（因币而异）
+        "voi_floor": 1.5,                 # Vol/OI 绝对地板：低于 1.5 是死水币，倍数再高也不看（全市场 p50≈0.2）
+        "voi_rel_min": 5.0,               # 相对该币自身 30 日基线的倍数：5 倍以上才算「它自己反常」
+        "voi_abs_hard": 20.0,             # 极端刷量兜底：≥20 直接放行（行业口径 >20 = 成交造假）
+        "voi_abs_new": 8.0,               # 无基线的新币（上市 <8 天）用绝对门槛 8
+        "voi_base_refresh_per_round": 12,  # 每轮最多补算几个币的基线（每个币 2 个请求）
         # ---- 标注型口子：小所独有的强妖币 ----
         # 真妖币常在小所（ZETA Vol/OI 59.3 全场最强，但币安/欧易都没有）。
         # 硬剔等于把最强的漏掉，但小所深度差、滑点大，所以门槛抬更高并在卡片上明确标注。
@@ -574,6 +580,7 @@ def _fetch_multi_tickers(cfg: dict) -> list[dict]:
             return 0.0
 
     merged: dict[str, dict] = {}
+    gate_map = {t.get("symbol"): t for t in gate if t.get("symbol")}
     for src_name, rows in (("gate_futures", gate), ("okx_swap", okx)):
         for t in rows:
             sym = t.get("symbol")
@@ -581,6 +588,12 @@ def _fetch_multi_tickers(cfg: dict) -> list[dict]:
                 continue
             prev = merged.get(sym)
             if prev is None or _qv(t) > _qv(prev):
+                # 成交额和 OI 必须同源：OKX 胜出时把 Gate 侧的 qv/oi 一起带上，
+                # 否则 Vol/OI 变成「OKX 成交额 ÷ Gate 持仓」，小币会被放大几十倍（2026-12-15 修）
+                _g = gate_map.get(sym) or {}
+                t["_gate_qv"] = _g.get("quoteVolume")
+                t["_gate_oi"] = _g.get("openInterest")
+                t["_src"] = src_name
                 merged[sym] = t
                 SYMBOL_SRC[sym] = src_name
 
@@ -689,6 +702,8 @@ def _fetch_gate_tickers(cfg: dict) -> list[dict]:
             "lastPrice": t.get("last") or "0",
             "priceChangePercent": t.get("change_percentage") or "0",
             "quoteVolume": qv,
+            "_gate_qv": qv,
+            "_gate_oi": oi_usd,
             "highPrice": t.get("high_24h") or "0",
             "lowPrice": t.get("low_24h") or "0",
             "volume": t.get("volume_24h_base") or "0",
@@ -1502,6 +1517,8 @@ def analyse_symbol(t: dict, k15: list, k1h: list, cfg: dict, mcap: float | None,
         "change_5m": change_5m,
         "change_24h": float(t["priceChangePercent"]),
         "quote_volume_24h": quote_volume,
+        "gate_qv": t.get("_gate_qv"),
+        "gate_oi": t.get("_gate_oi"),
         "vol_ratio": vol_ratio,
         "vol_ratio_5m": vol_ratio_5m,
         "vol_ratio_5m_cum": vol_ratio_5m_cum,
@@ -1854,9 +1871,24 @@ NARRATIVE_NEWS_KW = {
 }
 
 
+VOI_BASE_PATH = os.path.join(DATA_DIR, "voi_base.json")
+
+
 def _vol_oi(hit: dict) -> float | None:
-    """Vol/OI = 24h 成交额 / 持仓名义价值。>20 倍是庄家对倒刷量的典型特征。"""
-    # 优先用 contract_stats 的精确 open_interest_usd；拿不到就退回 ticker 自带的 total_size 推算值
+    """Vol/OI = 24h 成交额 / 持仓名义价值。
+
+    2026-12-15 修正口径：成交额和持仓必须同一个交易所。multi 行情源是「Gate ∪ OKX，
+    同币取成交额大的那个」，于是小币常常成交额取 OKX、OI 取 Gate，比值被凭空放大几十倍
+    （RIVER 实测：OKX 成交额 82M / Gate OI 1.48M = 55，而 Gate 自身只有 2.2）。
+    现在优先用 Gate 侧同源的 qv/oi 对；拿不到才退回混算，并在返回前不做事后调整。
+    """
+    gq = hit.get("gate_qv")
+    go = hit.get("gate_oi")
+    try:
+        if gq and go and float(go) > 0 and float(gq) > 0:
+            return float(gq) / float(go)
+    except (TypeError, ValueError):
+        pass
     oi_usd = hit.get("oi_usd") or hit.get("oi_usd_ticker")
     qv = hit.get("quote_volume_24h")
     try:
@@ -1865,6 +1897,130 @@ def _vol_oi(hit: dict) -> float | None:
         return float(qv) / float(oi_usd)
     except (TypeError, ValueError):
         return None
+
+
+def _voi_base_load() -> dict:
+    try:
+        with open(VOI_BASE_PATH, encoding="utf-8") as fh:
+            d = json.load(fh)
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _voi_base_save(d: dict) -> None:
+    try:
+        os.makedirs(DATA_DIR, exist_ok=True)
+        tmp = VOI_BASE_PATH + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(d, fh, ensure_ascii=False)
+        os.replace(tmp, VOI_BASE_PATH)
+    except OSError as err:  # noqa: BLE001
+        print(f"  [warn] 写 voi_base.json 失败：{err}")
+
+
+_VOI_CACHE: dict | None = None
+
+
+def _voi_cache() -> dict:
+    """进程内只读一次文件：一轮扫描会查上千次，别每次都读盘。"""
+    global _VOI_CACHE
+    if _VOI_CACHE is None:
+        _VOI_CACHE = _voi_base_load()
+    return _VOI_CACHE
+
+
+def _voi_base_get(sym: str, cache: dict | None = None) -> float | None:
+    d = cache if cache is not None else _voi_cache()
+    row = d.get(sym) or {}
+    try:
+        b = float(row.get("base") or 0.0)
+        return b if b > 0 else None
+    except (TypeError, ValueError):
+        return None
+
+
+def _voi_base_calc(cfg: dict, sym: str, days: int = 30) -> dict | None:
+    """该币自身 30 日 Vol/OI 基线（中位 + p90），成交额与持仓都取 Gate，同源可比。
+
+    因币而异的关键：BTC 基线 1.25、WOO 0.26、SOL 0.41，同样「3 倍」在不同币上
+    是完全不同的含义，绝对阈值 20 对小币太松、对主流币永远打不到。
+    """
+    contract = _gate_contract(sym)
+    base = _gate_base(cfg)
+    cs = _safe_get(f"{base}/futures/usdt/contract_stats",
+                   {"contract": contract, "interval": "1d", "limit": days}, quiet=True) or []
+    ks = _safe_get(f"{base}/futures/usdt/candlesticks",
+                   {"contract": contract, "interval": "1d", "limit": days}, quiet=True) or []
+    if not cs or not ks:
+        return None
+    oi: dict[int, float] = {}
+    for x in cs:
+        try:
+            oi[int(float(x.get("time")))] = float(x.get("open_interest_usd") or 0)
+        except (TypeError, ValueError):
+            continue
+    rs: list[float] = []
+    for k in ks:
+        try:
+            t = int(float(k.get("t")))
+            qv = float(k.get("sum") or 0)
+        except (TypeError, ValueError):
+            continue
+        o = oi.get(t)
+        if o and qv > 0:
+            rs.append(qv / o)
+    if len(rs) < 8:
+        return None
+    rs.sort()
+    return {"base": round(statistics.median(rs), 3),
+            "p90": round(rs[int(0.9 * (len(rs) - 1))], 2),
+            "n": len(rs), "ts": int(time.time())}
+
+
+def refresh_voi_base(cfg: dict, symbols: list[str], limit: int = 12, ttl: int = 86400) -> int:
+    """候选池里缺基线/过期的币，每轮补最多 limit 个（每个币 2 个请求，别把预算吃光）。"""
+    cache = _voi_base_load()
+    now = int(time.time())
+    todo = [x for x in symbols
+            if not (cache.get(x) and now - int((cache.get(x) or {}).get("ts") or 0) < ttl)][:limit]
+    n = 0
+    for x in todo:
+        try:
+            row = _voi_base_calc(cfg, x)
+        except Exception:  # noqa: BLE001
+            row = None
+        if row:
+            cache[x] = row
+            n += 1
+    if n:
+        _voi_base_save(cache)
+        print(f"  [Vol/OI 基线] 新增/更新 {n} 个（库内 {len(cache)} 个）")
+    return n
+
+
+def _voi_gate(voi: float | None, sym: str, f: dict, cache: dict | None = None) -> tuple[bool, str]:
+    """妖币门槛：绝对异动 + 相对自身基线，两条都要；极端刷量（≥20）单独放行。
+
+    行业口径（PANews 妖币自查手册）：正常代币 Vol/OI 在 3~8，>20 说明相当一部分成交是刷的。
+    但这是「绝对值」口径，只在同一流动性档内成立；换成「该币自己的倍数」才是因币而异。
+    """
+    if voi is None:
+        return False, "OI 数据缺失（拿不到持仓量）"
+    floor = float(f.get("voi_floor", 1.0))
+    rel_min = float(f.get("voi_rel_min", 3.0))
+    hard = float(f.get("voi_abs_hard", 20.0))
+    if voi >= hard:
+        return True, f"Vol/OI {voi:.1f}（≥{hard:.0f}，极端刷量）"
+    b = _voi_base_get(sym, cache)
+    if b is None:
+        _an = float(f.get("voi_abs_new", 8.0))
+        return voi >= _an, f"Vol/OI {voi:.1f}（无基线，新币门槛 {_an:.0f}）"
+    rel = voi / b
+    # 相对倍数为主、绝对地板为辅：WOO 今天 3.8 只有全市场 p96，但对它自己是 14 倍基线，
+    # 这就是妖；SOL 0.8 是 1.9 倍基线，对它自己不算反常，也不该算妖。
+    ok = voi >= floor and rel >= rel_min
+    return ok, f"Vol/OI {voi:.1f}（基线 {b:.2f}，{rel:.1f}×）"
 
 
 def _control_rate(hit: dict, cfg: dict) -> tuple[float | None, str]:
@@ -2158,16 +2314,19 @@ def yao_prefilter(hit: dict, cfg: dict) -> tuple[bool, str]:
             hit["rank_side"], int(hit.get("rank_pos") or 0), float(hit.get("rank_chg") or 0),
             vol_oi if vol_oi is not None else 0.0, cr if cr is not None else 0.0)
 
-    min_voi = float(f.get("vol_oi_min", 20.0))
     min_ctrl = float(f.get("control_min", 90.0))
+    _vf = f
     # 小所独有的币：深度差、滑点大，门槛比主流币再抬一档，只在结构极凶时才推
     if hit.get("gate_only"):
-        min_voi = max(min_voi, float(f.get("non_major_min_vol_oi", 30.0)))
         min_ctrl = max(min_ctrl, float(f.get("non_major_min_control", 90.0)))
+        _vf = dict(f)
+        _vf["voi_floor"] = float(f.get("voi_floor", 1.0)) * 1.5
+        _vf["voi_rel_min"] = float(f.get("voi_rel_min", 3.0)) * 1.3
     if vol_oi is None:
         return False, "OI 数据缺失（拿不到持仓量，无法判断对倒强度）"
-    if vol_oi < min_voi:
-        return False, f"Vol/OI {vol_oi:.1f} < {min_voi:.0f}（对倒不够凶）"
+    _vok, _vtxt = _voi_gate(vol_oi, hit.get("symbol") or "", _vf)
+    if not _vok:
+        return False, f"{_vtxt} —— 对倒不够凶（要≥基线 {_vf.get('voi_rel_min', 3):.1f} 倍且 Vol/OI≥{_vf.get('voi_floor', 1):.1f}）"
 
     if cr is None:
         return False, "控盘率数据缺失"
@@ -2360,6 +2519,8 @@ def probe_sources(cfg: dict) -> int:
 
 def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[dict]:
     f = cfg["filters"]
+    # Vol/OI 基线：每个币自己的 30 日中位数。整轮只读一次文件，后面都传引用。
+    _VOI_C = _voi_base_load()
     coarse = [t for t in tickers if passes_coarse_filter(t, cfg)]
     raw_n = len(coarse)
 
@@ -2374,7 +2535,6 @@ def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[
             _q = len(cfg["market"]["quote_asset"])
             _allow_minor = bool(f.get("allow_non_major_yao", True))
             _min_qv = float(f.get("non_major_min_quote_volume", 10_000_000))
-            _min_voi = float(f.get("non_major_min_vol_oi", 30.0))
             dropped, minor = [], []
             kept: list[dict] = []
             for t in coarse:
@@ -2384,13 +2544,14 @@ def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[
                     kept.append(t)
                     continue
                 # 小所独有：用 ticker 自带的额和持仓量做零成本预筛，够凶才放进来
-                _qv = float(t.get("quoteVolume") or 0)
-                _oi = float(t.get("openInterest") or 0)
+                _qv = float(t.get("_gate_qv") or t.get("quoteVolume") or 0)
+                _oi = float(t.get("_gate_oi") or t.get("openInterest") or 0)
                 _voi = (_qv / _oi) if _oi > 0 else 0.0
-                if _allow_minor and _qv >= _min_qv and _voi >= _min_voi:
+                _vok2, _vtxt2 = _voi_gate(_voi, sym, f, _VOI_C)
+                if _allow_minor and _qv >= _min_qv and _vok2:
                     t["_gate_only"] = True
                     kept.append(t)
-                    minor.append(f"{sym}(Vol/OI {_voi:.0f})")
+                    minor.append(f"{sym}({_vtxt2})")
                 else:
                     dropped.append(sym)
             coarse = kept
@@ -2454,6 +2615,16 @@ def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[
             print("  榜单通道补入 %d 个（涨/跌榜前 %d 名）"
                   % (len(_new), int(f.get("rank_movers_top", 100) or 0)))
 
+    # 候选池里缺基线/过期的币补算（每轮限个数，别把请求预算吃光）
+    try:
+        refresh_voi_base(cfg, [t["symbol"] for t in coarse[:80]],
+                         limit=int(f.get("voi_base_refresh_per_round", 12) or 0))
+        global _VOI_CACHE
+        _VOI_CACHE = None
+        _VOI_C = _voi_cache()
+    except Exception as err:  # noqa: BLE001
+        print(f"  [warn] Vol/OI 基线刷新失败：{str(err)[:100]}")
+
     funnel = bool(f.get("funnel_enabled", True))
     stats = {"coarse": len(coarse), "triggered": 0, "analysed": 0, "raw": raw_n}
     hits: list[dict] = []
@@ -2480,14 +2651,14 @@ def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[
 
         # 妖币通道：Vol/OI 异常高说明庄家在疯狂对倒，这类币在潜伏期本来就没有 15m 异动，
         # 用「有没有异动」卡它等于把真妖币全筛掉。对倒强度够的直接进分析，交给 _stage 判阶段。
-        _oi_t = float(t.get("openInterest") or 0)
-        _qv_t = float(t.get("quoteVolume") or 0)
+        _oi_t = float(t.get("_gate_oi") or t.get("openInterest") or 0)
+        _qv_t = float(t.get("_gate_qv") or t.get("quoteVolume") or 0)
         _voi_t = (_qv_t / _oi_t) if _oi_t > 0 else 0.0
-        _yao_gate = float(f.get("yao_voi_gate", 10.0))
         _is_stk = _is_stock(base)
         # 股票代币不走妖币通道：它们的 Vol/OI 天然偏高（做市商对冲口径），
         # 放进来等于绕过自己的量能门槛，缩量也会被硬拉进分析
-        is_yao = (_voi_t >= _yao_gate) and not _is_stk
+        _yao_ok, _yao_txt = _voi_gate(_voi_t, sym, f, _VOI_C)
+        is_yao = _yao_ok and not _is_stk
         # 榜单通道：24h 已经在榜上，15m 这一刻没新异动是常态，不能拿异动门槛把它筛掉
         is_rank = bool(t.get("_rank_side"))
 
@@ -2522,7 +2693,7 @@ def screen(tickers: list[dict], cfg: dict, market_map: dict[str, dict]) -> list[
                     t["_rank_side"], int(t.get("_rank_pos") or 0),
                     float(t.get("_rank_chg") or 0))) + str(hit.get("logic") or "")
             if is_yao:
-                print(f"  [妖币通道] {sym} Vol/OI {_voi_t:.1f}（无异动也进分析）")
+                print(f"  [妖币通道] {sym} {_yao_txt}（无异动也进分析）")
             hits.append(hit)
             stats["analysed"] += 1
 
@@ -7187,7 +7358,8 @@ def explain_symbol(raw_sym: str, cfg: dict) -> int:
     if not k5:
         print("  ③ 15m K 线取不到，无法继续")
         return 1
-    is_yao = voi >= float(f.get("yao_voi_gate", 10.0)) and not _is_stk
+    _yao_ok, _yao_txt = _voi_gate(voi, sym, f)
+    is_yao = _yao_ok and not _is_stk
     trig = None
     if _is_stk:
         trig = stock_trigger_scan(cfg, k5)
@@ -7196,9 +7368,9 @@ def explain_symbol(raw_sym: str, cfg: dict) -> int:
     if trig:
         print(f"  ③ 15m 触发 ✓ {trig['change_5m']:+.2f}% 量比 {trig['vol_ratio_5m']:.1f}×（{trig['mode']}）")
     elif is_yao:
-        print(f"  ③ 15m 触发 —（无，但 Vol/OI {voi:.1f} ≥ {f.get('yao_voi_gate', 10.0)}，走妖币通道强制进分析）")
+        print(f"  ③ 15m 触发 —（无，但 {_yao_txt}，走妖币通道强制进分析）")
     else:
-        print(f"  ③ 15m 触发 ✗（量价不够，也不够妖币通道 Vol/OI {f.get('yao_voi_gate', 10.0)}）"
+        print(f"  ③ 15m 触发 ✗（量价不够，也不够妖币通道：{_yao_txt}）"
               "——真实流程会在这里丢掉，下面继续跑只为看后面闸门的判定")
 
     # ---- 建 hit（force 保证一定建出来，方便看后面的闸门） ----
