@@ -1160,9 +1160,59 @@
    },
    "tf_class": "分钟级",
    "eta_tp1": null,
-   "last_bar_ts": 1797327900000,
+   "last_bar_ts": 1797328800000,
    "peak_px": 0.03052,
-   "last_px": 0.03134
+   "last_px": 0.03143
+  },
+  {
+   "id": "MEMEUSDT-20261215T1818",
+   "symbol": "MEMEUSDT",
+   "base": "MEME",
+   "name": "MEME",
+   "is_stock": false,
+   "dir": "做多",
+   "entry": 0.0003716,
+   "leg1_px": 0.0003716,
+   "leg1_w": 30.0,
+   "leg2": {
+    "px": 0.0003624,
+    "w": 70.0,
+    "filled": false
+   },
+   "stop": 0.0002665668,
+   "stop0": 0.0002665668,
+   "tp1": 0.00046375320000000003,
+   "tp2": 0.0005623464000000001,
+   "lev": 1,
+   "gross_pct": 10.0,
+   "margin": 96.3,
+   "size": 77744.88697524,
+   "tp_split": [
+    30,
+    40,
+    30
+   ],
+   "remaining": 100.0,
+   "opened_at": "2026-12-15T18:18:17+08:00",
+   "opened_ts": 1797329897255,
+   "status": "open",
+   "filled": true,
+   "filled_at": 1797329897255,
+   "fills": [],
+   "pnl": 0.0,
+   "stage": "起爆期",
+   "winrate": 73,
+   "hold": "1D",
+   "fc": {
+    "key": "15m",
+    "dir": "看多",
+    "conf": 65,
+    "bounce": 32,
+    "sup": 0.0002696,
+    "res": 0.0007247
+   },
+   "tf_class": "分钟级",
+   "eta_tp1": null
   }
  ],
  "stats": {

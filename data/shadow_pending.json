@@ -530,5 +530,27 @@
   "h": 8,
   "due": "2026-12-15T11:45:00Z",
   "ret": null
+ },
+ "MEMEUSDT|ema_stack_up|1797327900000": {
+  "sym": "MEMEUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.0003812,
+  "ts": "2026-12-15T10:13:44Z",
+  "h": 8,
+  "due": "2026-12-15T12:00:00Z",
+  "ret": null
+ },
+ "MEMEUSDT|break_20h|1797327900000": {
+  "sym": "MEMEUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 0.0003812,
+  "ts": "2026-12-15T10:13:44Z",
+  "h": 12,
+  "due": "2026-12-15T13:00:00Z",
+  "ret": null
  }
 }
