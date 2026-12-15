@@ -508,5 +508,27 @@
   "h": 8,
   "due": "2026-12-15T11:15:00Z",
   "ret": null
+ },
+ "MEMEUSDT|ema_stack_up|1797327000000": {
+  "sym": "MEMEUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.0003591,
+  "ts": "2026-12-15T09:59:18Z",
+  "h": 8,
+  "due": "2026-12-15T11:45:00Z",
+  "ret": null
+ },
+ "INITUSDT|ema_stack_dn|1797327000000": {
+  "sym": "INITUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.15105,
+  "ts": "2026-12-15T09:59:25Z",
+  "h": 8,
+  "due": "2026-12-15T11:45:00Z",
+  "ret": null
  }
 }
