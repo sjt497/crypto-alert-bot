@@ -7246,7 +7246,14 @@ def build_card_object(hits: list[dict], keyword: str, compact: bool = False) -> 
                 lines.append(f"⏳ 预计到止盈1：**{h['fc_eta_tp1']}**")
             if _fc.get("degraded"):
                 lines.append(f"　　（{_fc['degraded']}）")
-        lines.append("周期：日内1D / 3天3D / 一周1W")
+        # 2026-12-15：固定文案换成实际档位（4h/1d/1w/1M），并写清「信号周期」不是持有期
+        _cs = h.get("plan_cycle")
+        if _cs:
+            lines.append(f"周期档：**{_cs}**（{h.get('plan_cycle_span') or ''}）"
+                         f" ｜ 挂单有效期 **{int(h.get('plan_leg2_ttl_min') or 0)} 分钟**"
+                         f" ｜ 时间止损 **{int(h.get('plan_max_hold_h') or 0)} 小时**")
+        else:
+            lines.append("周期：日内1D / 3天3D / 一周1W")
         # 每单必须标清：按哪个级别开的、多久到止盈1、反方向概率多大（主人 2026-12-15）
         if h.get("tf_label") or h.get("dir_prob") is not None:
             _dd = "多" if d == "做多" else ("空" if d == "做空" else "方向")
