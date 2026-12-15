@@ -849,3 +849,5 @@
 {"k": "LINKUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "LINKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 13% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "XRPUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "XRPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 14% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "SOLUSDT|2026-12-15T14", "ts": "2026-12-15T14:01:19Z", "sym": "SOLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9（基线 0.41，2.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CXMTUSDT|2026-12-15T14", "ts": "2026-12-15T14:15:35Z", "sym": "CXMTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 1.72，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "QUANTUSDT|2026-12-15T14", "ts": "2026-12-15T14:15:35Z", "sym": "QUANTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
