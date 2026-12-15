@@ -524,7 +524,9 @@
   "ts": "2026-12-15T09:59:18Z",
   "h": 8,
   "due": "2026-12-15T11:45:00Z",
-  "ret": null
+  "ret": 6.015,
+  "hit": true,
+  "px_due": 0.0003807
  },
  "INITUSDT|ema_stack_dn|1797327000000": {
   "sym": "INITUSDT",
@@ -535,7 +537,9 @@
   "ts": "2026-12-15T09:59:25Z",
   "h": 8,
   "due": "2026-12-15T11:45:00Z",
-  "ret": null
+  "ret": -0.324,
+  "hit": true,
+  "px_due": 0.15056
  },
  "MEMEUSDT|ema_stack_up|1797327900000": {
   "sym": "MEMEUSDT",
