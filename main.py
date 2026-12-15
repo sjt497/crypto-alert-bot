@@ -1190,6 +1190,8 @@ def _write_run_log() -> None:
             "empty": bool(st.get("skip")),
             "cands": st.get("cands", []),
             "push": st.get("push", []),
+            # 四档周期分布（4h/1d/1w/1M 各命中几个）+ 共振命中数，用来判断档位是否失衡
+            "cycles": st.get("cycles", []),
         }
         # 每条候选都带上「被哪条规则拦下」：复盘只能看到「44 个高分单判观望」，
         # 却不知道是庄家派发、长短期冲突还是杠杆为 0 —— 那调参就是瞎调。
@@ -4612,6 +4614,16 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
                     f"旧口径为 {_os2:.1f}%/{_ot2:.1f}%）")
         print(f"  [周期定档] {hit.get('symbol')} {_cyc} 振幅 {amp24:.1f}% → "
               f"止损 {_os2:.1f}%→{stop_pct:.1f}%、目标1 {_ot2:.1f}%→{tp1_pct:.1f}%")
+        # 2026-12-16 主人要求「盯档位分布」：每轮把定档结果落进 runs.jsonl，
+        # 否则四档里到底哪几档在用、1d/1w/1M 是不是形同虚设，只能靠猜。
+        try:
+            RUN_STATS.setdefault("cycles", []).append({
+                "sym": hit.get("symbol"), "cyc": _cyc,
+                "amp": round(amp24, 1), "stop": stop_pct, "tp1": tp1_pct,
+                "tf": hit.get("fc_tf"), "res": int(hit.get("fc_resonance") or 0),
+            })
+        except Exception:  # noqa: BLE001
+            pass
 
     floor_pct = float(f.get("tp_min_pct", 0.8))
     tp1_pct = max(floor_pct, tp1_pct)
@@ -8320,8 +8332,15 @@ def _time_stop_hit(t: dict, px: float, cfg: dict) -> tuple[float, float] | None:
     if hours <= 0:
         return None
     _ts = t.get("filled_at") or t.get("opened_at")
+    # 2026-12-16 修 bug：filled_at 存的是毫秒时间戳（如 1797316034818），旧代码 str() 之后
+    # 丢给 fromisoformat 直接抛 ValueError，被 except 吞成 return None → 时间止损从来没生效过。
+    # 证据：WET 12-15 14:27 开仓，到 12-16 07:21 已 17 小时（上限 12h、浮盈只有 0.1R）仍是 open。
     try:
-        t0 = datetime.fromisoformat(str(_ts)).timestamp()
+        if isinstance(_ts, (int, float)) or (isinstance(_ts, str) and _ts.isdigit()):
+            _n = float(_ts)
+            t0 = _n / 1000.0 if _n > 1e11 else _n
+        else:
+            t0 = datetime.fromisoformat(str(_ts)).timestamp()
     except (TypeError, ValueError):
         return None
     held = (time.time() - t0) / 3600.0
@@ -8344,6 +8363,7 @@ _BLOCK_KEYS = [
     ("插针", "插针影线"), ("上影", "插针影线"), ("下影", "插针影线"),
     ("均线", "均线位置"), ("20MA", "均线位置"), ("未平仓", "同币已持仓"),
     ("冷却", "冷却期"), ("挂单", "挂单池排队"), ("排队", "排队"),
+    ("共振", "共振拦截"),
     ("BTC", "大盘急跌"), ("冲突", "长短周期冲突"), ("诱多", "诱多风险"),
     ("诱空", "诱空风险"), ("派发", "庄家派发"),
 ]
@@ -9584,6 +9604,14 @@ def main() -> int:
     gated: list[dict] = []
     for h in hits:
         if h.get("st_dir") == "观望":
+            if h.get("res_block"):
+                # 2026-12-16：共振拦截必须单独成类。它和「胜率不够」「庄家派发」混在一起的话，
+                # block_audit 的 4h 回检只会给出一个笼统的「观望」正确率，
+                # 没法回答「共振过滤到底拦对了还是拦错了」这个唯一要回答的问题。
+                h["_block"] = (f"共振：1周{h.get('fc_1w')}、1日{h.get('fc_1d')}，"
+                               f"都跟本次方向相反 → 不做逆大周期的单")
+                print(f"  漏斗拦下 {h['symbol']}：共振（1周{h.get('fc_1w')} / 1日{h.get('fc_1d')}）")
+                continue
             _why = str(h.get("st_plan") or "")
             if _why.startswith("放弃（"):
                 _why = _why[3:-1] if _why.endswith("）") else _why[3:]
