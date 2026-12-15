@@ -718,3 +718,6 @@
 {"k": "PIEVERSEUSDT|2026-12-15T10", "ts": "2026-12-15T10:26:18Z", "sym": "PIEVERSEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.64，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "CAPUSDT|2026-12-15T10", "ts": "2026-12-15T10:26:18Z", "sym": "CAPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.80，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "SQQQUSDT|2026-12-15T10", "ts": "2026-12-15T10:40:39Z", "sym": "SQQQUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.28，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "TSLAUSDT|2026-12-15T10", "ts": "2026-12-15T10:47:25Z", "sym": "TSLAUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 72, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
+{"k": "UPUSDT|2026-12-15T10", "ts": "2026-12-15T10:47:25Z", "sym": "UPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.27，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "RIVERUSDT|2026-12-15T10", "ts": "2026-12-15T10:47:25Z", "sym": "RIVERUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.9（基线 0.90，2.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

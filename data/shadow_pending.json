@@ -563,5 +563,27 @@
   "h": 8,
   "due": "2026-12-15T12:15:00Z",
   "ret": null
+ },
+ "TSLAUSDT|ema_stack_up|1797329700000": {
+  "sym": "TSLAUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 369.17,
+  "ts": "2026-12-15T10:43:03Z",
+  "h": 8,
+  "due": "2026-12-15T12:30:00Z",
+  "ret": null
+ },
+ "TSLAUSDT|break_20h|1797329700000": {
+  "sym": "TSLAUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 369.17,
+  "ts": "2026-12-15T10:43:03Z",
+  "h": 12,
+  "due": "2026-12-15T13:30:00Z",
+  "ret": null
  }
 }
