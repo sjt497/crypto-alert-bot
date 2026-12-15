@@ -7970,6 +7970,23 @@ def monitor_positions(cfg: dict, led: dict, minutes: float, dry_run: bool = Fals
     return events
 
 
+def _queue_prune(state: dict, hits: list, cfg: dict) -> dict:
+    """清理排队池：TTL 过期、或本轮已不在候选里的，一律作废。
+
+    2026-12-15 修：原来这段清理只写在 select_push 之后的正常路径上，而「0 达标」
+    和「全在冷却期」两条分支在它之前就 return 了——结果 state.json 里能留着
+    14 小时前的排队项（TSLA/SPCX），看着像还有单在等位，实际价格早就跑没了。
+    """
+    _q = state.get("queue") or {}
+    _now = time.time()
+    _ttl = float(cfg["filters"].get("queue_ttl_hours", 4)) * 3600
+    _still = {h.get("symbol") for h in hits}
+    _q = {k: v for k, v in _q.items()
+          if _now - float(v.get("ts", 0)) < _ttl and k in _still}
+    state["queue"] = _q
+    return _q
+
+
 def _monitor_tail(cfg: dict, dry_run: bool, led: dict | None = None) -> None:
     """轮末盯盘：有持仓才跑，1 分钟一次，最长 monitor_minutes 分钟。"""
     if dry_run:
@@ -9491,12 +9508,18 @@ def main() -> int:
     if not gated:
         # 没有新信号，但有了结事件（或到了每日战报时间）→ 播报复盘，让群里看到结果
         _monitor_tail(cfg, args.dry_run)
-        if rep and not args.dry_run:
-            _st = load_state()
-            if sim_report_due(sim_events, cfg, _st):
-                push_text(rep, cfg)
-                save_state(_st)
-                print("已推送模拟交易复盘。")
+        # 排队池必须在这条提前 return 之前清一次（2026-12-15 修：原来只在正常路径清，
+        # 0 达标时永远不清，state.json 能留 14 小时前的排队项）
+        _st = load_state()
+        _queue_prune(_st, hits, cfg)
+        _rep_sent = False
+        if rep and not args.dry_run and sim_report_due(sim_events, cfg, _st):
+            push_text(rep, cfg)
+            _rep_sent = True
+        if not args.dry_run:
+            save_state(_st)
+        if _rep_sent:
+            print("已推送模拟交易复盘。")
         return 0
     hits = gated
 
@@ -9518,6 +9541,7 @@ def main() -> int:
             h["_block"] = "冷却期内"
     if not fresh:
         print("无新增命中（均在冷却期内），不推送。")
+        _queue_prune(state, hits, cfg)
         if rep and not args.dry_run and sim_report_due(sim_events, cfg, state):
             push_text(rep, cfg)
             print("已推送模拟交易复盘。")
@@ -9547,11 +9571,8 @@ def main() -> int:
 
     # 排队池落盘：下一轮若仍达标会重新参与竞争（因为没打冷却戳），
     # 超过 TTL 的价格早就跑掉了，直接作废
-    _q = state.setdefault("queue", {})
+    _q = _queue_prune(state, hits, cfg)
     _now = time.time()
-    _ttl = float(cfg["filters"].get("queue_ttl_hours", 4)) * 3600
-    _still = {h["symbol"] for h in hits}
-    _q = {k: v for k, v in _q.items() if _now - float(v.get("ts", 0)) < _ttl and k in _still}
     for h in queued:
         _q[h["symbol"]] = {"dir": h.get("st_dir"), "wr": h.get("winrate"), "ts": _now}
     state["queue"] = _q
