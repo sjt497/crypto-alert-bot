@@ -715,7 +715,9 @@
   "ts": "2026-12-15T13:36:28Z",
   "h": 8,
   "due": "2026-12-15T15:30:00Z",
-  "ret": null
+  "ret": -2.1,
+  "hit": true,
+  "px_due": 0.0303
  },
  "SOXLUSDT|ema_stack_dn|1797341400000": {
   "sym": "SOXLUSDT",
@@ -891,28 +893,6 @@
   "ts": "2026-12-15T14:54:25Z",
   "h": 12,
   "due": "2026-12-15T17:45:00Z",
-  "ret": null
- },
- "CRCLUSDT|ema_stack_dn|1797346800000": {
-  "sym": "CRCLUSDT",
-  "f": "ema_stack_dn",
-  "dir": "空",
-  "score": -2.0,
-  "px": 40.96,
-  "ts": "2026-12-15T15:28:31Z",
-  "h": 8,
-  "due": "2026-12-15T17:15:00Z",
-  "ret": null
- },
- "NVDAUSDT|ema_stack_dn|1797346800000": {
-  "sym": "NVDAUSDT",
-  "f": "ema_stack_dn",
-  "dir": "空",
-  "score": -2.0,
-  "px": 120.57,
-  "ts": "2026-12-15T15:28:50Z",
-  "h": 8,
-  "due": "2026-12-15T17:15:00Z",
   "ret": null
  }
 }
