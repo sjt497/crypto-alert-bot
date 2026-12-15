@@ -652,3 +652,6 @@
 {"k": "SHELLUSDT|2026-12-15T08", "ts": "2026-12-15T08:19:46Z", "sym": "SHELLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.17，4.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "PIEVERSEUSDT|2026-12-15T08", "ts": "2026-12-15T08:19:46Z", "sym": "PIEVERSEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.64，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ASTERUSDT|2026-12-15T08", "ts": "2026-12-15T08:19:46Z", "sym": "ASTERUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.09，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SAPIENUSDT|2026-12-15T08", "ts": "2026-12-15T08:33:12Z", "sym": "SAPIENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 93%（自身 30 日中位 98%，0.945× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "MANTRAUSDT|2026-12-15T08", "ts": "2026-12-15T08:33:12Z", "sym": "MANTRAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 85%（自身 30 日中位 98%，0.869× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "ACTUSDT|2026-12-15T08", "ts": "2026-12-15T08:33:12Z", "sym": "ACTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 83%（自身 30 日中位 94%，0.885× < 0.95× —— 控盘相对下降，庄家在撤）"}
