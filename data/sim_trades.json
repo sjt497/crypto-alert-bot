@@ -1300,6 +1300,60 @@
    "closed_at": "2026-12-15T22:59:45+08:00",
    "attr_line": "归因：按计划走完 ｜ 持仓期最多顺 +0.0% / 逆 +0.0% ｜ 出局后 4h 又顺 +5.4%",
    "attr_done": true
+  },
+  {
+   "id": "SNXXUSDT-20261216T2255",
+   "symbol": "SNXXUSDT",
+   "base": "SNXX",
+   "name": "SNXX",
+   "is_stock": true,
+   "dir": "做多",
+   "entry": 15.722,
+   "leg1_px": 15.722,
+   "leg1_w": 30.0,
+   "leg2": {
+    "px": 15.2492857143,
+    "w": 70.0,
+    "filled": false
+   },
+   "stop": 12.8361774,
+   "stop0": 12.8361774,
+   "tp1": 19.757555070000002,
+   "tp2": 23.25133477,
+   "lev": 3,
+   "gross_pct": 30.0,
+   "margin": 96.6,
+   "size": 5.52983081,
+   "tp_split": [
+    20,
+    30,
+    50
+   ],
+   "remaining": 100.0,
+   "opened_at": "2026-12-16T22:55:47+08:00",
+   "opened_ts": 1797432947843,
+   "status": "open",
+   "filled": true,
+   "filled_at": 1797432947843,
+   "fills": [],
+   "pnl": 0.0,
+   "stage": "起爆期",
+   "winrate": 71,
+   "hold": "3D",
+   "fc": {
+    "key": "1d",
+    "dir": "看多",
+    "conf": 53,
+    "bounce": 26,
+    "sup": 1.476,
+    "res": 18.699
+   },
+   "tf_class": "1d",
+   "eta_tp1": null,
+   "plan_cycle": "1d",
+   "cycle_span": "1~3 天",
+   "max_hold_h": 72,
+   "leg2_ttl_min": 1440
   }
  ],
  "stats": {
