@@ -1862,5 +1862,16 @@
   "h": 8,
   "due": "2026-12-16T20:15:00Z",
   "ret": null
+ },
+ "IMXUSDT|oversold_bounce|1797444900000": {
+  "sym": "IMXUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.06939,
+  "ts": "2026-12-16T18:43:27Z",
+  "h": 8,
+  "due": "2026-12-16T20:30:00Z",
+  "ret": null
  }
 }
