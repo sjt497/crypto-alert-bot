@@ -1030,5 +1030,27 @@
   "h": 8,
   "due": "2026-12-16T02:45:00Z",
   "ret": null
+ },
+ "SAPIENUSDT|ema_stack_dn|1797382800000": {
+  "sym": "SAPIENUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.03755,
+  "ts": "2026-12-16T01:23:17Z",
+  "h": 8,
+  "due": "2026-12-16T03:15:00Z",
+  "ret": null
+ },
+ "PUMPUSDT|ema_stack_dn|1797382800000": {
+  "sym": "PUMPUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.002313,
+  "ts": "2026-12-16T01:23:34Z",
+  "h": 8,
+  "due": "2026-12-16T03:15:00Z",
+  "ret": null
  }
 }
