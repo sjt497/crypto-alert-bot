@@ -1405,3 +1405,4 @@
 {"k": "LTCUSDT|2026-12-16T04", "ts": "2026-12-16T04:15:47Z", "sym": "LTCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.63，1.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ACTUSDT|2026-12-16T04", "ts": "2026-12-16T04:23:31Z", "sym": "ACTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.9（基线 0.73，4.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "PONSUSDT|2026-12-16T04", "ts": "2026-12-16T04:23:31Z", "sym": "PONSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.09，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BANKUSDT|2026-12-16T04", "ts": "2026-12-16T04:30:30Z", "sym": "BANKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 91%（自身 30 日中位 98%，0.930× < 0.95× —— 控盘相对下降，庄家在撤）"}
