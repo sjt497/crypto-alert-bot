@@ -1281,5 +1281,27 @@
   "h": 8,
   "due": "2026-12-16T12:15:00Z",
   "ret": null
+ },
+ "BANKUSDT|oversold_bounce|1797418800000": {
+  "sym": "BANKUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.01162,
+  "ts": "2026-12-16T11:18:38Z",
+  "h": 8,
+  "due": "2026-12-16T13:15:00Z",
+  "ret": null
+ },
+ "WOOUSDT|oversold_bounce|1797418800000": {
+  "sym": "WOOUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.013009,
+  "ts": "2026-12-16T11:19:59Z",
+  "h": 8,
+  "due": "2026-12-16T13:15:00Z",
+  "ret": null
  }
 }
