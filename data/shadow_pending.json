@@ -1113,7 +1113,9 @@
   "ts": "2026-12-16T01:57:03Z",
   "h": 12,
   "due": "2026-12-16T04:45:00Z",
-  "ret": null
+  "ret": 14.121,
+  "hit": true,
+  "px_due": 0.0075
  },
  "TRUTHUSDT|ema_stack_up|1797388200000": {
   "sym": "TRUTHUSDT",
@@ -1124,7 +1126,9 @@
   "ts": "2026-12-16T02:45:12Z",
   "h": 8,
   "due": "2026-12-16T04:45:00Z",
-  "ret": null
+  "ret": 3.806,
+  "hit": true,
+  "px_due": 0.0075
  },
  "TRUTHUSDT|break_20h|1797388200000": {
   "sym": "TRUTHUSDT",
@@ -1146,7 +1150,9 @@
   "ts": "2026-12-16T02:47:15Z",
   "h": 8,
   "due": "2026-12-16T04:45:00Z",
-  "ret": null
+  "ret": -0.935,
+  "hit": false,
+  "px_due": 0.002331
  },
  "PUMPUSDT|break_20h|1797388200000": {
   "sym": "PUMPUSDT",
