@@ -1945,7 +1945,9 @@
   "ts": "2026-12-16T19:17:52Z",
   "h": 12,
   "due": "2026-12-16T22:15:00Z",
-  "ret": null
+  "ret": 1.054,
+  "hit": true,
+  "px_due": 0.05947
  },
  "WOOUSDT|oversold_bounce|1797447600000": {
   "sym": "WOOUSDT",
