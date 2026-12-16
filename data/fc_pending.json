@@ -5839,26 +5839,6 @@
    "macro": -14.9
   }
  },
- "MANTRAUSDT|4h": {
-  "sym": "MANTRAUSDT",
-  "tf": "4h",
-  "dir": "看空",
-  "conf": 50,
-  "px": 0.00127,
-  "ts": "2026-12-16T06:01:13Z",
-  "due": "2026-12-16T10:01:16Z",
-  "cap": false,
-  "factors": {
-   "mom": -7.3,
-   "ma": -100.0,
-   "vol": 13.8,
-   "oi": 16.7,
-   "news": 0.0,
-   "btc": 8.8,
-   "fund": 35.0,
-   "macro": -14.7
-  }
- },
  "MEMEUSDT|1d": {
   "sym": "MEMEUSDT",
   "tf": "1d",
