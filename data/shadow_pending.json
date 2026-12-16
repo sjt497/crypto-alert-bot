@@ -1406,5 +1406,27 @@
   "h": 12,
   "due": "2026-12-16T15:45:00Z",
   "ret": null
+ },
+ "AMDUSDT|ema_stack_up|1797425100000": {
+  "sym": "AMDUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 441.15,
+  "ts": "2026-12-16T13:06:12Z",
+  "h": 8,
+  "due": "2026-12-16T15:00:00Z",
+  "ret": null
+ },
+ "AMDUSDT|break_20h|1797425100000": {
+  "sym": "AMDUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 441.15,
+  "ts": "2026-12-16T13:06:12Z",
+  "h": 12,
+  "due": "2026-12-16T16:00:00Z",
+  "ret": null
  }
 }
