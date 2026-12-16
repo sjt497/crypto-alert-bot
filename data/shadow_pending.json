@@ -1930,7 +1930,9 @@
   "ts": "2026-12-16T19:17:52Z",
   "h": 8,
   "due": "2026-12-16T21:15:00Z",
-  "ret": null
+  "ret": -6.1,
+  "hit": false,
+  "px_due": 0.05526
  },
  "BASEDUSDT|break_20h|1797447600000": {
   "sym": "BASEDUSDT",
@@ -1952,7 +1954,9 @@
   "ts": "2026-12-16T19:21:38Z",
   "h": 8,
   "due": "2026-12-16T21:15:00Z",
-  "ret": null
+  "ret": -0.308,
+  "hit": false,
+  "px_due": 0.011968
  },
  "WOOUSDT|oversold_bounce|1797448500000": {
   "sym": "WOOUSDT",
