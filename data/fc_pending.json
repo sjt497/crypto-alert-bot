@@ -1079,26 +1079,6 @@
    "macro": -42.1
   }
  },
- "ACTUSDT|1d": {
-  "sym": "ACTUSDT",
-  "tf": "1d",
-  "dir": "震荡",
-  "conf": 45,
-  "px": 0.007963,
-  "ts": "2026-12-15T09:27:24Z",
-  "due": "2026-12-16T09:27:24Z",
-  "cap": false,
-  "factors": {
-   "mom": -15.1,
-   "ma": 60.0,
-   "vol": -48.4,
-   "oi": 0.0,
-   "news": 18.0,
-   "btc": 0.4,
-   "fund": 6.8,
-   "macro": -37.3
-  }
- },
  "ACTUSDT|3d": {
   "sym": "ACTUSDT",
   "tf": "3d",
@@ -6097,26 +6077,6 @@
    "btc": -51.6,
    "fund": -7.2,
    "macro": -14.5
-  }
- },
- "UBUSDT|1h": {
-  "sym": "UBUSDT",
-  "tf": "1h",
-  "dir": "震荡",
-  "conf": 36,
-  "px": 0.07513,
-  "ts": "2026-12-16T08:27:39Z",
-  "due": "2026-12-16T09:27:42Z",
-  "cap": false,
-  "factors": {
-   "mom": 65.2,
-   "ma": 0.0,
-   "vol": -15.2,
-   "oi": -58.0,
-   "news": 0.0,
-   "btc": -17.0,
-   "fund": -2.2,
-   "macro": -14.4
   }
  },
  "BARDUSDT|1h": {
