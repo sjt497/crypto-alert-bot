@@ -1139,7 +1139,9 @@
   "ts": "2026-12-16T02:45:12Z",
   "h": 12,
   "due": "2026-12-16T05:45:00Z",
-  "ret": null
+  "ret": 4.941,
+  "hit": true,
+  "px_due": 0.007582
  },
  "PUMPUSDT|ema_stack_up|1797388200000": {
   "sym": "PUMPUSDT",
@@ -1163,7 +1165,9 @@
   "ts": "2026-12-16T02:47:15Z",
   "h": 12,
   "due": "2026-12-16T05:45:00Z",
-  "ret": null
+  "ret": -1.785,
+  "hit": false,
+  "px_due": 0.002311
  },
  "BRUSDT|ema_stack_dn|1797390900000": {
   "sym": "BRUSDT",
@@ -1200,7 +1204,9 @@
   "ts": "2026-12-16T03:55:48Z",
   "h": 8,
   "due": "2026-12-16T05:45:00Z",
-  "ret": null
+  "ret": -5.186,
+  "hit": false,
+  "px_due": 0.04242
  },
  "PNUTUSDT|ema_stack_dn|1797394500000": {
   "sym": "PNUTUSDT",
