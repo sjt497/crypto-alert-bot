@@ -3,7 +3,7 @@
   "ema_stack_dn": {
    "n": 27,
    "hits": 17,
-   "ret_sum": -34.7534,
+   "ret_sum": -34.7845,
    "long_n": 0,
    "short_n": 27
   },
@@ -17,7 +17,7 @@
   "break_20h": {
    "n": 43,
    "hits": 12,
-   "ret_sum": -25.9949,
+   "ret_sum": -25.4613,
    "long_n": 43,
    "short_n": 0
   },
@@ -31,6 +31,6 @@
  },
  "all": {
   "n": 136,
-  "ret_sum": -69.3133
+  "ret_sum": -68.8108
  }
 }
