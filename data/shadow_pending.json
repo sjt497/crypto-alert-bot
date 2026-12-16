@@ -1266,5 +1266,16 @@
   "h": 8,
   "due": "2026-12-16T12:00:00Z",
   "ret": null
+ },
+ "WOOUSDT|oversold_bounce|1797415200000": {
+  "sym": "WOOUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.013006,
+  "ts": "2026-12-16T10:20:38Z",
+  "h": 8,
+  "due": "2026-12-16T12:15:00Z",
+  "ret": null
  }
 }
