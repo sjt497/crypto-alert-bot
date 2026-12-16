@@ -1100,5 +1100,27 @@
   "h": 12,
   "due": "2026-12-16T04:45:00Z",
   "ret": null
+ },
+ "TRUTHUSDT|ema_stack_up|1797387300000": {
+  "sym": "TRUTHUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.006763,
+  "ts": "2026-12-16T02:41:53Z",
+  "h": 8,
+  "due": "2026-12-16T04:30:00Z",
+  "ret": null
+ },
+ "TRUTHUSDT|break_20h|1797387300000": {
+  "sym": "TRUTHUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 0.006763,
+  "ts": "2026-12-16T02:41:53Z",
+  "h": 12,
+  "due": "2026-12-16T05:30:00Z",
+  "ret": null
  }
 }
