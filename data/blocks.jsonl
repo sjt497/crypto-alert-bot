@@ -1703,3 +1703,5 @@
 {"k": "SOLUSDT|2026-12-16T14", "ts": "2026-12-16T14:37:27Z", "sym": "SOLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.42，1.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ICPUSDT|2026-12-16T14", "ts": "2026-12-16T14:37:27Z", "sym": "ICPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.5（基线 0.35，4.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ETCUSDT|2026-12-16T14", "ts": "2026-12-16T14:37:27Z", "sym": "ETCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.16，3.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "IMXUSDT|2026-12-16T14", "ts": "2026-12-16T14:42:41Z", "sym": "IMXUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 58, "block": "观望：多空证据打平，等方向明朗"}
+{"k": "MUUUSDT|2026-12-16T14", "ts": "2026-12-16T14:42:41Z", "sym": "MUUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 4.87，0.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
