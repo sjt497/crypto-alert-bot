@@ -1368,3 +1368,4 @@
 {"k": "ZHONGJIUSDT|2026-12-16T03", "ts": "2026-12-16T03:37:40Z", "sym": "ZHONGJIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.83，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "NESUSDT|2026-12-16T03", "ts": "2026-12-16T03:37:40Z", "sym": "NESUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.0（基线 0.90，2.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "RLSUSDT|2026-12-16T03", "ts": "2026-12-16T03:37:40Z", "sym": "RLSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "UBUSDT|2026-12-16T03", "ts": "2026-12-16T03:46:43Z", "sym": "UBUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 50, "block": "观望：长上影线，上影占 69%、收盘只在区间 31% 位置，疑似插针出货"}
