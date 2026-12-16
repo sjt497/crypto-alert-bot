@@ -1300,6 +1300,60 @@
    "closed_at": "2026-12-15T22:59:45+08:00",
    "attr_line": "归因：按计划走完 ｜ 持仓期最多顺 +0.0% / 逆 +0.0% ｜ 出局后 4h 又顺 +5.4%",
    "attr_done": true
+  },
+  {
+   "id": "ARKUSDT-20261217T0732",
+   "symbol": "ARKUSDT",
+   "base": "ARK",
+   "name": "ARK",
+   "is_stock": false,
+   "dir": "做多",
+   "entry": 0.1388,
+   "leg1_px": 0.1388,
+   "leg1_w": 30.0,
+   "leg2": {
+    "px": 0.13744,
+    "w": 70.0,
+    "filled": false
+   },
+   "stop": 0.128750032,
+   "stop0": 0.128750032,
+   "tp1": 0.1533696848,
+   "tp2": 0.16578978960000001,
+   "lev": 3,
+   "gross_pct": 30.0,
+   "margin": 96.6,
+   "size": 626.36887608,
+   "tp_split": [
+    30,
+    40,
+    30
+   ],
+   "remaining": 100.0,
+   "opened_at": "2026-12-17T07:32:15+08:00",
+   "opened_ts": 1797463935492,
+   "status": "open",
+   "filled": true,
+   "filled_at": 1797463935492,
+   "fills": [],
+   "pnl": 0.0,
+   "stage": "起爆期",
+   "winrate": 78,
+   "hold": "1D",
+   "fc": {
+    "key": "4h",
+    "dir": "看多",
+    "conf": 79,
+    "bounce": 30,
+    "sup": 0.0901,
+    "res": 0.1616
+   },
+   "tf_class": "4h",
+   "eta_tp1": null,
+   "plan_cycle": "4h",
+   "cycle_span": "10~24 小时",
+   "max_hold_h": 24,
+   "leg2_ttl_min": 240
   }
  ],
  "stats": {
