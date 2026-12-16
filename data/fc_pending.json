@@ -3639,26 +3639,6 @@
    "macro": -37.6
   }
  },
- "MANTRAUSDT|1d": {
-  "sym": "MANTRAUSDT",
-  "tf": "1d",
-  "dir": "看空",
-  "conf": 57,
-  "px": 0.00138,
-  "ts": "2026-12-15T10:43:19Z",
-  "due": "2026-12-16T10:43:19Z",
-  "cap": false,
-  "factors": {
-   "mom": -28.8,
-   "ma": -100.0,
-   "vol": -30.7,
-   "oi": 15.6,
-   "news": 0.0,
-   "btc": 12.5,
-   "fund": 70.0,
-   "macro": -37.1
-  }
- },
  "MANTRAUSDT|3d": {
   "sym": "MANTRAUSDT",
   "tf": "3d",
@@ -6159,26 +6139,6 @@
    "macro": -14.3
   }
  },
- "EDENUSDT|15m": {
-  "sym": "EDENUSDT",
-  "tf": "15m",
-  "dir": "看多",
-  "conf": 53,
-  "px": 0.06793,
-  "ts": "2026-12-16T10:20:22Z",
-  "due": "2026-12-16T10:35:20Z",
-  "cap": false,
-  "factors": {
-   "mom": 40.8,
-   "ma": 100.0,
-   "vol": -22.6,
-   "oi": 16.0,
-   "news": 0.0,
-   "btc": -84.6,
-   "fund": -0.5,
-   "macro": -14.2
-  }
- },
  "WOOUSDT|15m": {
   "sym": "WOOUSDT",
   "tf": "15m",
@@ -6276,6 +6236,26 @@
    "news": 18.0,
    "btc": -84.6,
    "fund": 70.0,
+   "macro": -14.2
+  }
+ },
+ "EDENUSDT|15m": {
+  "sym": "EDENUSDT",
+  "tf": "15m",
+  "dir": "看多",
+  "conf": 50,
+  "px": 0.06481,
+  "ts": "2026-12-16T10:47:22Z",
+  "due": "2026-12-16T11:02:21Z",
+  "cap": false,
+  "factors": {
+   "mom": 15.7,
+   "ma": 100.0,
+   "vol": -17.4,
+   "oi": 17.9,
+   "news": 0.0,
+   "btc": -84.6,
+   "fund": 15.6,
    "macro": -14.2
   }
  }
