@@ -1799,3 +1799,6 @@
 {"k": "CRWVUSDT|2026-12-16T16", "ts": "2026-12-16T16:27:24Z", "sym": "CRWVUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.2（基线 1.39，2.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "VIRTUALUSDT|2026-12-16T16", "ts": "2026-12-16T16:27:24Z", "sym": "VIRTUALUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 0.25，3.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "SNDKUSDT|2026-12-16T16", "ts": "2026-12-16T16:27:24Z", "sym": "SNDKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.5（基线 1.53，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "UBUSDT|2026-12-16T16", "ts": "2026-12-16T16:41:16Z", "sym": "UBUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 46, "block": "观望：BTC 1h -1.4% 急跌，山寨做多假突破高发"}
+{"k": "NEARUSDT|2026-12-16T16", "ts": "2026-12-16T16:41:16Z", "sym": "NEARUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 10% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "OUSDT|2026-12-16T16", "ts": "2026-12-16T16:41:16Z", "sym": "OUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 89%（自身 30 日中位 95%，0.934× < 0.95× —— 控盘相对下降，庄家在撤）"}

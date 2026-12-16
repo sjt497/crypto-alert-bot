@@ -1581,7 +1581,9 @@
   "ts": "2026-12-16T13:40:30Z",
   "h": 12,
   "due": "2026-12-16T16:30:00Z",
-  "ret": null
+  "ret": -1.332,
+  "hit": false,
+  "px_due": 163.7
  },
  "ARMUSDT|ema_stack_up|1797427800000": {
   "sym": "ARMUSDT",
@@ -1640,7 +1642,9 @@
   "ts": "2026-12-16T14:34:03Z",
   "h": 8,
   "due": "2026-12-16T16:30:00Z",
-  "ret": null
+  "ret": 2.988,
+  "hit": true,
+  "px_due": 15.442
  },
  "SNXXUSDT|break_20h|1797430500000": {
   "sym": "SNXXUSDT",
