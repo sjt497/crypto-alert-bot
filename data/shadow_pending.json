@@ -1451,7 +1451,9 @@
   "ts": "2026-12-16T13:06:12Z",
   "h": 12,
   "due": "2026-12-16T16:00:00Z",
-  "ret": null
+  "ret": -1.163,
+  "hit": false,
+  "px_due": 436.02
  },
  "XAGUSDT|ema_stack_dn|1797426000000": {
   "sym": "XAGUSDT",
@@ -1608,7 +1610,9 @@
   "ts": "2026-12-16T14:11:37Z",
   "h": 8,
   "due": "2026-12-16T16:00:00Z",
-  "ret": null
+  "ret": -3.227,
+  "hit": false,
+  "px_due": 108.55
  },
  "ORCLUSDT|break_20h|1797428700000": {
   "sym": "ORCLUSDT",
