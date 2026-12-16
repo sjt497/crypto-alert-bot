@@ -1982,7 +1982,9 @@
   "ts": "2026-12-16T20:11:45Z",
   "h": 8,
   "due": "2026-12-16T22:00:00Z",
-  "ret": null
+  "ret": -0.993,
+  "hit": false,
+  "px_due": 0.0319
  },
  "BARDUSDT|ema_stack_up|1797452100000": {
   "sym": "BARDUSDT",
