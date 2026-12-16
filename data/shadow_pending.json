@@ -1269,7 +1269,9 @@
   "ts": "2026-12-16T10:06:09Z",
   "h": 8,
   "due": "2026-12-16T12:00:00Z",
-  "ret": null
+  "ret": -1.84,
+  "hit": false,
+  "px_due": 0.012751
  },
  "WOOUSDT|oversold_bounce|1797415200000": {
   "sym": "WOOUSDT",
@@ -1335,6 +1337,17 @@
   "ts": "2026-12-16T11:59:12Z",
   "h": 8,
   "due": "2026-12-16T13:45:00Z",
+  "ret": null
+ },
+ "CFXUSDT|ema_stack_up|1797421500000": {
+  "sym": "CFXUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.03156,
+  "ts": "2026-12-16T12:13:46Z",
+  "h": 8,
+  "due": "2026-12-16T14:00:00Z",
   "ret": null
  }
 }
