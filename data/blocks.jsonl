@@ -1565,3 +1565,5 @@
 {"k": "BMNRUSDT|2026-12-16T10", "ts": "2026-12-16T10:07:52Z", "sym": "BMNRUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.48，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "LITUSDT|2026-12-16T10", "ts": "2026-12-16T10:22:18Z", "sym": "LITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.11，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "BARDUSDT|2026-12-16T10", "ts": "2026-12-16T10:22:18Z", "sym": "BARDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.3（基线 0.95，3.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "UPUSDT|2026-12-16T10", "ts": "2026-12-16T10:37:49Z", "sym": "UPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.27，1.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "JELLYJELLYUSDT|2026-12-16T10", "ts": "2026-12-16T10:37:49Z", "sym": "JELLYJELLYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.06，9.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

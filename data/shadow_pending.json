@@ -1243,7 +1243,9 @@
   "ts": "2026-12-16T08:40:16Z",
   "h": 8,
   "due": "2026-12-16T10:30:00Z",
-  "ret": null
+  "ret": 0.069,
+  "hit": false,
+  "px_due": 0.0728
  },
  "WOOUSDT|ema_stack_up|1797408900000": {
   "sym": "WOOUSDT",
@@ -1254,7 +1256,9 @@
   "ts": "2026-12-16T08:40:28Z",
   "h": 8,
   "due": "2026-12-16T10:30:00Z",
-  "ret": null
+  "ret": -7.784,
+  "hit": false,
+  "px_due": 0.013032
  },
  "WOOUSDT|oversold_bounce|1797414300000": {
   "sym": "WOOUSDT",
