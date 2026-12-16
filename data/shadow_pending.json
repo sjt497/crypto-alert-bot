@@ -1022,7 +1022,9 @@
   "ts": "2026-12-16T00:45:14Z",
   "h": 8,
   "due": "2026-12-16T02:45:00Z",
-  "ret": null
+  "ret": -4.778,
+  "hit": false,
+  "px_due": 0.0003468
  },
  "MANTRAUSDT|ema_stack_dn|1797381000000": {
   "sym": "MANTRAUSDT",
@@ -1033,7 +1035,9 @@
   "ts": "2026-12-16T00:46:55Z",
   "h": 8,
   "due": "2026-12-16T02:45:00Z",
-  "ret": null
+  "ret": 1.56,
+  "hit": false,
+  "px_due": 0.001302
  },
  "SAPIENUSDT|ema_stack_dn|1797382800000": {
   "sym": "SAPIENUSDT",
