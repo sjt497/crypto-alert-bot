@@ -2,19 +2,9 @@
   "pushed": {},
   "sim_daily_date": "2026-12-16",
   "queue": {
-    "INTCUSDT": {
-      "dir": "做空",
-      "wr": 84,
-      "ts": 1797433805.588452
-    },
     "TQQQUSDT": {
       "dir": "做空",
       "wr": 84,
-      "ts": 1797433805.588452
-    },
-    "AAOIUSDT": {
-      "dir": "做空",
-      "wr": 82,
       "ts": 1797433805.588452
     },
     "METAUSDT": {
