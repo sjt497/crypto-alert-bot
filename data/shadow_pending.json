@@ -1967,7 +1967,9 @@
   "ts": "2026-12-16T19:30:28Z",
   "h": 8,
   "due": "2026-12-16T21:30:00Z",
-  "ret": null
+  "ret": 0.083,
+  "hit": false,
+  "px_due": 0.012015
  },
  "CFXUSDT|oversold_bounce|1797450300000": {
   "sym": "CFXUSDT",
@@ -2000,6 +2002,17 @@
   "ts": "2026-12-16T20:43:49Z",
   "h": 8,
   "due": "2026-12-16T22:30:00Z",
+  "ret": null
+ },
+ "WOOUSDT|oversold_bounce|1797455700000": {
+  "sym": "WOOUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.011978,
+  "ts": "2026-12-16T21:38:11Z",
+  "h": 8,
+  "due": "2026-12-16T23:30:00Z",
   "ret": null
  }
 }
