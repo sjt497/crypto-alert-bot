@@ -1691,3 +1691,6 @@
 {"k": "LSKUSDT|2026-12-16T14", "ts": "2026-12-16T14:13:28Z", "sym": "LSKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 48% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "SUIUSDT|2026-12-16T14", "ts": "2026-12-16T14:13:28Z", "sym": "SUIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 14% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "JELLYJELLYUSDT|2026-12-16T14", "ts": "2026-12-16T14:13:28Z", "sym": "JELLYJELLYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.06，11.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "TRUTHUSDT|2026-12-16T14", "ts": "2026-12-16T14:26:48Z", "sym": "TRUTHUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 60, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
+{"k": "POWERUSDT|2026-12-16T14", "ts": "2026-12-16T14:26:48Z", "sym": "POWERUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 82%（自身 30 日中位 97%，0.850× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "WUSDT|2026-12-16T14", "ts": "2026-12-16T14:26:48Z", "sym": "WUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.17，1.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
