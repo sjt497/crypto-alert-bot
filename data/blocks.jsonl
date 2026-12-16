@@ -1921,3 +1921,4 @@
 {"k": "ICPUSDT|2026-12-16T19", "ts": "2026-12-16T19:22:54Z", "sym": "ICPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 12% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "INJUSDT|2026-12-16T19", "ts": "2026-12-16T19:22:54Z", "sym": "INJUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.24，1.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ATOMUSDT|2026-12-16T19", "ts": "2026-12-16T19:22:54Z", "sym": "ATOMUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.17，1.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "IMXUSDT|2026-12-16T19", "ts": "2026-12-16T19:32:12Z", "sym": "IMXUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 57, "block": "观望：费率 -0.118% 空头极度拥挤，做空易被轧空"}
