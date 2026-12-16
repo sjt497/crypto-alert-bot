@@ -24,13 +24,13 @@
   "oversold_bounce": {
    "n": 10,
    "hits": 4,
-   "ret_sum": 18.6612,
+   "ret_sum": 18.6374,
    "long_n": 10,
    "short_n": 0
   }
  },
  "all": {
   "n": 95,
-  "ret_sum": -48.9576
+  "ret_sum": -48.9814
  }
 }
