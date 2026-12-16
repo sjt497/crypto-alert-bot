@@ -1607,7 +1607,9 @@
   "ts": "2026-12-16T13:58:37Z",
   "h": 12,
   "due": "2026-12-16T16:45:00Z",
-  "ret": null
+  "ret": -0.241,
+  "hit": false,
+  "px_due": 165.75
  },
  "ORCLUSDT|ema_stack_up|1797428700000": {
   "sym": "ORCLUSDT",
