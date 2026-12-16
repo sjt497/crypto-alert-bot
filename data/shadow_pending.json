@@ -1659,7 +1659,9 @@
   "ts": "2026-12-16T14:34:03Z",
   "h": 12,
   "due": "2026-12-16T17:30:00Z",
-  "ret": null
+  "ret": 2.948,
+  "hit": true,
+  "px_due": 15.436
  },
  "MSTRUSDT|ema_stack_dn|1797432300000": {
   "sym": "MSTRUSDT",
@@ -1761,7 +1763,9 @@
   "ts": "2026-12-16T15:31:01Z",
   "h": 8,
   "due": "2026-12-16T17:30:00Z",
-  "ret": null
+  "ret": -2.292,
+  "hit": true,
+  "px_due": 0.012578
  },
  "CRCLUSDT|ema_stack_dn|1797435000000": {
   "sym": "CRCLUSDT",
