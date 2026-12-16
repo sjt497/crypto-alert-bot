@@ -1295,7 +1295,9 @@
   "ts": "2026-12-16T11:18:38Z",
   "h": 8,
   "due": "2026-12-16T13:15:00Z",
-  "ret": null
+  "ret": -3.012,
+  "hit": false,
+  "px_due": 0.01127
  },
  "WOOUSDT|oversold_bounce|1797418800000": {
   "sym": "WOOUSDT",
@@ -1306,7 +1308,9 @@
   "ts": "2026-12-16T11:19:59Z",
   "h": 8,
   "due": "2026-12-16T13:15:00Z",
-  "ret": null
+  "ret": -1.976,
+  "hit": false,
+  "px_due": 0.012752
  },
  "BANKUSDT|oversold_bounce|1797419700000": {
   "sym": "BANKUSDT",
@@ -1427,6 +1431,94 @@
   "ts": "2026-12-16T13:06:12Z",
   "h": 12,
   "due": "2026-12-16T16:00:00Z",
+  "ret": null
+ },
+ "XAGUSDT|ema_stack_dn|1797426000000": {
+  "sym": "XAGUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 42.01,
+  "ts": "2026-12-16T13:21:39Z",
+  "h": 8,
+  "due": "2026-12-16T15:15:00Z",
+  "ret": null
+ },
+ "ORCLUSDT|ema_stack_up|1797426000000": {
+  "sym": "ORCLUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 111.37,
+  "ts": "2026-12-16T13:21:43Z",
+  "h": 8,
+  "due": "2026-12-16T15:15:00Z",
+  "ret": null
+ },
+ "ORCLUSDT|break_20h|1797426000000": {
+  "sym": "ORCLUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 111.37,
+  "ts": "2026-12-16T13:21:43Z",
+  "h": 12,
+  "due": "2026-12-16T16:15:00Z",
+  "ret": null
+ },
+ "BZUSDT|ema_stack_up|1797426000000": {
+  "sym": "BZUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 84.24,
+  "ts": "2026-12-16T13:21:57Z",
+  "h": 8,
+  "due": "2026-12-16T15:15:00Z",
+  "ret": null
+ },
+ "BZUSDT|break_20h|1797426000000": {
+  "sym": "BZUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 84.24,
+  "ts": "2026-12-16T13:21:57Z",
+  "h": 12,
+  "due": "2026-12-16T16:15:00Z",
+  "ret": null
+ },
+ "SOXLUSDT|ema_stack_up|1797426000000": {
+  "sym": "SOXLUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 33.91,
+  "ts": "2026-12-16T13:22:05Z",
+  "h": 8,
+  "due": "2026-12-16T15:15:00Z",
+  "ret": null
+ },
+ "NBISUSDT|ema_stack_up|1797426000000": {
+  "sym": "NBISUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 88.66,
+  "ts": "2026-12-16T13:22:20Z",
+  "h": 8,
+  "due": "2026-12-16T15:15:00Z",
+  "ret": null
+ },
+ "NBISUSDT|break_20h|1797426000000": {
+  "sym": "NBISUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 88.66,
+  "ts": "2026-12-16T13:22:20Z",
+  "h": 12,
+  "due": "2026-12-16T16:15:00Z",
   "ret": null
  }
 }
