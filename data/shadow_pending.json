@@ -1174,7 +1174,9 @@
   "ts": "2026-12-16T03:32:08Z",
   "h": 8,
   "due": "2026-12-16T05:30:00Z",
-  "ret": null
+  "ret": 5.36,
+  "hit": false,
+  "px_due": 0.32513
  },
  "STRKUSDT|ema_stack_up|1797390900000": {
   "sym": "STRKUSDT",
@@ -1185,7 +1187,9 @@
   "ts": "2026-12-16T03:36:35Z",
   "h": 8,
   "due": "2026-12-16T05:30:00Z",
-  "ret": null
+  "ret": -2.829,
+  "hit": false,
+  "px_due": 0.04293
  },
  "STRKUSDT|ema_stack_up|1797391800000": {
   "sym": "STRKUSDT",
