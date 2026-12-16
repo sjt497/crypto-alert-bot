@@ -1490,7 +1490,9 @@
   "ts": "2026-12-16T13:21:43Z",
   "h": 12,
   "due": "2026-12-16T16:15:00Z",
-  "ret": null
+  "ret": -3.116,
+  "hit": false,
+  "px_due": 107.9
  },
  "BZUSDT|ema_stack_up|1797426000000": {
   "sym": "BZUSDT",
@@ -1514,7 +1516,9 @@
   "ts": "2026-12-16T13:21:57Z",
   "h": 12,
   "due": "2026-12-16T16:15:00Z",
-  "ret": null
+  "ret": -0.226,
+  "hit": false,
+  "px_due": 84.05
  },
  "SOXLUSDT|ema_stack_up|1797426000000": {
   "sym": "SOXLUSDT",
@@ -1551,7 +1555,9 @@
   "ts": "2026-12-16T13:22:20Z",
   "h": 12,
   "due": "2026-12-16T16:15:00Z",
-  "ret": null
+  "ret": -2.323,
+  "hit": false,
+  "px_due": 86.6
  },
  "ARMUSDT|ema_stack_up|1797426900000": {
   "sym": "ARMUSDT",
