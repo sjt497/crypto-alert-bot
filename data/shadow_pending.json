@@ -1282,7 +1282,9 @@
   "ts": "2026-12-16T10:20:38Z",
   "h": 8,
   "due": "2026-12-16T12:15:00Z",
-  "ret": null
+  "ret": -0.169,
+  "hit": false,
+  "px_due": 0.012984
  },
  "BANKUSDT|oversold_bounce|1797418800000": {
   "sym": "BANKUSDT",
