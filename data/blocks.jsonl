@@ -1874,3 +1874,7 @@
 {"k": "RIVERUSDT|2026-12-16T18", "ts": "2026-12-16T18:23:03Z", "sym": "RIVERUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.0（基线 1.42，1.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "OPUSDT|2026-12-16T18", "ts": "2026-12-16T18:23:03Z", "sym": "OPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 18% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "BCHUSDT|2026-12-16T18", "ts": "2026-12-16T18:44:55Z", "sym": "BCHUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 0.20，5.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SOXLUSDT|2026-12-16T18", "ts": "2026-12-16T18:58:52Z", "sym": "SOXLUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 36, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
+{"k": "METAUSDT|2026-12-16T18", "ts": "2026-12-16T18:58:52Z", "sym": "METAUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 35, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
+{"k": "INTWUSDT|2026-12-16T18", "ts": "2026-12-16T18:58:52Z", "sym": "INTWUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $2.01M < $5.00M（流动性不够，滑点大）"}
+{"k": "OUSDT|2026-12-16T18", "ts": "2026-12-16T18:58:52Z", "sym": "OUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 86%（自身 30 日中位 95%，0.904× < 0.95× —— 控盘相对下降，庄家在撤）"}
