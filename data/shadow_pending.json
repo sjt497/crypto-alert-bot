@@ -1997,7 +1997,9 @@
   "ts": "2026-12-16T20:43:35Z",
   "h": 8,
   "due": "2026-12-16T22:30:00Z",
-  "ret": null
+  "ret": -0.228,
+  "hit": false,
+  "px_due": 0.07869
  },
  "WOOUSDT|oversold_bounce|1797452100000": {
   "sym": "WOOUSDT",
@@ -2008,7 +2010,9 @@
   "ts": "2026-12-16T20:43:49Z",
   "h": 8,
   "due": "2026-12-16T22:30:00Z",
-  "ret": null
+  "ret": -0.249,
+  "hit": false,
+  "px_due": 0.011997
  },
  "WOOUSDT|oversold_bounce|1797455700000": {
   "sym": "WOOUSDT",
