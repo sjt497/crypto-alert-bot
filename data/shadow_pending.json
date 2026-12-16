@@ -1722,7 +1722,9 @@
   "ts": "2026-12-16T15:19:04Z",
   "h": 8,
   "due": "2026-12-16T17:15:00Z",
-  "ret": null
+  "ret": -1.086,
+  "hit": false,
+  "px_due": 667.86
  },
  "TQQQUSDT|ema_stack_up|1797433200000": {
   "sym": "TQQQUSDT",
@@ -1733,7 +1735,9 @@
   "ts": "2026-12-16T15:19:09Z",
   "h": 8,
   "due": "2026-12-16T17:15:00Z",
-  "ret": null
+  "ret": -0.916,
+  "hit": false,
+  "px_due": 44.37
  },
  "AVGOUSDT|ema_stack_up|1797433200000": {
   "sym": "AVGOUSDT",
@@ -1744,7 +1748,9 @@
   "ts": "2026-12-16T15:20:08Z",
   "h": 8,
   "due": "2026-12-16T17:15:00Z",
-  "ret": null
+  "ret": -1.09,
+  "hit": false,
+  "px_due": 357.49
  },
  "WOOUSDT|ema_stack_dn|1797434100000": {
   "sym": "WOOUSDT",

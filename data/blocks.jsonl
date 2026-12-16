@@ -1843,3 +1843,6 @@
 {"k": "TRUTHUSDT|2026-12-16T17", "ts": "2026-12-16T17:09:28Z", "sym": "TRUTHUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 60, "block": "观望：不摸顶（24h 涨 26%，没有 4h 破位不做空）"}
 {"k": "WLDUSDT|2026-12-16T17", "ts": "2026-12-16T17:09:28Z", "sym": "WLDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4（基线 0.52，2.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "LINKUSDT|2026-12-16T17", "ts": "2026-12-16T17:09:28Z", "sym": "LINKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 13% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "INITUSDT|2026-12-16T17", "ts": "2026-12-16T17:24:47Z", "sym": "INITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.91，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "PIEVERSEUSDT|2026-12-16T17", "ts": "2026-12-16T17:24:47Z", "sym": "PIEVERSEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.64，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "JELLYJELLYUSDT|2026-12-16T17", "ts": "2026-12-16T17:24:47Z", "sym": "JELLYJELLYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9（基线 0.06，14.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
