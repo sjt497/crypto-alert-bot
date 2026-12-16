@@ -1231,5 +1231,27 @@
   "h": 8,
   "due": "2026-12-16T08:45:00Z",
   "ret": null
+ },
+ "BARDUSDT|ema_stack_up|1797408900000": {
+  "sym": "BARDUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.07275,
+  "ts": "2026-12-16T08:40:16Z",
+  "h": 8,
+  "due": "2026-12-16T10:30:00Z",
+  "ret": null
+ },
+ "WOOUSDT|ema_stack_up|1797408900000": {
+  "sym": "WOOUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.014132,
+  "ts": "2026-12-16T08:40:28Z",
+  "h": 8,
+  "due": "2026-12-16T10:30:00Z",
+  "ret": null
  }
 }

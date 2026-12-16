@@ -1518,3 +1518,4 @@
 {"k": "FRAXUSDT|2026-12-16T08", "ts": "2026-12-16T08:27:39Z", "sym": "FRAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 70%（自身 30 日中位 100%，0.695× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "ATOMUSDT|2026-12-16T08", "ts": "2026-12-16T08:27:39Z", "sym": "ATOMUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.17，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "AVAXUSDT|2026-12-16T08", "ts": "2026-12-16T08:27:39Z", "sym": "AVAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 0.23，5.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "WOOUSDT|2026-12-16T08", "ts": "2026-12-16T08:42:02Z", "sym": "WOOUSDT", "dir": "观望", "dir_raw": "做多", "fc": null, "wr": 54, "block": "观望：胜率 54% 不到 70%，没有止损档，不做"}

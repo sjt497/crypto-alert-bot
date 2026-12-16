@@ -6119,26 +6119,6 @@
    "macro": -14.6
   }
  },
- "MEMEUSDT|1h": {
-  "sym": "MEMEUSDT",
-  "tf": "1h",
-  "dir": "看空",
-  "conf": 52,
-  "px": 0.0003536,
-  "ts": "2026-12-16T07:37:08Z",
-  "due": "2026-12-16T08:37:11Z",
-  "cap": false,
-  "factors": {
-   "mom": -16.1,
-   "ma": 0.0,
-   "vol": -18.2,
-   "oi": 5.2,
-   "news": 0.0,
-   "btc": -51.6,
-   "fund": 70.0,
-   "macro": -14.5
-  }
- },
  "MEMEUSDT|4h": {
   "sym": "MEMEUSDT",
   "tf": "4h",
@@ -6236,6 +6216,226 @@
    "news": 0.0,
    "btc": -17.0,
    "fund": -2.2,
+   "macro": -14.4
+  }
+ },
+ "BARDUSDT|15m": {
+  "sym": "BARDUSDT",
+  "tf": "15m",
+  "dir": "看多",
+  "conf": 71,
+  "px": 0.07492,
+  "ts": "2026-12-16T08:40:16Z",
+  "due": "2026-12-16T08:55:15Z",
+  "cap": false,
+  "factors": {
+   "mom": 80.7,
+   "ma": 100.0,
+   "vol": 60.0,
+   "oi": 21.7,
+   "news": 0.0,
+   "btc": -17.0,
+   "fund": 70.0,
+   "macro": -14.4
+  }
+ },
+ "BARDUSDT|1h": {
+  "sym": "BARDUSDT",
+  "tf": "1h",
+  "dir": "看多",
+  "conf": 57,
+  "px": 0.07492,
+  "ts": "2026-12-16T08:40:16Z",
+  "due": "2026-12-16T09:40:19Z",
+  "cap": false,
+  "factors": {
+   "mom": 86.6,
+   "ma": 0.0,
+   "vol": 60.0,
+   "oi": 21.7,
+   "news": 0.0,
+   "btc": -17.0,
+   "fund": 70.0,
+   "macro": -14.4
+  }
+ },
+ "BARDUSDT|4h": {
+  "sym": "BARDUSDT",
+  "tf": "4h",
+  "dir": "看多",
+  "conf": 49,
+  "px": 0.07492,
+  "ts": "2026-12-16T08:40:16Z",
+  "due": "2026-12-16T12:40:19Z",
+  "cap": false,
+  "factors": {
+   "mom": 72.2,
+   "ma": 0.0,
+   "vol": -14.3,
+   "oi": 21.7,
+   "news": 0.0,
+   "btc": -17.0,
+   "fund": 70.0,
+   "macro": -14.4
+  }
+ },
+ "BARDUSDT|1d": {
+  "sym": "BARDUSDT",
+  "tf": "1d",
+  "dir": "看多",
+  "conf": 52,
+  "px": 0.07492,
+  "ts": "2026-12-16T08:40:16Z",
+  "due": "2026-12-17T08:40:16Z",
+  "cap": false,
+  "factors": {
+   "mom": 62.6,
+   "ma": 0.0,
+   "vol": 58.6,
+   "oi": 21.7,
+   "news": 0.0,
+   "btc": -17.0,
+   "fund": 70.0,
+   "macro": -14.4
+  }
+ },
+ "WOOUSDT|15m": {
+  "sym": "WOOUSDT",
+  "tf": "15m",
+  "dir": "看多",
+  "conf": 52,
+  "px": 0.01414,
+  "ts": "2026-12-16T08:40:28Z",
+  "due": "2026-12-16T08:55:27Z",
+  "cap": false,
+  "factors": {
+   "mom": 23.0,
+   "ma": 100.0,
+   "vol": 30.0,
+   "oi": -45.5,
+   "news": 0.0,
+   "btc": -17.0,
+   "fund": -2.1,
+   "macro": -14.4
+  }
+ },
+ "WOOUSDT|1h": {
+  "sym": "WOOUSDT",
+  "tf": "1h",
+  "dir": "看多",
+  "conf": 48,
+  "px": 0.01414,
+  "ts": "2026-12-16T08:40:28Z",
+  "due": "2026-12-16T09:40:31Z",
+  "cap": false,
+  "factors": {
+   "mom": 87.1,
+   "ma": 0.0,
+   "vol": 60.0,
+   "oi": -45.5,
+   "news": 0.0,
+   "btc": -17.0,
+   "fund": -2.1,
+   "macro": -14.4
+  }
+ },
+ "WOOUSDT|4h": {
+  "sym": "WOOUSDT",
+  "tf": "4h",
+  "dir": "看多",
+  "conf": 53,
+  "px": 0.01414,
+  "ts": "2026-12-16T08:40:28Z",
+  "due": "2026-12-16T12:40:31Z",
+  "cap": false,
+  "factors": {
+   "mom": 43.1,
+   "ma": 100.0,
+   "vol": 24.8,
+   "oi": -45.5,
+   "news": 0.0,
+   "btc": -17.0,
+   "fund": -2.1,
+   "macro": -14.4
+  }
+ },
+ "WOOUSDT|1d": {
+  "sym": "WOOUSDT",
+  "tf": "1d",
+  "dir": "看多",
+  "conf": 50,
+  "px": 0.01414,
+  "ts": "2026-12-16T08:40:28Z",
+  "due": "2026-12-17T08:40:28Z",
+  "cap": false,
+  "factors": {
+   "mom": 88.9,
+   "ma": 40.0,
+   "vol": 40.4,
+   "oi": -45.5,
+   "news": 0.0,
+   "btc": -17.0,
+   "fund": -2.1,
+   "macro": -14.4
+  }
+ },
+ "ARKUSDT|15m": {
+  "sym": "ARKUSDT",
+  "tf": "15m",
+  "dir": "震荡",
+  "conf": 36,
+  "px": 0.1306,
+  "ts": "2026-12-16T08:40:32Z",
+  "due": "2026-12-16T08:55:30Z",
+  "cap": false,
+  "factors": {
+   "mom": 12.7,
+   "ma": -10.2,
+   "vol": -5.0,
+   "oi": -0.7,
+   "news": 0.0,
+   "btc": -17.0,
+   "fund": 70.0,
+   "macro": -14.4
+  }
+ },
+ "ARKUSDT|1h": {
+  "sym": "ARKUSDT",
+  "tf": "1h",
+  "dir": "看空",
+  "conf": 50,
+  "px": 0.1306,
+  "ts": "2026-12-16T08:40:32Z",
+  "due": "2026-12-16T09:40:35Z",
+  "cap": false,
+  "factors": {
+   "mom": -63.6,
+   "ma": 0.0,
+   "vol": 14.9,
+   "oi": -0.7,
+   "news": 0.0,
+   "btc": -17.0,
+   "fund": 70.0,
+   "macro": -14.4
+  }
+ },
+ "MEMEUSDT|1h": {
+  "sym": "MEMEUSDT",
+  "tf": "1h",
+  "dir": "震荡",
+  "conf": 46,
+  "px": 0.0003492,
+  "ts": "2026-12-16T08:40:42Z",
+  "due": "2026-12-16T09:40:45Z",
+  "cap": false,
+  "factors": {
+   "mom": -31.7,
+   "ma": 0.0,
+   "vol": 18.4,
+   "oi": 1.8,
+   "news": 0.0,
+   "btc": -17.0,
+   "fund": 70.0,
    "macro": -14.4
   }
  }
