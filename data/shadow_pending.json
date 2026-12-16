@@ -1867,7 +1867,9 @@
   "ts": "2026-12-16T18:23:00Z",
   "h": 8,
   "due": "2026-12-16T20:15:00Z",
-  "ret": null
+  "ret": 0.663,
+  "hit": true,
+  "px_due": 0.06985
  },
  "IMXUSDT|oversold_bounce|1797444900000": {
   "sym": "IMXUSDT",
