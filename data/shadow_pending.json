@@ -1191,5 +1191,16 @@
   "h": 8,
   "due": "2026-12-16T05:45:00Z",
   "ret": null
+ },
+ "PNUTUSDT|ema_stack_dn|1797394500000": {
+  "sym": "PNUTUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.01317,
+  "ts": "2026-12-16T04:43:53Z",
+  "h": 8,
+  "due": "2026-12-16T06:30:00Z",
+  "ret": null
  }
 }
