@@ -1880,7 +1880,9 @@
   "ts": "2026-12-16T18:43:27Z",
   "h": 8,
   "due": "2026-12-16T20:30:00Z",
-  "ret": null
+  "ret": 1.859,
+  "hit": true,
+  "px_due": 0.07068
  },
  "BASEDUSDT|ema_stack_up|1797445800000": {
   "sym": "BASEDUSDT",
@@ -1968,6 +1970,28 @@
   "ts": "2026-12-16T20:11:45Z",
   "h": 8,
   "due": "2026-12-16T22:00:00Z",
+  "ret": null
+ },
+ "WOOUSDT|oversold_bounce|1797452100000": {
+  "sym": "WOOUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.012027,
+  "ts": "2026-12-16T20:38:21Z",
+  "h": 8,
+  "due": "2026-12-16T22:30:00Z",
+  "ret": null
+ },
+ "BARDUSDT|ema_stack_up|1797452100000": {
+  "sym": "BARDUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.07887,
+  "ts": "2026-12-16T20:38:29Z",
+  "h": 8,
+  "due": "2026-12-16T22:30:00Z",
   "ret": null
  }
 }
