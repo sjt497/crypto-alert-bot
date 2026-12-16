@@ -1362,5 +1362,49 @@
   "h": 8,
   "due": "2026-12-16T14:30:00Z",
   "ret": null
+ },
+ "SOXLUSDT|ema_stack_up|1797424200000": {
+  "sym": "SOXLUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 33.66,
+  "ts": "2026-12-16T12:51:22Z",
+  "h": 8,
+  "due": "2026-12-16T14:45:00Z",
+  "ret": null
+ },
+ "SOXLUSDT|break_20h|1797424200000": {
+  "sym": "SOXLUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 33.66,
+  "ts": "2026-12-16T12:51:22Z",
+  "h": 12,
+  "due": "2026-12-16T15:45:00Z",
+  "ret": null
+ },
+ "ARMUSDT|ema_stack_up|1797424200000": {
+  "sym": "ARMUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 164.82,
+  "ts": "2026-12-16T12:51:59Z",
+  "h": 8,
+  "due": "2026-12-16T14:45:00Z",
+  "ret": null
+ },
+ "ARMUSDT|break_20h|1797424200000": {
+  "sym": "ARMUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 164.82,
+  "ts": "2026-12-16T12:51:59Z",
+  "h": 12,
+  "due": "2026-12-16T15:45:00Z",
+  "ret": null
  }
 }
