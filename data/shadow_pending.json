@@ -1217,6 +1217,19 @@
   "ts": "2026-12-16T04:43:53Z",
   "h": 8,
   "due": "2026-12-16T06:30:00Z",
+  "ret": -19.59,
+  "hit": true,
+  "px_due": 0.01059
+ },
+ "STRKUSDT|oversold_bounce|1797402600000": {
+  "sym": "STRKUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.04189,
+  "ts": "2026-12-16T06:52:58Z",
+  "h": 8,
+  "due": "2026-12-16T08:45:00Z",
   "ret": null
  }
 }
