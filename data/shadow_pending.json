@@ -1373,7 +1373,9 @@
   "ts": "2026-12-16T12:30:33Z",
   "h": 8,
   "due": "2026-12-16T14:30:00Z",
-  "ret": null
+  "ret": -0.679,
+  "hit": false,
+  "px_due": 0.013015
  },
  "SOXLUSDT|ema_stack_up|1797424200000": {
   "sym": "SOXLUSDT",
@@ -1593,6 +1595,28 @@
   "ts": "2026-12-16T14:11:37Z",
   "h": 12,
   "due": "2026-12-16T17:00:00Z",
+  "ret": null
+ },
+ "SNXXUSDT|ema_stack_up|1797430500000": {
+  "sym": "SNXXUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 14.994,
+  "ts": "2026-12-16T14:34:03Z",
+  "h": 8,
+  "due": "2026-12-16T16:30:00Z",
+  "ret": null
+ },
+ "SNXXUSDT|break_20h|1797430500000": {
+  "sym": "SNXXUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 14.994,
+  "ts": "2026-12-16T14:34:03Z",
+  "h": 12,
+  "due": "2026-12-16T17:30:00Z",
   "ret": null
  }
 }
