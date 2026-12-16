@@ -1255,5 +1255,16 @@
   "h": 8,
   "due": "2026-12-16T10:30:00Z",
   "ret": null
+ },
+ "MEMEUSDT|oversold_bounce|1797413400000": {
+  "sym": "MEMEUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.0003448,
+  "ts": "2026-12-16T09:52:07Z",
+  "h": 8,
+  "due": "2026-12-16T11:45:00Z",
+  "ret": null
  }
 }
