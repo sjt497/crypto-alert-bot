@@ -1360,7 +1360,9 @@
   "ts": "2026-12-16T12:13:46Z",
   "h": 8,
   "due": "2026-12-16T14:00:00Z",
-  "ret": null
+  "ret": 5.228,
+  "hit": true,
+  "px_due": 0.03321
  },
  "WOOUSDT|oversold_bounce|1797423300000": {
   "sym": "WOOUSDT",
@@ -1569,6 +1571,28 @@
   "ts": "2026-12-16T13:58:37Z",
   "h": 12,
   "due": "2026-12-16T16:45:00Z",
+  "ret": null
+ },
+ "ORCLUSDT|ema_stack_up|1797428700000": {
+  "sym": "ORCLUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 112.17,
+  "ts": "2026-12-16T14:11:37Z",
+  "h": 8,
+  "due": "2026-12-16T16:00:00Z",
+  "ret": null
+ },
+ "ORCLUSDT|break_20h|1797428700000": {
+  "sym": "ORCLUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 112.17,
+  "ts": "2026-12-16T14:11:37Z",
+  "h": 12,
+  "due": "2026-12-16T17:00:00Z",
   "ret": null
  }
 }
