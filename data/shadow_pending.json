@@ -1790,5 +1790,27 @@
   "h": 8,
   "due": "2026-12-16T18:15:00Z",
   "ret": null
+ },
+ "IMXUSDT|ema_stack_dn|1797438600000": {
+  "sym": "IMXUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.06988,
+  "ts": "2026-12-16T16:59:09Z",
+  "h": 8,
+  "due": "2026-12-16T18:45:00Z",
+  "ret": null
+ },
+ "IMXUSDT|oversold_bounce|1797438600000": {
+  "sym": "IMXUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.06988,
+  "ts": "2026-12-16T16:59:09Z",
+  "h": 8,
+  "due": "2026-12-16T18:45:00Z",
+  "ret": null
  }
 }
