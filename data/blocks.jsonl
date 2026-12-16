@@ -1847,3 +1847,7 @@
 {"k": "PIEVERSEUSDT|2026-12-16T17", "ts": "2026-12-16T17:24:47Z", "sym": "PIEVERSEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.64，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "JELLYJELLYUSDT|2026-12-16T17", "ts": "2026-12-16T17:24:47Z", "sym": "JELLYJELLYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9（基线 0.06，14.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ZROUSDT|2026-12-16T17", "ts": "2026-12-16T17:39:59Z", "sym": "ZROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.15，2.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "TIAUSDT|2026-12-16T17", "ts": "2026-12-16T17:50:18Z", "sym": "TIAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4（基线 0.40，3.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "FRAXUSDT|2026-12-16T17", "ts": "2026-12-16T17:50:18Z", "sym": "FRAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 86%（自身 30 日中位 100%，0.860× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "RAVEUSDT|2026-12-16T17", "ts": "2026-12-16T17:50:18Z", "sym": "RAVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.39，2.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "KAITOUSDT|2026-12-16T17", "ts": "2026-12-16T17:50:18Z", "sym": "KAITOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 11.9（基线 7.15，1.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
