@@ -1893,7 +1893,9 @@
   "ts": "2026-12-16T18:56:25Z",
   "h": 8,
   "due": "2026-12-16T20:45:00Z",
-  "ret": null
+  "ret": 1.994,
+  "hit": true,
+  "px_due": 0.05626
  },
  "BASEDUSDT|break_20h|1797445800000": {
   "sym": "BASEDUSDT",
@@ -1915,7 +1917,9 @@
   "ts": "2026-12-16T18:58:52Z",
   "h": 8,
   "due": "2026-12-16T20:45:00Z",
-  "ret": null
+  "ret": -0.184,
+  "hit": false,
+  "px_due": 0.011967
  },
  "BASEDUSDT|ema_stack_up|1797447600000": {
   "sym": "BASEDUSDT",
