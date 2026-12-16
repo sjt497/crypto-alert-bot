@@ -1399,7 +1399,9 @@
   "ts": "2026-12-16T12:51:22Z",
   "h": 12,
   "due": "2026-12-16T15:45:00Z",
-  "ret": null
+  "ret": 1.99,
+  "hit": true,
+  "px_due": 34.33
  },
  "ARMUSDT|ema_stack_up|1797424200000": {
   "sym": "ARMUSDT",
@@ -1423,7 +1425,9 @@
   "ts": "2026-12-16T12:51:59Z",
   "h": 12,
   "due": "2026-12-16T15:45:00Z",
-  "ret": null
+  "ret": 2.991,
+  "hit": true,
+  "px_due": 169.75
  },
  "AMDUSDT|ema_stack_up|1797425100000": {
   "sym": "AMDUSDT",
@@ -1580,7 +1584,9 @@
   "ts": "2026-12-16T13:58:37Z",
   "h": 8,
   "due": "2026-12-16T15:45:00Z",
-  "ret": null
+  "ret": 2.167,
+  "hit": true,
+  "px_due": 169.75
  },
  "ARMUSDT|break_20h|1797427800000": {
   "sym": "ARMUSDT",
@@ -1723,6 +1729,39 @@
   "ts": "2026-12-16T15:31:01Z",
   "h": 8,
   "due": "2026-12-16T17:30:00Z",
+  "ret": null
+ },
+ "CRCLUSDT|ema_stack_dn|1797435000000": {
+  "sym": "CRCLUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 39.57,
+  "ts": "2026-12-16T15:54:41Z",
+  "h": 8,
+  "due": "2026-12-16T17:45:00Z",
+  "ret": null
+ },
+ "COINUSDT|ema_stack_dn|1797435000000": {
+  "sym": "COINUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 85.74,
+  "ts": "2026-12-16T15:54:44Z",
+  "h": 8,
+  "due": "2026-12-16T17:45:00Z",
+  "ret": null
+ },
+ "WOOUSDT|ema_stack_dn|1797435000000": {
+  "sym": "WOOUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.012816,
+  "ts": "2026-12-16T15:55:26Z",
+  "h": 8,
+  "due": "2026-12-16T17:45:00Z",
   "ret": null
  }
 }
