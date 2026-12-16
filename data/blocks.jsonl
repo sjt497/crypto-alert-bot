@@ -2025,3 +2025,5 @@
 {"k": "CCUSDT|2026-12-16T23", "ts": "2026-12-16T23:05:12Z", "sym": "CCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.56，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ICPUSDT|2026-12-16T23", "ts": "2026-12-16T23:05:12Z", "sym": "ICPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 12% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "FARTCOINUSDT|2026-12-16T23", "ts": "2026-12-16T23:19:45Z", "sym": "FARTCOINUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.14，5.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "UPUSDT|2026-12-16T23", "ts": "2026-12-16T23:51:02Z", "sym": "UPUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 47, "block": "观望：不追杀（24h 已跌 27%，低位做空赔率差），等反抽 0.0651"}
+{"k": "BTWUSDT|2026-12-16T23", "ts": "2026-12-16T23:51:02Z", "sym": "BTWUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.23，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
