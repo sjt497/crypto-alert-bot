@@ -2556,9 +2556,9 @@
   "ts": "2026-12-17T10:51:17Z",
   "h": 12,
   "due": "2026-12-17T13:45:00Z",
-  "ret": -2.518,
+  "ret": -2.511,
   "hit": false,
-  "px_due": 0.012852
+  "px_due": 0.012853
  },
  "MSTRUSDT|ema_stack_up|1797503400000": {
   "sym": "MSTRUSDT",
@@ -2582,9 +2582,9 @@
   "ts": "2026-12-17T10:52:48Z",
   "h": 12,
   "due": "2026-12-17T13:45:00Z",
-  "ret": -0.542,
+  "ret": -0.402,
   "hit": false,
-  "px_due": 56.91
+  "px_due": 56.99
  },
  "BASEDUSDT|oversold_bounce|1797503400000": {
   "sym": "BASEDUSDT",
@@ -2641,6 +2641,28 @@
   "ts": "2026-12-17T13:13:38Z",
   "h": 8,
   "due": "2026-12-17T15:00:00Z",
+  "ret": null
+ },
+ "METAUSDT|ema_stack_up|1797515100000": {
+  "sym": "METAUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 692.14,
+  "ts": "2026-12-17T14:08:58Z",
+  "h": 8,
+  "due": "2026-12-17T16:00:00Z",
+  "ret": null
+ },
+ "METAUSDT|break_20h|1797515100000": {
+  "sym": "METAUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 692.14,
+  "ts": "2026-12-17T14:08:58Z",
+  "h": 12,
+  "due": "2026-12-17T17:00:00Z",
   "ret": null
  }
 }
