@@ -2153,7 +2153,9 @@
   "ts": "2026-12-17T04:56:15Z",
   "h": 8,
   "due": "2026-12-17T06:45:00Z",
-  "ret": null
+  "ret": -1.777,
+  "hit": false,
+  "px_due": 0.07683
  },
  "ARKUSDT|oversold_bounce|1797481800000": {
   "sym": "ARKUSDT",
@@ -2164,7 +2166,9 @@
   "ts": "2026-12-17T04:56:25Z",
   "h": 8,
   "due": "2026-12-17T06:45:00Z",
-  "ret": null
+  "ret": -1.916,
+  "hit": false,
+  "px_due": 0.1331
  },
  "BARDUSDT|ema_stack_up|1797484500000": {
   "sym": "BARDUSDT",
@@ -2186,6 +2190,17 @@
   "ts": "2026-12-17T05:57:14Z",
   "h": 8,
   "due": "2026-12-17T07:45:00Z",
+  "ret": null
+ },
+ "GRVTUSDT|oversold_bounce|1797489000000": {
+  "sym": "GRVTUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.12419,
+  "ts": "2026-12-17T06:54:32Z",
+  "h": 8,
+  "due": "2026-12-17T08:45:00Z",
   "ret": null
  }
 }
