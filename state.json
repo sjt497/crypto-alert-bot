@@ -1,5 +1,11 @@
 {
   "pushed": {},
   "sim_daily_date": "2026-12-17",
-  "queue": {}
+  "queue": {
+    "GRVTUSDT": {
+      "dir": "做多",
+      "wr": 70,
+      "ts": 1797506222.7320511
+    }
+  }
 }
