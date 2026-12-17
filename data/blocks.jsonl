@@ -2776,3 +2776,4 @@
 {"k": "CRCLUSDT|2026-12-17T21", "ts": "2026-12-17T21:11:50Z", "sym": "CRCLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股盘后（美东 16:03），只管理已有仓位不新开，不新开仓"}
 {"k": "SPCXUSDT|2026-12-17T21", "ts": "2026-12-17T21:11:50Z", "sym": "SPCXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：Vol/OI 0.2 过低（几乎没换手，死水）"}
 {"k": "FRAXUSDT|2026-12-17T21", "ts": "2026-12-17T21:11:50Z", "sym": "FRAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 86%（自身 30 日中位 100%，0.860× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "AEONUSDT|2026-12-17T21", "ts": "2026-12-17T21:22:35Z", "sym": "AEONUSDT", "dir": "做多", "dir_raw": "做空", "fc": null, "wr": 80, "block": "排队：做多 已有 2 个未平仓，上限 2"}
