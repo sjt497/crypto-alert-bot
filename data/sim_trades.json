@@ -1357,7 +1357,7 @@
    "leg2_ttl_min": 240,
    "last_bar_ts": 1797536700000,
    "peak_px": 0.1436,
-   "last_px": 0.1331,
+   "last_px": 0.1332,
    "signs_skip": 1
   },
   {
@@ -1521,7 +1521,7 @@
    "sr_setup": false,
    "last_bar_ts": 1797536700000,
    "peak_px": 270.52,
-   "last_px": 250.5
+   "last_px": 249.83
   },
   {
    "id": "CHIPUSDT-20261218T0222",
