@@ -2174,9 +2174,11 @@
 {"k": "DASHUSDT|2026-12-17T03", "ts": "2026-12-17T03:12:12Z", "sym": "DASHUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.11，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "XRPUSDT|2026-12-17T03", "ts": "2026-12-17T03:12:12Z", "sym": "XRPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 14% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "SHIBUSDT|2026-12-17T03", "ts": "2026-12-17T03:12:12Z", "sym": "SHIBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.9（基线 0.89，2.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
-{"k": "UPUSDT|2026-12-17T03", "ts": "2026-12-17T03:37:48Z", "sym": "UPUSDT", "dir": "观望", "dir_raw": "做空", "fc": null, "wr": 62, "block": "观望：胜率 62% 不到 70%，没有止损档，不做"}
-{"k": "TRUTHUSDT|2026-12-17T03", "ts": "2026-12-17T03:37:48Z", "sym": "TRUTHUSDT", "dir": "观望", "dir_raw": "做空", "fc": null, "wr": 56, "block": "观望：胜率 56% 不到 70%，没有止损档，不做"}
-{"k": "BASEDUSDT|2026-12-17T03", "ts": "2026-12-17T03:37:48Z", "sym": "BASEDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 97%，0.898× < 0.95× —— 控盘相对下降，庄家在撤）"}
-{"k": "FRAXUSDT|2026-12-17T03", "ts": "2026-12-17T03:37:48Z", "sym": "FRAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 86%（自身 30 日中位 100%，0.862× < 0.95× —— 控盘相对下降，庄家在撤）"}
-{"k": "JELLYJELLYUSDT|2026-12-17T03", "ts": "2026-12-17T03:37:48Z", "sym": "JELLYJELLYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9（基线 0.06，15.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
-{"k": "TRUSTUSDT|2026-12-17T03", "ts": "2026-12-17T03:37:48Z", "sym": "TRUSTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9（基线 0.19，4.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "TRUTHUSDT|2026-12-17T03", "ts": "2026-12-17T03:25:42Z", "sym": "TRUTHUSDT", "dir": "观望", "dir_raw": "做空", "fc": null, "wr": 58, "block": "观望：胜率 58% 不到 70%，没有止损档，不做"}
+{"k": "JELLYJELLYUSDT|2026-12-17T03", "ts": "2026-12-17T03:25:42Z", "sym": "JELLYJELLYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9（基线 0.06，15.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MINIMAXUSDT|2026-12-17T03", "ts": "2026-12-17T03:25:42Z", "sym": "MINIMAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 4.7（基线 2.26，2.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BASEDUSDT|2026-12-17T03", "ts": "2026-12-17T03:25:42Z", "sym": "BASEDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 88%（自身 30 日中位 97%，0.905× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "MSTUUSDT|2026-12-17T03", "ts": "2026-12-17T03:25:42Z", "sym": "MSTUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.41，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "UPUSDT|2026-12-17T03", "ts": "2026-12-17T03:50:04Z", "sym": "UPUSDT", "dir": "观望", "dir_raw": "做空", "fc": null, "wr": 58, "block": "观望：胜率 58% 不到 70%，没有止损档，不做"}
+{"k": "FRAXUSDT|2026-12-17T03", "ts": "2026-12-17T03:50:04Z", "sym": "FRAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 89%（自身 30 日中位 100%，0.890× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "TRUSTUSDT|2026-12-17T03", "ts": "2026-12-17T03:50:04Z", "sym": "TRUSTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9（基线 0.19，4.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
