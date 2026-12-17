@@ -2660,9 +2660,9 @@
   "ts": "2026-12-17T14:08:58Z",
   "h": 8,
   "due": "2026-12-17T16:00:00Z",
-  "ret": 1.634,
+  "ret": 1.221,
   "hit": true,
-  "px_due": 703.45
+  "px_due": 700.59
  },
  "METAUSDT|break_20h|1797515100000": {
   "sym": "METAUSDT",
@@ -3032,37 +3032,136 @@
   "due": "2026-12-17T16:45:00Z",
   "ret": null
  },
- "NEARUSDT|ema_stack_up|1797521400000": {
+ "CAPUSDT|ema_stack_dn|1797519600000": {
+  "sym": "CAPUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.08758,
+  "ts": "2026-12-17T15:27:25Z",
+  "h": 8,
+  "due": "2026-12-17T17:15:00Z",
+  "ret": null
+ },
+ "ORCLUSDT|ema_stack_up|1797520500000": {
+  "sym": "ORCLUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 117.67,
+  "ts": "2026-12-17T15:31:56Z",
+  "h": 8,
+  "due": "2026-12-17T17:30:00Z",
+  "ret": null
+ },
+ "BASEDUSDT|ema_stack_dn|1797519600000": {
+  "sym": "BASEDUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.05449,
+  "ts": "2026-12-17T15:32:20Z",
+  "h": 8,
+  "due": "2026-12-17T17:15:00Z",
+  "ret": null
+ },
+ "BASEDUSDT|oversold_bounce|1797519600000": {
+  "sym": "BASEDUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.05449,
+  "ts": "2026-12-17T15:32:20Z",
+  "h": 8,
+  "due": "2026-12-17T17:15:00Z",
+  "ret": null
+ },
+ "QQQUSDT|ema_stack_up|1797520500000": {
+  "sym": "QQQUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 659.75,
+  "ts": "2026-12-17T15:38:09Z",
+  "h": 8,
+  "due": "2026-12-17T17:30:00Z",
+  "ret": null
+ },
+ "GOOGLUSDT|ema_stack_up|1797520500000": {
+  "sym": "GOOGLUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 276.33,
+  "ts": "2026-12-17T15:39:37Z",
+  "h": 8,
+  "due": "2026-12-17T17:30:00Z",
+  "ret": null
+ },
+ "JTOUSDT|ema_stack_up|1797522300000": {
+  "sym": "JTOUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.1539,
+  "ts": "2026-12-17T16:12:21Z",
+  "h": 8,
+  "due": "2026-12-17T18:00:00Z",
+  "ret": null
+ },
+ "MONUSDT|ema_stack_up|1797526800000": {
+  "sym": "MONUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.007947,
+  "ts": "2026-12-17T17:19:08Z",
+  "h": 8,
+  "due": "2026-12-17T19:15:00Z",
+  "ret": null
+ },
+ "MONUSDT|break_20h|1797526800000": {
+  "sym": "MONUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 0.007947,
+  "ts": "2026-12-17T17:19:08Z",
+  "h": 12,
+  "due": "2026-12-17T20:15:00Z",
+  "ret": null
+ },
+ "NEARUSDT|ema_stack_up|1797526800000": {
   "sym": "NEARUSDT",
   "f": "ema_stack_up",
   "dir": "多",
   "score": 2.0,
-  "px": 2.3182,
-  "ts": "2026-12-17T15:58:35Z",
+  "px": 2.354,
+  "ts": "2026-12-17T17:21:48Z",
   "h": 8,
-  "due": "2026-12-17T17:45:00Z",
+  "due": "2026-12-17T19:15:00Z",
   "ret": null
  },
- "AEONUSDT|ema_stack_up|1797523200000": {
-  "sym": "AEONUSDT",
+ "NEARUSDT|break_20h|1797526800000": {
+  "sym": "NEARUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 2.354,
+  "ts": "2026-12-17T17:21:48Z",
+  "h": 12,
+  "due": "2026-12-17T20:15:00Z",
+  "ret": null
+ },
+ "OKBUSDT|ema_stack_up|1797526800000": {
+  "sym": "OKBUSDT",
   "f": "ema_stack_up",
   "dir": "多",
   "score": 2.0,
-  "px": 0.01716,
-  "ts": "2026-12-17T16:26:20Z",
+  "px": 81.08,
+  "ts": "2026-12-17T17:22:07Z",
   "h": 8,
-  "due": "2026-12-17T18:15:00Z",
-  "ret": null
- },
- "GRASSUSDT|ema_stack_up|1797523200000": {
-  "sym": "GRASSUSDT",
-  "f": "ema_stack_up",
-  "dir": "多",
-  "score": 2.0,
-  "px": 0.3009,
-  "ts": "2026-12-17T16:26:38Z",
-  "h": 8,
-  "due": "2026-12-17T18:15:00Z",
+  "due": "2026-12-17T19:15:00Z",
   "ret": null
  }
 }
