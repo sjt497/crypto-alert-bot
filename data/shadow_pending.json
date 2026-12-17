@@ -2660,9 +2660,9 @@
   "ts": "2026-12-17T14:08:58Z",
   "h": 8,
   "due": "2026-12-17T16:00:00Z",
-  "ret": 1.221,
+  "ret": 1.634,
   "hit": true,
-  "px_due": 700.59
+  "px_due": 703.45
  },
  "METAUSDT|break_20h|1797515100000": {
   "sym": "METAUSDT",
@@ -2684,7 +2684,9 @@
   "ts": "2026-12-17T14:51:32Z",
   "h": 8,
   "due": "2026-12-17T16:45:00Z",
-  "ret": null
+  "ret": -6.337,
+  "hit": true,
+  "px_due": 0.08322
  },
  "NBISUSDT|ema_stack_up|1797517800000": {
   "sym": "NBISUSDT",
@@ -2695,7 +2697,9 @@
   "ts": "2026-12-17T14:51:51Z",
   "h": 8,
   "due": "2026-12-17T16:45:00Z",
-  "ret": null
+  "ret": -0.462,
+  "hit": false,
+  "px_due": 103.37
  },
  "NBISUSDT|break_20h|1797517800000": {
   "sym": "NBISUSDT",
@@ -2717,7 +2721,9 @@
   "ts": "2026-12-17T14:51:59Z",
   "h": 8,
   "due": "2026-12-17T16:45:00Z",
-  "ret": null
+  "ret": 0.78,
+  "hit": true,
+  "px_due": 191.14
  },
  "ARMUSDT|break_20h|1797517800000": {
   "sym": "ARMUSDT",
@@ -2739,7 +2745,9 @@
   "ts": "2026-12-17T14:52:03Z",
   "h": 8,
   "due": "2026-12-17T16:45:00Z",
-  "ret": null
+  "ret": 5.428,
+  "hit": true,
+  "px_due": 43.51
  },
  "SOXLUSDT|break_20h|1797517800000": {
   "sym": "SOXLUSDT",
@@ -2761,7 +2769,9 @@
   "ts": "2026-12-17T14:52:08Z",
   "h": 8,
   "due": "2026-12-17T16:45:00Z",
-  "ret": null
+  "ret": 1.972,
+  "hit": true,
+  "px_due": 57.92
  },
  "INTCUSDT|break_20h|1797517800000": {
   "sym": "INTCUSDT",
@@ -2783,7 +2793,9 @@
   "ts": "2026-12-17T14:52:20Z",
   "h": 8,
   "due": "2026-12-17T16:45:00Z",
-  "ret": null
+  "ret": 1.608,
+  "hit": true,
+  "px_due": 136.45
  },
  "NVDAUSDT|break_20h|1797517800000": {
   "sym": "NVDAUSDT",
@@ -2805,7 +2817,9 @@
   "ts": "2026-12-17T14:52:24Z",
   "h": 8,
   "due": "2026-12-17T16:45:00Z",
-  "ret": null
+  "ret": 2.371,
+  "hit": true,
+  "px_due": 495.28
  },
  "AMDUSDT|break_20h|1797517800000": {
   "sym": "AMDUSDT",
@@ -2827,7 +2841,9 @@
   "ts": "2026-12-17T14:52:28Z",
   "h": 8,
   "due": "2026-12-17T16:45:00Z",
-  "ret": null
+  "ret": 3.66,
+  "hit": true,
+  "px_due": 50.7
  },
  "TQQQUSDT|break_20h|1797517800000": {
   "sym": "TQQQUSDT",
@@ -3016,81 +3032,37 @@
   "due": "2026-12-17T16:45:00Z",
   "ret": null
  },
- "CAPUSDT|ema_stack_dn|1797519600000": {
-  "sym": "CAPUSDT",
-  "f": "ema_stack_dn",
-  "dir": "空",
-  "score": -2.0,
-  "px": 0.08758,
-  "ts": "2026-12-17T15:27:25Z",
-  "h": 8,
-  "due": "2026-12-17T17:15:00Z",
-  "ret": null
- },
- "ORCLUSDT|ema_stack_up|1797520500000": {
-  "sym": "ORCLUSDT",
+ "NEARUSDT|ema_stack_up|1797521400000": {
+  "sym": "NEARUSDT",
   "f": "ema_stack_up",
   "dir": "多",
   "score": 2.0,
-  "px": 117.67,
-  "ts": "2026-12-17T15:31:56Z",
+  "px": 2.3182,
+  "ts": "2026-12-17T15:58:35Z",
   "h": 8,
-  "due": "2026-12-17T17:30:00Z",
+  "due": "2026-12-17T17:45:00Z",
   "ret": null
  },
- "BASEDUSDT|ema_stack_dn|1797519600000": {
-  "sym": "BASEDUSDT",
-  "f": "ema_stack_dn",
-  "dir": "空",
-  "score": -2.0,
-  "px": 0.05449,
-  "ts": "2026-12-17T15:32:20Z",
-  "h": 8,
-  "due": "2026-12-17T17:15:00Z",
-  "ret": null
- },
- "BASEDUSDT|oversold_bounce|1797519600000": {
-  "sym": "BASEDUSDT",
-  "f": "oversold_bounce",
-  "dir": "多",
-  "score": 1.0,
-  "px": 0.05449,
-  "ts": "2026-12-17T15:32:20Z",
-  "h": 8,
-  "due": "2026-12-17T17:15:00Z",
-  "ret": null
- },
- "QQQUSDT|ema_stack_up|1797520500000": {
-  "sym": "QQQUSDT",
+ "AEONUSDT|ema_stack_up|1797523200000": {
+  "sym": "AEONUSDT",
   "f": "ema_stack_up",
   "dir": "多",
   "score": 2.0,
-  "px": 659.75,
-  "ts": "2026-12-17T15:38:09Z",
+  "px": 0.01716,
+  "ts": "2026-12-17T16:26:20Z",
   "h": 8,
-  "due": "2026-12-17T17:30:00Z",
+  "due": "2026-12-17T18:15:00Z",
   "ret": null
  },
- "GOOGLUSDT|ema_stack_up|1797520500000": {
-  "sym": "GOOGLUSDT",
+ "GRASSUSDT|ema_stack_up|1797523200000": {
+  "sym": "GRASSUSDT",
   "f": "ema_stack_up",
   "dir": "多",
   "score": 2.0,
-  "px": 276.33,
-  "ts": "2026-12-17T15:39:37Z",
+  "px": 0.3009,
+  "ts": "2026-12-17T16:26:38Z",
   "h": 8,
-  "due": "2026-12-17T17:30:00Z",
-  "ret": null
- },
- "JTOUSDT|ema_stack_up|1797522300000": {
-  "sym": "JTOUSDT",
-  "f": "ema_stack_up",
-  "dir": "多",
-  "score": 2.0,
-  "px": 0.1539,
-  "ts": "2026-12-17T16:12:21Z",
-  "h": 8,
-  "due": "2026-12-17T18:00:00Z",
+  "due": "2026-12-17T18:15:00Z",
   "ret": null
  }
 }
