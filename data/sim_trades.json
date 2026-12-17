@@ -1302,39 +1302,39 @@
    "attr_done": true
   },
   {
-   "id": "ARKUSDT-20261217T0732",
+   "id": "ARKUSDT-20261217T0743",
    "symbol": "ARKUSDT",
    "base": "ARK",
    "name": "ARK",
    "is_stock": false,
    "dir": "做多",
-   "entry": 0.1388,
-   "leg1_px": 0.1388,
+   "entry": 0.1387,
+   "leg1_px": 0.1387,
    "leg1_w": 30.0,
    "leg2": {
-    "px": 0.13744,
+    "px": 0.137404,
     "w": 70.0,
     "filled": false
    },
-   "stop": 0.128750032,
-   "stop0": 0.128750032,
-   "tp1": 0.1533696848,
-   "tp2": 0.16578978960000001,
+   "stop": 0.1286984752,
+   "stop0": 0.1286984752,
+   "tp1": 0.15330826928,
+   "tp2": 0.16572340056,
    "lev": 3,
    "gross_pct": 30.0,
    "margin": 96.6,
-   "size": 626.36887608,
+   "size": 626.82047585,
    "tp_split": [
     30,
     40,
     30
    ],
    "remaining": 100.0,
-   "opened_at": "2026-12-17T07:32:15+08:00",
-   "opened_ts": 1797463935492,
+   "opened_at": "2026-12-17T07:43:01+08:00",
+   "opened_ts": 1797464581775,
    "status": "open",
    "filled": true,
-   "filled_at": 1797463935492,
+   "filled_at": 1797464581775,
    "fills": [],
    "pnl": 0.0,
    "stage": "起爆期",
@@ -1354,9 +1354,9 @@
    "cycle_span": "10~24 小时",
    "max_hold_h": 24,
    "leg2_ttl_min": 240,
-   "last_bar_ts": 1797464700000,
+   "last_bar_ts": 1797465600000,
    "peak_px": 0.139,
-   "last_px": 0.1389
+   "last_px": 0.1381
   }
  ],
  "stats": {
