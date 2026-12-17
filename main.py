@@ -300,6 +300,11 @@ DEFAULTS: dict[str, Any] = {
         # 持续积压跑不完）。6 个约 8 分钟，留出余量。超额的币本轮跳过、
         # 结构位留到下一轮再看，不做「为了多抓一个把整轮跑崩」的事。
         "sr_max_per_round": 6,
+        # 同方向左侧挂单的堆叠上限。左侧挂单不占同方向名额（见 open_by_dir），
+        # 但「不占名额」不等于「可以无限堆」——妖币同涨同跌，4 笔做空挂在 4 个
+        # 不同压力位，一根大阳线照样会同时点掉。4 笔 × 单笔 1.2% 权益 ≈ 5%，
+        # 这个量级可以承受；再多就变成同一个赌注押第五遍。
+        "sr_max_wait_per_dir": 4,
         # --- 宏观鹰鸽姿态（2026-12-12 主人要求：按重要消息动态调，不只看日历）---
         "macro_stance_enabled": True,
         "macro_stance_half_life_h": 72.0,   # 证据半衰期：一条讲话 3 天后权重剩一半
@@ -6410,10 +6415,26 @@ def select_push(fresh: list[dict], cfg: dict, led: dict, state: dict,
     picked: list[dict] = []
     queued: list[dict] = []
     new_by_dir = {"做多": 0, "做空": 0}
+    # 该方向已有的「左侧未成交挂单」数（open_by_dir 不算它们占名额，这里单独限堆叠）
+    _wait_dir = {"做多": 0, "做空": 0}
+    for _t3 in led.get("trades") or []:
+        if (_t3.get("status") == "open" and _t3.get("sr_setup")
+                and not _t3.get("filled")):
+            _wait_dir[_t3.get("dir") or "做多"] += 1
+    _wait_cap = int(cfg["filters"].get("sr_max_wait_per_dir", 4))
     for h in fresh:
         d = h.get("st_dir") or "做多"
         _sym = h.get("symbol") or ""
         _pol = _sym_pol(_sym)
+        # ⓪ 左侧挂单堆叠上限（同方向）。妖币同涨同跌，挂太多等于同一个赌注押多遍。
+        if h.get("_sr_setup"):
+            if _wait_dir.get(d, 0) >= _wait_cap:
+                h["_block"] = (f"左侧{d}挂单已有 {_wait_dir.get(d, 0)} 笔"
+                               f"（上限 {_wait_cap}），等回踩消化完再挂")
+                queued.append(h)
+                print(f"  排队待入 {_sym}（{d}）：{h['_block']}")
+                continue
+            _wait_dir[d] = _wait_dir.get(d, 0) + 1
         # ① 同币单方向锁：已有未平仓单（任何方向）→ 本轮不开
         _op = _sym_open_any(led, _sym)
         if _op:
@@ -6557,11 +6578,23 @@ def daily_realized_pnl(led: dict) -> float:
 
 
 def open_by_dir(led: dict) -> dict:
-    """账本里还没了结的单子，按方向数。同方向的多个币是同一个赌注，不是多个机会。"""
+    """账本里还没了结的单子，按方向数。同方向的多个币是同一个赌注，不是多个机会。
+
+    2026-12-18 修：左侧挂单通道（sr_setup=True 且还没成交）不占同方向名额。
+    这类单是「挂在结构位等回踩」，可能挂一整天都碰不到价——实测 OKB/NEAR/PEPE
+    三笔挂出去两小时，一个都没成交。让一张没成交的挂单占掉同方向名额，
+    等于用「还没下注的赌注」把真实机会挤出门：PUMPUSDT 二次冲高不过的信号
+    就是这么被 OKB+NEAR 两笔挂单挡下的（日志：做空 已有 2 个未平仓，上限 2）。
+    成交后（filled=True）立刻恢复正常占名额；总名义敞口另有 max_gross_notional_pct 兜底，
+    真正的持仓风险不受影响。
+    """
     cnt = {"做多": 0, "做空": 0}
     for t in led.get("trades") or []:
-        if t.get("status") == "open":
-            cnt[t.get("dir") or "做多"] = cnt.get(t.get("dir") or "做多", 0) + 1
+        if t.get("status") != "open":
+            continue
+        if t.get("sr_setup") and not t.get("filled"):
+            continue
+        cnt[t.get("dir") or "做多"] = cnt.get(t.get("dir") or "做多", 0) + 1
     return cnt
 
 
@@ -10035,7 +10068,14 @@ def main() -> int:
     _dd, _dcap, _dwr, _dlabel = _drawdown_tier(_led0, cfg)
     _day_cap = int(_eff_sim(cfg, "max_trades_per_day", 5))
     _day_used = trades_today(_led0)
+    _wait_n = {"做多": 0, "做空": 0}
+    for _t1 in _led0.get("trades") or []:
+        if (_t1.get("status") == "open" and _t1.get("sr_setup")
+                and not _t1.get("filled")):
+            _wait_n[_t1.get("dir") or "做多"] += 1
     print(f"  未平仓：做多 {_have.get('做多', 0)} 个 / 做空 {_have.get('做空', 0)} 个"
+          f"（另有左侧挂单等回踩 {_wait_n['做多'] + _wait_n['做空']} 笔"
+          f"：多 {_wait_n['做多']} / 空 {_wait_n['做空']}，不占同方向名额）"
           f"（同方向上限 {_dcap}，单轮上限 {_eff_sim(cfg, 'max_new_per_round', 2)}，"
           f"今日已做 {_day_used}/{_day_cap} 单）"
           f"｜账户回撤 {_dd:.1f}%")
