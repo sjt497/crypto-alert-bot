@@ -283,7 +283,7 @@
    "sup": 208.88,
    "res": 316.13,
    "ttl_days": 30,
-   "status": "pending",
+   "status": "skipped",
    "tf_label": "4h",
    "eta": "9~23 小时",
    "dir_prob": 72,

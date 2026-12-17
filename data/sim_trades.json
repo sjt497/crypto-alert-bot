@@ -1355,9 +1355,9 @@
    "cycle_span": "10~24 小时",
    "max_hold_h": 24,
    "leg2_ttl_min": 240,
-   "last_bar_ts": 1797528600000,
+   "last_bar_ts": 1797529500000,
    "peak_px": 0.1436,
-   "last_px": 0.1345,
+   "last_px": 0.1348,
    "signs_skip": 1
   },
   {
@@ -1410,7 +1410,7 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 1440,
    "sr_setup": true,
-   "last_bar_ts": 1797528600000
+   "last_bar_ts": 1797529500000
   },
   {
    "id": "NEARUSDT-20261218T0110",
@@ -1462,7 +1462,7 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 1440,
    "sr_setup": true,
-   "last_bar_ts": 1797528600000
+   "last_bar_ts": 1797529500000
   },
   {
    "id": "MRNAUSDT-20261218T0137",
@@ -1517,7 +1517,10 @@
    "cycle_span": "10~24 小时",
    "max_hold_h": 24,
    "leg2_ttl_min": 240,
-   "sr_setup": false
+   "sr_setup": false,
+   "last_bar_ts": 1797529500000,
+   "peak_px": 269.82,
+   "last_px": 268.3
   }
  ],
  "stats": {
