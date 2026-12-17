@@ -3089,7 +3089,9 @@
   "ts": "2026-12-17T15:58:35Z",
   "h": 8,
   "due": "2026-12-17T17:45:00Z",
-  "ret": null
+  "ret": 1.583,
+  "hit": true,
+  "px_due": 2.3549
  },
  "AEONUSDT|ema_stack_up|1797523200000": {
   "sym": "AEONUSDT",
@@ -3100,7 +3102,9 @@
   "ts": "2026-12-17T16:26:20Z",
   "h": 8,
   "due": "2026-12-17T18:15:00Z",
-  "ret": null
+  "ret": -5.711,
+  "hit": false,
+  "px_due": 0.01618
  },
  "GRASSUSDT|ema_stack_up|1797523200000": {
   "sym": "GRASSUSDT",
@@ -3111,7 +3115,9 @@
   "ts": "2026-12-17T16:26:38Z",
   "h": 8,
   "due": "2026-12-17T18:15:00Z",
-  "ret": null
+  "ret": 1.695,
+  "hit": true,
+  "px_due": 0.306
  },
  "CAPUSDT|ema_stack_dn|1797527700000": {
   "sym": "CAPUSDT",

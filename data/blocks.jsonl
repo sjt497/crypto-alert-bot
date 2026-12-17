@@ -2688,3 +2688,5 @@
 {"k": "AVAXUSDT|2026-12-17T18", "ts": "2026-12-17T18:17:55Z", "sym": "AVAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 0.28，4.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "LINKUSDT|2026-12-17T18", "ts": "2026-12-17T18:17:55Z", "sym": "LINKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 13% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "CRVUSDT|2026-12-17T18", "ts": "2026-12-17T18:17:55Z", "sym": "CRVUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.18，1.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MOVRUSDT|2026-12-17T18", "ts": "2026-12-17T18:30:12Z", "sym": "MOVRUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 92%（自身 30 日中位 99%，0.934× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "POWERUSDT|2026-12-17T18", "ts": "2026-12-17T18:30:12Z", "sym": "POWERUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 96%，0.905× < 0.95× —— 控盘相对下降，庄家在撤）"}
