@@ -2135,5 +2135,27 @@
   "h": 8,
   "due": "2026-12-17T06:30:00Z",
   "ret": null
+ },
+ "BARDUSDT|ema_stack_up|1797481800000": {
+  "sym": "BARDUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.07822,
+  "ts": "2026-12-17T04:45:18Z",
+  "h": 8,
+  "due": "2026-12-17T06:45:00Z",
+  "ret": null
+ },
+ "ARKUSDT|oversold_bounce|1797481800000": {
+  "sym": "ARKUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.1357,
+  "ts": "2026-12-17T04:45:28Z",
+  "h": 8,
+  "due": "2026-12-17T06:45:00Z",
+  "ret": null
  }
 }
