@@ -2857,3 +2857,4 @@
 {"k": "SKHYNIXUSDT|2026-12-17T23", "ts": "2026-12-17T23:02:21Z", "sym": "SKHYNIXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.2（基线 0.96，3.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "CLUSDT|2026-12-17T23", "ts": "2026-12-17T23:02:21Z", "sym": "CLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 48% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "SKHYUSDT|2026-12-17T23", "ts": "2026-12-17T23:02:21Z", "sym": "SKHYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 4.0（基线 2.76，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "EGLDUSDT|2026-12-17T23", "ts": "2026-12-17T23:13:24Z", "sym": "EGLDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 85%（自身 30 日中位 99%，0.851× < 0.95× —— 控盘相对下降，庄家在撤）"}
