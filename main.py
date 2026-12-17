@@ -4743,6 +4743,18 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
     wr = float(hit.get("winrate") or 0)
     stop_pct = _stop_pct_by_wr(wr, f)
     lev = _plan_lev(hit, f, cfg)
+    # 2026-12-17 左侧二次试探通道：豁免胜率门槛。
+    # 胜率模型算的是「右侧追进去」的历史胜率（量价 30 + 消息 30 + 合约 25 + 位置 15），
+    # 而左侧挂单赌的是「结构位不被破」，两者不是一件事——左侧单恰恰长在缩量回踩期，
+    # 量价和消息因子天然低分（实测这批币算出来 31~65%），照 70% 卡等于永远不做。
+    # 赔率这边是硬的：止损锚结构位外 4%、目标 1.71×止损 → 胜率 40% 时期望
+    # = 0.4×1.71 - 0.6×1 = +0.084R，仍然正。主人原话「不用等攒出样本了，直接先做 1」。
+    if hit.get("_sr_setup") and (lev <= 0 or stop_pct <= 0):
+        stop_pct = stop_pct or float(f.get("sr_stop_buf_pct", 4.0))
+        _ml0 = float(hit.get("max_lev") or f.get("max_lev_default", 10.0))
+        lev = max(1, min(int(f.get("sr_lev_cap", 3)), int(round(_ml0 * 0.2))))
+        print(f"  [左侧通道] {hit.get('symbol')} 胜率 {wr:.0f}% 不到门槛，"
+              f"按结构位赔率给 {lev}x（止损锚结构位，不靠胜率定仓位）")
     hit["_lev0"] = lev
     if lev <= 0 or stop_pct <= 0:
         hit["st_dir"] = "观望"
@@ -5922,7 +5934,12 @@ def assess_guru(hit: dict, cfg: dict) -> None:
         and hit["lt_dir"] == "看空"
         and hit["st_dir"] == "做多"
     )
-    if not _yao_reversal and (
+    # 2026-12-17 左侧二次试探通道：这是「结构位能不能破」的短线赌注，不是「长期吸筹/派发
+    # 该做哪边」的阶段判断，两者不在一个尺度上。实测被这条冲突逻辑改掉方向的案例：
+    # XLM 二次冲高不过（做空）→ 长期看多 → 被改判做多 → 又被 1w/1d 共振拦掉，
+    # 两头不是人。左侧单只认结构位，不参与冲突重判。
+    _sr_skip_conflict = bool(hit.get("_sr_setup"))
+    if not _yao_reversal and not _sr_skip_conflict and (
         (hit["lt_dir"] == "看多" and hit["st_dir"] == "做空")
         or (hit["lt_dir"] == "看空" and hit["st_dir"] == "做多")
     ):
@@ -9829,7 +9846,12 @@ def main() -> int:
         # 多周期庄家行为放在前置筛选之后：它要额外拉 1d K 线，
         # 被前置筛掉的标的不该为它多花一次请求（和「不过这一层后面都不跑」一致）
         _smart_money(h, cfg)
-        assess_news(h, cfg)
+        # 2026-12-17：左侧结构单不搜消息面。它赌的是「结构位不被破」，与叙事无关；
+        # 而 assess_news 每个币要打多次搜索请求，左侧通道一轮能放行 16 个币，
+        # 实测把一轮从 3 分钟拖到 19 分钟（cron 派发间隔 14.5 分钟，直接叠跑）。
+        # assess_guru 对缺失维度会自动从分母剔除，不会因此算错。
+        if not h.get("_sr_setup"):
+            assess_news(h, cfg)
         assess_guru(h, cfg)
         # 拿到消息后再刷新一次叙事（base 名单 + 新闻关键词），妖指同步更新
         # 股票代币的叙事和动能分由 _stock_assess 定，不能被妖币口径覆盖
@@ -9901,7 +9923,8 @@ def main() -> int:
             h["_block"] = f"观望：{_why[:40]}"
             print(f"  漏斗拦下 {h['symbol']}：短期观望（{h.get('st_plan', '')[:30]}）")
             continue
-        if h.get("winrate", 0) < min_wr:
+        # 左侧二次试探单不走胜率门槛：它的赔率由结构位固定，不靠胜率定仓位
+        if h.get("winrate", 0) < min_wr and not h.get("_sr_setup"):
             h["_block"] = f"胜率 {h.get('winrate', 0)}% < 门槛 {min_wr}%"
             print(f"  漏斗拦下 {h['symbol']}：胜率 {h.get('winrate', 0)}% < {min_wr}%")
             continue
