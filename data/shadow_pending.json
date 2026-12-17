@@ -2062,9 +2062,9 @@
   "ts": "2026-12-17T00:24:20Z",
   "h": 12,
   "due": "2026-12-17T03:15:00Z",
-  "ret": -3.549,
+  "ret": -3.336,
   "hit": false,
-  "px_due": 0.1359
+  "px_due": 0.1362
  },
  "CFXUSDT|ema_stack_up|1797465600000": {
   "sym": "CFXUSDT",
@@ -2103,26 +2103,26 @@
   "due": "2026-12-17T05:15:00Z",
   "ret": null
  },
- "UPUSDT|ema_stack_dn|1797477300000": {
+ "UPUSDT|ema_stack_dn|1797476400000": {
   "sym": "UPUSDT",
   "f": "ema_stack_dn",
   "dir": "空",
   "score": -2.0,
-  "px": 0.0617,
-  "ts": "2026-12-17T03:38:37Z",
+  "px": 0.0603,
+  "ts": "2026-12-17T03:26:27Z",
   "h": 8,
-  "due": "2026-12-17T05:30:00Z",
+  "due": "2026-12-17T05:15:00Z",
   "ret": null
  },
- "BASEDUSDT|oversold_bounce|1797479100000": {
-  "sym": "BASEDUSDT",
-  "f": "oversold_bounce",
+ "WOOUSDT|break_20h|1797478200000": {
+  "sym": "WOOUSDT",
+  "f": "break_20h",
   "dir": "多",
-  "score": 1.0,
-  "px": 0.05719,
-  "ts": "2026-12-17T04:04:57Z",
-  "h": 8,
-  "due": "2026-12-17T06:00:00Z",
+  "score": 1.5,
+  "px": 0.012822,
+  "ts": "2026-12-17T03:54:26Z",
+  "h": 12,
+  "due": "2026-12-17T06:45:00Z",
   "ret": null
  }
 }
