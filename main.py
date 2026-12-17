@@ -253,6 +253,45 @@ DEFAULTS: dict[str, Any] = {
         # 满仓该 14312 只成交 4293（30%）——高分信号方向已足够确定，用它换仓位到位。
         "entry_gap_cap_hi_wr": 85.0,   # 胜率 ≥ 这个数走「高分档」深度
         "entry_gap_cap_hi_pct": 0.8,   # 高分档第二腿最深 0.8%（原来 1.6%）
+        # --- 左侧二次试探通道（2026-12-17 主人）---
+        # 「底部已经形成支撑时，二次试探破不了 / 假跌破迅速收回 → 提前把单子挂在底部做多；
+        #   做空一样：1h 两根以上 K 线突破不了压力位 → 挂在最后一次试探的突破位做空。」
+        # 为什么必须单独开一条通道：妖币前置筛选只看「现在凶不凶」（Vol/OI 倍数），
+        # 而真支撑恰恰长在缩量回踩期——BARD 12-14 15:07~12-15 00:31 连续 5 轮
+        # 「Vol/OI 9.2~10.3 < 20」被淘汰，正好错过 0.065 的三次探底，
+        # 两天后 12-16 放量 +29%。这条通道就是给「刚才凶过、现在缩量回踩到启动位」留的门。
+        "sr_double_test_enabled": True,
+        "sr_band_pct": 2.0,            # 支撑/压力带宽度（%）：两次探访落在这个带内算「同一个位置」
+        "sr_min_touches": 2,           # 至少几次独立探访。主人原话就是「二次试探」= 2 次，
+                                       # 不能提到 3：BARD 12-15 00:31 正是「2.5 天前探过一次、
+                                       # 最近 3 小时又探一次」，3 次会把这个正样本挡掉。
+                                       # 误报靠 sr_settle_bars（结构位必须早已形成）来压。
+        "sr_settle_bars": 6,           # 结构位首次触及必须至少在 6 根 1h 之前（6 小时前就已经形成）。
+                                       # 这条专治「上涨币刚顶出来的新高被当成压力位」——主人原话是
+                                       # 「已经形成了支撑」。不要用「窗口前 50%」那种比例判据：
+                                       # BARD 12-16 08:13 的 0.0649 是 20 小时前才探出的真支撑，
+                                       # 按 50% 比例会被误杀。（连续几根只算一次，横盘不算反复试探）
+        "sr_max_dist_pct": 4.0,        # 现价离结构位最远多少（%）。12% 是灾难：BTC 涨 8% 后
+                                       # 在 42553 挂多、XRP 涨 8.5% 后在 0.7158 挂多，
+                                       # 全是「永远等不到的挂单」，实测 120 个币命中 42 个（35%），
+                                       # 等于把所有涨过的币都算成「二次探底不破」。收紧到 4%。
+        "sr_min_dist_pct": 0.8,        # 现价离结构位至少要有的距离（%）。没有这条下限，
+                                       # 命中里全是「现价 437.53 挂在 437.43」这种贴脸单——
+                                       # 挂上去立刻成交，等于市价追单，和「提前预判挂单」完全是两件事。
+        "sr_recent_bars": 12,          # 最后一次触及结构带必须在最近 N 根 1h 内（探底刚完成，
+                                       # 不是 20 小时前探的底、现在涨了 15% 还叫「底部支撑」）
+        "sr_rebound_mult": 0.8,        # 最近 5 根 1h 的高点必须比结构位高 band×该倍数（1.6%）。
+                                       # 这个数只用来排除「一路阴跌、每根都在新低」，
+                                       # 不是用来要求「已经反弹多少」——探底刚完成时不可能已涨 3%，
+                                       # 1.5（3%）会把「刚探完底、正在往上收」的最佳入场点全挡掉。
+        # 左侧挂单等的是「下一次回踩结构位」，60 分钟的通用挂单有效期根本不够
+        # （BARD 12-15 00:31 挂 0.0674，当晚 05:00 才回踩到）。给一天。
+        "sr_wait_ttl_min": 1440,
+        # 左侧单的止损必须锚在结构位下方，不能用「日振幅×档位系数」——那套是为
+        # 「右侧追进去」设计的。BARD 实测：0.0674 挂多、按 4h 档算出 2.1% 止损，
+        # 12-15 当晚回踩 0.0649（假跌破 3.7%）直接扫掉，次日涨到 0.0838（+24%）。
+        # 结构位止损 = 支撑/压力下方（上方）4%，故意给假跌破留空间。
+        "sr_stop_buf_pct": 4.0,
         # --- 宏观鹰鸽姿态（2026-12-12 主人要求：按重要消息动态调，不只看日历）---
         "macro_stance_enabled": True,
         "macro_stance_half_life_h": 72.0,   # 证据半衰期：一条讲话 3 天后权重剩一半
@@ -2435,6 +2474,119 @@ def stock_prefilter(hit: dict, cfg: dict) -> tuple[bool, str]:
     return True, f"📈 {session}｜量比 {vr:.1f}×｜Vol/OI {_voi_txt}｜{stage}｜动能 {_yi_txt}"
 
 
+def _sr_double_test(hit: dict, cfg: dict) -> dict | None:
+    """二次试探支撑/压力位（主人 2026-12-17 定的左侧挂单逻辑）。
+
+    做多（底部二次探底不破）：近 60 根 1h 里，价格 ≥2 次独立下探到同一支撑带
+      都收回，或出现「假跌破」（最低破位但收盘迅速拉回）→ 在支撑上沿挂多。
+    做空（顶部二次冲高不过）：镜像——≥2 次独立上冲同一压力带都不过，或假突破
+      收回 → 在压力下沿挂空。
+
+    为什么用 1h：主人原话「最近 1 小时 2 根 K 线以上，或者 4 小时 K 线突破不了压力位」，
+    1h 是主口径；60 根 1h 覆盖 2.5 天，足够看出「反复试探同一个位置」。hit 里已有
+    _k1h 缓存（build_hit 时就拉好 60 根），这里零额外请求。
+
+    三道防单边行情的护栏（没有这三道，下跌途中的每一次新低都会被当成「探底」）：
+      ① 必须离开结构带（最后一根已不在带内）→ 不是正在破位
+      ② 每次探访后收盘都站回结构位上方 0.3% → 是「破不了」不是「破了又跌」
+      ③ 最近 5 根必须有过 band×1.5 的反弹 → 排除单边阴跌
+    """
+    f = cfg["filters"]
+    if not f.get("sr_double_test_enabled", True):
+        return None
+    _k = hit.get("_k1h") or []
+    if len(_k) < 30:
+        return None
+    px = float(hit.get("price") or 0)
+    if px <= 0:
+        return None
+    band = float(f.get("sr_band_pct", 2.0)) / 100.0
+    reach = float(f.get("sr_max_dist_pct", 4.0)) / 100.0
+    near = float(f.get("sr_min_dist_pct", 0.8)) / 100.0
+    min_touch = int(f.get("sr_min_touches", 2))
+    rb_mult = float(f.get("sr_rebound_mult", 0.8))
+    rows = _k[-60:]
+    lows = [float(b[3]) for b in rows]
+    highs = [float(b[2]) for b in rows]
+    closes = [float(b[4]) for b in rows]
+    n = len(rows)
+
+    def _runs(vals, lo, hi):
+        """数「独立探访」次数：连续几根落在同一区间只算一次（横盘不是反复试探）。"""
+        cnt, inside = 0, False
+        for v in vals:
+            if lo <= v <= hi:
+                if not inside:
+                    cnt += 1
+                    inside = True
+            else:
+                inside = False
+        return cnt
+
+    # ---------- 做多：底部二次探底不破 ----------
+    _lo = min(lows)
+    if _lo > 0 and px >= _lo * (1 + near) and (px - _lo) / _lo <= reach:
+        _zh = _lo * (1 + band)
+        _touch = _runs(lows, _lo, _zh)
+        # 每次探到支撑带后收盘站回支撑上方 0.3% 以上，才算「破不了」
+        _hold = sum(1 for i in range(n)
+                    if _lo <= lows[i] <= _zh and closes[i] >= _lo * 1.003)
+        # 假跌破：最低破了支撑，但收盘拉回支撑上方 0.3% 以上
+        _fake = sum(1 for i in range(n)
+                    if lows[i] < _lo * 0.999 and closes[i] >= _lo * 1.003)
+        # 「探底完成」的判据是「最新一根收盘站回支撑上方 0.3%」，不是「离开整个 2% 带」。
+        # 用后者要等价格涨过 _lo×1.02 才算数，那时挂单价（贴在 _lo）已经买不到了——
+        # BARD 实测：等它离开 2% 带要到 12-16 14:00（0.0686），而 0.065 的挂单
+        # 在 12-15 之后就没再被触及，整波 +29% 全程空手。按收盘站回判，
+        # 12-15 06:00 就能挂上（0.0663），当晚回踩 0.0649 成交。
+        _left = closes[-1] >= _lo * 1.003
+        # 最后一次探访的位置：必须在最近 sr_recent_bars 根内，否则那是「旧底」不是「刚探完」
+        _last_t = max((i for i in range(n) if _lo <= lows[i] <= _zh), default=-1)
+        _first_t = min((i for i in range(n) if _lo <= lows[i] <= _zh), default=n)
+        _recent = _last_t >= n - int(f.get("sr_recent_bars", 12))
+        # 支撑必须是「早就形成的」：首次触及至少 6 根 1h 之前。
+        # 否则「刚刚才创出来的 60 根新低」也会被当成支撑——那正是下跌途中接刀。
+        _settled = _first_t <= n - int(f.get("sr_settle_bars", 6))
+        # 反弹幅度看最近 5 根 1h 的高点（不看「探底之后」——探底那根往往就是最后一根，
+        # 那样永远只剩一根可看，等于要求「探完底立刻涨 3%」，把最佳入场点全挡掉）
+        _rebound = (max(highs[-5:]) - _lo) / _lo >= band * rb_mult
+        if (_touch >= min_touch and _hold >= min_touch and _left and _recent
+                and _rebound and _settled):
+            # 挂单价取支撑带内偏上（+0.15%）：挂在带下沿可能被瞬间穿过而不成交
+            _px = _lo * (1 + 0.0015)
+            _why = (f"二次探底不破 {fmt_price(_lo)}"
+                    f"（{_touch} 次试探 / {_hold} 次收回"
+                    f"{f' / 假跌破 {_fake} 次' if _fake else ''}）")
+            return {"dir": "做多", "px": _px, "sup": _lo, "res": 0.0,
+                    "touches": _touch, "fake": _fake, "why": _why}
+
+    # ---------- 做空：顶部二次冲高不过 ----------
+    _hi = max(highs)
+    if _hi > 0 and px <= _hi * (1 - near) and (_hi - px) / _hi <= reach:
+        _zl = _hi * (1 - band)
+        _touch = _runs(highs, _zl, _hi)
+        _hold = sum(1 for i in range(n)
+                    if _zl <= highs[i] <= _hi and closes[i] <= _hi * 0.997)
+        _fake = sum(1 for i in range(n)
+                    if highs[i] > _hi * 1.001 and closes[i] <= _hi * 0.997)
+        _left = closes[-1] <= _hi * 0.997
+        _last_t = max((i for i in range(n) if _zl <= highs[i] <= _hi), default=-1)
+        _first_t = min((i for i in range(n) if _zl <= highs[i] <= _hi), default=n)
+        _recent = _last_t >= n - int(f.get("sr_recent_bars", 12))
+        # 压力位同理：必须是早已存在的压力，不是这一波刚顶出来的新高
+        _settled = _first_t <= n - int(f.get("sr_settle_bars", 6))
+        _rebound = (_hi - min(lows[-5:])) / _hi >= band * rb_mult
+        if (_touch >= min_touch and _hold >= min_touch and _left and _recent
+                and _rebound and _settled):
+            _px = _hi * (1 - 0.0015)
+            _why = (f"二次冲高不过 {fmt_price(_hi)}"
+                    f"（{_touch} 次试探 / {_hold} 次收回"
+                    f"{f' / 假突破 {_fake} 次' if _fake else ''}）")
+            return {"dir": "做空", "px": _px, "sup": 0.0, "res": _hi,
+                    "touches": _touch, "fake": _fake, "why": _why}
+    return None
+
+
 def yao_prefilter(hit: dict, cfg: dict) -> tuple[bool, str]:
     """妖币前置筛选器（硬性）：控盘率 / Vol-OI / 阶段。不过就淘汰，不进后续分析。"""
     f = cfg["filters"]
@@ -2495,6 +2647,14 @@ def yao_prefilter(hit: dict, cfg: dict) -> tuple[bool, str]:
             pass
     _vok, _vtxt = _voi_gate(vol_oi, _sym_v, _vf)
     if not _vok:
+        # 2026-12-17 主人：妖币门槛只管「现在凶不凶」，管不住「刚才凶过、现在缩量
+        # 回踩到启动位」。缩量回踩期正是真支撑长出来的地方，也是妖币门槛最爱冤杀的位置
+        # （BARD 12-14 15:07~12-15 00:31 连续 5 轮 Vol/OI 9~10 被淘汰，正好是 0.065
+        # 三次探底，两天后放量 +29%）。二次试探结构成立 → 放行走左侧挂单通道。
+        _sr = _sr_double_test(hit, cfg)
+        if _sr:
+            hit["_sr_setup"] = _sr
+            return True, f"{_sr['why']}｜左侧通道放行（绕过 Vol/OI {vol_oi:.1f}）"
         return False, f"{_vtxt} —— 对倒不够凶（要≥基线 {_vf.get('voi_rel_min', 3):.1f} 倍且 Vol/OI≥{_vf.get('voi_floor', 1):.1f}）"
 
     # 控盘率：因币而异（绝对地板 + 相对自身 30 日 p80），不再一刀切 90%
@@ -2506,6 +2666,12 @@ def yao_prefilter(hit: dict, cfg: dict) -> tuple[bool, str]:
             pass
     _cok, _ctxt = _ctrl_gate(cr, _sym_c, _cf)
     if not _cok:
+        # 同上：控盘率是「筹码集中度」的代理，缩量回踩期成交萎缩会把控盘率算低，
+        # 但结构位成立时这个代理失效——按结构放行。
+        _sr = _sr_double_test(hit, cfg)
+        if _sr:
+            hit["_sr_setup"] = _sr
+            return True, f"{_sr['why']}｜左侧通道放行（绕过控盘率 {cr:.0f}%）"
         return False, _ctxt
 
     if stage == "派发期":
@@ -4448,6 +4614,43 @@ def _short_term(hit: dict, cfg: dict) -> tuple[str, str]:
     """短期（1 日内）：依据事实判做多/做空，给入场价 + ATR 止损 + 能不能现在进。"""
     f = cfg["filters"]
     btc = hit.get("btc") or {}
+    # 2026-12-17 主人：左侧二次试探通道。结构位已经成立，就直接把整单挂在结构位，
+    # 不等右侧确认——「右侧成立」意味着价格已从底部涨回来 10%+，那时候再挂等于放弃这波。
+    # 三条风险闸不豁免（BTC 急跌 / 费率极度拥挤 / 24h 极端涨跌）：它们防的是真风险，
+    # 不是防「左侧」。右侧确认（均线位置）和追高限制则整条跳过，那是右侧口径的东西。
+    _srs = hit.get("_sr_setup")
+    if _srs:
+        _sd = _srs["dir"]
+        _spx = float(_srs["px"])
+        if btc.get("risk_off") and _sd == "做多":
+            return "观望", f"放弃（BTC 1h {btc.get('chg_1h', 0):+.1f}% 急跌，左侧挂多也扛不住）"
+        _fr0 = hit.get("funding_rate")
+        if _fr0 is not None and _sd == "做多" and _fr0 >= 0.001:
+            return "观望", f"放弃（费率 {_fr0*100:.3f}% 多头极度拥挤，底部挂多也会被反杀）"
+        if _fr0 is not None and _sd == "做空" and _fr0 <= -0.001:
+            return "观望", f"放弃（费率 {_fr0*100:.3f}% 空头极度拥挤，压力位挂空容易被轧空）"
+        _ch24 = float(hit.get("change_24h") or 0)
+        if _sd == "做多" and _ch24 <= -25:
+            return "观望", f"不接刀（24h 跌 {abs(_ch24):.0f}%，结构位也会被砸穿）"
+        if _sd == "做空" and _ch24 >= 25:
+            return "观望", f"不摸顶（24h 涨 {_ch24:.0f}%，压力位会被直接顶破）"
+        hit.pop("no_pullback", None)
+        hit["plan_entry_now"] = _spx
+        hit["plan_entry_low"] = _spx
+        hit["plan_entry_high"] = _spx
+        hit["plan_basis"] = _srs["why"]
+        _rev = _spx * (1 - 0.015) if _sd == "做多" else _spx * (1 + 0.015)
+        hit["_plan_parts"] = {
+            "level_txt": (f"支撑 {fmt_price(_srs['sup'])}" if _sd == "做多"
+                          else f"压力 {fmt_price(_srs['res'])}"),
+            "how": f"整单挂在 {fmt_price(_spx)}（{_srs['why']}）",
+            "chase": (f"跌破 {fmt_price(_rev)} 说明结构破了，撤单" if _sd == "做多"
+                      else f"站上 {fmt_price(_rev)} 说明结构破了，撤单"),
+            "reason": f"左侧二次试探通道：{_srs['why']}",
+        }
+        hit["_zone_done"] = True
+        return _sd, (f"左侧挂单 {fmt_price(_spx)}｜{_srs['why']}"
+                     f"｜整单挂结构位，不等右侧确认")
     if btc.get("risk_off") and hit.get("change_15m", 0) >= 0:
         return "观望", f"放弃（BTC 1h {btc.get('chg_1h', 0):+.1f}% 急跌，山寨做多假突破高发）"
 
@@ -4625,6 +4828,24 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
         except Exception:  # noqa: BLE001
             pass
 
+    # 2026-12-17 左侧二次试探通道：止损锚结构位，不用振幅系数。
+    # 「二次探底不破」这个判断本身就规定了「破了就是错」，所以止损只能放在
+    # 「再破一次就真坏了」的位置——支撑/压力外侧留 sr_stop_buf_pct 的假跌破空间。
+    if hit.get("_sr_setup"):
+        _srbuf = max(float(f.get("sr_stop_buf_pct", 4.0)), 1.5 * atr15_pct)
+        _osr, _otr = stop_pct, tp1_pct
+        stop_pct = round(min(_srbuf, 12.0), 2)
+        tp1_pct = round(stop_pct / float(_cp["stop"]) * float(_cp["tp"]), 2)
+        tp2_pct = round(tp1_pct * 1.8, 2)
+        cap_note = (f"（左侧结构位止损：{_osr:.1f}%→{stop_pct:.1f}%、"
+                    f"目标1 {_otr:.1f}%→{tp1_pct:.1f}%；给假跌破留空间）")
+        # 挂单有效期也跟着改：等的是「下一次回踩结构位」，4h 档的 240 分钟不够
+        # （BARD 12-15 00:31 挂 0.0674，当晚 05:00 才回踩）。卡片文案和结算用同一个值，
+        # 否则卡片写「4 小时不成交就撤」、实际却在等一天。
+        hit["plan_leg2_ttl_min"] = int(float(f.get("sr_wait_ttl_min", 1440)))
+        print(f"  [左侧结构止损] {hit.get('symbol')} 止损 {_osr:.1f}%→{stop_pct:.1f}%、"
+              f"目标1 {_otr:.1f}%→{tp1_pct:.1f}%")
+
     floor_pct = float(f.get("tp_min_pct", 0.8))
     tp1_pct = max(floor_pct, tp1_pct)
     tp2_pct = max(tp1_pct * 1.2, tp2_pct)
@@ -4726,6 +4947,13 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
     now_px = float(hit.get("plan_entry_now") or hit["price"])
     deep_px = float(hit["plan_entry_high"] if direction == "做多" else hit["plan_entry_low"])
     leg2_pct = float(f.get("entry_leg2_pct", 70.0))
+    # 2026-12-17 左侧二次试探通道：整单 100% 挂在结构位，不留现价腿。
+    # 两腿都指向同一个挂单价，止损止盈按它算；sim_open 里 leg1=0 → filled=False，
+    # 只有价格真的回到结构位才成交——这才叫「挂单」，而不是挂上去就当成已成交。
+    _srs2 = hit.get("_sr_setup")
+    if _srs2:
+        now_px = deep_px = float(_srs2["px"])
+        leg2_pct = 100.0
     # 已经走完一段（空头：离 15m 20MA 超过 entry_extend_atr 个 ATR）时把现价腿压到很小：
     # 这时候追空就是卖在坑底，样本里这一档追空 4h 期望 -0.52%、胜率 36%；
     # 但完全不给现价腿会漏掉一半信号（等不到反抽就空手），所以留 10% 保成交。
@@ -6117,7 +6345,17 @@ def select_push(fresh: list[dict], cfg: dict, led: dict, state: dict,
     for _t0 in led.get("trades") or []:
         if _t0.get("status") != "open":
             continue
+        # 2026-12-17 修（主人指出 BARDUSDT wr=78 被错杀）：名义敞口原来一律按「满仓」算，
+        # 但两段入场的第一腿只占 30%（leg1_w），第二腿没成交时真实敞口只有三成。
+        # 用满仓假设去量三成仓的单，等于自己给自己上了一道过严的闸。
+        # 改为按「已成交权重 × 剩余比例」算真实名义（ARK 那笔 96.6×3×30% = 86.9u，
+        # 与账本 size×entry = 626.82×0.1387 = 86.94u 完全对上）。
+        _fw0 = float(_t0.get("leg1_w") or 100.0)
+        _lg0 = _t0.get("leg2") or {}
+        if _lg0.get("filled"):
+            _fw0 += float(_lg0.get("w") or 0.0)
         _nm = (float(_t0.get("margin") or 0.0) * float(_t0.get("lev") or 1)
+               * max(0.0, _fw0) / 100.0
                * float(_t0.get("remaining", 0.0)) / 100.0)
         gross_now += _nm
         sym_now[str(_t0.get("symbol") or "")] = sym_now.get(str(_t0.get("symbol") or ""), 0.0) + _nm
@@ -6201,7 +6439,14 @@ def select_push(fresh: list[dict], cfg: dict, led: dict, state: dict,
                   f"{d} 已有 {have.get(d, 0)} 个未平仓，上限 {cap}")
             continue
         # 组合限额：总名义敞口 / 单币名义敞口
-        _need = float(h.get("plan_margin_u") or 0.0) * float(h.get("plan_lev") or 1)
+        # 2026-12-17：_need 原来按「两腿全额名义」判（margin×lev），但第一腿只占 leg1_w%，
+        # 真实开仓敞口只有全额的三成。BARD 96.6u×6x=580u 被判超 386u，实际第一腿仅 174u。
+        # 组合限额改为按第一腿实际名义判；第二腿补仓前在 sim_settle 里再校验一次。
+        _l1w0 = h.get("plan_entry_leg1_pct")
+        _l1w0 = 50.0 if _l1w0 is None else float(_l1w0)
+        _l1w0 = max(0.0, min(100.0, _l1w0))
+        _need = (float(h.get("plan_margin_u") or 0.0) * float(h.get("plan_lev") or 1)
+                 * _l1w0 / 100.0)
         if gross_cap > 0 and eq_now > 0 and _need > 0:
             _gcap_u = eq_now * gross_cap / 100.0
             if gross_now + _need > _gcap_u + 1e-9:
@@ -6453,7 +6698,10 @@ def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
         _is_long = t["dir"] == "做多"
         _ema10 = _ema_series([float(b[4]) for b in bars], 10)
         # 挂单只挂 order_ttl_min 分钟，超时不成交就作废（和卡片上写的一致）
-        _ttl_ms = int(float(cfg["filters"].get("order_ttl_min", 60))) * 60_000
+        if t.get("sr_setup"):
+            _ttl_ms = int(float(cfg["filters"].get("sr_wait_ttl_min", 1440))) * 60_000
+        else:
+            _ttl_ms = int(float(cfg["filters"].get("order_ttl_min", 60))) * 60_000
         # 只扫「上次结算之后」的 K 线：止损上移后如果把历史整段重扫，
         # 早于上移时刻的老 K 线会把新止损打掉（HOOD 就这么在 71.4 的行情里
         # 按 68.98 的成本价"移动止盈"出场，白丢 3%）。
@@ -6479,7 +6727,12 @@ def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
                     # （CRCL 差 0.3% 没成交、错过 +11% 就是这么来的）。
                     # 做空的限价在现价上方，价格往下跑说明挂单根本没成交——老代码在这里按
                     # 「更低的收盘价」记账，等于凭空给空单一个更好的入场，成交率和收益都是虚的。
-                    _chase = float(cfg["filters"].get("entry_chase_pct", 0.2)) / 100.0 if _is_long else 0.0
+                    # 左侧二次试探单不许市价补：挂单价就是「我认的价格」，
+                    # 价格往上跑说明结构没被重新测试，这时候追进去等于又变成右侧追多
+                    # ——正是主人要避开的那件事。
+                    _chase = (0.0 if t.get("sr_setup")
+                              else (float(cfg["filters"].get("entry_chase_pct", 0.2)) / 100.0
+                                    if _is_long else 0.0))
                     _cl = float(bar[4])
                     _dev = (_cl / t["entry"] - 1) if _is_long else 0.0
                     if _chase > 0 and 0 < _dev <= _chase:
@@ -6503,16 +6756,43 @@ def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
                 _deep = float(_lg.get("px") or 0)
                 _hit2 = (_deep > 0) and ((lo <= _deep) if _is_long else (hi >= _deep))
                 if _hit2:
-                    _lg["filled"] = True
-                    _lg["filled_ts"] = _ts
-                    _w2 = float(_lg.get("w") or 0)
-                    _w1 = float(t.get("leg1_w") or (100.0 - _w2))
-                    _p1 = float(t.get("leg1_px") or t["entry"])
-                    t["entry"] = round((_p1 * _w1 + _deep * _w2) / max(1e-9, (_w1 + _w2)), 10)
-                    t["size"] = round(t["margin"] * t["lev"] / t["entry"], 8)   # 两腿到齐 = 满仓
-                    print(f"  [模拟补仓] {t['symbol']} {'回踩' if _is_long else '反抽'}到 "
-                          f"{fmt_price(_deep)} 补 {_w2:.0f}%，均价 {fmt_price(t['entry'])}")
-                    continue
+                    # 2026-12-17：第一腿已按「第一腿名义」过闸，第二腿补上会变成满仓，
+                    # 这里补一次组合限额校验——补了会超上限就不补，让这张腿自然过期。
+                    # 不能「先放进来再靠事后风控兜」，那样限额就形同虚设。
+                    _gcap2 = float(cfg["filters"].get("max_gross_notional_pct", 200.0))
+                    _scap2 = float(cfg["filters"].get("max_symbol_notional_pct", 40.0))
+                    _eq2 = float(led.get("equity") or 0.0)
+                    _full_nm = float(t.get("margin") or 0.0) * float(t.get("lev") or 1)
+                    _g_now = 0.0
+                    for _t9 in (led.get("trades") or []):
+                        if _t9.get("status") != "open" or _t9 is t:
+                            continue
+                        _fw9 = float(_t9.get("leg1_w") or 100.0)
+                        _lg9 = _t9.get("leg2") or {}
+                        if _lg9.get("filled"):
+                            _fw9 += float(_lg9.get("w") or 0.0)
+                        _g_now += (float(_t9.get("margin") or 0.0) * float(_t9.get("lev") or 1)
+                                   * max(0.0, _fw9) / 100.0
+                                   * float(_t9.get("remaining", 0.0)) / 100.0)
+                    _over2 = ""
+                    if _gcap2 > 0 and _eq2 > 0 and _g_now + _full_nm > _eq2 * _gcap2 / 100.0 + 1e-9:
+                        _over2 = f"总名义 {_g_now + _full_nm:.0f}u 超 {_eq2 * _gcap2 / 100.0:.0f}u"
+                    elif _scap2 > 0 and _eq2 > 0 and _full_nm > _eq2 * _scap2 / 100.0 + 1e-9:
+                        _over2 = f"单币名义 {_full_nm:.0f}u 超 {_eq2 * _scap2 / 100.0:.0f}u"
+                    if _over2:
+                        _lg["expired"] = True
+                        print(f"  [模拟补仓跳过] {t['symbol']} 补腿后{_over2}，只保留第一腿")
+                    else:
+                        _lg["filled"] = True
+                        _lg["filled_ts"] = _ts
+                        _w2 = float(_lg.get("w") or 0)
+                        _w1 = float(t.get("leg1_w") or (100.0 - _w2))
+                        _p1 = float(t.get("leg1_px") or t["entry"])
+                        t["entry"] = round((_p1 * _w1 + _deep * _w2) / max(1e-9, (_w1 + _w2)), 10)
+                        t["size"] = round(t["margin"] * t["lev"] / t["entry"], 8)   # 两腿到齐 = 满仓
+                        print(f"  [模拟补仓] {t['symbol']} {'回踩' if _is_long else '反抽'}到 "
+                              f"{fmt_price(_deep)} 补 {_w2:.0f}%，均价 {fmt_price(t['entry'])}")
+                        continue
                 # 2026-12-15：第二腿有效期按交易周期给（4h 单 4 小时、1d 单 24 小时…）。
                 # 旧口径统一 60 分，比价格走到结构位的时间还短——MEME 第二腿挂在 0.0003624，
                 # 过期后价格才跌到 0.0003551，等于白挂一张单。
@@ -6786,6 +7066,9 @@ def sim_open(hit: dict, cfg: dict, led: dict) -> dict | None:
         "cycle_span": hit.get("plan_cycle_span"),
         "max_hold_h": hit.get("plan_max_hold_h"),
         "leg2_ttl_min": hit.get("plan_leg2_ttl_min"),
+        # 2026-12-17 左侧二次试探通道开的单：整单挂结构位、无现价腿、不许市价补、
+        # 挂单有效期按 sr_wait_ttl_min 给（默认一天）
+        "sr_setup": bool(hit.get("_sr_setup")),
     }
     # 2026-12-15：不再设 tp_bounce（预测止盈出口已删）。
     # 反抽概率 ≥40% 现在只作为「第二腿挂不挂」的判断依据，不再用来提前平仓。
