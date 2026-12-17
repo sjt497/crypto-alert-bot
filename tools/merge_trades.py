@@ -44,10 +44,21 @@ def merge(local: dict, remote: dict) -> tuple[dict, int, int]:
     rmap = {str(t.get("id")): t for t in (remote.get("trades") or [])}
 
     kept_remote, added_local = 0, 0
+    # 人工修正标记：带这些字段的单不能按「本轮覆盖远端」处理。
+    # 实测：02:00 那轮 checkout 到的是修正前的快照，跑完把 OKBUSDT 的 3x 又写回 6x，
+    # 因为「同 id 用本轮版本」——本轮恰恰是旧数据。凡是标了修正的，一律以标注方为准。
+    FIX_KEYS = ("lev_fix", "recovered", "manual_fix")
     out: list[dict] = []
     for tid, rt in rmap.items():
         if tid in lmap:
-            out.append(lmap[tid])          # 本轮经手过 → 用本轮版本
+            lt = lmap[tid]
+            r_fix = any(rt.get(k) for k in FIX_KEYS)
+            l_fix = any(lt.get(k) for k in FIX_KEYS)
+            if r_fix and not l_fix:
+                out.append(rt)             # 远端带人工修正，本轮没有 → 保留修正版
+                print(f"  [合并] {tid} 保留远端修正版（本轮是旧快照）")
+            else:
+                out.append(lt)             # 本轮经手过 → 用本轮版本
         else:
             out.append(rt)                 # 本轮没看到 → 保留远端
             kept_remote += 1
