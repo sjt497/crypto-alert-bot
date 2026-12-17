@@ -292,6 +292,14 @@ DEFAULTS: dict[str, Any] = {
         # 12-15 当晚回踩 0.0649（假跌破 3.7%）直接扫掉，次日涨到 0.0838（+24%）。
         # 结构位止损 = 支撑/压力下方（上方）4%，故意给假跌破留空间。
         "sr_stop_buf_pct": 4.0,
+        # 左侧单杠杆上限（所有左侧单统一压到这里，不只是胜率不足的）。
+        # 左侧单没有右侧确认，唯一假设就是「这个位置破不了」；配 4% 结构位止损时
+        # 6x = 单笔亏 24% 保证金，比它的信号强度大得多。
+        "sr_lev_cap": 3,
+        # 单轮最多放行几个左侧单。实测 16 个币 → 单轮 22 分钟（cron 间隔 15 分钟，
+        # 持续积压跑不完）。6 个约 8 分钟，留出余量。超额的币本轮跳过、
+        # 结构位留到下一轮再看，不做「为了多抓一个把整轮跑崩」的事。
+        "sr_max_per_round": 6,
         # --- 宏观鹰鸽姿态（2026-12-12 主人要求：按重要消息动态调，不只看日历）---
         "macro_stance_enabled": True,
         "macro_stance_half_life_h": 72.0,   # 证据半衰期：一条讲话 3 天后权重剩一半
@@ -5983,7 +5991,15 @@ def assess_guru(hit: dict, cfg: dict) -> None:
         _stock_assess(hit, cfg)
 
     # 多尺度预测（10 个周期方向 + 关键位 + 把握度）：胜率在这里和预测绑定
-    assess_forecast(hit, cfg)
+    # 2026-12-17 左侧二次试探通道跳过这一步，两个理由：
+    #   ① 成本：它要拉 15m/1h/4h/1d 共 1700 根 K 线，是单币最贵的一步。左侧通道一轮
+    #      放行 16 个币，实测把单轮从 3 分钟拖到 22 分钟（cron 间隔 15 分钟，持续积压）。
+    #   ② 语义：预测里的「1w+1d 双反向 → 观望」是「逆大周期不做」的顺势逻辑，
+    #      而左侧单赌的是「这个位置破不了」——大周期反向时支撑位反而更容易被反复试探，
+    #      正是这条通道要找的形态。拿顺势闸卡逆势单，方向就拧了。
+    # 左侧单的方向由结构位定、胜率已豁免门槛、杠杆走 sr_lev_cap，不依赖预测。
+    if not hit.get("_sr_setup"):
+        assess_forecast(hit, cfg)
     # 庄家意图（派发/拉升概率 + 情绪温度）：折进胜率，派发过重直接放弃
     _apply_smart_money(hit, f)
     # 胜率、方向、长短期冲突都定了 → 这时才能算杠杆（= 最大杠杆 × 胜率档）和止损/止盈
@@ -9844,6 +9860,8 @@ def main() -> int:
         print(f"实时权益 {_led_eq:.2f}u → 单笔下单 {_led_eq * float(cfg['filters'].get('order_margin_pct', 10.0)) / 100.0:.1f}u")
     kept: list[dict] = []
     _rej: list[dict] = []          # 被妖币/股票前置筛选淘汰的，原因也要留痕
+    _sr_quota = max(0, int(cfg["filters"].get("sr_max_per_round", 6)))
+    _sr_used = 0
     for h in hits:
         h["btc"] = btc
         assess_security(h, cfg, market_map)
@@ -9857,6 +9875,18 @@ def main() -> int:
             _rej.append({"symbol": h["symbol"], "st_dir": h.get("st_dir"),
                          "winrate": h.get("winrate"), "_block": f"{_lab}淘汰：{why}"})
             continue
+        # 2026-12-17 限流：左侧通道一轮放行太多会把单轮耗时从 3 分钟拖到 22 分钟。
+        # 超额的本轮直接跳过（不打回原通道——它本来过不了 Vol/OI/控盘，回退等于多跑一遍
+        # 必然被淘汰的链路）。结构位不会因为跳过一轮就消失，下一轮还在。
+        if h.get("_sr_setup"):
+            if _sr_used >= _sr_quota:
+                print(f"  [{_lab}] 跳过 {h['symbol']}：左侧通道本轮已放行 {_sr_used} 个"
+                      f"（上限 {_sr_quota}），结构位留到下一轮")
+                _rej.append({"symbol": h["symbol"], "st_dir": h.get("st_dir"),
+                             "winrate": h.get("winrate"),
+                             "_block": f"左侧通道本轮满额（{_sr_quota}）"})
+                continue
+            _sr_used += 1
         print(f"  [{_lab}] 通过 {h['symbol']}：{why}")
         # 多周期庄家行为放在前置筛选之后：它要额外拉 1d K 线，
         # 被前置筛掉的标的不该为它多花一次请求（和「不过这一层后面都不跑」一致）
