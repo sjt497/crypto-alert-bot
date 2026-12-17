@@ -1308,13 +1308,14 @@
    "name": "ARK",
    "is_stock": false,
    "dir": "做多",
-   "entry": 0.1387,
+   "entry": 0.1377928,
    "leg1_px": 0.1387,
    "leg1_w": 30.0,
    "leg2": {
     "px": 0.137404,
     "w": 70.0,
-    "filled": false
+    "filled": true,
+    "filled_ts": 1797474600000
    },
    "stop": 0.1286984752,
    "stop0": 0.1286984752,
@@ -1323,7 +1324,7 @@
    "lev": 3,
    "gross_pct": 30.0,
    "margin": 96.6,
-   "size": 626.82047585,
+   "size": 2103.15778473,
    "tp_split": [
     30,
     40,
@@ -1354,9 +1355,9 @@
    "cycle_span": "10~24 小时",
    "max_hold_h": 24,
    "leg2_ttl_min": 240,
-   "last_bar_ts": 1797473700000,
+   "last_bar_ts": 1797474600000,
    "peak_px": 0.1436,
-   "last_px": 0.1402,
+   "last_px": 0.1373,
    "signs_skip": 1
   }
  ],
