@@ -2721,3 +2721,5 @@
 {"k": "CLUSDT|2026-12-17T19", "ts": "2026-12-17T19:10:10Z", "sym": "CLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 47% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "DASHUSDT|2026-12-17T19", "ts": "2026-12-17T19:10:10Z", "sym": "DASHUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.11，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "EDENUSDT|2026-12-17T19", "ts": "2026-12-17T19:10:10Z", "sym": "EDENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 100%，0.873× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "CAPUSDT|2026-12-17T19", "ts": "2026-12-17T19:22:38Z", "sym": "CAPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 91%（自身 30 日中位 99%，0.915× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "AKEUSDT|2026-12-17T19", "ts": "2026-12-17T19:22:38Z", "sym": "AKEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.48，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
