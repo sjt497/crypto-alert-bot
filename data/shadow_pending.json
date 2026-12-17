@@ -2202,5 +2202,27 @@
   "h": 8,
   "due": "2026-12-17T08:45:00Z",
   "ret": null
+ },
+ "GRVTUSDT|oversold_bounce|1797489900000": {
+  "sym": "GRVTUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.12534,
+  "ts": "2026-12-17T07:08:54Z",
+  "h": 8,
+  "due": "2026-12-17T09:00:00Z",
+  "ret": null
+ },
+ "BASEDUSDT|ema_stack_up|1797489900000": {
+  "sym": "BASEDUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.05851,
+  "ts": "2026-12-17T07:10:21Z",
+  "h": 8,
+  "due": "2026-12-17T09:00:00Z",
+  "ret": null
  }
 }
