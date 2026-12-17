@@ -1355,7 +1355,7 @@
    "cycle_span": "10~24 小时",
    "max_hold_h": 24,
    "leg2_ttl_min": 240,
-   "last_bar_ts": 1797503400000,
+   "last_bar_ts": 1797504300000,
    "peak_px": 0.1436,
    "last_px": 0.1352,
    "signs_skip": 1
