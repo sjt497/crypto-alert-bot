@@ -1357,7 +1357,7 @@
    "leg2_ttl_min": 240,
    "last_bar_ts": 1797529500000,
    "peak_px": 0.1436,
-   "last_px": 0.1348,
+   "last_px": 0.1351,
    "signs_skip": 1
   },
   {
@@ -1375,10 +1375,10 @@
    "stop0": 85.10015800000001,
    "tp1": 76.213737655,
    "tp2": 71.72143123750001,
-   "lev": 3,
-   "gross_pct": 30.0,
+   "lev": 6,
+   "gross_pct": 60.0,
    "margin": 96.6,
-   "size": 3.54161505,
+   "size": 7.08323009,
    "tp_split": [
     30,
     40,
@@ -1410,8 +1410,7 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 1440,
    "sr_setup": true,
-   "last_bar_ts": 1797529500000,
-   "lev_fix": "2026-12-18 修正：旧代码遗留 6x（当时 sr_lev_cap 只对胜率不足的单生效），改为左侧单统一 3x"
+   "last_bar_ts": 1797529500000
   },
   {
    "id": "NEARUSDT-20261218T0110",
@@ -1521,7 +1520,7 @@
    "sr_setup": false,
    "last_bar_ts": 1797529500000,
    "peak_px": 269.82,
-   "last_px": 268.3
+   "last_px": 268.92
   }
  ],
  "stats": {
