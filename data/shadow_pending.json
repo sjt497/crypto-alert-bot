@@ -2413,7 +2413,9 @@
   "ts": "2026-12-17T09:42:00Z",
   "h": 12,
   "due": "2026-12-17T12:30:00Z",
-  "ret": null
+  "ret": 1.07,
+  "hit": true,
+  "px_due": 18.318
  },
  "MUUSDT|ema_stack_up|1797498900000": {
   "sym": "MUUSDT",
@@ -2437,7 +2439,9 @@
   "ts": "2026-12-17T09:42:53Z",
   "h": 12,
   "due": "2026-12-17T12:30:00Z",
-  "ret": null
+  "ret": -0.492,
+  "hit": false,
+  "px_due": 824.53
  },
  "AVGOUSDT|ema_stack_up|1797498900000": {
   "sym": "AVGOUSDT",
@@ -2461,7 +2465,9 @@
   "ts": "2026-12-17T09:43:04Z",
   "h": 12,
   "due": "2026-12-17T12:30:00Z",
-  "ret": null
+  "ret": 0.34,
+  "hit": true,
+  "px_due": 368.79
  },
  "MRVLUSDT|ema_stack_up|1797498900000": {
   "sym": "MRVLUSDT",
@@ -2535,7 +2541,9 @@
   "ts": "2026-12-17T10:51:17Z",
   "h": 8,
   "due": "2026-12-17T12:45:00Z",
-  "ret": null
+  "ret": -0.963,
+  "hit": false,
+  "px_due": 0.013057
  },
  "WOOUSDT|break_20h|1797503400000": {
   "sym": "WOOUSDT",
@@ -2557,7 +2565,9 @@
   "ts": "2026-12-17T10:52:48Z",
   "h": 8,
   "due": "2026-12-17T12:45:00Z",
-  "ret": null
+  "ret": 0.647,
+  "hit": true,
+  "px_due": 57.59
  },
  "MSTRUSDT|break_20h|1797503400000": {
   "sym": "MSTRUSDT",
@@ -2579,7 +2589,9 @@
   "ts": "2026-12-17T10:53:30Z",
   "h": 8,
   "due": "2026-12-17T12:45:00Z",
-  "ret": null
+  "ret": -1.615,
+  "hit": false,
+  "px_due": 0.05421
  },
  "BASEDUSDT|ema_stack_dn|1797508800000": {
   "sym": "BASEDUSDT",
@@ -2601,6 +2613,17 @@
   "ts": "2026-12-17T12:24:19Z",
   "h": 8,
   "due": "2026-12-17T14:15:00Z",
+  "ret": null
+ },
+ "BASEDUSDT|oversold_bounce|1797510600000": {
+  "sym": "BASEDUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.05392,
+  "ts": "2026-12-17T12:49:13Z",
+  "h": 8,
+  "due": "2026-12-17T14:45:00Z",
   "ret": null
  }
 }
