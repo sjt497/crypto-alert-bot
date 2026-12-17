@@ -2858,3 +2858,8 @@
 {"k": "CLUSDT|2026-12-17T23", "ts": "2026-12-17T23:02:21Z", "sym": "CLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 48% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "SKHYUSDT|2026-12-17T23", "ts": "2026-12-17T23:02:21Z", "sym": "SKHYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 4.0（基线 2.76，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "EGLDUSDT|2026-12-17T23", "ts": "2026-12-17T23:13:24Z", "sym": "EGLDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 85%（自身 30 日中位 99%，0.851× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "XLMUSDT|2026-12-17T23", "ts": "2026-12-17T23:35:36Z", "sym": "XLMUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 72, "block": "左侧做空挂单已有 4 笔（上限 4），等回踩消化完再挂"}
+{"k": "TAOUSDT|2026-12-17T23", "ts": "2026-12-17T23:35:36Z", "sym": "TAOUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 82, "block": "左侧做空挂单已有 4 笔（上限 4），等回踩消化完再挂"}
+{"k": "OKBUSDT|2026-12-17T23", "ts": "2026-12-17T23:35:36Z", "sym": "OKBUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 82, "block": "左侧做空挂单已有 4 笔（上限 4），等回踩消化完再挂"}
+{"k": "AKEUSDT|2026-12-17T23", "ts": "2026-12-17T23:35:36Z", "sym": "AKEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.48，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ORCLUSDT|2026-12-17T23", "ts": "2026-12-17T23:35:36Z", "sym": "ORCLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股盘后（美东 18:27），只管理已有仓位不新开，不新开仓"}
