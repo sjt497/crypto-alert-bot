@@ -2489,5 +2489,16 @@
   "h": 8,
   "due": "2026-12-17T12:00:00Z",
   "ret": null
+ },
+ "BASEDUSDT|oversold_bounce|1797502500000": {
+  "sym": "BASEDUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.05495,
+  "ts": "2026-12-17T10:40:31Z",
+  "h": 8,
+  "due": "2026-12-17T12:30:00Z",
+  "ret": null
  }
 }
