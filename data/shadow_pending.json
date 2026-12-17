@@ -2179,9 +2179,9 @@
   "ts": "2026-12-17T05:43:06Z",
   "h": 8,
   "due": "2026-12-17T07:30:00Z",
-  "ret": -1.671,
+  "ret": -2.074,
   "hit": false,
-  "px_due": 0.07824
+  "px_due": 0.07792
  },
  "ARKUSDT|oversold_bounce|1797485400000": {
   "sym": "ARKUSDT",
@@ -2192,7 +2192,9 @@
   "ts": "2026-12-17T05:57:14Z",
   "h": 8,
   "due": "2026-12-17T07:45:00Z",
-  "ret": null
+  "ret": -0.818,
+  "hit": false,
+  "px_due": 0.1333
  },
  "GRVTUSDT|oversold_bounce|1797489000000": {
   "sym": "GRVTUSDT",
