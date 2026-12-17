@@ -3,34 +3,34 @@
   "ema_stack_dn": {
    "n": 36,
    "hits": 19,
-   "ret_sum": -30.3478,
+   "ret_sum": -30.2366,
    "long_n": 0,
    "short_n": 36
   },
   "ema_stack_up": {
    "n": 75,
    "hits": 27,
-   "ret_sum": -19.2071,
+   "ret_sum": -19.0213,
    "long_n": 75,
    "short_n": 0
   },
   "break_20h": {
    "n": 59,
    "hits": 22,
-   "ret_sum": -14.5629,
+   "ret_sum": -14.4155,
    "long_n": 59,
    "short_n": 0
   },
   "oversold_bounce": {
-   "n": 32,
-   "hits": 10,
-   "ret_sum": 11.6165,
-   "long_n": 32,
+   "n": 33,
+   "hits": 11,
+   "ret_sum": 12.1543,
+   "long_n": 33,
    "short_n": 0
   }
  },
  "all": {
-  "n": 202,
-  "ret_sum": -52.5013
+  "n": 203,
+  "ret_sum": -51.5191
  }
 }
