@@ -2140,7 +2140,9 @@
   "ts": "2026-12-17T04:30:39Z",
   "h": 8,
   "due": "2026-12-17T06:30:00Z",
-  "ret": null
+  "ret": -1.334,
+  "hit": false,
+  "px_due": 0.1331
  },
  "BARDUSDT|ema_stack_up|1797481800000": {
   "sym": "BARDUSDT",
@@ -2184,28 +2186,6 @@
   "ts": "2026-12-17T05:57:14Z",
   "h": 8,
   "due": "2026-12-17T07:45:00Z",
-  "ret": null
- },
- "BARDUSDT|ema_stack_up|1797487200000": {
-  "sym": "BARDUSDT",
-  "f": "ema_stack_up",
-  "dir": "多",
-  "score": 2.0,
-  "px": 0.07754,
-  "ts": "2026-12-17T06:26:08Z",
-  "h": 8,
-  "due": "2026-12-17T08:15:00Z",
-  "ret": null
- },
- "CFXUSDT|ema_stack_dn|1797487200000": {
-  "sym": "CFXUSDT",
-  "f": "ema_stack_dn",
-  "dir": "空",
-  "score": -2.0,
-  "px": 0.03162,
-  "ts": "2026-12-17T06:27:45Z",
-  "h": 8,
-  "due": "2026-12-17T08:15:00Z",
   "ret": null
  }
 }
