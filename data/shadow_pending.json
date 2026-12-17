@@ -3157,5 +3157,16 @@
   "ret": 15.278,
   "hit": true,
   "px_due": 0.09356
+ },
+ "MRNAUSDT|oversold_bounce|1797537600000": {
+  "sym": "MRNAUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 253.53,
+  "ts": "2026-12-17T20:19:24Z",
+  "h": 8,
+  "due": "2026-12-17T22:15:00Z",
+  "ret": null
  }
 }
