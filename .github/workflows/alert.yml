@@ -83,6 +83,18 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      # 2026-12-17 修「并发轮次互相覆盖账本」：actions/checkout 默认用「触发时刻的 SHA」，
+      # 不是「job 开始时刻的 main」。实测：17:31 触发的 run 在 17:33 才开始跑，
+      # 它 checkout 到的是 17:31 的账本（ARK+OKB），跑 13 分钟后整份覆盖写回，
+      # 把 17:33 那轮开出的 BASEDUSDT 和 PEPEUSDT 两笔直接抹掉（账本里凭空消失）。
+      # concurrency 保证了不并发，但保证不了「拿到的账本是最新的」。
+      # 这里在跑之前强制对齐到最新 main，把 13 分钟的账本滞后窗口消掉。
+      - name: Sync latest state
+        run: |
+          git fetch origin main
+          git reset --hard FETCH_HEAD
+          echo "已对齐 main: $(git log --oneline -1)"
+
       - name: Run monitor
         env:
           MACRO_NOTE: ${{ github.event.inputs.macro_note }}
@@ -138,6 +150,19 @@ jobs:
           # 现在改成整份覆盖：撤掉本地提交 → HEAD 对齐远端最新 → 用本轮整份状态文件重新提交。
           git fetch origin main || true
           git reset --mixed FETCH_HEAD || true
+          # 2026-12-17 兜底：整份覆盖前先按 id 合并远端账本。
+          # 上面「Sync latest state」已经把滞后窗口压到最小，但一轮要跑 10~14 分钟，
+          # 这期间若另一轮抢先提交（新开单/结算），整份覆盖仍会把它抹掉。
+          # 实测事故：17:33 那轮开的 BASEDUSDT + PEPEUSDT 被 17:45 那轮整份覆盖，账本里凭空消失。
+          # 合并规则见 tools/merge_trades.py：远端独有的一律保留、同币重复开仓标 canceled_dup。
+          git show FETCH_HEAD:data/sim_trades.json > /tmp/remote_trades.json 2>/dev/null || true
+          if [ -s /tmp/remote_trades.json ]; then
+            # 脚本返回 0 才代表它真的写好了合并结果；非 0（解析失败/文件缺失）时
+            # 保留本轮账本原样，宁可少救几单，也不能拿远端旧版抹掉本轮新开单。
+            if python tools/merge_trades.py data/sim_trades.json /tmp/remote_trades.json; then
+              cp /tmp/remote_trades.json data/sim_trades.json
+            fi
+          fi
           # 注意：两段 git add 的列表必须一致——reset --mixed 会撤掉第一次暂存，
           # 第二段漏掉的路径 = 这轮白算（2026-12-15 基线库就栽在这里，跑完 11 个币全丢）
           for p in state.json data/runs.jsonl data/sim_trades.json data/pending.json data/attrib.json data/tuned.json data/macro.json data/symbol_tuned.json data/orders_audit.jsonl data/manual_notice.json data/blocks.jsonl data/block_audit.json data/fc_pending.json data/fc_audit.json data/fc_tuned.json data/shadow_pending.json data/shadow_stats.json data/voi_base.json data/ctrl_base.json; do
