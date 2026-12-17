@@ -4844,6 +4844,16 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
     # 「二次探底不破」这个判断本身就规定了「破了就是错」，所以止损只能放在
     # 「再破一次就真坏了」的位置——支撑/压力外侧留 sr_stop_buf_pct 的假跌破空间。
     if hit.get("_sr_setup"):
+        # 杠杆也要统一压到结构单上限。止损既然锚在结构位（破位就走），仓位就不该按
+        # 「右侧追进去有多确定」来给——OKB 那笔胜率够门槛，走了原逻辑 6x，配 4% 结构位
+        # 止损等于单笔亏 24% 保证金，比它的信号强度大得多。左侧单没有右侧确认，
+        # 唯一的假设就是「这个位置破不了」，容错空间本来就窄，杠杆必须压住。
+        _cap0 = max(1, int(f.get("sr_lev_cap", 3)))
+        if int(lev) > _cap0:
+            print(f"  [左侧通道] {hit.get('symbol')} 杠杆 {lev}x→{_cap0}x"
+                  f"（结构单无右侧确认，压到上限）")
+            lev = _cap0
+            hit["plan_lev"] = lev
         _srbuf = max(float(f.get("sr_stop_buf_pct", 4.0)), 1.5 * atr15_pct)
         _osr, _otr = stop_pct, tp1_pct
         stop_pct = round(min(_srbuf, 12.0), 2)
@@ -6422,13 +6432,18 @@ def select_push(fresh: list[dict], cfg: dict, led: dict, state: dict,
                 h["_sym_tag"] = "重复"
         _wrf = wr_floor + float(_pol.get("wr_bonus") or 0) + (
             _flip_add if h.get("_sym_tag") == "反手" else (_rep_add if h.get("_sym_tag") == "重复" else 0))
-        if float(h.get("winrate") or 0) < _wrf:
+        # 2026-12-17 左侧二次试探通道：胜率门槛在这里也要豁免。
+        # 上面主循环已经放过一批，但排队池（_pick）还会按胜率再卡一次——
+        # 实测第二轮 12 个左侧单全部倒在「胜率 69% < 该币门槛 70%」，
+        # 通道白打通。左侧单的赔率由结构位固定（止损锚结构位外 4%、目标 1.71R），
+        # 不靠胜率定仓位，这里统一放行。
+        if float(h.get("winrate") or 0) < _wrf and not h.get("_sr_setup"):
             h["_block"] = (f"胜率 {h.get('winrate', 0)}% < 该币门槛 {_wrf:.0f}%"
                            f"{'（' + _tag + '）' if _tag else ''}")
             queued.append(h)
             print(f"  排队待入 {_sym}（{d} 胜率 {h.get('winrate', 0)}%）：{h['_block']}")
             continue
-        if float(h.get("winrate") or 0) < wr_floor:
+        if float(h.get("winrate") or 0) < wr_floor and not h.get("_sr_setup"):
             h["_block"] = f"排队：低于回撤档门槛 {wr_floor:.0f}%"
             queued.append(h)
             print(f"  排队待入 {h['symbol']}（{d} 胜率 {h.get('winrate', 0)}%）：低于回撤档门槛 {wr_floor:.0f}%")
