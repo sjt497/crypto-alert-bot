@@ -2172,5 +2172,16 @@
   "h": 8,
   "due": "2026-12-17T07:30:00Z",
   "ret": null
+ },
+ "ARKUSDT|oversold_bounce|1797485400000": {
+  "sym": "ARKUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.1344,
+  "ts": "2026-12-17T05:57:14Z",
+  "h": 8,
+  "due": "2026-12-17T07:45:00Z",
+  "ret": null
  }
 }
