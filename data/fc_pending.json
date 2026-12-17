@@ -6719,26 +6719,6 @@
    "macro": -13.0
   }
  },
- "ARKUSDT|4h": {
-  "sym": "ARKUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 68,
-  "px": 0.1345,
-  "ts": "2026-12-17T04:06:36Z",
-  "due": "2026-12-17T08:06:39Z",
-  "cap": false,
-  "factors": {
-   "mom": -23.4,
-   "ma": 100.0,
-   "vol": 12.3,
-   "oi": 10.9,
-   "news": 18.0,
-   "btc": 67.9,
-   "fund": 70.0,
-   "macro": -9.0
-  }
- },
  "BARDUSDT|3d": {
   "sym": "BARDUSDT",
   "tf": "3d",
@@ -6956,26 +6936,6 @@
    "news": 0.0,
    "btc": 29.3,
    "fund": -4.0,
-   "macro": -8.7
-  }
- },
- "BARDUSDT|15m": {
-  "sym": "BARDUSDT",
-  "tf": "15m",
-  "dir": "震荡",
-  "conf": 51,
-  "px": 0.07824,
-  "ts": "2026-12-17T07:39:11Z",
-  "due": "2026-12-17T07:54:09Z",
-  "cap": false,
-  "factors": {
-   "mom": -10.1,
-   "ma": 26.1,
-   "vol": 16.1,
-   "oi": 24.6,
-   "news": 0.0,
-   "btc": 29.4,
-   "fund": 70.0,
    "macro": -8.7
   }
  },
