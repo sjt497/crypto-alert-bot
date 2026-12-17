@@ -1355,7 +1355,7 @@
    "cycle_span": "10~24 小时",
    "max_hold_h": 24,
    "leg2_ttl_min": 240,
-   "last_bar_ts": 1797531300000,
+   "last_bar_ts": 1797532200000,
    "peak_px": 0.1436,
    "last_px": 0.1345,
    "signs_skip": 1
@@ -1410,7 +1410,7 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 1440,
    "sr_setup": true,
-   "last_bar_ts": 1797531300000
+   "last_bar_ts": 1797532200000
   },
   {
    "id": "NEARUSDT-20261218T0110",
@@ -1462,7 +1462,7 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 1440,
    "sr_setup": true,
-   "last_bar_ts": 1797531300000
+   "last_bar_ts": 1797532200000
   },
   {
    "id": "MRNAUSDT-20261218T0137",
@@ -1471,13 +1471,14 @@
    "name": "MRNA",
    "is_stock": false,
    "dir": "做多",
-   "entry": 271.17,
+   "entry": 266.029144,
    "leg1_px": 271.17,
    "leg1_w": 30.0,
    "leg2": {
     "px": 263.82592,
     "w": 70.0,
-    "filled": false
+    "filled": true,
+    "filled_ts": 1797532200000
    },
    "stop": 222.66639352800001,
    "stop0": 222.66639352800001,
@@ -1486,7 +1487,7 @@
    "lev": 3,
    "gross_pct": 30.0,
    "margin": 96.6,
-   "size": 0.32061069,
+   "size": 1.08935433,
    "tp_split": [
     30,
     40,
@@ -1518,9 +1519,9 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 240,
    "sr_setup": false,
-   "last_bar_ts": 1797531300000,
+   "last_bar_ts": 1797532200000,
    "peak_px": 270.52,
-   "last_px": 268.9
+   "last_px": 263.37
   },
   {
    "id": "CHIPUSDT-20261218T0222",
@@ -1556,6 +1557,58 @@
    "pnl": 0.0,
    "stage": "潜伏期",
    "winrate": 71,
+   "hold": "1D",
+   "fc": {
+    "key": null,
+    "dir": null,
+    "conf": null,
+    "bounce": null,
+    "sup": null,
+    "res": null
+   },
+   "tf_class": null,
+   "eta_tp1": null,
+   "plan_cycle": "4h",
+   "cycle_span": "10~24 小时",
+   "max_hold_h": 24,
+   "leg2_ttl_min": 1440,
+   "sr_setup": true,
+   "last_bar_ts": 1797532200000
+  },
+  {
+   "id": "PUMPUSDT-20261218T0243",
+   "symbol": "PUMPUSDT",
+   "base": "PUMP",
+   "name": "Pump.fun",
+   "is_stock": false,
+   "dir": "做空",
+   "entry": 0.0026240580000000003,
+   "leg1_px": 0.002624058,
+   "leg1_w": 0.0,
+   "leg2": null,
+   "stop": 0.0027290203200000004,
+   "stop0": 0.0027290203200000004,
+   "tp1": 0.0024440476212000003,
+   "tp2": 0.0022999868370000005,
+   "lev": 2,
+   "gross_pct": 20.0,
+   "margin": 96.6,
+   "size": 73626.42136721,
+   "tp_split": [
+    30,
+    40,
+    30
+   ],
+   "remaining": 100.0,
+   "opened_at": "2026-12-18T02:43:24+08:00",
+   "opened_ts": 1797533004853,
+   "status": "open",
+   "filled": false,
+   "filled_at": null,
+   "fills": [],
+   "pnl": 0.0,
+   "stage": "潜伏期",
+   "winrate": 69,
    "hold": "1D",
    "fc": {
     "key": null,
