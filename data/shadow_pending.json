@@ -3128,7 +3128,9 @@
   "ts": "2026-12-17T17:34:02Z",
   "h": 8,
   "due": "2026-12-17T19:30:00Z",
-  "ret": null
+  "ret": 16.334,
+  "hit": false,
+  "px_due": 0.09259
  },
  "CAPUSDT|ema_stack_dn|1797528600000": {
   "sym": "CAPUSDT",
