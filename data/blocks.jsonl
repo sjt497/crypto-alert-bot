@@ -2823,3 +2823,9 @@
 {"k": "CLUSDT|2026-12-17T22", "ts": "2026-12-17T22:07:48Z", "sym": "CLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 48% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "SKDDUSDT|2026-12-17T22", "ts": "2026-12-17T22:17:55Z", "sym": "SKDDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.63，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "KORUUSDT|2026-12-17T22", "ts": "2026-12-17T22:17:55Z", "sym": "KORUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4（基线 0.73，1.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "PEPEUSDT|2026-12-17T22", "ts": "2026-12-17T22:50:54Z", "sym": "PEPEUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 75, "block": "左侧做空挂单已有 4 笔（上限 4），等回踩消化完再挂"}
+{"k": "AEONUSDT|2026-12-17T22", "ts": "2026-12-17T22:50:54Z", "sym": "AEONUSDT", "dir": "观望", "dir_raw": "做空", "fc": null, "wr": 66, "block": "观望：胜率 66% 不到 70%，没有止损档，不做"}
+{"k": "ASTERUSDT|2026-12-17T22", "ts": "2026-12-17T22:50:54Z", "sym": "ASTERUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 67, "block": "左侧做空挂单已有 4 笔（上限 4），等回踩消化完再挂"}
+{"k": "UNIUSDT|2026-12-17T22", "ts": "2026-12-17T22:50:54Z", "sym": "UNIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.45，1.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SOLUSDT|2026-12-17T22", "ts": "2026-12-17T22:50:54Z", "sym": "SOLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.45，1.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "EWYUSDT|2026-12-17T22", "ts": "2026-12-17T22:50:54Z", "sym": "EWYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 1.55，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
