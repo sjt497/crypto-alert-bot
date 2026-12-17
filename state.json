@@ -1,11 +1,5 @@
 {
   "pushed": {},
   "sim_daily_date": "2026-12-17",
-  "queue": {
-    "BASEDUSDT": {
-      "dir": "做多",
-      "wr": 74,
-      "ts": 1797497429.5521832
-    }
-  }
+  "queue": {}
 }
