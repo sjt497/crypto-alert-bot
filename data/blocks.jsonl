@@ -2281,5 +2281,19 @@
 {"k": "FLOKIUSDT|2026-12-17T07", "ts": "2026-12-17T07:19:52Z", "sym": "FLOKIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 11.8（基线 4.00，3.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "CHIPUSDT|2026-12-17T07", "ts": "2026-12-17T07:34:29Z", "sym": "CHIPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.51，1.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "AEONUSDT|2026-12-17T07", "ts": "2026-12-17T07:34:29Z", "sym": "AEONUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 94%（自身 30 日中位 100%，0.944× < 0.95× —— 控盘相对下降，庄家在撤）"}
-{"k": "CLOUSDT|2026-12-17T07", "ts": "2026-12-17T07:59:43Z", "sym": "CLOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 79%（自身 30 日中位 99%，0.799× < 0.95× —— 控盘相对下降，庄家在撤）"}
-{"k": "ATUSDT|2026-12-17T07", "ts": "2026-12-17T07:59:43Z", "sym": "ATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.9（基线 1.70，1.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "POWERUSDT|2026-12-17T07", "ts": "2026-12-17T07:48:50Z", "sym": "POWERUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 84%（自身 30 日中位 97%，0.869× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "CFXUSDT|2026-12-17T08", "ts": "2026-12-17T08:10:30Z", "sym": "CFXUSDT", "dir": "观望", "dir_raw": "做空", "fc": null, "wr": 60, "block": "观望：胜率 60% 不到 70%，没有止损档，不做"}
+{"k": "WOOUSDT|2026-12-17T08", "ts": "2026-12-17T08:10:30Z", "sym": "WOOUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 55, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
+{"k": "GRVTUSDT|2026-12-17T08", "ts": "2026-12-17T08:10:30Z", "sym": "GRVTUSDT", "dir": "观望", "dir_raw": "做空", "fc": null, "wr": 65, "block": "观望：胜率 65% 不到 70%，没有止损档，不做"}
+{"k": "BASEDUSDT|2026-12-17T08", "ts": "2026-12-17T08:10:30Z", "sym": "BASEDUSDT", "dir": "做多", "dir_raw": "做空", "fc": null, "wr": 78, "block": "排队：BASEDUSDT 名义敞口 386u 超上限 386u（40% 权益）"}
+{"k": "UPUSDT|2026-12-17T08", "ts": "2026-12-17T08:10:30Z", "sym": "UPUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 45, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
+{"k": "EDENUSDT|2026-12-17T08", "ts": "2026-12-17T08:10:30Z", "sym": "EDENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 86%（自身 30 日中位 100%，0.859× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "FRAXUSDT|2026-12-17T08", "ts": "2026-12-17T08:10:30Z", "sym": "FRAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 100%，0.865× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "OUSDT|2026-12-17T08", "ts": "2026-12-17T08:10:30Z", "sym": "OUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 94%，0.927× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "CASHCATUSDT|2026-12-17T08", "ts": "2026-12-17T08:10:30Z", "sym": "CASHCATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.12，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "WLDUSDT|2026-12-17T08", "ts": "2026-12-17T08:10:30Z", "sym": "WLDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.4（基线 0.58，4.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MMTUSDT|2026-12-17T08", "ts": "2026-12-17T08:10:30Z", "sym": "MMTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 2.23，0.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "LINKUSDT|2026-12-17T08", "ts": "2026-12-17T08:10:30Z", "sym": "LINKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 13% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "ZHIPUUSDT|2026-12-17T08", "ts": "2026-12-17T08:10:30Z", "sym": "ZHIPUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 1.13，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "XRPUSDT|2026-12-17T08", "ts": "2026-12-17T08:10:30Z", "sym": "XRPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 14% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "CHIPUSDT|2026-12-17T08", "ts": "2026-12-17T08:10:30Z", "sym": "CHIPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.51，1.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
