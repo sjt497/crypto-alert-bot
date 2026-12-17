@@ -5799,26 +5799,6 @@
    "macro": -13.8
   }
  },
- "TRUTHUSDT|1d": {
-  "sym": "TRUTHUSDT",
-  "tf": "1d",
-  "dir": "看空",
-  "conf": 65,
-  "px": 0.007396,
-  "ts": "2026-12-16T19:58:28Z",
-  "due": "2026-12-17T19:58:28Z",
-  "cap": false,
-  "factors": {
-   "mom": -58.8,
-   "ma": -100.0,
-   "vol": -60.0,
-   "oi": 1.7,
-   "news": 0.0,
-   "btc": 18.7,
-   "fund": -8.4,
-   "macro": -13.3
-  }
- },
  "UPUSDT|1d": {
   "sym": "UPUSDT",
   "tf": "1d",
@@ -7739,26 +7719,6 @@
    "macro": -8.1
   }
  },
- "SUIUSDT|4h": {
-  "sym": "SUIUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 47,
-  "px": 0.5655,
-  "ts": "2026-12-17T15:54:22Z",
-  "due": "2026-12-17T19:54:25Z",
-  "cap": false,
-  "factors": {
-   "mom": 71.4,
-   "ma": 0.0,
-   "vol": 1.8,
-   "oi": -5.5,
-   "news": 0.0,
-   "btc": 60.2,
-   "fund": 0.3,
-   "macro": -8.1
-  }
- },
  "SUIUSDT|1d": {
   "sym": "SUIUSDT",
   "tf": "1d",
@@ -7896,26 +7856,6 @@
    "news": 0.0,
    "btc": 60.2,
    "fund": 0.3,
-   "macro": -8.1
-  }
- },
- "CRVUSDT|4h": {
-  "sym": "CRVUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 48,
-  "px": 0.1306,
-  "ts": "2026-12-17T15:54:27Z",
-  "due": "2026-12-17T19:54:30Z",
-  "cap": false,
-  "factors": {
-   "mom": 66.4,
-   "ma": 14.3,
-   "vol": -10.1,
-   "oi": -45.7,
-   "news": 0.0,
-   "btc": 60.2,
-   "fund": -4.0,
    "macro": -8.1
   }
  },
@@ -8059,26 +7999,6 @@
    "macro": -8.1
   }
  },
- "HBARUSDT|4h": {
-  "sym": "HBARUSDT",
-  "tf": "4h",
-  "dir": "震荡",
-  "conf": 40,
-  "px": 0.04692,
-  "ts": "2026-12-17T15:55:38Z",
-  "due": "2026-12-17T19:55:41Z",
-  "cap": false,
-  "factors": {
-   "mom": 57.3,
-   "ma": -58.9,
-   "vol": -7.3,
-   "oi": 0.6,
-   "news": 0.0,
-   "btc": 60.2,
-   "fund": 0.7,
-   "macro": -8.1
-  }
- },
  "HBARUSDT|1d": {
   "sym": "HBARUSDT",
   "tf": "1d",
@@ -8216,26 +8136,6 @@
    "news": 0.0,
    "btc": 60.2,
    "fund": 0.7,
-   "macro": -8.1
-  }
- },
- "ICPUSDT|4h": {
-  "sym": "ICPUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 50,
-  "px": 1.462,
-  "ts": "2026-12-17T15:55:45Z",
-  "due": "2026-12-17T19:55:48Z",
-  "cap": false,
-  "factors": {
-   "mom": 18.3,
-   "ma": 0.0,
-   "vol": 6.5,
-   "oi": 6.8,
-   "news": 0.0,
-   "btc": 60.2,
-   "fund": -1.8,
    "macro": -8.1
   }
  },
@@ -8379,26 +8279,6 @@
    "macro": -8.1
   }
  },
- "VIRTUALUSDT|4h": {
-  "sym": "VIRTUALUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 55,
-  "px": 0.2704,
-  "ts": "2026-12-17T15:57:07Z",
-  "due": "2026-12-17T19:57:10Z",
-  "cap": false,
-  "factors": {
-   "mom": 75.9,
-   "ma": 9.6,
-   "vol": -8.5,
-   "oi": -9.0,
-   "news": 18.0,
-   "btc": 60.2,
-   "fund": -2.0,
-   "macro": -8.1
-  }
- },
  "VIRTUALUSDT|1d": {
   "sym": "VIRTUALUSDT",
   "tf": "1d",
@@ -8539,26 +8419,6 @@
    "macro": -8.1
   }
  },
- "SHIBUSDT|4h": {
-  "sym": "SHIBUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 52,
-  "px": 3.217e-06,
-  "ts": "2026-12-17T15:57:21Z",
-  "due": "2026-12-17T19:57:24Z",
-  "cap": false,
-  "factors": {
-   "mom": 51.8,
-   "ma": 5.1,
-   "vol": 12.4,
-   "oi": -19.2,
-   "news": 0.0,
-   "btc": 60.2,
-   "fund": -3.2,
-   "macro": -8.1
-  }
- },
  "SHIBUSDT|1d": {
   "sym": "SHIBUSDT",
   "tf": "1d",
@@ -8696,26 +8556,6 @@
    "news": 0.0,
    "btc": 60.2,
    "fund": -3.2,
-   "macro": -8.1
-  }
- },
- "CHIPUSDT|4h": {
-  "sym": "CHIPUSDT",
-  "tf": "4h",
-  "dir": "看空",
-  "conf": 47,
-  "px": 0.01716,
-  "ts": "2026-12-17T15:57:27Z",
-  "due": "2026-12-17T19:57:30Z",
-  "cap": false,
-  "factors": {
-   "mom": 23.5,
-   "ma": -100.0,
-   "vol": 55.2,
-   "oi": -43.2,
-   "news": 18.0,
-   "btc": 60.2,
-   "fund": -2.0,
    "macro": -8.1
   }
  },
@@ -9884,15 +9724,15 @@
   "tf": "15m",
   "dir": "看空",
   "conf": 53,
-  "px": 251.59,
-  "ts": "2026-12-17T20:10:05Z",
-  "due": "2026-12-17T20:25:04Z",
+  "px": 247.69,
+  "ts": "2026-12-17T20:28:31Z",
+  "due": "2026-12-17T20:43:30Z",
   "cap": false,
   "factors": {
-   "mom": -77.2,
-   "ma": -28.1,
-   "vol": 18.0,
-   "oi": 6.6,
+   "mom": -77.4,
+   "ma": -31.3,
+   "vol": 17.7,
+   "oi": 4.7,
    "news": 0.0,
    "btc": 12.2,
    "fund": -0.0,
