@@ -3308,7 +3308,9 @@
   "ts": "2026-12-18T05:48:20Z",
   "h": 8,
   "due": "2026-12-18T07:45:00Z",
-  "ret": null
+  "ret": -0.185,
+  "hit": false,
+  "px_due": 0.09175
  },
  "AEONUSDT|ema_stack_up|1797571800000": {
   "sym": "AEONUSDT",
@@ -3319,7 +3321,9 @@
   "ts": "2026-12-18T05:49:38Z",
   "h": 8,
   "due": "2026-12-18T07:45:00Z",
-  "ret": null
+  "ret": -6.011,
+  "hit": false,
+  "px_due": 0.01548
  },
  "XPTUSDT|oversold_bounce|1797571800000": {
   "sym": "XPTUSDT",
@@ -3330,7 +3334,9 @@
   "ts": "2026-12-18T05:49:59Z",
   "h": 8,
   "due": "2026-12-18T07:45:00Z",
-  "ret": null
+  "ret": -0.197,
+  "hit": false,
+  "px_due": 1317.37
  },
  "NMRUSDT|oversold_bounce|1797575400000": {
   "sym": "NMRUSDT",
