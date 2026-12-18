@@ -3261,5 +3261,16 @@
   "ret": 0.079,
   "hit": false,
   "px_due": 242.22
+ },
+ "MRNAUSDT|ema_stack_dn|1797568200000": {
+  "sym": "MRNAUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 241.89,
+  "ts": "2026-12-18T04:46:19Z",
+  "h": 8,
+  "due": "2026-12-18T06:45:00Z",
+  "ret": null
  }
 }
