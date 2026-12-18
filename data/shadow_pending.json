@@ -3609,7 +3609,9 @@
   "ts": "2026-12-18T12:24:02Z",
   "h": 12,
   "due": "2026-12-18T15:15:00Z",
-  "ret": null
+  "ret": -1.682,
+  "hit": false,
+  "px_due": 497.48
  },
  "MSTRUSDT|ema_stack_dn|1797598800000": {
   "sym": "MSTRUSDT",
@@ -3620,7 +3622,9 @@
   "ts": "2026-12-18T13:23:03Z",
   "h": 8,
   "due": "2026-12-18T15:15:00Z",
-  "ret": null
+  "ret": 3.652,
+  "hit": false,
+  "px_due": 57.33
  },
  "MSTRUSDT|ema_stack_dn|1797599700000": {
   "sym": "MSTRUSDT",
@@ -3950,6 +3954,39 @@
   "ts": "2026-12-18T14:56:47Z",
   "h": 8,
   "due": "2026-12-18T16:45:00Z",
+  "ret": null
+ },
+ "MUUSDT|ema_stack_dn|1797606900000": {
+  "sym": "MUUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 776.9,
+  "ts": "2026-12-18T15:34:02Z",
+  "h": 8,
+  "due": "2026-12-18T17:30:00Z",
+  "ret": null
+ },
+ "MUUSDT|oversold_bounce|1797606900000": {
+  "sym": "MUUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 776.9,
+  "ts": "2026-12-18T15:34:02Z",
+  "h": 8,
+  "due": "2026-12-18T17:30:00Z",
+  "ret": null
+ },
+ "DRAMUSDT|oversold_bounce|1797606900000": {
+  "sym": "DRAMUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 40.96,
+  "ts": "2026-12-18T15:34:22Z",
+  "h": 8,
+  "due": "2026-12-18T17:30:00Z",
   "ret": null
  }
 }
