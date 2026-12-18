@@ -154,12 +154,22 @@ jobs:
           # 上面「Sync latest state」已经把滞后窗口压到最小，但一轮要跑 10~14 分钟，
           # 这期间若另一轮抢先提交（新开单/结算），整份覆盖仍会把它抹掉。
           # 实测事故：17:33 那轮开的 BASEDUSDT + PEPEUSDT 被 17:45 那轮整份覆盖，账本里凭空消失。
-          # 合并规则见 tools/merge_trades.py：远端独有的一律保留、同币重复开仓标 canceled_dup。
+          # 合并规则见 tools/merge_trades.py：远端独有的一律保留、同 id 按进展度裁决、
+          # 同币重复开仓标 canceled_dup。
           git show FETCH_HEAD:data/sim_trades.json > /tmp/remote_trades.json 2>/dev/null || true
           if [ -s /tmp/remote_trades.json ]; then
+            # 关键：合并脚本也必须取远端最新版，不能用本轮 checkout 到的那份。
+            # 实测事故（2026-12-18 02:17）：那轮 checkout 到的是加 FIX_KEYS 之前的脚本，
+            # 跑完按「同 id 用本轮版本」把 OKBUSDT 的 3x 修正写回 6x，还把已恢复的
+            # BASED/PEPE 两笔抹掉了。workflow 文件本身也是按触发时刻的 commit 取的，
+            # 所以「改了脚本」这件事要等下一轮才生效——这里绕开这个时间差。
+            git show FETCH_HEAD:tools/merge_trades.py > /tmp/merge_trades.py 2>/dev/null || true
+            MERGE_PY=tools/merge_trades.py
+            if [ -s /tmp/merge_trades.py ]; then MERGE_PY=/tmp/merge_trades.py; fi
+            echo "合并脚本：$MERGE_PY"
             # 脚本返回 0 才代表它真的写好了合并结果；非 0（解析失败/文件缺失）时
             # 保留本轮账本原样，宁可少救几单，也不能拿远端旧版抹掉本轮新开单。
-            if python tools/merge_trades.py data/sim_trades.json /tmp/remote_trades.json; then
+            if python "$MERGE_PY" data/sim_trades.json /tmp/remote_trades.json; then
               cp /tmp/remote_trades.json data/sim_trades.json
             fi
           fi

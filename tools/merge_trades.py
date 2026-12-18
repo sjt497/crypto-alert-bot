@@ -15,9 +15,16 @@
       2. 本脚本在写回前做一次按 id 合并（兜底）：远端有、本轮没有的单必须留下
 
 合并规则：
-    - 同一个 id：用「本轮」的版本（它可能是本轮刚结算/改过 status 的）
     - 只在远端有：保留（本轮没看到它，不代表它不存在；系统从不删单，只改 status）
     - 只在本轮有：加上（本轮新开的）
+    - 同一个 id，按下面的顺序裁决：
+        ① 任一侧带人工修正标记（lev_fix / recovered / manual_fix）且另一侧没有 → 用标注方
+        ② 否则比「进展度」：closed_* > unfilled/canceled_dup > open，filled=True > False
+           谁更终局用谁——本轮可能还在旧快照里，把一个已经结算的单写成 open 会重复结算
+        ③ 进展度相同 → 用远端。远端是更晚提交的那份，本轮 checkout 的那一刻可能还没它
+    2026-12-18 加②③：原先「同 id 一律用本轮」，结果 02:17 那轮（基于旧快照）把
+    OKBUSDT 的 3x 写回 6x、把已恢复的 BASED/PEPE 又抹掉。光靠 FIX_KEYS 白名单不够——
+    白名单只保护「打了标记的单」，保护不了「本轮根本不知道远端已经结算了」。
     - equity / peak：用本轮的（本轮基于自己的账本算的，重算会破坏结算一致性）
       但如果本轮没看到的单后来平仓了，equity 会偏差——这是已知限制，
       下一次跑会重新读远端账本纠正。宁可偏差一轮，也不要丢单。
@@ -36,6 +43,30 @@ from pathlib import Path
 def _load(p: Path) -> dict:
     with p.open(encoding="utf-8") as fh:
         return json.load(fh)
+
+
+# 状态终局度：数字越大越"晚"。open 最低，closed_* 最高。
+_RANK = {
+    "open": 0,
+    "unfilled": 1,
+    "canceled_dup": 1,
+    "closed": 2,
+    "closed_win": 2,
+    "closed_loss": 2,
+    "closed_manual": 2,
+    "closed_time": 2,
+}
+
+
+def _progress(t: dict) -> tuple[int, int]:
+    """单子的进展度。用于判断两份账本里同 id 的那笔，哪份更靠后。
+
+    只看两件事：status 是否终局、有没有真的成交。
+    不看 last_px / pnl 这类盯盘字段——它们每轮都会刷新，丢了下一轮自动补上，
+    但 status 一旦被旧快照覆盖回 open，那笔单就会重复结算。
+    """
+    st = str(t.get("status") or "")
+    return (_RANK.get(st, 0), 1 if t.get("filled") else 0)
 
 
 def merge(local: dict, remote: dict) -> tuple[dict, int, int]:
@@ -57,8 +88,19 @@ def merge(local: dict, remote: dict) -> tuple[dict, int, int]:
             if r_fix and not l_fix:
                 out.append(rt)             # 远端带人工修正，本轮没有 → 保留修正版
                 print(f"  [合并] {tid} 保留远端修正版（本轮是旧快照）")
+            elif l_fix and not r_fix:
+                out.append(lt)             # 本轮带人工修正 → 用本轮
+                print(f"  [合并] {tid} 采用本轮修正版")
+            elif _progress(lt) > _progress(rt):
+                out.append(lt)             # 本轮更终局（本轮结算/成交了）
+                print(f"  [合并] {tid} 采用本轮（{rt.get('status')} → {lt.get('status')}）")
             else:
-                out.append(lt)             # 本轮经手过 → 用本轮版本
+                # 进展度相同或远端更终局 → 用远端。
+                # 远端是更晚提交的那份，本轮 checkout 的那一刻可能还没有它。
+                out.append(rt)
+                if _progress(rt) > _progress(lt):
+                    print(f"  [合并] {tid} 保留远端（{lt.get('status')} → {rt.get('status')}，"
+                          f"本轮是旧快照）")
         else:
             out.append(rt)                 # 本轮没看到 → 保留远端
             kept_remote += 1
