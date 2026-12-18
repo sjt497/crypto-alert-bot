@@ -3499,7 +3499,9 @@
   "ts": "2026-12-18T10:03:26Z",
   "h": 8,
   "due": "2026-12-18T12:00:00Z",
-  "ret": null
+  "ret": 18.278,
+  "hit": false,
+  "px_due": 0.7901
  },
  "MRNAUSDT|ema_stack_up|1797587100000": {
   "sym": "MRNAUSDT",
@@ -3510,7 +3512,9 @@
   "ts": "2026-12-18T10:04:59Z",
   "h": 8,
   "due": "2026-12-18T12:00:00Z",
-  "ret": null
+  "ret": -0.554,
+  "hit": false,
+  "px_due": 246.09
  },
  "XPTUSDT|ema_stack_dn|1797587100000": {
   "sym": "XPTUSDT",
@@ -3521,7 +3525,9 @@
   "ts": "2026-12-18T10:05:21Z",
   "h": 8,
   "due": "2026-12-18T12:00:00Z",
-  "ret": null
+  "ret": 0.035,
+  "hit": false,
+  "px_due": 1309.06
  },
  "OUSDT|ema_stack_dn|1797588000000": {
   "sym": "OUSDT",
