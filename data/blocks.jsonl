@@ -3046,3 +3046,4 @@
 {"k": "XPTUSDT|2026-12-18T04", "ts": "2026-12-18T04:23:14Z", "sym": "XPTUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 56, "block": "观望：价格仍在 15m 20 均线下方，右侧没成立"}
 {"k": "INITUSDT|2026-12-18T04", "ts": "2026-12-18T04:23:14Z", "sym": "INITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.0（基线 0.90，3.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "LTCUSDT|2026-12-18T04", "ts": "2026-12-18T04:23:14Z", "sym": "LTCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.65，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "STRNUSDT|2026-12-18T04", "ts": "2026-12-18T04:34:05Z", "sym": "STRNUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.92，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
