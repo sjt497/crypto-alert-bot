@@ -2999,3 +2999,14 @@
 {"k": "PIUSDT|2026-12-18T02", "ts": "2026-12-18T02:45:13Z", "sym": "PIUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 58, "block": "排队：做多 已有 3 个未平仓，上限 2"}
 {"k": "MSTUUSDT|2026-12-18T02", "ts": "2026-12-18T02:45:13Z", "sym": "MSTUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.41，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "INITUSDT|2026-12-18T02", "ts": "2026-12-18T02:45:13Z", "sym": "INITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.9（基线 0.90，3.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "FLOKIUSDT|2026-12-18T02", "ts": "2026-12-18T02:57:43Z", "sym": "FLOKIUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 94, "block": "左侧做空挂单已有 4 笔（上限 4），等回踩消化完再挂"}
+{"k": "ATOMUSDT|2026-12-18T02", "ts": "2026-12-18T02:57:43Z", "sym": "ATOMUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 54, "block": "左侧做空挂单已有 4 笔（上限 4），等回踩消化完再挂"}
+{"k": "POWERUSDT|2026-12-18T02", "ts": "2026-12-18T02:57:43Z", "sym": "POWERUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 96%，0.908× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "ZECUSDT|2026-12-18T02", "ts": "2026-12-18T02:57:43Z", "sym": "ZECUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.5（基线 0.71，2.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CHIPUSDT|2026-12-18T02", "ts": "2026-12-18T02:57:43Z", "sym": "CHIPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.1（基线 0.51，2.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CRCLUSDT|2026-12-18T02", "ts": "2026-12-18T02:57:43Z", "sym": "CRCLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股休市（美东 21:47），不新开仓"}
+{"k": "CRVUSDT|2026-12-18T02", "ts": "2026-12-18T02:57:43Z", "sym": "CRVUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.18，2.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BMNRUSDT|2026-12-18T02", "ts": "2026-12-18T02:57:43Z", "sym": "BMNRUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.48，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "FARTCOINUSDT|2026-12-18T02", "ts": "2026-12-18T02:57:43Z", "sym": "FARTCOINUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 0.19，4.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MSTRUSDT|2026-12-18T02", "ts": "2026-12-18T02:57:43Z", "sym": "MSTRUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股休市（美东 21:48），不新开仓"}
+{"k": "COINUSDT|2026-12-18T02", "ts": "2026-12-18T02:57:43Z", "sym": "COINUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股休市（美东 21:48），不新开仓"}
