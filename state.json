@@ -2,11 +2,6 @@
   "pushed": {},
   "sim_daily_date": "2026-12-18",
   "queue": {
-    "PIUSDT": {
-      "dir": "做空",
-      "wr": 57,
-      "ts": 1797591687.7280629
-    },
     "CAPUSDT": {
       "dir": "做空",
       "wr": 70,
