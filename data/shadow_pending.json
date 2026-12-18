@@ -4114,7 +4114,9 @@
   "ts": "2026-12-18T16:21:09Z",
   "h": 8,
   "due": "2026-12-18T18:15:00Z",
-  "ret": null
+  "ret": 0.156,
+  "hit": false,
+  "px_due": 675.61
  },
  "SPYUSDT|ema_stack_up|1797609600000": {
   "sym": "SPYUSDT",
@@ -4125,7 +4127,9 @@
   "ts": "2026-12-18T16:22:49Z",
   "h": 8,
   "due": "2026-12-18T18:15:00Z",
-  "ret": null
+  "ret": 0.023,
+  "hit": false,
+  "px_due": 726.73
  },
  "SPYUSDT|break_20h|1797609600000": {
   "sym": "SPYUSDT",

@@ -3503,3 +3503,8 @@
 {"k": "INITUSDT|2026-12-18T18", "ts": "2026-12-18T18:00:14Z", "sym": "INITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.3（基线 0.91，2.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "LINKUSDT|2026-12-18T18", "ts": "2026-12-18T18:00:14Z", "sym": "LINKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 13% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "MONUSDT|2026-12-18T18", "ts": "2026-12-18T18:14:48Z", "sym": "MONUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 92, "block": "排队：做空 已有 2 个未平仓，上限 1"}
+{"k": "HUSDT|2026-12-18T18", "ts": "2026-12-18T18:26:36Z", "sym": "HUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 64, "block": "排队：做空 已有 2 个未平仓，上限 1"}
+{"k": "ARXUSDT|2026-12-18T18", "ts": "2026-12-18T18:26:36Z", "sym": "ARXUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 62, "block": "观望：多空证据打平，等方向明朗"}
+{"k": "WOOUSDT|2026-12-18T18", "ts": "2026-12-18T18:26:36Z", "sym": "WOOUSDT", "dir": "观望", "dir_raw": "做空", "fc": null, "wr": 54, "block": "共振：1周看多、1日看多，都跟本次方向相反 → 不做逆大周期的单"}
+{"k": "MMTUSDT|2026-12-18T18", "ts": "2026-12-18T18:26:36Z", "sym": "MMTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.1（基线 1.38，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CHIPUSDT|2026-12-18T18", "ts": "2026-12-18T18:26:36Z", "sym": "CHIPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.51，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
