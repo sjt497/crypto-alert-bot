@@ -4077,7 +4077,9 @@
   "ts": "2026-12-18T16:07:39Z",
   "h": 8,
   "due": "2026-12-18T18:00:00Z",
-  "ret": null
+  "ret": 0.211,
+  "hit": true,
+  "px_due": 727.12
  },
  "QQQUSDT|ema_stack_up|1797608700000": {
   "sym": "QQQUSDT",
@@ -4088,7 +4090,9 @@
   "ts": "2026-12-18T16:07:44Z",
   "h": 8,
   "due": "2026-12-18T18:00:00Z",
-  "ret": null
+  "ret": 0.412,
+  "hit": true,
+  "px_due": 675.77
  },
  "QQQUSDT|break_20h|1797608700000": {
   "sym": "QQQUSDT",
