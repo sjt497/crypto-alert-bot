@@ -3661,7 +3661,9 @@
   "ts": "2026-12-18T14:35:24Z",
   "h": 8,
   "due": "2026-12-18T16:30:00Z",
-  "ret": null
+  "ret": -0.858,
+  "hit": true,
+  "px_due": 240.46
  },
  "SNXXUSDT|ema_stack_dn|1797603300000": {
   "sym": "SNXXUSDT",
@@ -3672,7 +3674,9 @@
   "ts": "2026-12-18T14:35:36Z",
   "h": 8,
   "due": "2026-12-18T16:30:00Z",
-  "ret": null
+  "ret": -3.464,
+  "hit": true,
+  "px_due": 15.023
  },
  "MUUSDT|ema_stack_dn|1797603300000": {
   "sym": "MUUSDT",
@@ -3683,7 +3687,9 @@
   "ts": "2026-12-18T14:35:40Z",
   "h": 8,
   "due": "2026-12-18T16:30:00Z",
-  "ret": null
+  "ret": -1.705,
+  "hit": true,
+  "px_due": 785.36
  },
  "CPUSDT|oversold_bounce|1797603300000": {
   "sym": "CPUSDT",
@@ -3694,7 +3700,9 @@
   "ts": "2026-12-18T14:35:52Z",
   "h": 8,
   "due": "2026-12-18T16:30:00Z",
-  "ret": null
+  "ret": 4.184,
+  "hit": true,
+  "px_due": 0.004631
  },
  "NVDAUSDT|ema_stack_up|1797603300000": {
   "sym": "NVDAUSDT",
@@ -3705,7 +3713,9 @@
   "ts": "2026-12-18T14:37:38Z",
   "h": 8,
   "due": "2026-12-18T16:30:00Z",
-  "ret": null
+  "ret": 0.101,
+  "hit": false,
+  "px_due": 138.13
  },
  "NVDAUSDT|break_20h|1797603300000": {
   "sym": "NVDAUSDT",
