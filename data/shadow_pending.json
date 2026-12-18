@@ -3508,5 +3508,27 @@
   "h": 8,
   "due": "2026-12-18T12:00:00Z",
   "ret": null
+ },
+ "OUSDT|ema_stack_dn|1797588000000": {
+  "sym": "OUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.7465,
+  "ts": "2026-12-18T10:16:00Z",
+  "h": 8,
+  "due": "2026-12-18T12:15:00Z",
+  "ret": null
+ },
+ "OUSDT|oversold_bounce|1797588000000": {
+  "sym": "OUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.7465,
+  "ts": "2026-12-18T10:16:00Z",
+  "h": 8,
+  "due": "2026-12-18T12:15:00Z",
+  "ret": null
  }
 }
