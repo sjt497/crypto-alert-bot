@@ -3271,7 +3271,9 @@
   "ts": "2026-12-18T04:46:19Z",
   "h": 8,
   "due": "2026-12-18T06:45:00Z",
-  "ret": null
+  "ret": 1.567,
+  "hit": false,
+  "px_due": 245.68
  },
  "AEONUSDT|break_20h|1797570000000": {
   "sym": "AEONUSDT",
@@ -3326,6 +3328,17 @@
   "ts": "2026-12-18T05:49:59Z",
   "h": 8,
   "due": "2026-12-18T07:45:00Z",
+  "ret": null
+ },
+ "NMRUSDT|oversold_bounce|1797575400000": {
+  "sym": "NMRUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 8.804,
+  "ts": "2026-12-18T06:56:13Z",
+  "h": 8,
+  "due": "2026-12-18T08:45:00Z",
   "ret": null
  }
 }
