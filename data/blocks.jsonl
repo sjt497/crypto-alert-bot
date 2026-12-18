@@ -3543,3 +3543,4 @@
 {"k": "PIEVERSEUSDT|2026-12-18T20", "ts": "2026-12-18T20:36:17Z", "sym": "PIEVERSEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.60，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ZROUSDT|2026-12-18T20", "ts": "2026-12-18T20:36:17Z", "sym": "ZROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.15，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "IRENUSDT|2026-12-18T20", "ts": "2026-12-18T20:39:20Z", "sym": "IRENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.1（基线 2.19，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SNXXUSDT|2026-12-18T20", "ts": "2026-12-18T20:50:39Z", "sym": "SNXXUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 46, "block": "观望：15m 涨 2.0% 但现货量仅 1.0 倍，疑似画门"}
