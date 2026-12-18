@@ -1418,7 +1418,7 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 1440,
    "sr_setup": true,
-   "last_bar_ts": 1797550200000
+   "last_bar_ts": 1797551100000
   },
   {
    "id": "NEARUSDT-20261218T0110",
@@ -1470,7 +1470,7 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 1440,
    "sr_setup": true,
-   "last_bar_ts": 1797550200000
+   "last_bar_ts": 1797551100000
   },
   {
    "id": "MRNAUSDT-20261218T0137",
@@ -1527,9 +1527,9 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 240,
    "sr_setup": false,
-   "last_bar_ts": 1797550200000,
+   "last_bar_ts": 1797551100000,
    "peak_px": 270.52,
-   "last_px": 244.18
+   "last_px": 244.01
   },
   {
    "id": "CHIPUSDT-20261218T0222",
@@ -1581,7 +1581,7 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 1440,
    "sr_setup": true,
-   "last_bar_ts": 1797550200000
+   "last_bar_ts": 1797551100000
   },
   {
    "id": "PUMPUSDT-20261218T0243",
@@ -1633,14 +1633,14 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 1440,
    "sr_setup": true,
-   "last_bar_ts": 1797550200000
+   "last_bar_ts": 1797551100000
   }
  ],
  "stats": {
-  "n": 21,
+  "n": 22,
   "win": 13,
-  "loss": 8,
+  "loss": 9,
   "be": 0,
-  "pnl": -34.04
+  "pnl": -44.12
  }
 }
