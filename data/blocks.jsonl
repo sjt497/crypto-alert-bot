@@ -2996,3 +2996,6 @@
 {"k": "NEARUSDT|2026-12-18T02", "ts": "2026-12-18T02:22:40Z", "sym": "NEARUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 0.19，6.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "EGLDUSDT|2026-12-18T02", "ts": "2026-12-18T02:22:40Z", "sym": "EGLDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 91%（自身 30 日中位 99%，0.918× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "NOTUSDT|2026-12-18T02", "ts": "2026-12-18T02:22:40Z", "sym": "NOTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 71%（自身 30 日中位 99%，0.714× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "PIUSDT|2026-12-18T02", "ts": "2026-12-18T02:45:13Z", "sym": "PIUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 58, "block": "排队：做多 已有 3 个未平仓，上限 2"}
+{"k": "MSTUUSDT|2026-12-18T02", "ts": "2026-12-18T02:45:13Z", "sym": "MSTUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.41，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "INITUSDT|2026-12-18T02", "ts": "2026-12-18T02:45:13Z", "sym": "INITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.9（基线 0.90，3.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

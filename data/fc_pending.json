@@ -9798,5 +9798,65 @@
    "fund": -0.0,
    "macro": -7.3
   }
+ },
+ "EGLDUSDT|15m": {
+  "sym": "EGLDUSDT",
+  "tf": "15m",
+  "dir": "震荡",
+  "conf": 50,
+  "px": 2.3,
+  "ts": "2026-12-18T02:35:53Z",
+  "due": "2026-12-18T02:50:51Z",
+  "cap": false,
+  "factors": {
+   "mom": -19.2,
+   "ma": -16.2,
+   "vol": 14.4,
+   "oi": 4.2,
+   "news": 0.0,
+   "btc": -40.6,
+   "fund": 70.0,
+   "macro": -7.3
+  }
+ },
+ "EGLDUSDT|1h": {
+  "sym": "EGLDUSDT",
+  "tf": "1h",
+  "dir": "震荡",
+  "conf": 41,
+  "px": 2.3,
+  "ts": "2026-12-18T02:35:53Z",
+  "due": "2026-12-18T03:35:55Z",
+  "cap": false,
+  "factors": {
+   "mom": 26.0,
+   "ma": 0.0,
+   "vol": 11.1,
+   "oi": 4.2,
+   "news": 0.0,
+   "btc": -40.6,
+   "fund": 70.0,
+   "macro": -7.3
+  }
+ },
+ "EGLDUSDT|4h": {
+  "sym": "EGLDUSDT",
+  "tf": "4h",
+  "dir": "看多",
+  "conf": 62,
+  "px": 2.3,
+  "ts": "2026-12-18T02:35:53Z",
+  "due": "2026-12-18T06:35:55Z",
+  "cap": false,
+  "factors": {
+   "mom": 72.8,
+   "ma": 100.0,
+   "vol": 60.0,
+   "oi": 4.2,
+   "news": 0.0,
+   "btc": -40.6,
+   "fund": 70.0,
+   "macro": -7.3
+  }
  }
 }

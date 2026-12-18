@@ -3235,5 +3235,27 @@
   "ret": 0.88,
   "hit": true,
   "px_due": 246.51
+ },
+ "AEONUSDT|ema_stack_dn|1797560100000": {
+  "sym": "AEONUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.01489,
+  "ts": "2026-12-18T02:35:40Z",
+  "h": 8,
+  "due": "2026-12-18T04:30:00Z",
+  "ret": null
+ },
+ "MRNAUSDT|ema_stack_dn|1797560100000": {
+  "sym": "MRNAUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 242.03,
+  "ts": "2026-12-18T02:37:11Z",
+  "h": 8,
+  "due": "2026-12-18T04:30:00Z",
+  "ret": null
  }
 }
