@@ -9433,6 +9433,10 @@ def _block_audit(cfg: dict, dry_run: bool = False) -> None:
         d = {}
     done = set(d.get("done") or [])
     agg = d.get("by_reason") or {}
+    # 失败计数：取不到 K 线的条目（下架币、接口持续报错）不能永远占着队首。
+    # 同一个 key 连续失败 3 次就放弃回检——数据源拿不到就是拿不到，
+    # 让它无限重试的结果是整个队列永久堵死（2026-12-16 就堵了 54 小时）。
+    retry = d.get("retry") or {}
     now = time.time()
     todo = []
     with open(BLOCK_LOG_PATH, encoding="utf-8") as fh:
@@ -9454,15 +9458,34 @@ def _block_audit(cfg: dict, dry_run: bool = False) -> None:
         return
     todo.sort(key=lambda x: x[0])
     _n = 0
-    for t0, r in todo[:8]:
+    _stale = 0
+    for t0, r in todo[:60]:   # 单轮上限：积压 1500+ 条，24 条/轮要跑 16 小时才能追上
+        # 积压超过 7 天的条目：1h K 线还取得到，但「拦下后 4 小时走了多少」已经没参考价值了
+        # （当时的价位和现在差太远，结论不能用来调参数）。直接记为已回检，别堵在队首。
+        if now - t0 > 7 * 86400:
+            done.add(r.get("k"))
+            _stale += 1
+            continue
         sym = str(r.get("sym") or "")
         if not sym:
             continue
+        # 2026-12-18 修：limit 必须覆盖 t0 到 t0+4h。
+        # 原来固定 24 根（=24 小时），只要积压超过一天，队首那些条目就取不到 t0 那根
+        # K 线 → p0=None → continue → 下一轮还是同样 8 条，后面的永远排不上。
+        # 实测：done 停在 2026-12-16T04，之后 54 小时一条都没回检，by_reason 全是死数据。
+        _need = int((now - t0) / 3600) + 8
         try:
-            kl = fetch_klines(cfg, sym, "1h", 24)
+            kl = fetch_klines(cfg, sym, "1h", min(max(_need, 24), 1000))
         except Exception:  # noqa: BLE001
             kl = []
         if not kl:
+            _k = r.get("k")
+            if _k:
+                retry[_k] = int(retry.get(_k) or 0) + 1
+                if retry[_k] >= 3:
+                    done.add(_k)
+                    retry.pop(_k, None)
+                    _stale += 1
             continue
         p0 = p4 = None
         for b in kl:
@@ -9477,6 +9500,13 @@ def _block_audit(cfg: dict, dry_run: bool = False) -> None:
                 p4 = float(b[4])
                 break
         if not p0 or not p4:
+            _k = r.get("k")
+            if _k:
+                retry[_k] = int(retry.get(_k) or 0) + 1
+                if retry[_k] >= 3:
+                    done.add(_k)
+                    retry.pop(_k, None)
+                    _stale += 1
             continue
         mv = (p4 / p0 - 1) * 100.0
         _d = str(r.get("dir") or "")
@@ -9496,10 +9526,13 @@ def _block_audit(cfg: dict, dry_run: bool = False) -> None:
             a["sum_edge"] += edge
         done.add(r.get("k"))
         _n += 1
-    if not _n:
+    if not _n and not _stale:
         return
     d["by_reason"] = agg
-    d["done"] = list(done)[-4000:]
+    d["retry"] = {k: v for k, v in retry.items() if v} if retry else {}
+    # done 只留最近 8000 条：积压清完后每轮新增几十条，4000 条会在几天内滚掉，
+    # 滚掉的老 key 会被 blocks.jsonl 重新当成待回检，白白重算。8000 条 ≈ 半个月。
+    d["done"] = list(done)[-8000:]
     d["updated_at"] = datetime.now(TZ_CN).isoformat(timespec="seconds")
     if not dry_run:
         try:
@@ -9508,7 +9541,10 @@ def _block_audit(cfg: dict, dry_run: bool = False) -> None:
                 json.dump(d, fh, ensure_ascii=False, indent=1)
         except Exception as err:  # noqa: BLE001
             print(f"  [warn] 写拦截质量失败：{err}")
-    print(f"  [拦截质量] 回检 {_n} 条被拦候选（拦后 4h 走势）")
+    _msg = f"  [拦截质量] 回检 {_n} 条被拦候选（拦后 4h 走势）"
+    if _stale:
+        _msg += f"，跳过 {_stale} 条超 7 天的陈旧积压"
+    print(_msg)
 
 
 def _block_quality_lines(limit: int = 3) -> list[str]:
