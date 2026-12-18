@@ -9759,26 +9759,6 @@
    "macro": -7.1
   }
  },
- "NMRUSDT|1h": {
-  "sym": "NMRUSDT",
-  "tf": "1h",
-  "dir": "震荡",
-  "conf": 51,
-  "px": 8.776,
-  "ts": "2026-12-18T06:30:44Z",
-  "due": "2026-12-18T07:30:47Z",
-  "cap": false,
-  "factors": {
-   "mom": -5.6,
-   "ma": 0.0,
-   "vol": -32.1,
-   "oi": -3.3,
-   "news": 0.0,
-   "btc": -20.7,
-   "fund": 3.4,
-   "macro": -7.0
-  }
- },
  "NMRUSDT|4h": {
   "sym": "NMRUSDT",
   "tf": "4h",
@@ -9939,26 +9919,6 @@
    "macro": -7.0
   }
  },
- "CAPUSDT|1h": {
-  "sym": "CAPUSDT",
-  "tf": "1h",
-  "dir": "震荡",
-  "conf": 50,
-  "px": 0.09182,
-  "ts": "2026-12-18T06:32:07Z",
-  "due": "2026-12-18T07:32:10Z",
-  "cap": false,
-  "factors": {
-   "mom": 13.5,
-   "ma": 0.0,
-   "vol": 18.6,
-   "oi": 11.8,
-   "news": 18.0,
-   "btc": -20.7,
-   "fund": -2.0,
-   "macro": -7.0
-  }
- },
  "MRNAUSDT|1h": {
   "sym": "MRNAUSDT",
   "tf": "1h",
@@ -10094,6 +10054,26 @@
    "vol": -17.2,
    "oi": 1.4,
    "news": 0.0,
+   "btc": -10.8,
+   "fund": -2.0,
+   "macro": -7.0
+  }
+ },
+ "CAPUSDT|1h": {
+  "sym": "CAPUSDT",
+  "tf": "1h",
+  "dir": "震荡",
+  "conf": 44,
+  "px": 0.09221,
+  "ts": "2026-12-18T07:34:28Z",
+  "due": "2026-12-18T08:34:31Z",
+  "cap": false,
+  "factors": {
+   "mom": 9.6,
+   "ma": 0.0,
+   "vol": -18.9,
+   "oi": 14.8,
+   "news": 18.0,
    "btc": -10.8,
    "fund": -2.0,
    "macro": -7.0
