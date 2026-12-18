@@ -4226,5 +4226,27 @@
   "h": 8,
   "due": "2026-12-19T00:45:00Z",
   "ret": null
+ },
+ "CPUSDT|ema_stack_up|1797633900000": {
+  "sym": "CPUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.004635,
+  "ts": "2026-12-18T23:05:34Z",
+  "h": 8,
+  "due": "2026-12-19T01:00:00Z",
+  "ret": null
+ },
+ "ARXUSDT|oversold_bounce|1797633900000": {
+  "sym": "ARXUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.2024,
+  "ts": "2026-12-18T23:06:55Z",
+  "h": 8,
+  "due": "2026-12-19T01:00:00Z",
+  "ret": null
  }
 }

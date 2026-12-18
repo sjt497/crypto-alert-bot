@@ -3685,3 +3685,6 @@
 {"k": "XRPUSDT|2026-12-18T23", "ts": "2026-12-18T23:04:00Z", "sym": "XRPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
 {"k": "CLUSDT|2026-12-18T23", "ts": "2026-12-18T23:04:00Z", "sym": "CLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 47% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "ICPUSDT|2026-12-18T23", "ts": "2026-12-18T23:04:00Z", "sym": "ICPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "ADAUSDT|2026-12-18T23", "ts": "2026-12-18T23:10:25Z", "sym": "ADAUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 58, "block": "冷却期内"}
+{"k": "VIRTUALUSDT|2026-12-18T23", "ts": "2026-12-18T23:10:25Z", "sym": "VIRTUALUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 11% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "ANUUUSDT|2026-12-18T23", "ts": "2026-12-18T23:10:25Z", "sym": "ANUUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4（基线 0.63，2.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
