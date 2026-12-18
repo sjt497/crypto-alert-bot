@@ -1455,7 +1455,7 @@
    "remaining": 100.0,
    "opened_at": "2026-12-18T00:35:34+08:00",
    "opened_ts": 1797525334223,
-   "status": "open",
+   "status": "unfilled",
    "filled": false,
    "filled_at": null,
    "fills": [],
@@ -1478,8 +1478,9 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 1440,
    "sr_setup": true,
-   "last_bar_ts": 1797556500000,
-   "lev_fix": "2026-12-18 09:45 二次修正：02:17 那轮基于旧快照 checkout（tools/merge_trades.py 还是没加 FIX_KEYS 的旧版），把 3x 又写回 6x。左侧单统一 3x。"
+   "last_bar_ts": 1797612300000,
+   "lev_fix": "2026-12-18 09:45 二次修正：02:17 那轮基于旧快照 checkout（tools/merge_trades.py 还是没加 FIX_KEYS 的旧版），把 3x 又写回 6x。左侧单统一 3x。",
+   "closed_at": "2026-12-19T00:48:18+08:00"
   },
   {
    "id": "NEARUSDT-20261218T0110",
@@ -1674,8 +1675,8 @@
    "opened_at": "2026-12-18T02:22:11+08:00",
    "opened_ts": 1797531731101,
    "status": "open",
-   "filled": false,
-   "filled_at": null,
+   "filled": true,
+   "filled_at": 1797611400000,
    "fills": [],
    "pnl": 0.0,
    "stage": "潜伏期",
@@ -1696,7 +1697,9 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 1440,
    "sr_setup": true,
-   "last_bar_ts": 1797557400000
+   "last_bar_ts": 1797612300000,
+   "peak_px": 0.01782,
+   "last_px": 0.01788
   },
   {
    "id": "PUMPUSDT-20261218T0243",
