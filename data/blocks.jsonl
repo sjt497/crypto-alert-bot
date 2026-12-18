@@ -3485,3 +3485,6 @@
 {"k": "AVGOUSDT|2026-12-18T17", "ts": "2026-12-18T17:25:54Z", "sym": "AVGOUSDT", "dir": "观望", "dir_raw": "做多", "fc": null, "wr": 53, "block": "观望：胜率 53% 不到 70%，没有止损档，不做"}
 {"k": "CXMTUSDT|2026-12-18T17", "ts": "2026-12-18T17:25:54Z", "sym": "CXMTUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 70, "block": "排队：做空 已有 3 个未平仓，上限 2"}
 {"k": "SNDKUSDT|2026-12-18T17", "ts": "2026-12-18T17:25:54Z", "sym": "SNDKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.6（基线 1.58，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "LISTAUSDT|2026-12-18T17", "ts": "2026-12-18T17:37:18Z", "sym": "LISTAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 72%（自身 30 日中位 98%，0.739× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "MONUSDT|2026-12-18T17", "ts": "2026-12-18T17:37:18Z", "sym": "MONUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.0（基线 1.38，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "STRNUSDT|2026-12-18T17", "ts": "2026-12-18T17:37:18Z", "sym": "STRNUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 0.92，1.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
