@@ -3086,3 +3086,5 @@
 {"k": "JELLYJELLYUSDT|2026-12-18T06", "ts": "2026-12-18T06:09:02Z", "sym": "JELLYJELLYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.06，8.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "FRAXUSDT|2026-12-18T06", "ts": "2026-12-18T06:09:02Z", "sym": "FRAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 86%（自身 30 日中位 100%，0.860× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "ZHIPUUSDT|2026-12-18T06", "ts": "2026-12-18T06:09:02Z", "sym": "ZHIPUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4（基线 1.13，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "VVVUSDT|2026-12-18T06", "ts": "2026-12-18T06:20:03Z", "sym": "VVVUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 83, "block": "左侧做空挂单已有 4 笔（上限 4），等回踩消化完再挂"}
+{"k": "LINKUSDT|2026-12-18T06", "ts": "2026-12-18T06:20:03Z", "sym": "LINKUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 73, "block": "左侧做空挂单已有 4 笔（上限 4），等回踩消化完再挂"}
