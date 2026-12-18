@@ -1418,7 +1418,7 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 1440,
    "sr_setup": true,
-   "last_bar_ts": 1797552000000
+   "last_bar_ts": 1797552900000
   },
   {
    "id": "NEARUSDT-20261218T0110",
@@ -1470,7 +1470,7 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 1440,
    "sr_setup": true,
-   "last_bar_ts": 1797552000000
+   "last_bar_ts": 1797552900000
   },
   {
    "id": "MRNAUSDT-20261218T0137",
@@ -1527,9 +1527,9 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 240,
    "sr_setup": false,
-   "last_bar_ts": 1797552000000,
+   "last_bar_ts": 1797552900000,
    "peak_px": 270.52,
-   "last_px": 243.04
+   "last_px": 244.5
   },
   {
    "id": "CHIPUSDT-20261218T0222",
@@ -1581,7 +1581,7 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 1440,
    "sr_setup": true,
-   "last_bar_ts": 1797552000000
+   "last_bar_ts": 1797552900000
   },
   {
    "id": "PUMPUSDT-20261218T0243",
@@ -1633,7 +1633,7 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 1440,
    "sr_setup": true,
-   "last_bar_ts": 1797552000000
+   "last_bar_ts": 1797552900000
   },
   {
    "id": "AEONUSDT-20261218T0817",
@@ -1684,7 +1684,8 @@
    "cycle_span": "10~24 小时",
    "max_hold_h": 24,
    "leg2_ttl_min": 240,
-   "sr_setup": false
+   "sr_setup": false,
+   "last_px": 0.01543
   }
  ],
  "stats": {

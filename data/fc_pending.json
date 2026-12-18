@@ -2599,26 +2599,6 @@
    "macro": -33.3
   }
  },
- "WETUSDT|3d": {
-  "sym": "WETUSDT",
-  "tf": "3d",
-  "dir": "看空",
-  "conf": 54,
-  "px": 0.03327,
-  "ts": "2026-12-15T00:15:32Z",
-  "due": "2026-12-18T00:15:32Z",
-  "cap": false,
-  "factors": {
-   "mom": 44.8,
-   "ma": -100.0,
-   "vol": -3.4,
-   "oi": 1.1,
-   "news": 0.0,
-   "btc": -24.4,
-   "fund": 9.6,
-   "macro": -33.1
-  }
- },
  "WETUSDT|1w": {
   "sym": "WETUSDT",
   "tf": "1w",
