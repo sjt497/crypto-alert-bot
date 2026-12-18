@@ -9886,6 +9886,8 @@ def main() -> int:
     global _RUNLOG_ON
     _RUNLOG_ON = True
     _block_audit(cfg, args.dry_run)
+    if bool(cfg.get("predict_only")):
+        _audit_predictions(cfg)
     # 先回检到期预测 + 迭代权重，再进本轮预测：这样新权重当轮就生效，不用等下一轮
     _fc_audit(cfg, args.dry_run)
     _shadow_audit(cfg, args.dry_run)
@@ -10450,13 +10452,126 @@ def push_predict_report(reports: list[dict], cfg: dict) -> None:
         print(f"  [warn] 推送预测报告失败：{err}")
 
 
-def _audit_predictions(cfg: dict) -> None:
+def _similarity(pred_kl: list[dict], real_kl: list[dict]) -> float:
+    """两段K线序列的相似度（0~1）：逐根比较 (H,L,C) 相对起点的偏差。"""
+    if not pred_kl or not real_kl:
+        return 0.0
+    n = min(len(pred_kl), len(real_kl))
+    p0 = float(pred_kl[0].get("o") or pred_kl[0].get("c") or 0)
+    r0 = float(real_kl[0].get("o") or real_kl[0].get("c") or 0)
+    if p0 <= 0 or r0 <= 0:
+        return 0.0
+    tot = 0.0
+    for i in range(n):
+        pc = (float(pred_kl[i]["c"]) - p0) / p0
+        ph = (float(pred_kl[i]["h"]) - p0) / p0
+        pl = (float(pred_kl[i]["l"]) - p0) / p0
+        rc = (float(real_kl[i]["c"]) - r0) / r0
+        rh = (float(real_kl[i]["h"]) - r0) / r0
+        rl = (float(real_kl[i]["l"]) - r0) / r0
+        err = abs(pc - rc) * 0.5 + abs(ph - rh) * 0.25 + abs(pl - rl) * 0.25
+        tot += max(0.0, 1.0 - err * 5)
+    return max(0.0, min(1.0, tot / n))
+
+
+def _audit_predictions(cfg: dict) -> dict:
     """回检到期预测：拿实际K线 vs 预测K线算相似度，<95% 调权重。"""
-    # 占位：第一版先把预测打出来，回检和调权下一轮迭代时加。
-    # 这里只打印一条提醒，保证代码路径能走通。
     if not os.path.exists(PREDICT_LOG):
-        return
-    print("  [predict-audit] 回检逻辑待下一轮迭代；当前版本先输出预测。")
+        return {"audited": 0, "avg_sim": 0, "tuned": False}
+    try:
+        with open(PREDICT_AUDIT, encoding="utf-8") as fh:
+            audit = json.load(fh)
+    except Exception:
+        audit = {"done": [], "scores": [], "by_period": {}, "updated_at": None}
+    done = set(audit.get("done") or [])
+    scores = audit.get("scores") or []
+    by_period = audit.get("by_period") or {}
+    weights = _predict_weights(cfg)
+    weight_grads = {k: 0.0 for k in weights}
+    n_audited = 0
+    now = time.time()
+    with open(PREDICT_LOG, encoding="utf-8") as fh:
+        for ln in fh:
+            try: r = json.loads(ln)
+            except: continue
+            rid = r.get("id") or ""
+            if rid in done: continue
+            ts_str = r.get("ts") or ""
+            try: t0 = datetime.fromisoformat(ts_str).timestamp()
+            except: continue
+            sym = r.get("symbol") or ""
+            for p, pd in (r.get("predictions") or {}).items():
+                sec = _PERIOD_CFG.get(p, {}).get("sec", 0)
+                if now - t0 < sec: continue
+                n_bars = pd.get("n") or 0
+                tf = pd.get("tf") or "1h"
+                try: kl = fetch_klines(cfg, sym, tf, n_bars + 5)
+                except: kl = []
+                if len(kl) < n_bars: continue
+                real_bars = []; started = False
+                for b in kl:
+                    bts = float(b[0]) / 1000.0
+                    if not started:
+                        if bts >= t0: started = True
+                        else: continue
+                    if len(real_bars) >= n_bars: break
+                    real_bars.append({"t":len(real_bars)+1,"o":float(b[1]),"h":float(b[2]),"l":float(b[3]),"c":float(b[4])})
+                if len(real_bars) < n_bars: continue
+                sim = _similarity(pd.get("klines") or [], real_bars)
+                p_chg = pd.get("change_pct") or 0
+                r_chg = (real_bars[-1]["c"] / real_bars[0]["o"] - 1) * 100
+                dir_right = (p_chg > 0 and r_chg > 0) or (p_chg < 0 and r_chg < 0)
+                bp = by_period.setdefault(p, {"n":0,"sim_sum":0.0,"dir_right":0})
+                bp["n"] += 1; bp["sim_sum"] += sim
+                if dir_right: bp["dir_right"] += 1
+                scores.append({"id":rid,"sym":sym,"period":p,"sim":round(sim,3),
+                               "dir_right":dir_right,"p_chg":p_chg,"r_chg":round(r_chg,2)})
+                fc = r.get("factors") or {}
+                if not dir_right:
+                    worst=None; wv=-9
+                    for k,v in fc.items():
+                        c=v.get("contrib",0)or 0
+                        if (p_chg>0 and v.get("sign",0)>0) or (p_chg<0 and v.get("sign",0)<0):
+                            if abs(c)>wv: wv=abs(c); worst=k
+                    if worst: weight_grads[worst] -= 0.02*min(abs(p_chg)/5,1)
+                else:
+                    best=max(fc.items(),key=lambda kv:abs(kv[1].get("contrib",0)or 0))[0]
+                    weight_grads[best] += 0.01*sim
+                n_audited += 1
+                done.add(rid+":"+p)
+    if not n_audited:
+        return {"audited":0,"avg_sim":0,"tuned":False}
+    lr=0.1; new_w={}
+    for k,w in weights.items():
+        new_w[k]=max(0.05, w + lr*weight_grads.get(k,0))
+    s_tot=sum(new_w.values())
+    new_w={k:round(v/s_tot,3) for k,v in new_w.items()}
+    avg_sim=sum(x["sim"] for x in scores[-n_audited:])/n_audited
+    changed=new_w!=weights; tuned=False
+    target=float(cfg.get("predict_similarity_target")or 0.95)
+    if changed and avg_sim < target:
+        try:
+            os.makedirs(DATA_DIR,exist_ok=True)
+            with open(PREDICT_TUNED,"w",encoding="utf-8") as fh:
+                json.dump({"weights":new_w,"updated_at":datetime.now(TZ_CN).isoformat(timespec="seconds"),
+                           "last_avg_sim":round(avg_sim,3),"audited_n":n_audited},fh,ensure_ascii=False,indent=1)
+            print(f"  [predict-tune] avg_sim={avg_sim:.2f}<{target} 权重 {weights}→{new_w}")
+            tuned=True
+        except Exception as err:
+            print(f"  [warn] 写 predict_tuned 失败：{err}")
+    audit["done"]=list(done)[-8000:]; audit["scores"]=scores[-2000:]
+    audit["by_period"]=by_period; audit["updated_at"]=datetime.now(TZ_CN).isoformat(timespec="seconds")
+    try:
+        with open(PREDICT_AUDIT,"w",encoding="utf-8") as fh:
+            json.dump(audit,fh,ensure_ascii=False,indent=1)
+    except: pass
+    line="  [predict-audit] 方向准确率（样本/相似度均值）"
+    for p in ("1h","4h","1d","1w","1M"):
+        bp=by_period.get(p)
+        if bp and bp["n"]>0:
+            line += f"　{p} {bp['dir_right']/bp['n']*100:.0f}%（n={bp['n']} sim={bp['sim_sum']/bp['n']:.2f}）"
+    print(line)
+    return {"audited":n_audited,"avg_sim":round(avg_sim,3),"tuned":tuned}
 
 
 if __name__ == "__main__":
