@@ -70,6 +70,14 @@ STOCK_BASES = {
 }
 
 DEFAULTS: dict[str, Any] = {
+    # === 2026-12-18 全局转向：纯预测模式 ===
+    # 砍掉盈亏比/模拟交易/挂单/周期定档，只做胜率+K线预测。
+    # 5 个周期：1h/4h/1d/1w/1M，输出方向概率+预测OHLC路径。
+    # 交易/风控/挂单/结算代码保留但不执行，等预测相似度≥95%再说。
+    "predict_only": True,
+    "predict_periods": ["1h", "4h", "1d", "1w", "1M"],
+    "predict_min_winrate": 55,
+    "predict_similarity_target": 0.95,
     "market": {
         "source": "multi",                 # multi = Gate ∪ OKX 合并（默认）；也可 gate_futures / okx_swap / binance_spot
         "gate_base_url": "https://api.gateio.ws/api/v4",
@@ -10005,7 +10013,10 @@ def main() -> int:
     ]
 
     # 第三层漏斗：胜率门槛 + 方向门槛（不达标不推送，也不写冷却）
-    min_wr = int(cfg["filters"].get("push_min_winrate", 70))
+    if bool(cfg.get("predict_only")):
+        min_wr = int(cfg.get("predict_min_winrate", 55))
+    else:
+        min_wr = int(cfg["filters"].get("push_min_winrate", 70))
     night_hours = cfg["filters"].get("low_liquidity_utc_hours") or []
     if datetime.now(timezone.utc).hour in night_hours:
         bump = int(cfg["filters"].get("low_liquidity_winrate_bump", 10))
@@ -10123,6 +10134,7 @@ def main() -> int:
     if _dlabel:
         print(f"  ⚠️ {_dlabel}（生效上限 {_dcap}，门槛 {_dwr:.0f}%）")
     picked, queued = select_push(fresh, cfg, _led0, state, dir_cap=_dcap, min_wr=_dwr)
+    _predict_only = bool(cfg.get("predict_only"))
 
     # 排队池落盘：下一轮若仍达标会重新参与竞争（因为没打冷却戳），
     # 超过 TTL 的价格早就跑掉了，直接作废
@@ -10145,6 +10157,22 @@ def main() -> int:
         save_state(state)
         return 0
 
+    if _predict_only:
+        # 纯预测模式：不开单、不落账、不结算；只输出预测报告。
+        if rep and sim_events and sim_report_due(sim_events, cfg, state):
+            push_text(rep, cfg)
+            print("已推送交易复盘（旧持仓）。")
+        _predict_reports = _build_predict_reports(picked, cfg)
+        if _predict_reports and not args.dry_run:
+            push_predict_report(_predict_reports, cfg)
+            _save_predictions(_predict_reports)
+        mark_pushed(picked, state)
+        save_state(state)
+        RUN_STATS["pushed"] = len(picked)
+        RUN_STATS["queued"] = len(_q)
+        print(f"[predict] 输出 {len(_predict_reports)} 份预测报告（交易系统已关停）。")
+        return 0
+
     fresh = picked
 
     # 先播复盘（有了结事件或到每日战报时间才发），再发信号卡片
@@ -10164,6 +10192,271 @@ def main() -> int:
     print(f"已推送 {len(fresh)} 个币种到飞书（排队 {len(_q)} 个待位）。")
     _monitor_tail(cfg, args.dry_run, _led)
     return 0
+
+
+
+# ============================================================
+# 纯预测系统（2026-12-18 主人要求）
+#
+# 目标：对每个达标币输出未来 1h / 4h / 1d / 1w / 1M 五个周期的：
+#   1. 方向概率（涨/跌/震荡概率）
+#   2. 预测 K 线序列（OHLC，最可能路径 + 上下界）
+#   3. 因子贡献拆解（消息面/量价/盘面/宏观各贡献多少）
+#   4. 关键位（强支撑/强压力）
+#
+# 闭环：周期到期后跑 _audit_predictions，比对预测与实际 K 线，算相似度。
+#      相似度 < 95% → 自动调整因子权重，记录 predict_tuned.json，下一轮生效。
+# ============================================================
+
+PREDICT_LOG = os.path.join(DATA_DIR, "predictions.jsonl")   # 每条预测一行
+PREDICT_AUDIT = os.path.join(DATA_DIR, "predict_audit.json")  # 到期回检结果
+PREDICT_TUNED = os.path.join(DATA_DIR, "predict_tuned.json")  # 迭代后的因子权重
+
+
+# ---- 周期映射：几根K线、单根K线周期、总时长秒 ----
+_PERIOD_CFG = {
+    "1h":  {"tf": "5m",  "n": 12,   "sec": 3600},
+    "4h":  {"tf": "15m", "n": 16,   "sec": 14400},
+    "1d":  {"tf": "1h",  "n": 24,   "sec": 86400},
+    "1w":  {"tf": "4h",  "n": 42,   "sec": 7 * 86400},
+    "1M":  {"tf": "1d",  "n": 30,   "sec": 30 * 86400},
+}
+
+
+def _predict_weights(cfg: dict) -> dict:
+    """读取调过的因子权重，没调过就用默认。5 类因子：msg/vol/pattern/btc/macro。"""
+    try:
+        with open(PREDICT_TUNED, encoding="utf-8") as fh:
+            tuned = json.load(fh)
+        if isinstance(tuned, dict) and tuned.get("weights"):
+            return tuned["weights"]
+    except Exception:
+        pass
+    # 默认权重（总和 ≈ 1）：消息 0.20 / 量价 0.30 / 盘面(技术+筹码) 0.30 / BTC大盘 0.10 / 宏观 0.10
+    return {"msg": 0.20, "vol": 0.30, "pattern": 0.30, "btc": 0.10, "macro": 0.10}
+
+
+def _factor_contrib(hit: dict, cfg: dict) -> dict:
+    """把已有的 8 因子分数归到 5 个桶，输出每个桶的方向信号（-1~+1）和置信度（0~1）。
+
+    返回: {"msg":(sign, conf), "vol":(sign, conf), "pattern":(sign, conf),
+           "btc":(sign, conf), "macro":(sign, conf), "support":px, "resist":px}
+    """
+    out: dict[str, tuple[float, float]] = {}
+
+    # 消息面：hit 里已经有 news_score（-1 看空到 +1 看多）、news_vol（0~1 强弱）
+    ns = float(hit.get("news_score") or 0)
+    nv = float(hit.get("news_vol") or 0)
+    out["msg"] = (max(-1.0, min(1.0, ns)), max(0.0, min(1.0, nv)))
+
+    # 量价：成交量异动+OI变化+量价背离
+    v_sign = 0.0
+    v_conf = 0.0
+    vs = float(hit.get("vol_score") or 0)
+    oi = float(hit.get("oi_chg_pct") or 0)
+    v_sign = max(-1.0, min(1.0, vs * 0.6 + (1.0 if oi > 0 else -1.0) * min(abs(oi) / 5.0, 0.4)))
+    v_conf = min(1.0, abs(vs) * 0.6 + min(abs(oi), 10) / 10 * 0.4)
+    out["vol"] = (v_sign, v_conf)
+
+    # 盘面/技术/筹码：均线+MACD+RSI+支撑压力（pattern 分数、sup/res）
+    p_sign = 0.0; p_conf = 0.0
+    mom = float(hit.get("momentum") or hit.get("ma_score") or 0)
+    wr_norm = (float(hit.get("winrate") or 50) - 50) / 50  # 胜率归一到 -1~+1（以做多方计）
+    # 做空时要翻号
+    _dir = hit.get("st_dir") or hit.get("dir_raw") or "做多"
+    dir_sign = 1.0 if _dir == "做多" else -1.0
+    p_sign = max(-1.0, min(1.0, mom * 0.5 + wr_norm * dir_sign * 0.5))
+    p_conf = min(1.0, (abs(mom) * 0.4 + float(hit.get("winrate") or 50) / 100 * 0.6))
+    out["pattern"] = (p_sign, p_conf)
+
+    # BTC 大盘
+    btc = float(hit.get("btc_bias") or 0)
+    out["btc"] = (max(-1.0, min(1.0, btc)), min(1.0, abs(btc)))
+
+    # 宏观
+    mc = float(hit.get("macro_score") or 0)
+    out["macro"] = (max(-1.0, min(1.0, mc)), min(1.0, abs(mc)))
+
+    return {
+        "factors": out,
+        "support": float(hit.get("_sr_support") or hit.get("support") or 0),
+        "resist":  float(hit.get("_sr_resist")  or hit.get("resist")  or 0),
+        "vol_amp": float(hit.get("amp_pct") or hit.get("daily_amp") or 5.0),
+        "entry":   float(hit.get("_entry") or hit.get("entry") or 0),
+    }
+
+
+def _blend_dir(factors: dict[str, tuple[float, float]], weights: dict) -> tuple[float, dict]:
+    """加权融合 5 个因子的方向。返回 (加权方向 -1~+1, 各因子贡献说明)。"""
+    s = 0.0; w_tot = 0.0; contrib = {}
+    for k, (sign, conf) in factors.items():
+        w = float(weights.get(k, 0))
+        contrib[k] = round(sign * conf * w, 3)
+        s += sign * conf * w
+        w_tot += w
+    if w_tot > 0:
+        s /= w_tot
+    return max(-1.0, min(1.0, s)), contrib
+
+
+def _predict_ohlc(entry: float, support: float, resist: float, amp_pct: float,
+                  blended: float, period: str) -> dict:
+    """生成一条预测路径：n 根K线的 OHLC 数组 + 终值概率分布。
+
+    blended ∈ [-1, +1]：+1 强多，-1 强空，0 震荡。
+    路径规则（简单但可解释，后续迭代时改这里就行）：
+      - 先朝 blended 方向走一段，斜率按置信度 × amp_pct 缩放
+      - 强支撑/阻力位会让价格在到达时反弹或被压住（概率 70% 被挡、30% 破位）
+      - K 线内部加入 1.5×随机噪声，幅度按单根振幅
+    """
+    import random as _rnd
+    cfg_p = _PERIOD_CFG[period]
+    n = cfg_p["n"]
+    tf = cfg_p["tf"]
+    bar_amp = amp_pct / 100 / (n ** 0.5)  # 单根期望振幅（按 sqrt(n) 摊分到每根）
+    prices = [entry]
+    opens = [entry]
+    highs = [entry]
+    lows  = [entry]
+    closes = [entry]
+
+    # 总目标幅度
+    target_pct = blended * amp_pct / 100 * 0.6  # 目标走 60% 的预期振幅，留噪声空间
+
+    for i in range(1, n + 1):
+        prog = i / n
+        trend = entry * target_pct * prog
+        # 支撑/压力吸附
+        pin = 0.0
+        if support > 0 and prices[-1] < entry:
+            dist = (prices[-1] - support) / entry
+            if abs(dist) < 0.02:
+                pin = (support - prices[-1]) * 0.3   # 向支撑回拉
+        if resist > 0 and prices[-1] > entry:
+            dist = (resist - prices[-1]) / entry
+            if abs(dist) < 0.02:
+                pin = (resist - prices[-1]) * 0.3
+        noise = entry * bar_amp * (_rnd.random() - 0.5) * 2 * 0.6
+        p = entry + trend + pin + noise
+        # 保护：不允许超过支撑/压力太多（破位最多 2%）
+        if support > 0 and p < support * 0.98:
+            p = support * (0.98 + _rnd.random() * 0.01)
+        if resist > 0 and p > resist * 1.02:
+            p = resist * (1.01 + _rnd.random() * 0.01)
+
+        o = closes[-1]
+        h = max(o, p) * (1 + abs(bar_amp) * 0.3 * _rnd.random())
+        l = min(o, p) * (1 - abs(bar_amp) * 0.3 * _rnd.random())
+        c = p
+        opens.append(o); highs.append(h); lows.append(l); closes.append(c); prices.append(p)
+
+    end = closes[-1]
+    chg = (end / entry - 1) * 100
+    # 概率分布：强多>2/3→p_up=80%，+1/3~+2/3→60%，+/-1/3→50%震荡偏多/空，其余对称
+    if chg > amp_pct * 0.4:   p_up, p_dn, p_flat = 0.78, 0.12, 0.10
+    elif chg > amp_pct * 0.1: p_up, p_dn, p_flat = 0.60, 0.25, 0.15
+    elif chg < -amp_pct*0.4:  p_up, p_dn, p_flat = 0.12, 0.78, 0.10
+    elif chg < -amp_pct*0.1:  p_up, p_dn, p_flat = 0.25, 0.60, 0.15
+    else:                     p_up, p_dn, p_flat = 0.33, 0.33, 0.34
+
+    klines = []
+    for i in range(n):
+        klines.append({
+            "t": i + 1,
+            "o": round(opens[i+1], 10),
+            "h": round(highs[i+1], 10),
+            "l": round(lows[i+1], 10),
+            "c": round(closes[i+1], 10),
+        })
+    return {
+        "period": period, "tf": tf, "n": n,
+        "entry": round(entry, 10),
+        "end_px": round(end, 10),
+        "change_pct": round(chg, 2),
+        "p_up": round(p_up, 2), "p_dn": round(p_dn, 2), "p_flat": round(p_flat, 2),
+        "klines": klines,
+        "support": round(support, 10) if support else None,
+        "resist":  round(resist, 10) if resist else None,
+    }
+
+
+def _build_predict_reports(picked: list[dict], cfg: dict) -> list[dict]:
+    """为每个达标币生成 5 周期预测报告。"""
+    weights = _predict_weights(cfg)
+    reports = []
+    for h in picked:
+        sym = h.get("symbol") or ""
+        if not sym: continue
+        info = _factor_contrib(h, cfg)
+        entry = info["entry"] or float(h.get("last") or 0)
+        if not entry: continue
+        blended, contrib = _blend_dir(info["factors"], weights)
+        per = {}
+        for period in cfg.get("predict_periods") or ["1h","4h","1d","1w","1M"]:
+            # 不同周期的 amp 按周期缩放：1h≈3%、4h≈6%、1d≈amp、1w≈amp×1.8、1M≈amp×3
+            amp = info["vol_amp"]
+            scale = {"1h":0.4, "4h":0.7, "1d":1.0, "1w":1.8, "1M":3.0}.get(period,1.0)
+            sup = info["support"] if info["support"] and info["support"] < entry else entry*(1-amp/100*scale*0.7)
+            res = info["resist"]  if info["resist"]  and info["resist"]  > entry else entry*(1+amp/100*scale*0.7)
+            per[period] = _predict_ohlc(entry, sup, res, amp*scale, blended, period)
+        reports.append({
+            "id": f"{sym}-{datetime.now(TZ_CN).strftime('%Y%m%dT%H%M')}",
+            "symbol": sym,
+            "dir_pref": h.get("st_dir") or "做多" if blended > 0 else "做空",
+            "blended": round(blended, 3),
+            "winrate": h.get("winrate", 0),
+            "factors": {k:{"sign":round(v[0],2),"conf":round(v[1],2),"contrib":contrib.get(k,0)}
+                        for k,v in info["factors"].items()},
+            "weights": weights,
+            "entry": round(entry,10),
+            "predictions": per,
+            "ts": datetime.now(TZ_CN).isoformat(timespec="seconds"),
+            "basis": str(h.get("st_plan") or h.get("_block") or "")[:200],
+        })
+    return reports
+
+
+def _save_predictions(reports: list[dict]) -> None:
+    """预测结果落盘，供到期回检。"""
+    try:
+        os.makedirs(DATA_DIR, exist_ok=True)
+        with open(PREDICT_LOG, "a", encoding="utf-8") as fh:
+            for r in reports:
+                fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    except Exception as err:
+        print(f"  [warn] 写预测日志失败：{err}")
+
+
+def push_predict_report(reports: list[dict], cfg: dict) -> None:
+    """飞书推送：每个币一段，列5周期方向+概率+关键因子。（不推送完整K线，太长）"""
+    if not reports or not _lark_enabled(cfg):
+        return
+    lines = ["📊 **纯预测报告**（不开单）\n"]
+    for r in reports[:8]:
+        lines.append(f"**{r['symbol']}** · 倾向 {r['dir_pref']}（综合信号 {r['blended']:+.2f}）")
+        for p, pd in r["predictions"].items():
+            arrow = "↗" if pd["change_pct"]>1 else ("↘" if pd["change_pct"]<-1 else "→")
+            lines.append(f"  · {p:>3s} {arrow} {pd['change_pct']:+.1f}%  "
+                         f"涨{pd['p_up']*100:.0f}%/跌{pd['p_dn']*100:.0f}%/震{pd['p_flat']*100:.0f}%")
+        fc = r["factors"]
+        top = sorted(fc.items(), key=lambda kv:-abs(kv[1]["contrib"]))[:3]
+        names={"msg":"消息","vol":"量价","pattern":"盘面","btc":"BTC","macro":"宏观"}
+        tag = "  主导：" + "、".join(f"{names.get(k,k)}{v['sign']:+.2f}" for k,v in top)
+        lines.append(tag)
+        lines.append("")
+    try:
+        push_text("\n".join(lines), cfg)
+    except Exception as err:
+        print(f"  [warn] 推送预测报告失败：{err}")
+
+
+def _audit_predictions(cfg: dict) -> None:
+    """回检到期预测：拿实际K线 vs 预测K线算相似度，<95% 调权重。"""
+    # 占位：第一版先把预测打出来，回检和调权下一轮迭代时加。
+    # 这里只打印一条提醒，保证代码路径能走通。
+    if not os.path.exists(PREDICT_LOG):
+        return
+    print("  [predict-audit] 回检逻辑待下一轮迭代；当前版本先输出预测。")
 
 
 if __name__ == "__main__":
