@@ -3048,3 +3048,16 @@
 {"k": "LTCUSDT|2026-12-18T04", "ts": "2026-12-18T04:23:14Z", "sym": "LTCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.65，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "STRNUSDT|2026-12-18T04", "ts": "2026-12-18T04:34:05Z", "sym": "STRNUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.92，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "EDENUSDT|2026-12-18T04", "ts": "2026-12-18T04:55:49Z", "sym": "EDENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 88%（自身 30 日中位 100%，0.880× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "AEONUSDT|2026-12-18T05", "ts": "2026-12-18T05:10:22Z", "sym": "AEONUSDT", "dir": "观望", "dir_raw": "做多", "fc": null, "wr": 58, "block": "观望：胜率 58% 不到 70%，没有止损档，不做"}
+{"k": "CAPUSDT|2026-12-18T05", "ts": "2026-12-18T05:10:22Z", "sym": "CAPUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 74, "block": "排队：总名义敞口 2121u 超上限 1912u（200% 权益）"}
+{"k": "LINKUSDT|2026-12-18T05", "ts": "2026-12-18T05:10:22Z", "sym": "LINKUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 65, "block": "左侧做空挂单已有 4 笔（上限 4），等回踩消化完再挂"}
+{"k": "XRPUSDT|2026-12-18T05", "ts": "2026-12-18T05:10:22Z", "sym": "XRPUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 67, "block": "左侧做空挂单已有 4 笔（上限 4），等回踩消化完再挂"}
+{"k": "MRNAUSDT|2026-12-18T05", "ts": "2026-12-18T05:10:22Z", "sym": "MRNAUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 70, "block": "观望：持仓量 5m +46.2%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "XPTUSDT|2026-12-18T05", "ts": "2026-12-18T05:10:22Z", "sym": "XPTUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 56, "block": "观望：多空证据打平，等方向明朗"}
+{"k": "OUSDT|2026-12-18T05", "ts": "2026-12-18T05:10:22Z", "sym": "OUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 81%（自身 30 日中位 94%，0.858× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "EGLDUSDT|2026-12-18T05", "ts": "2026-12-18T05:10:22Z", "sym": "EGLDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 92%（自身 30 日中位 99%，0.929× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "EDENUSDT|2026-12-18T05", "ts": "2026-12-18T05:10:22Z", "sym": "EDENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 100%，0.871× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "NOTUSDT|2026-12-18T05", "ts": "2026-12-18T05:10:22Z", "sym": "NOTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 78%（自身 30 日中位 99%，0.791× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "POWERUSDT|2026-12-18T05", "ts": "2026-12-18T05:10:22Z", "sym": "POWERUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 6.7（基线 1.13，6.0×） —— 对倒不够凶（要≥基线 6.5 倍且 Vol/OI≥2.2）"}
+{"k": "LTCUSDT|2026-12-18T05", "ts": "2026-12-18T05:10:22Z", "sym": "LTCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.65，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "VVVUSDT|2026-12-18T05", "ts": "2026-12-18T05:10:22Z", "sym": "VVVUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.12，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
