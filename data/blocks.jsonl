@@ -3125,3 +3125,5 @@
 {"k": "SENTUSDT|2026-12-18T08", "ts": "2026-12-18T08:09:32Z", "sym": "SENTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.69，1.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "FILUSDT|2026-12-18T08", "ts": "2026-12-18T08:09:32Z", "sym": "FILUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.11，3.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "UNITREEUSDT|2026-12-18T08", "ts": "2026-12-18T08:09:32Z", "sym": "UNITREEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.82，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CFXUSDT|2026-12-18T08", "ts": "2026-12-18T08:23:53Z", "sym": "CFXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.35，2.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ARXUSDT|2026-12-18T08", "ts": "2026-12-18T08:23:53Z", "sym": "ARXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.15，5.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
