@@ -4036,5 +4036,38 @@
   "h": 12,
   "due": "2026-12-18T19:00:00Z",
   "ret": null
+ },
+ "QQQUSDT|ema_stack_up|1797609600000": {
+  "sym": "QQQUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 674.56,
+  "ts": "2026-12-18T16:21:09Z",
+  "h": 8,
+  "due": "2026-12-18T18:15:00Z",
+  "ret": null
+ },
+ "SPYUSDT|ema_stack_up|1797609600000": {
+  "sym": "SPYUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 726.56,
+  "ts": "2026-12-18T16:22:49Z",
+  "h": 8,
+  "due": "2026-12-18T18:15:00Z",
+  "ret": null
+ },
+ "SPYUSDT|break_20h|1797609600000": {
+  "sym": "SPYUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 726.56,
+  "ts": "2026-12-18T16:22:49Z",
+  "h": 12,
+  "due": "2026-12-18T19:15:00Z",
+  "ret": null
  }
 }
