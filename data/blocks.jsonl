@@ -3570,3 +3570,6 @@
 {"k": "ZROUSDT|2026-12-18T21", "ts": "2026-12-18T21:06:02Z", "sym": "ZROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.15，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "EDENUSDT|2026-12-18T21", "ts": "2026-12-18T21:06:02Z", "sym": "EDENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 81%（自身 30 日中位 100%，0.808× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "CLUSDT|2026-12-18T21", "ts": "2026-12-18T21:06:02Z", "sym": "CLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 46% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "WUSDT|2026-12-18T21", "ts": "2026-12-18T21:20:11Z", "sym": "WUSDT", "dir": "观望", "dir_raw": "做空", "fc": null, "wr": 64, "block": "共振：1周看空、1日看空，都跟本次方向相反 → 不做逆大周期的单"}
+{"k": "OUSDT|2026-12-18T21", "ts": "2026-12-18T21:20:11Z", "sym": "OUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 44, "block": "观望：费率 -1.918% 空头极度拥挤，做空易被轧空"}
+{"k": "LITEUSDT|2026-12-18T21", "ts": "2026-12-18T21:20:11Z", "sym": "LITEUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 66, "block": "冷却期内"}
