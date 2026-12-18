@@ -3362,7 +3362,9 @@
   "ts": "2026-12-18T07:09:23Z",
   "h": 12,
   "due": "2026-12-18T10:00:00Z",
-  "ret": null
+  "ret": 0.218,
+  "hit": true,
+  "px_due": 247.9
  },
  "MRNAUSDT|break_20h|1797577200000": {
   "sym": "MRNAUSDT",
@@ -3472,6 +3474,39 @@
   "ts": "2026-12-18T09:54:25Z",
   "h": 12,
   "due": "2026-12-18T12:45:00Z",
+  "ret": null
+ },
+ "OUSDT|ema_stack_dn|1797587100000": {
+  "sym": "OUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.668,
+  "ts": "2026-12-18T10:03:26Z",
+  "h": 8,
+  "due": "2026-12-18T12:00:00Z",
+  "ret": null
+ },
+ "MRNAUSDT|ema_stack_up|1797587100000": {
+  "sym": "MRNAUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 247.46,
+  "ts": "2026-12-18T10:04:59Z",
+  "h": 8,
+  "due": "2026-12-18T12:00:00Z",
+  "ret": null
+ },
+ "XPTUSDT|ema_stack_dn|1797587100000": {
+  "sym": "XPTUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 1308.6,
+  "ts": "2026-12-18T10:05:21Z",
+  "h": 8,
+  "due": "2026-12-18T12:00:00Z",
   "ret": null
  }
 }
