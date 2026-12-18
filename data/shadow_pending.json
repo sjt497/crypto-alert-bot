@@ -3635,7 +3635,9 @@
   "ts": "2026-12-18T13:34:33Z",
   "h": 8,
   "due": "2026-12-18T15:30:00Z",
-  "ret": null
+  "ret": 3.207,
+  "hit": false,
+  "px_due": 56.97
  },
  "WOOUSDT|ema_stack_dn|1797600600000": {
   "sym": "WOOUSDT",
@@ -3985,6 +3987,17 @@
   "score": 1.0,
   "px": 40.96,
   "ts": "2026-12-18T15:34:22Z",
+  "h": 8,
+  "due": "2026-12-18T17:30:00Z",
+  "ret": null
+ },
+ "TQQQUSDT|ema_stack_up|1797606900000": {
+  "sym": "TQQQUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 51.99,
+  "ts": "2026-12-18T15:45:01Z",
   "h": 8,
   "due": "2026-12-18T17:30:00Z",
   "ret": null
