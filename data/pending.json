@@ -136,7 +136,7 @@
    "sup": 0.01306,
    "res": 0.01359,
    "ttl_days": 2,
-   "status": "pending",
+   "status": "expired",
    "created_at": "2026-12-16T12:00:29+08:00",
    "created_ts": 1797393629082,
    "rev": true,
