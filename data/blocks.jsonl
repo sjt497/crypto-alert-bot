@@ -2931,3 +2931,8 @@
 {"k": "EDENUSDT|2026-12-18T00", "ts": "2026-12-18T00:08:17Z", "sym": "EDENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 89%（自身 30 日中位 100%，0.897× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "SNXXUSDT|2026-12-18T00", "ts": "2026-12-18T00:08:17Z", "sym": "SNXXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股盘后（美东 19:00），只管理已有仓位不新开，不新开仓"}
 {"k": "CLUSDT|2026-12-18T00", "ts": "2026-12-18T00:08:17Z", "sym": "CLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 47% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "PEPEUSDT|2026-12-18T00", "ts": "2026-12-18T00:25:34Z", "sym": "PEPEUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 74, "block": "左侧做空挂单已有 4 笔（上限 4），等回踩消化完再挂"}
+{"k": "XLMUSDT|2026-12-18T00", "ts": "2026-12-18T00:25:34Z", "sym": "XLMUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 79, "block": "左侧做空挂单已有 4 笔（上限 4），等回踩消化完再挂"}
+{"k": "VIRTUALUSDT|2026-12-18T00", "ts": "2026-12-18T00:25:34Z", "sym": "VIRTUALUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9（基线 0.25，3.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SANDUSDT|2026-12-18T00", "ts": "2026-12-18T00:25:34Z", "sym": "SANDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.59，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "GRAMUSDT|2026-12-18T00", "ts": "2026-12-18T00:25:34Z", "sym": "GRAMUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}

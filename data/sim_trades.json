@@ -1418,7 +1418,7 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 1440,
    "sr_setup": true,
-   "last_bar_ts": 1797551100000
+   "last_bar_ts": 1797552000000
   },
   {
    "id": "NEARUSDT-20261218T0110",
@@ -1470,7 +1470,7 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 1440,
    "sr_setup": true,
-   "last_bar_ts": 1797551100000
+   "last_bar_ts": 1797552000000
   },
   {
    "id": "MRNAUSDT-20261218T0137",
@@ -1527,9 +1527,9 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 240,
    "sr_setup": false,
-   "last_bar_ts": 1797551100000,
+   "last_bar_ts": 1797552000000,
    "peak_px": 270.52,
-   "last_px": 244.01
+   "last_px": 243.04
   },
   {
    "id": "CHIPUSDT-20261218T0222",
@@ -1581,7 +1581,7 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 1440,
    "sr_setup": true,
-   "last_bar_ts": 1797551100000
+   "last_bar_ts": 1797552000000
   },
   {
    "id": "PUMPUSDT-20261218T0243",
@@ -1633,7 +1633,58 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 1440,
    "sr_setup": true,
-   "last_bar_ts": 1797551100000
+   "last_bar_ts": 1797552000000
+  },
+  {
+   "id": "AEONUSDT-20261218T0817",
+   "symbol": "AEONUSDT",
+   "base": "AEON",
+   "name": "AEON",
+   "is_stock": false,
+   "dir": "做多",
+   "entry": 0.01521,
+   "leg1_px": 0.01521,
+   "leg1_w": 100.0,
+   "leg2": null,
+   "stop": 0.01286766,
+   "stop0": 0.01286766,
+   "tp1": 0.019230003,
+   "tp2": 0.022445397,
+   "lev": 3,
+   "gross_pct": 30.0,
+   "margin": 95.6,
+   "size": 18856.01577909,
+   "tp_split": [
+    30,
+    40,
+    30
+   ],
+   "remaining": 100.0,
+   "opened_at": "2026-12-18T08:17:33+08:00",
+   "opened_ts": 1797553053403,
+   "status": "open",
+   "filled": true,
+   "filled_at": 1797553053403,
+   "fills": [],
+   "pnl": 0.0,
+   "stage": "观察期",
+   "winrate": 70,
+   "hold": "1D",
+   "fc": {
+    "key": "4h",
+    "dir": "看多",
+    "conf": 49,
+    "bounce": 10,
+    "sup": 0.0103,
+    "res": 0.0192
+   },
+   "tf_class": "4h",
+   "eta_tp1": null,
+   "plan_cycle": "4h",
+   "cycle_span": "10~24 小时",
+   "max_hold_h": 24,
+   "leg2_ttl_min": 240,
+   "sr_setup": false
   }
  ],
  "stats": {

@@ -3219,7 +3219,9 @@
   "ts": "2026-12-17T22:09:23Z",
   "h": 8,
   "due": "2026-12-18T00:00:00Z",
-  "ret": null
+  "ret": -0.917,
+  "hit": false,
+  "px_due": 243.1
  },
  "MRNAUSDT|oversold_bounce|1797545700000": {
   "sym": "MRNAUSDT",
