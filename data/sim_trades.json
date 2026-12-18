@@ -1531,7 +1531,7 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 1440,
    "sr_setup": true,
-   "last_bar_ts": 1797556500000
+   "last_bar_ts": 1797557400000
   },
   {
    "id": "PEPEUSDT-20261218T0125",
@@ -1642,9 +1642,9 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 240,
    "sr_setup": false,
-   "last_bar_ts": 1797556500000,
+   "last_bar_ts": 1797557400000,
    "peak_px": 270.52,
-   "last_px": 243.66
+   "last_px": 241.25
   },
   {
    "id": "CHIPUSDT-20261218T0222",
@@ -1696,7 +1696,7 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 1440,
    "sr_setup": true,
-   "last_bar_ts": 1797556500000
+   "last_bar_ts": 1797557400000
   },
   {
    "id": "PUMPUSDT-20261218T0243",
@@ -1748,7 +1748,7 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 1440,
    "sr_setup": true,
-   "last_bar_ts": 1797556500000
+   "last_bar_ts": 1797557400000
   },
   {
    "id": "AEONUSDT-20261218T0817",
@@ -1800,8 +1800,8 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 240,
    "sr_setup": false,
-   "last_px": 0.01542,
-   "last_bar_ts": 1797556500000,
+   "last_px": 0.01533,
+   "last_bar_ts": 1797557400000,
    "peak_px": 0.01605
   }
  ],
