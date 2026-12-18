@@ -3407,5 +3407,71 @@
   "h": 8,
   "due": "2026-12-18T11:15:00Z",
   "ret": null
+ },
+ "AEONUSDT|oversold_bounce|1797586200000": {
+  "sym": "AEONUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.01515,
+  "ts": "2026-12-18T09:52:38Z",
+  "h": 8,
+  "due": "2026-12-18T11:45:00Z",
+  "ret": null
+ },
+ "XPTUSDT|ema_stack_dn|1797586200000": {
+  "sym": "XPTUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 1308.86,
+  "ts": "2026-12-18T09:52:49Z",
+  "h": 8,
+  "due": "2026-12-18T11:45:00Z",
+  "ret": null
+ },
+ "ARMUSDT|break_20h|1797586200000": {
+  "sym": "ARMUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 187.23,
+  "ts": "2026-12-18T09:54:08Z",
+  "h": 12,
+  "due": "2026-12-18T12:45:00Z",
+  "ret": null
+ },
+ "ARMUSDT|range_high_vol|1797586200000": {
+  "sym": "ARMUSDT",
+  "f": "range_high_vol",
+  "dir": "空",
+  "score": -1.0,
+  "px": 187.23,
+  "ts": "2026-12-18T09:54:08Z",
+  "h": 8,
+  "due": "2026-12-18T11:45:00Z",
+  "ret": null
+ },
+ "NVDAUSDT|ema_stack_up|1797586200000": {
+  "sym": "NVDAUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 136.46,
+  "ts": "2026-12-18T09:54:25Z",
+  "h": 8,
+  "due": "2026-12-18T11:45:00Z",
+  "ret": null
+ },
+ "NVDAUSDT|break_20h|1797586200000": {
+  "sym": "NVDAUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 136.46,
+  "ts": "2026-12-18T09:54:25Z",
+  "h": 12,
+  "due": "2026-12-18T12:45:00Z",
+  "ret": null
  }
 }
