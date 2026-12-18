@@ -3284,7 +3284,9 @@
   "ts": "2026-12-18T05:15:17Z",
   "h": 12,
   "due": "2026-12-18T08:15:00Z",
-  "ret": null
+  "ret": -4.265,
+  "hit": false,
+  "px_due": 0.01549
  },
  "XPTUSDT|oversold_bounce|1797570000000": {
   "sym": "XPTUSDT",
