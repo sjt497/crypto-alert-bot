@@ -2969,3 +2969,6 @@
 {"k": "AAVEUSDT|2026-12-18T01", "ts": "2026-12-18T01:46:51Z", "sym": "AAVEUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 77, "block": "左侧做空挂单已有 4 笔（上限 4），等回踩消化完再挂"}
 {"k": "AKEUSDT|2026-12-18T01", "ts": "2026-12-18T01:46:51Z", "sym": "AKEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.48，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "UNITREEUSDT|2026-12-18T01", "ts": "2026-12-18T01:46:51Z", "sym": "UNITREEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.82，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MINIMAXUSDT|2026-12-18T01", "ts": "2026-12-18T01:58:52Z", "sym": "MINIMAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.3（基线 2.12，1.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ZHIPUUSDT|2026-12-18T01", "ts": "2026-12-18T01:58:52Z", "sym": "ZHIPUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 1.13，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ZHONGJIUSDT|2026-12-18T01", "ts": "2026-12-18T01:58:52Z", "sym": "ZHONGJIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.79，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

@@ -9619,26 +9619,6 @@
    "macro": -7.9
   }
  },
- "MRNAUSDT|4h": {
-  "sym": "MRNAUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 63,
-  "px": 246.0,
-  "ts": "2026-12-17T21:36:10Z",
-  "due": "2026-12-18T01:36:13Z",
-  "cap": false,
-  "factors": {
-   "mom": 56.7,
-   "ma": 23.2,
-   "vol": 60.0,
-   "oi": 19.6,
-   "news": 0.0,
-   "btc": 40.9,
-   "fund": -0.0,
-   "macro": -7.6
-  }
- },
  "AEONUSDT|1h": {
   "sym": "AEONUSDT",
   "tf": "1h",
@@ -9797,6 +9777,26 @@
    "btc": -17.5,
    "fund": -2.0,
    "macro": -7.4
+  }
+ },
+ "MRNAUSDT|4h": {
+  "sym": "MRNAUSDT",
+  "tf": "4h",
+  "dir": "看多",
+  "conf": 56,
+  "px": 241.86,
+  "ts": "2026-12-18T01:48:12Z",
+  "due": "2026-12-18T05:48:14Z",
+  "cap": false,
+  "factors": {
+   "mom": 47.4,
+   "ma": 27.3,
+   "vol": 60.0,
+   "oi": 22.6,
+   "news": 0.0,
+   "btc": -17.5,
+   "fund": -0.0,
+   "macro": -7.3
   }
  }
 }
