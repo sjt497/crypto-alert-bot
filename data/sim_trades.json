@@ -1,5 +1,5 @@
 {
- "equity": 929.03,
+ "equity": 925.19,
  "start_equity": 1000.0,
  "peak": 1174.56,
  "resets": 0,
@@ -1690,14 +1690,21 @@
     40,
     30
    ],
-   "remaining": 100.0,
+   "remaining": 0.0,
    "opened_at": "2026-12-18T02:22:11+08:00",
    "opened_ts": 1797531731101,
-   "status": "open",
+   "status": "closed_loss",
    "filled": true,
    "filled_at": 1797611400000,
-   "fills": [],
-   "pnl": 0.0,
+   "fills": [
+    {
+     "pct": 100.0,
+     "px": 0.01811,
+     "why": "到期平仓（1D）",
+     "pnl": -3.84
+    }
+   ],
+   "pnl": -3.84,
    "stage": "潜伏期",
    "winrate": 71,
    "hold": "1D",
@@ -1716,9 +1723,10 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 1440,
    "sr_setup": true,
-   "last_bar_ts": 1797612300000,
-   "peak_px": 0.01782,
-   "last_px": 0.01788
+   "last_bar_ts": 1797618600000,
+   "peak_px": 0.01766,
+   "last_px": 0.01788,
+   "closed_at": "2026-12-19T02:43:50+08:00"
   },
   {
    "id": "PUMPUSDT-20261218T0243",
@@ -1838,10 +1846,10 @@
   }
  ],
  "stats": {
-  "n": 24,
+  "n": 26,
   "win": 14,
-  "loss": 10,
+  "loss": 12,
   "be": 0,
-  "pnl": -63.24
+  "pnl": -74.81
  }
 }

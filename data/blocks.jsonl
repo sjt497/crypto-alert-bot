@@ -3508,3 +3508,4 @@
 {"k": "WOOUSDT|2026-12-18T18", "ts": "2026-12-18T18:26:36Z", "sym": "WOOUSDT", "dir": "观望", "dir_raw": "做空", "fc": null, "wr": 54, "block": "共振：1周看多、1日看多，都跟本次方向相反 → 不做逆大周期的单"}
 {"k": "MMTUSDT|2026-12-18T18", "ts": "2026-12-18T18:26:36Z", "sym": "MMTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.1（基线 1.38，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "CHIPUSDT|2026-12-18T18", "ts": "2026-12-18T18:26:36Z", "sym": "CHIPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.51，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "STXUSDT|2026-12-18T18", "ts": "2026-12-18T18:53:58Z", "sym": "STXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.39，2.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

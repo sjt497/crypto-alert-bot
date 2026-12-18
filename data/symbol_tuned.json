@@ -1,1 +1,24 @@
-{}
+{
+ "CHIPUSDT": {
+  "attr": {
+   "到期平仓": 1,
+   "盈亏比倒挂": 1
+  },
+  "block_until": "",
+  "consec_loss": 2,
+  "is_stock": false,
+  "loss": 2,
+  "n": 2,
+  "pnl": -63.25,
+  "size_mult": 0.6,
+  "stop_mult": 1.0,
+  "tp_mult": 1.0,
+  "updated": "2026-12-19T02:43:50+08:00",
+  "why": [
+   "连亏 2 笔，降仓等它证明自己"
+  ],
+  "win": 0,
+  "wr": 0.0,
+  "wr_bonus": 6
+ }
+}
