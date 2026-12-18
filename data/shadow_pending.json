@@ -4103,7 +4103,9 @@
   "ts": "2026-12-18T16:07:44Z",
   "h": 12,
   "due": "2026-12-18T19:00:00Z",
-  "ret": null
+  "ret": 0.571,
+  "hit": true,
+  "px_due": 676.84
  },
  "QQQUSDT|ema_stack_up|1797609600000": {
   "sym": "QQQUSDT",

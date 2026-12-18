@@ -3520,3 +3520,5 @@
 {"k": "EGLDUSDT|2026-12-18T19", "ts": "2026-12-18T19:08:35Z", "sym": "EGLDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 93%（自身 30 日中位 99%，0.938× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "CLUSDT|2026-12-18T19", "ts": "2026-12-18T19:08:35Z", "sym": "CLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 46% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "LINKUSDT|2026-12-18T19", "ts": "2026-12-18T19:08:35Z", "sym": "LINKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 13% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "WOOUSDT|2026-12-18T19", "ts": "2026-12-18T19:23:15Z", "sym": "WOOUSDT", "dir": "观望", "dir_raw": "做空", "fc": null, "wr": 52, "block": "观望：现价进（前低 0.011937 → 等不到反抽（回归概率 33%），不挂第二腿，"}
+{"k": "LISTAUSDT|2026-12-18T19", "ts": "2026-12-18T19:23:15Z", "sym": "LISTAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 79%（自身 30 日中位 98%，0.804× < 0.95× —— 控盘相对下降，庄家在撤）"}
