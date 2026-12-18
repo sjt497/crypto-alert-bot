@@ -3244,3 +3244,6 @@
 {"k": "AXTIUSDT|2026-12-18T13", "ts": "2026-12-18T13:31:23Z", "sym": "AXTIUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 72, "block": "排队：做空 已有 2 个未平仓，上限 2"}
 {"k": "MSTRUSDT|2026-12-18T13", "ts": "2026-12-18T13:31:23Z", "sym": "MSTRUSDT", "dir": "观望", "dir_raw": "做空", "fc": null, "wr": 47, "block": "观望：胜率 47% 不到 70%，没有止损档，不做"}
 {"k": "USELESSUSDT|2026-12-18T13", "ts": "2026-12-18T13:31:23Z", "sym": "USELESSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.28，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "RIVERUSDT|2026-12-18T13", "ts": "2026-12-18T13:42:45Z", "sym": "RIVERUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.1（基线 1.71，1.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "GRVTUSDT|2026-12-18T13", "ts": "2026-12-18T13:42:45Z", "sym": "GRVTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.33，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BCHUSDT|2026-12-18T13", "ts": "2026-12-18T13:42:45Z", "sym": "BCHUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.29，2.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
