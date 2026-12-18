@@ -3522,3 +3522,5 @@
 {"k": "LINKUSDT|2026-12-18T19", "ts": "2026-12-18T19:08:35Z", "sym": "LINKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 13% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "WOOUSDT|2026-12-18T19", "ts": "2026-12-18T19:23:15Z", "sym": "WOOUSDT", "dir": "观望", "dir_raw": "做空", "fc": null, "wr": 52, "block": "观望：现价进（前低 0.011937 → 等不到反抽（回归概率 33%），不挂第二腿，"}
 {"k": "LISTAUSDT|2026-12-18T19", "ts": "2026-12-18T19:23:15Z", "sym": "LISTAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 79%（自身 30 日中位 98%，0.804× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "MMTUSDT|2026-12-18T19", "ts": "2026-12-18T19:34:06Z", "sym": "MMTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.5（基线 1.38，2.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BBUSDT|2026-12-18T19", "ts": "2026-12-18T19:34:06Z", "sym": "BBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.54，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
