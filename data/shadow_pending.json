@@ -3294,5 +3294,38 @@
   "h": 8,
   "due": "2026-12-18T07:15:00Z",
   "ret": null
+ },
+ "CAPUSDT|ema_stack_dn|1797571800000": {
+  "sym": "CAPUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.09192,
+  "ts": "2026-12-18T05:48:20Z",
+  "h": 8,
+  "due": "2026-12-18T07:45:00Z",
+  "ret": null
+ },
+ "AEONUSDT|ema_stack_up|1797571800000": {
+  "sym": "AEONUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.01647,
+  "ts": "2026-12-18T05:49:38Z",
+  "h": 8,
+  "due": "2026-12-18T07:45:00Z",
+  "ret": null
+ },
+ "XPTUSDT|oversold_bounce|1797571800000": {
+  "sym": "XPTUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 1319.97,
+  "ts": "2026-12-18T05:49:59Z",
+  "h": 8,
+  "due": "2026-12-18T07:45:00Z",
+  "ret": null
  }
 }
