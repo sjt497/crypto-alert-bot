@@ -1,5 +1,5 @@
 {
- "equity": 936.76,
+ "equity": 929.03,
  "start_equity": 1000.0,
  "peak": 1174.56,
  "resets": 0,
@@ -1744,14 +1744,21 @@
     40,
     30
    ],
-   "remaining": 100.0,
+   "remaining": 0.0,
    "opened_at": "2026-12-18T02:43:24+08:00",
    "opened_ts": 1797533004853,
-   "status": "open",
+   "status": "closed_loss",
    "filled": true,
    "filled_at": 1797590700000,
-   "fills": [],
-   "pnl": 0.0,
+   "fills": [
+    {
+     "pct": 100.0,
+     "px": 0.0027290203200000004,
+     "why": "盘中止损（1 分钟级）",
+     "pnl": -7.73
+    }
+   ],
+   "pnl": -7.73,
    "stage": "潜伏期",
    "winrate": 69,
    "hold": "1D",
@@ -1770,8 +1777,10 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 1440,
    "sr_setup": true,
-   "last_bar_ts": 1797590700000,
-   "last_px": 0.002619
+   "last_bar_ts": 1797617700000,
+   "last_px": 0.002731,
+   "peak_px": 0.00259,
+   "closed_at": "2026-12-19T02:30:06+08:00"
   },
   {
    "id": "AEONUSDT-20261218T0817",
