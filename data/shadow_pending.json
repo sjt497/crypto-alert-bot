@@ -3401,7 +3401,9 @@
   "ts": "2026-12-18T09:19:23Z",
   "h": 12,
   "due": "2026-12-18T12:15:00Z",
-  "ret": null
+  "ret": 1.294,
+  "hit": true,
+  "px_due": 189.37
  },
  "XPTUSDT|ema_stack_dn|1797584400000": {
   "sym": "XPTUSDT",
@@ -3538,7 +3540,9 @@
   "ts": "2026-12-18T10:16:00Z",
   "h": 8,
   "due": "2026-12-18T12:15:00Z",
-  "ret": null
+  "ret": 5.934,
+  "hit": false,
+  "px_due": 0.7908
  },
  "OUSDT|oversold_bounce|1797588000000": {
   "sym": "OUSDT",
@@ -3549,7 +3553,9 @@
   "ts": "2026-12-18T10:16:00Z",
   "h": 8,
   "due": "2026-12-18T12:15:00Z",
-  "ret": null
+  "ret": 5.934,
+  "hit": true,
+  "px_due": 0.7908
  },
  "OUSDT|ema_stack_dn|1797588900000": {
   "sym": "OUSDT",
@@ -3571,6 +3577,28 @@
   "ts": "2026-12-18T10:59:36Z",
   "h": 8,
   "due": "2026-12-18T12:45:00Z",
+  "ret": null
+ },
+ "AMDUSDT|ema_stack_up|1797595200000": {
+  "sym": "AMDUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 505.99,
+  "ts": "2026-12-18T12:24:02Z",
+  "h": 8,
+  "due": "2026-12-18T14:15:00Z",
+  "ret": null
+ },
+ "AMDUSDT|break_20h|1797595200000": {
+  "sym": "AMDUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 505.99,
+  "ts": "2026-12-18T12:24:02Z",
+  "h": 12,
+  "due": "2026-12-18T15:15:00Z",
   "ret": null
  }
 }
