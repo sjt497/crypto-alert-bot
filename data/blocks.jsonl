@@ -3061,3 +3061,4 @@
 {"k": "POWERUSDT|2026-12-18T05", "ts": "2026-12-18T05:10:22Z", "sym": "POWERUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 6.7（基线 1.13，6.0×） —— 对倒不够凶（要≥基线 6.5 倍且 Vol/OI≥2.2）"}
 {"k": "LTCUSDT|2026-12-18T05", "ts": "2026-12-18T05:10:22Z", "sym": "LTCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.65，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "VVVUSDT|2026-12-18T05", "ts": "2026-12-18T05:10:22Z", "sym": "VVVUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.12，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "FRAXUSDT|2026-12-18T05", "ts": "2026-12-18T05:25:02Z", "sym": "FRAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 100%，0.872× < 0.95× —— 控盘相对下降，庄家在撤）"}
