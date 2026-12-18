@@ -3299,26 +3299,6 @@
    "macro": -36.7
   }
  },
- "XAGUSDT|3d": {
-  "sym": "XAGUSDT",
-  "tf": "3d",
-  "dir": "震荡",
-  "conf": 46,
-  "px": 42.66,
-  "ts": "2026-12-15T13:51:03Z",
-  "due": "2026-12-18T13:51:03Z",
-  "cap": false,
-  "factors": {
-   "mom": -47.6,
-   "ma": -71.7,
-   "vol": 12.6,
-   "oi": 6.2,
-   "news": 0.0,
-   "btc": 83.6,
-   "fund": -0.0,
-   "macro": -36.5
-  }
- },
  "XAGUSDT|1w": {
   "sym": "XAGUSDT",
   "tf": "1w",
@@ -9779,46 +9759,6 @@
    "macro": -6.8
   }
  },
- "MRNAUSDT|4h": {
-  "sym": "MRNAUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 52,
-  "px": 248.08,
-  "ts": "2026-12-18T09:54:21Z",
-  "due": "2026-12-18T13:54:23Z",
-  "cap": false,
-  "factors": {
-   "mom": 57.6,
-   "ma": 40.0,
-   "vol": 0.4,
-   "oi": 35.5,
-   "news": 0.0,
-   "btc": -24.0,
-   "fund": -0.0,
-   "macro": -6.8
-  }
- },
- "NVDAUSDT|4h": {
-  "sym": "NVDAUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 47,
-  "px": 136.17,
-  "ts": "2026-12-18T09:54:25Z",
-  "due": "2026-12-18T13:54:28Z",
-  "cap": false,
-  "factors": {
-   "mom": 66.3,
-   "ma": 35.9,
-   "vol": -9.8,
-   "oi": -41.8,
-   "news": 18.0,
-   "btc": -24.0,
-   "fund": -5.2,
-   "macro": -6.8
-  }
- },
  "NVDAUSDT|1d": {
   "sym": "NVDAUSDT",
   "tf": "1d",
@@ -10297,6 +10237,26 @@
    "btc": -41.6,
    "fund": -0.0,
    "macro": -6.6
+  }
+ },
+ "MRNAUSDT|4h": {
+  "sym": "MRNAUSDT",
+  "tf": "4h",
+  "dir": "看多",
+  "conf": 55,
+  "px": 245.41,
+  "ts": "2026-12-18T14:02:05Z",
+  "due": "2026-12-18T18:02:08Z",
+  "cap": false,
+  "factors": {
+   "mom": 51.3,
+   "ma": 40.0,
+   "vol": 13.8,
+   "oi": 31.7,
+   "news": 0.0,
+   "btc": -41.2,
+   "fund": -0.0,
+   "macro": -6.5
   }
  }
 }
