@@ -3648,7 +3648,9 @@
   "ts": "2026-12-18T13:50:29Z",
   "h": 8,
   "due": "2026-12-18T15:45:00Z",
-  "ret": null
+  "ret": -0.819,
+  "hit": true,
+  "px_due": 0.011874
  },
  "MRNAUSDT|ema_stack_dn|1797603300000": {
   "sym": "MRNAUSDT",
@@ -4000,6 +4002,39 @@
   "ts": "2026-12-18T15:45:01Z",
   "h": 8,
   "due": "2026-12-18T17:30:00Z",
+  "ret": null
+ },
+ "SPYUSDT|ema_stack_up|1797608700000": {
+  "sym": "SPYUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 725.59,
+  "ts": "2026-12-18T16:07:39Z",
+  "h": 8,
+  "due": "2026-12-18T18:00:00Z",
+  "ret": null
+ },
+ "QQQUSDT|ema_stack_up|1797608700000": {
+  "sym": "QQQUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 673.0,
+  "ts": "2026-12-18T16:07:44Z",
+  "h": 8,
+  "due": "2026-12-18T18:00:00Z",
+  "ret": null
+ },
+ "QQQUSDT|break_20h|1797608700000": {
+  "sym": "QQQUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 673.0,
+  "ts": "2026-12-18T16:07:44Z",
+  "h": 12,
+  "due": "2026-12-18T19:00:00Z",
   "ret": null
  }
 }
