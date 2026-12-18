@@ -3412,7 +3412,9 @@
   "ts": "2026-12-18T09:19:42Z",
   "h": 8,
   "due": "2026-12-18T11:15:00Z",
-  "ret": null
+  "ret": -0.442,
+  "hit": true,
+  "px_due": 1306.9
  },
  "AEONUSDT|oversold_bounce|1797586200000": {
   "sym": "AEONUSDT",
