@@ -4182,5 +4182,16 @@
   "h": 8,
   "due": "2026-12-18T23:15:00Z",
   "ret": null
+ },
+ "ARXUSDT|oversold_bounce|1797630300000": {
+  "sym": "ARXUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.2037,
+  "ts": "2026-12-18T22:10:19Z",
+  "h": 8,
+  "due": "2026-12-19T00:00:00Z",
+  "ret": null
  }
 }
