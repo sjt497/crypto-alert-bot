@@ -1509,7 +1509,7 @@
    "remaining": 100.0,
    "opened_at": "2026-12-18T01:10:13+08:00",
    "opened_ts": 1797527413464,
-   "status": "open",
+   "status": "unfilled",
    "filled": false,
    "filled_at": null,
    "fills": [],
@@ -1532,7 +1532,8 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 1440,
    "sr_setup": true,
-   "last_bar_ts": 1797557400000
+   "last_bar_ts": 1797614100000,
+   "closed_at": "2026-12-19T01:16:13+08:00"
   },
   {
    "id": "PEPEUSDT-20261218T0125",

@@ -4107,5 +4107,27 @@
   "h": 12,
   "due": "2026-12-18T19:15:00Z",
   "ret": null
+ },
+ "AMDUSDT|ema_stack_up|1797613200000": {
+  "sym": "AMDUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 513.62,
+  "ts": "2026-12-18T17:17:13Z",
+  "h": 8,
+  "due": "2026-12-18T19:15:00Z",
+  "ret": null
+ },
+ "AVGOUSDT|ema_stack_up|1797613200000": {
+  "sym": "AVGOUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 392.88,
+  "ts": "2026-12-18T17:17:38Z",
+  "h": 8,
+  "due": "2026-12-18T19:15:00Z",
+  "ret": null
  }
 }
