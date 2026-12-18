@@ -3133,3 +3133,5 @@
 {"k": "SOXLUSDT|2026-12-18T08", "ts": "2026-12-18T08:34:48Z", "sym": "SOXLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股休市（美东 03:25），不新开仓"}
 {"k": "SOXSUSDT|2026-12-18T08", "ts": "2026-12-18T08:34:48Z", "sym": "SOXSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 5.8（基线 4.88，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "AXISUSDT|2026-12-18T08", "ts": "2026-12-18T08:34:48Z", "sym": "AXISUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.42，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "PROSUSDT|2026-12-18T08", "ts": "2026-12-18T08:45:34Z", "sym": "PROSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.28，1.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "LABUSDT|2026-12-18T08", "ts": "2026-12-18T08:45:34Z", "sym": "LABUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.71，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
