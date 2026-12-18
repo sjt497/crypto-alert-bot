@@ -3726,7 +3726,9 @@
   "ts": "2026-12-18T14:37:38Z",
   "h": 12,
   "due": "2026-12-18T17:30:00Z",
-  "ret": null
+  "ret": 1.384,
+  "hit": true,
+  "px_due": 139.9
  },
  "MRNAUSDT|ema_stack_dn|1797604200000": {
   "sym": "MRNAUSDT",
@@ -4007,7 +4009,9 @@
   "ts": "2026-12-18T15:34:02Z",
   "h": 8,
   "due": "2026-12-18T17:30:00Z",
-  "ret": null
+  "ret": 2.356,
+  "hit": false,
+  "px_due": 795.2
  },
  "MUUSDT|oversold_bounce|1797606900000": {
   "sym": "MUUSDT",
@@ -4018,7 +4022,9 @@
   "ts": "2026-12-18T15:34:02Z",
   "h": 8,
   "due": "2026-12-18T17:30:00Z",
-  "ret": null
+  "ret": 2.356,
+  "hit": true,
+  "px_due": 795.2
  },
  "DRAMUSDT|oversold_bounce|1797606900000": {
   "sym": "DRAMUSDT",
@@ -4029,7 +4035,9 @@
   "ts": "2026-12-18T15:34:22Z",
   "h": 8,
   "due": "2026-12-18T17:30:00Z",
-  "ret": null
+  "ret": 1.831,
+  "hit": true,
+  "px_due": 41.71
  },
  "TQQQUSDT|ema_stack_up|1797606900000": {
   "sym": "TQQQUSDT",
@@ -4040,7 +4048,9 @@
   "ts": "2026-12-18T15:45:01Z",
   "h": 8,
   "due": "2026-12-18T17:30:00Z",
-  "ret": null
+  "ret": 3.02,
+  "hit": true,
+  "px_due": 53.56
  },
  "SPYUSDT|ema_stack_up|1797608700000": {
   "sym": "SPYUSDT",
