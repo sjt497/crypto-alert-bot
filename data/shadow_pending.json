@@ -3453,7 +3453,9 @@
   "ts": "2026-12-18T09:54:08Z",
   "h": 12,
   "due": "2026-12-18T12:45:00Z",
-  "ret": null
+  "ret": 0.983,
+  "hit": true,
+  "px_due": 189.07
  },
  "ARMUSDT|range_high_vol|1797586200000": {
   "sym": "ARMUSDT",
@@ -3490,7 +3492,9 @@
   "ts": "2026-12-18T09:54:25Z",
   "h": 12,
   "due": "2026-12-18T12:45:00Z",
-  "ret": null
+  "ret": 0.374,
+  "hit": true,
+  "px_due": 136.97
  },
  "OUSDT|ema_stack_dn|1797587100000": {
   "sym": "OUSDT",
@@ -3566,7 +3570,9 @@
   "ts": "2026-12-18T10:36:39Z",
   "h": 8,
   "due": "2026-12-18T12:30:00Z",
-  "ret": null
+  "ret": -2.053,
+  "hit": true,
+  "px_due": 0.7729
  },
  "OUSDT|ema_stack_dn|1797589800000": {
   "sym": "OUSDT",
@@ -3577,7 +3583,9 @@
   "ts": "2026-12-18T10:59:36Z",
   "h": 8,
   "due": "2026-12-18T12:45:00Z",
-  "ret": null
+  "ret": 1.401,
+  "hit": false,
+  "px_due": 0.7671
  },
  "AMDUSDT|ema_stack_up|1797595200000": {
   "sym": "AMDUSDT",
