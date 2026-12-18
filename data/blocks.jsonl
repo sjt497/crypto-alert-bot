@@ -3043,3 +3043,6 @@
 {"k": "ZHONGJIUSDT|2026-12-18T04", "ts": "2026-12-18T04:09:00Z", "sym": "ZHONGJIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.79，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "EGLDUSDT|2026-12-18T04", "ts": "2026-12-18T04:09:00Z", "sym": "EGLDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 93%（自身 30 日中位 99%，0.935× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "POWERUSDT|2026-12-18T04", "ts": "2026-12-18T04:09:00Z", "sym": "POWERUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 7.3（基线 1.13，6.5×） —— 对倒不够凶（要≥基线 6.5 倍且 Vol/OI≥2.2）"}
+{"k": "XPTUSDT|2026-12-18T04", "ts": "2026-12-18T04:23:14Z", "sym": "XPTUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 56, "block": "观望：价格仍在 15m 20 均线下方，右侧没成立"}
+{"k": "INITUSDT|2026-12-18T04", "ts": "2026-12-18T04:23:14Z", "sym": "INITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.0（基线 0.90，3.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "LTCUSDT|2026-12-18T04", "ts": "2026-12-18T04:23:14Z", "sym": "LTCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.65，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
