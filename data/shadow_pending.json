@@ -3425,7 +3425,9 @@
   "ts": "2026-12-18T09:52:38Z",
   "h": 8,
   "due": "2026-12-18T11:45:00Z",
-  "ret": null
+  "ret": -2.772,
+  "hit": false,
+  "px_due": 0.01473
  },
  "XPTUSDT|ema_stack_dn|1797586200000": {
   "sym": "XPTUSDT",
@@ -3436,7 +3438,9 @@
   "ts": "2026-12-18T09:52:49Z",
   "h": 8,
   "due": "2026-12-18T11:45:00Z",
-  "ret": null
+  "ret": 0.015,
+  "hit": false,
+  "px_due": 1309.06
  },
  "ARMUSDT|break_20h|1797586200000": {
   "sym": "ARMUSDT",
@@ -3458,7 +3462,9 @@
   "ts": "2026-12-18T09:54:08Z",
   "h": 8,
   "due": "2026-12-18T11:45:00Z",
-  "ret": null
+  "ret": 0.192,
+  "hit": false,
+  "px_due": 187.59
  },
  "NVDAUSDT|ema_stack_up|1797586200000": {
   "sym": "NVDAUSDT",
@@ -3469,7 +3475,9 @@
   "ts": "2026-12-18T09:54:25Z",
   "h": 8,
   "due": "2026-12-18T11:45:00Z",
-  "ret": null
+  "ret": 0.132,
+  "hit": false,
+  "px_due": 136.64
  },
  "NVDAUSDT|break_20h|1797586200000": {
   "sym": "NVDAUSDT",

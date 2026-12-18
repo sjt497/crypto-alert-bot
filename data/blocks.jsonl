@@ -3206,3 +3206,13 @@
 {"k": "GRVTUSDT|2026-12-18T11", "ts": "2026-12-18T11:31:36Z", "sym": "GRVTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.33，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "PIEVERSEUSDT|2026-12-18T11", "ts": "2026-12-18T11:42:36Z", "sym": "PIEVERSEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.60，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "MEMEUSDT|2026-12-18T11", "ts": "2026-12-18T11:42:36Z", "sym": "MEMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.35，1.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CAPUSDT|2026-12-18T12", "ts": "2026-12-18T12:02:55Z", "sym": "CAPUSDT", "dir": "观望", "dir_raw": "做多", "fc": null, "wr": 69, "block": "观望：胜率 69% 不到 70%，没有止损档，不做"}
+{"k": "MRNAUSDT|2026-12-18T12", "ts": "2026-12-18T12:02:55Z", "sym": "MRNAUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 66, "block": "观望：持仓量 5m +45.2%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "XPTUSDT|2026-12-18T12", "ts": "2026-12-18T12:02:55Z", "sym": "XPTUSDT", "dir": "观望", "dir_raw": "观望", "fc": null, "wr": 55, "block": "观望：多空证据打平，等方向明朗"}
+{"k": "FRAXUSDT|2026-12-18T12", "ts": "2026-12-18T12:02:55Z", "sym": "FRAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 89%（自身 30 日中位 100%，0.890× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "LDOUSDT|2026-12-18T12", "ts": "2026-12-18T12:02:55Z", "sym": "LDOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.12，3.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "NOTUSDT|2026-12-18T12", "ts": "2026-12-18T12:02:55Z", "sym": "NOTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 83%（自身 30 日中位 99%，0.843× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "EGLDUSDT|2026-12-18T12", "ts": "2026-12-18T12:02:55Z", "sym": "EGLDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 99%，0.874× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "GRVTUSDT|2026-12-18T12", "ts": "2026-12-18T12:02:55Z", "sym": "GRVTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.33，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MEMEUSDT|2026-12-18T12", "ts": "2026-12-18T12:02:55Z", "sym": "MEMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.35，1.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "RIVERUSDT|2026-12-18T12", "ts": "2026-12-18T12:02:55Z", "sym": "RIVERUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.5（基线 1.71，2.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
