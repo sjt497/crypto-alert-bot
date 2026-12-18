@@ -3153,3 +3153,9 @@
 {"k": "FILUSDT|2026-12-18T09", "ts": "2026-12-18T09:07:16Z", "sym": "FILUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.11，3.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "WLFIUSDT|2026-12-18T09", "ts": "2026-12-18T09:17:58Z", "sym": "WLFIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.52，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "SKYUSDT|2026-12-18T09", "ts": "2026-12-18T09:17:58Z", "sym": "SKYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.1（基线 0.72，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ARMUSDT|2026-12-18T09", "ts": "2026-12-18T09:29:08Z", "sym": "ARMUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 98, "block": "排队：做多 已有 3 个未平仓，上限 2"}
+{"k": "PROMUSDT|2026-12-18T09", "ts": "2026-12-18T09:29:08Z", "sym": "PROMUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 5.7（基线 1.63，3.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SKUUUSDT|2026-12-18T09", "ts": "2026-12-18T09:29:08Z", "sym": "SKUUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.20，1.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "DELLUSDT|2026-12-18T09", "ts": "2026-12-18T09:29:08Z", "sym": "DELLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $2.85M < $5.00M（流动性不够，滑点大）"}
+{"k": "WDCUSDT|2026-12-18T09", "ts": "2026-12-18T09:29:08Z", "sym": "WDCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.2（基线 2.20，1.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "LITEUSDT|2026-12-18T09", "ts": "2026-12-18T09:29:08Z", "sym": "LITEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 0.58，2.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

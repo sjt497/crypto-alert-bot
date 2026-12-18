@@ -3385,5 +3385,27 @@
   "h": 8,
   "due": "2026-12-18T10:45:00Z",
   "ret": null
+ },
+ "ARMUSDT|break_20h|1797584400000": {
+  "sym": "ARMUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 186.95,
+  "ts": "2026-12-18T09:19:23Z",
+  "h": 12,
+  "due": "2026-12-18T12:15:00Z",
+  "ret": null
+ },
+ "XPTUSDT|ema_stack_dn|1797584400000": {
+  "sym": "XPTUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 1312.7,
+  "ts": "2026-12-18T09:19:42Z",
+  "h": 8,
+  "due": "2026-12-18T11:15:00Z",
+  "ret": null
  }
 }
