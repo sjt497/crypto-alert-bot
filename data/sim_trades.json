@@ -1726,8 +1726,8 @@
    "opened_at": "2026-12-18T02:43:24+08:00",
    "opened_ts": 1797533004853,
    "status": "open",
-   "filled": false,
-   "filled_at": null,
+   "filled": true,
+   "filled_at": 1797590700000,
    "fills": [],
    "pnl": 0.0,
    "stage": "潜伏期",
@@ -1748,7 +1748,8 @@
    "max_hold_h": 24,
    "leg2_ttl_min": 1440,
    "sr_setup": true,
-   "last_bar_ts": 1797557400000
+   "last_bar_ts": 1797590700000,
+   "last_px": 0.002619
   },
   {
    "id": "AEONUSDT-20261218T0817",
