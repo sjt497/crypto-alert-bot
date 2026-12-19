@@ -3819,3 +3819,4 @@
 {"k": "VIRTUALUSDT|2026-12-19T20", "ts": "2026-12-19T20:26:45Z", "sym": "VIRTUALUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 13% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "ARXUSDT|2026-12-19T20", "ts": "2026-12-19T20:26:45Z", "sym": "ARXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.15，3.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "TRUSTUSDT|2026-12-19T20", "ts": "2026-12-19T20:26:45Z", "sym": "TRUSTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 0.19，6.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BARDUSDT|2026-12-19T20", "ts": "2026-12-19T20:43:03Z", "sym": "BARDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.3（基线 0.95，1.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

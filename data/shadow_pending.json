@@ -4349,5 +4349,16 @@
   "h": 8,
   "due": "2026-12-19T22:30:00Z",
   "ret": null
+ },
+ "MMTUSDT|oversold_bounce|1797711300000": {
+  "sym": "MMTUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.1667,
+  "ts": "2026-12-19T20:41:26Z",
+  "h": 8,
+  "due": "2026-12-19T22:30:00Z",
+  "ret": null
  }
 }
