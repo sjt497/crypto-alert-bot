@@ -3793,3 +3793,10 @@
 {"k": "ZECUSDT|2026-12-19T02", "ts": "2026-12-19T02:09:48Z", "sym": "ZECUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 58, "block": "冷却期内"}
 {"k": "PIEVERSEUSDT|2026-12-19T02", "ts": "2026-12-19T02:09:48Z", "sym": "PIEVERSEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.60，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "LISTAUSDT|2026-12-19T02", "ts": "2026-12-19T02:09:48Z", "sym": "LISTAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 83%（自身 30 日中位 98%，0.853× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "ATOMUSDT|2026-12-19T02", "ts": "2026-12-19T02:25:52Z", "sym": "ATOMUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.17，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MMTUSDT|2026-12-19T02", "ts": "2026-12-19T02:25:52Z", "sym": "MMTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 6.3（基线 1.38，4.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ZHIPUUSDT|2026-12-19T02", "ts": "2026-12-19T02:25:52Z", "sym": "ZHIPUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 1.13，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "STRKUSDT|2026-12-19T02", "ts": "2026-12-19T02:25:52Z", "sym": "STRKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 1.22，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "OKBUSDT|2026-12-19T02", "ts": "2026-12-19T02:25:52Z", "sym": "OKBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.30，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "WLDUSDT|2026-12-19T02", "ts": "2026-12-19T02:25:52Z", "sym": "WLDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 0.70，1.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "TAOUSDT|2026-12-19T02", "ts": "2026-12-19T02:25:52Z", "sym": "TAOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.29，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

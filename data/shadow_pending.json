@@ -4285,7 +4285,9 @@
   "ts": "2026-12-19T00:16:54Z",
   "h": 8,
   "due": "2026-12-19T02:15:00Z",
-  "ret": null
+  "ret": 1.083,
+  "hit": true,
+  "px_due": 2.521
  },
  "BLESSUSDT|ema_stack_dn|1797642900000": {
   "sym": "BLESSUSDT",
