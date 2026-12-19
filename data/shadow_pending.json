@@ -4327,5 +4327,27 @@
   "ret": 0.195,
   "hit": false,
   "px_due": 0.2053
+ },
+ "INITUSDT|oversold_bounce|1797711300000": {
+  "sym": "INITUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.24981,
+  "ts": "2026-12-19T20:31:04Z",
+  "h": 8,
+  "due": "2026-12-19T22:30:00Z",
+  "ret": null
+ },
+ "OUSDT|ema_stack_dn|1797711300000": {
+  "sym": "OUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.55,
+  "ts": "2026-12-19T20:31:17Z",
+  "h": 8,
+  "due": "2026-12-19T22:30:00Z",
+  "ret": null
  }
 }
