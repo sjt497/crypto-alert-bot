@@ -4272,7 +4272,9 @@
   "ts": "2026-12-18T23:18:07Z",
   "h": 8,
   "due": "2026-12-19T01:15:00Z",
-  "ret": null
+  "ret": 4.148,
+  "hit": true,
+  "px_due": 0.004846
  },
  "EGLDUSDT|ema_stack_up|1797638400000": {
   "sym": "EGLDUSDT",
