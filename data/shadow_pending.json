@@ -4246,7 +4246,9 @@
   "ts": "2026-12-18T23:05:34Z",
   "h": 8,
   "due": "2026-12-19T01:00:00Z",
-  "ret": null
+  "ret": 6.214,
+  "hit": true,
+  "px_due": 0.004923
  },
  "ARXUSDT|oversold_bounce|1797633900000": {
   "sym": "ARXUSDT",
@@ -4257,7 +4259,9 @@
   "ts": "2026-12-18T23:06:55Z",
   "h": 8,
   "due": "2026-12-19T01:00:00Z",
-  "ret": null
+  "ret": 0.049,
+  "hit": false,
+  "px_due": 0.2025
  },
  "CPUSDT|ema_stack_up|1797634800000": {
   "sym": "CPUSDT",
