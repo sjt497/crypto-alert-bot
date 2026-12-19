@@ -4263,5 +4263,16 @@
   "h": 8,
   "due": "2026-12-19T01:15:00Z",
   "ret": null
+ },
+ "EGLDUSDT|ema_stack_up|1797638400000": {
+  "sym": "EGLDUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 2.494,
+  "ts": "2026-12-19T00:16:54Z",
+  "h": 8,
+  "due": "2026-12-19T02:15:00Z",
+  "ret": null
  }
 }
