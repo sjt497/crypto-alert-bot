@@ -3790,3 +3790,6 @@
 {"k": "AVAXUSDT|2026-12-19T02", "ts": "2026-12-19T02:00:52Z", "sym": "AVAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 0.33，3.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "SOLUSDT|2026-12-19T02", "ts": "2026-12-19T02:00:52Z", "sym": "SOLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.48，1.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "CLUSDT|2026-12-19T02", "ts": "2026-12-19T02:00:52Z", "sym": "CLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 47% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "ZECUSDT|2026-12-19T02", "ts": "2026-12-19T02:09:48Z", "sym": "ZECUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 58, "block": "冷却期内"}
+{"k": "PIEVERSEUSDT|2026-12-19T02", "ts": "2026-12-19T02:09:48Z", "sym": "PIEVERSEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.60，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "LISTAUSDT|2026-12-19T02", "ts": "2026-12-19T02:09:48Z", "sym": "LISTAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 83%（自身 30 日中位 98%，0.853× < 0.95× —— 控盘相对下降，庄家在撤）"}
