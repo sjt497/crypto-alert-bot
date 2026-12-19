@@ -4064,39 +4064,41 @@ def fetch_max_lev(cfg: dict | None, base: str) -> float | None:
     return None
 
 
-def _stop_pct_by_wr(winrate: float, f: dict) -> float:
+def _stop_pct_by_wr(winrate: float, f: dict, min_wr: float = 70.0) -> float:
     """胜率 → 价格止损百分比（10%~30%），与杠杆完全无关。
 
     止损% = clamp(100 - 胜率, 10, 30)：70% → 30%、80% → 20%、90% 及以上 → 10%。
     连续插值，胜率浮动多少，止损就浮动多少，不会硬跳档。
-    低于 70% 返回 0：没有资格下单（推送门槛也是 70%）。
+    predict_only 模式 min_wr 降到 55%；低于门槛返回 0。
     """
     wr = float(winrate or 0)
-    if wr < 70.0:
+    if wr < float(min_wr):
         return 0.0
     lo = float(f.get("stop_pct_min", 10.0))
     hi = float(f.get("stop_pct_max", 30.0))
     return float(min(hi, max(lo, 100.0 - wr)))
-def _lev_ratio_by_wr(winrate: float, f: dict) -> float:
-    """胜率 → 杠杆比例（占该币最大杠杆）：70-80% → 30%，80-90% → 40%，≥90% → 50%。"""
+def _lev_ratio_by_wr(winrate: float, f: dict, min_wr: float = 70.0) -> float:
+    """胜率 → 杠杆比例：≥90%→50%、80-90%→40%、70-80%→30%；predict_only 下 ≥min_wr→25%（仅预测用）。"""
     wr = float(winrate or 0)
-    for wr_min, ratio in (f.get("lev_ratio_tiers") or [[90.0, 0.5], [80.0, 0.4], [70.0, 0.3]]):
+    tiers = list(f.get("lev_ratio_tiers") or [[90.0, 0.5], [80.0, 0.4], [70.0, 0.3]])
+    for wr_min, ratio in tiers:
         if wr >= float(wr_min):
             return float(ratio)
+    if float(min_wr) < 70.0 and wr >= float(min_wr):
+        return 0.25
     return 0.0
 
 
-def _plan_lev(hit: dict, f: dict, cfg: dict | None = None) -> int:
+def _plan_lev(hit: dict, f: dict, cfg: dict | None = None, min_wr: float = 70.0) -> int:
     """这笔该开几倍杠杆 = 该币最大杠杆 × 胜率档比例，再受硬上限约束。
 
     两道约束（取最小）：
-      1. max_lev × 30%/40%/50%（胜率越高越敢用）
+      1. max_lev × 25%/30%/40%/50%（胜率越高越敢用）
       2. lev_hard_cap（默认 6x）
-    杠杆和止损距离已经解耦：止损由胜率直接给 10-30% 的价格百分比，
-    不会再出现「10u 档配 25x → 止损 0.4% 被噪音扫掉」这种事。
+    predict_only 模式下 min_wr=55%，给 25% 比例仅用于预测幅度估计，不真下单。
     """
     wr = float(hit.get("winrate") or 0.0)
-    ratio = _lev_ratio_by_wr(wr, f)
+    ratio = _lev_ratio_by_wr(wr, f, min_wr=min_wr)
     if ratio <= 0:
         return 0
     max_lev = hit.get("max_lev")
@@ -4761,9 +4763,11 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
         hit["st_dir"] = "观望"
         hit["st_plan"] = f"放弃（{hit['sm_block']}）"
         return
+    _predict_only = bool(cfg.get("predict_only"))
+    _min_wr = float(cfg.get("predict_min_winrate", 55)) if _predict_only else float(f.get("push_min_winrate", 70))
     wr = float(hit.get("winrate") or 0)
-    stop_pct = _stop_pct_by_wr(wr, f)
-    lev = _plan_lev(hit, f, cfg)
+    stop_pct = _stop_pct_by_wr(wr, f, min_wr=_min_wr)
+    lev = _plan_lev(hit, f, cfg, min_wr=_min_wr)
     # 2026-12-17 左侧二次试探通道：豁免胜率门槛。
     # 胜率模型算的是「右侧追进去」的历史胜率（量价 30 + 消息 30 + 合约 25 + 位置 15），
     # 而左侧挂单赌的是「结构位不被破」，两者不是一件事——左侧单恰恰长在缩量回踩期，
@@ -4778,9 +4782,21 @@ def _finalize_plan(hit: dict, cfg: dict) -> None:
               f"按结构位赔率给 {lev}x（止损锚结构位，不靠胜率定仓位）")
     hit["_lev0"] = lev
     if lev <= 0 or stop_pct <= 0:
-        hit["st_dir"] = "观望"
-        hit["st_plan"] = f"胜率 {hit.get('winrate', 0)}% 不到 70%，没有止损档，不做"
-        return
+        if _predict_only and wr >= 40:
+            # predict_only：wr 40%+ 也给预测用虚拟止损/杠杆（不真下单）
+            stop_pct = max(12.0, min(30.0, 100.0 - wr))
+            _ml = float(hit.get("max_lev") or f.get("max_lev_default", 10.0))
+            lev = max(1, min(3, int(round(_ml * 0.2))))
+            hit["_lev0"] = lev
+            print(f"  [predict] {hit.get('symbol')} wr={wr:.0f}% 低胜率，给预测用虚拟 {lev}x/止损 {stop_pct:.0f}%")
+        elif _predict_only:
+            hit["st_dir"] = "观望"
+            hit["st_plan"] = f"胜率 {hit.get('winrate', 0)}% 极低（<40%），无预测价值"
+            return
+        else:
+            hit["st_dir"] = "观望"
+            hit["st_plan"] = f"胜率 {hit.get('winrate', 0)}% 不到 70%，没有止损档，不做"
+            return
     hit["plan_lev"] = lev
 
     # 止盈：1R / 2R，再受日振幅可达性约束（写一个永远走不到的目标等于没有止盈）
@@ -6765,6 +6781,10 @@ def _distribution_signs(bars: list, is_long: bool) -> tuple[int, str]:
 
 def sim_settle(cfg: dict, led: dict, verbose: bool = True) -> list[dict]:
     """按 15m K 线结算所有未平仓单。返回本轮有变动的单子列表。"""
+    if bool(cfg.get("predict_only")):
+        if verbose:
+            print("  ⏸  predict_only：跳过盯盘结算，账本冻结（旧 8 笔仓位保留原状，不盯盘不结算）")
+        return []
     events: list[dict] = []
     for t in led["trades"]:
         if t.get("status") != "open":
@@ -7544,11 +7564,16 @@ def sim_round(cfg: dict, dry_run: bool = False) -> tuple[str, list[dict]]:
     （这是常态），历史单永远不会结算，群里永远收不到复盘——等于没做这个功能。
     """
     led = sim_load()
-    events = sim_settle(cfg, led)
-    if not dry_run:
-        sim_save(led)
+    _po = bool(cfg.get("predict_only"))
+    if _po:
+        events = []
+        print("  ⏸  predict_only：跳过盯盘结算，账本冻结（旧仓位保留原状，不盯盘不结算不落账）")
+    else:
+        events = sim_settle(cfg, led)
+        if not dry_run:
+            sim_save(led)
     _open_n = sum(1 for t in led["trades"] if t.get("status") == "open")
-    print(f"  [模拟] 总资金 {led['equity']:.2f}u ｜ 未平仓 {_open_n} 单 ｜ 本轮了结 {len(events)} 单")
+    print(f"  [模拟] 总资金 {led['equity']:.2f}u ｜ 未平仓 {_open_n} 单 ｜ 本轮了结 {len(events)} 单{'（账本冻结）' if _po else ''}")
     rep = sim_report(events, led, cfg)
     # 手动操作（如主人指令砍仓）的播报：本地推不出去时存过盘，这里补进去并强制推一条
     _nt = _notice_take()
@@ -10034,27 +10059,52 @@ def main() -> int:
 
     only_long = bool(cfg["filters"].get("push_only_long", False))
     gated: list[dict] = []
+    _po = bool(cfg.get("predict_only"))
     for h in hits:
         if h.get("st_dir") == "观望":
             if h.get("res_block"):
-                # 2026-12-16：共振拦截必须单独成类。它和「胜率不够」「庄家派发」混在一起的话，
-                # block_audit 的 4h 回检只会给出一个笼统的「观望」正确率，
-                # 没法回答「共振过滤到底拦对了还是拦错了」这个唯一要回答的问题。
                 h["_block"] = (f"共振：1周{h.get('fc_1w')}、1日{h.get('fc_1d')}，"
                                f"都跟本次方向相反 → 不做逆大周期的单")
                 print(f"  漏斗拦下 {h['symbol']}：共振（1周{h.get('fc_1w')} / 1日{h.get('fc_1d')}）")
-                continue
-            _why = str(h.get("st_plan") or "")
-            if _why.startswith("放弃（"):
-                _why = _why[3:-1] if _why.endswith("）") else _why[3:]
-            h["_block"] = f"观望：{_why[:40]}"
-            print(f"  漏斗拦下 {h['symbol']}：短期观望（{h.get('st_plan', '')[:30]}）")
-            continue
+                # predict_only 下共振币也出预测（它本身就是方向预测样本，block_audit 继续统计拦截效果）
+                if not _po:
+                    continue
+                h["_predict_caveat"] = "原共振拦截，预测仅供回检样本"
+            else:
+                _why = str(h.get("st_plan") or "")
+                if _why.startswith("放弃（"):
+                    _why = _why[3:-1] if _why.endswith("）") else _why[3:]
+                h["_block"] = f"观望：{_why[:40]}"
+                if not _po:
+                    print(f"  漏斗拦下 {h['symbol']}：短期观望（{h.get('st_plan', '')[:30]}）")
+                    continue
+                # predict_only 下：观望币也出预测，从因子信号反推方向
+                _raw = h.get("st_dir_raw")
+                if _raw not in ("做多", "做空"):
+                    # st_dir 从一开始就是观望（短期方向不明），从 5 因子信号推方向
+                    _mom = float(h.get("momentum") or h.get("ma_score") or 0)
+                    _btc = float(h.get("btc_bias") or 0)
+                    _mc = float(h.get("macro_score") or 0)
+                    _ns = float(h.get("news_score") or 0)
+                    _vs = float(h.get("vol_score") or 0)
+                    _signal = _mom*0.35 + _btc*0.20 + _mc*0.15 + _ns*0.15 + _vs*0.15
+                    # 也用 wr 隐含方向（>50 多方占优，<50 空方占优）
+                    _wrbias = (float(h.get("winrate") or 50) - 50) / 50
+                    _total = _signal * 0.6 + _wrbias * 0.4
+                    _raw = "做多" if _total >= 0 else "做空"
+                h["st_dir"] = _raw
+                h["_predict_caveat"] = f"原观望（{_why[:20]}），预测仅供回检"
+                print(f"  [predict] {h['symbol']} 原观望，按因子信号还原方向 {_raw} 出预测报告")
         # 左侧二次试探单不走胜率门槛：它的赔率由结构位固定，不靠胜率定仓位
         if h.get("winrate", 0) < min_wr and not h.get("_sr_setup"):
-            h["_block"] = f"胜率 {h.get('winrate', 0)}% < 门槛 {min_wr}%"
-            print(f"  漏斗拦下 {h['symbol']}：胜率 {h.get('winrate', 0)}% < {min_wr}%")
-            continue
+            if _po and h.get("winrate", 0) >= 40:
+                # predict_only 下 40%+ 放行，仅标 caveat
+                h["_predict_caveat"] = h.get("_predict_caveat") or f"低胜率 {h.get('winrate',0)}%，仅供回检样本"
+                print(f"  [predict] {h['symbol']} wr={h.get('winrate',0)}% < {min_wr}%，放行做预测样本")
+            else:
+                h["_block"] = f"胜率 {h.get('winrate', 0)}% < 门槛 {min_wr}%"
+                print(f"  漏斗拦下 {h['symbol']}：胜率 {h.get('winrate', 0)}% < {min_wr}%")
+                continue
         if only_long and h.get("st_dir") != "做多":
             h["_block"] = f"只推做多（当前 {h.get('st_dir')}）"
             print(f"  漏斗拦下 {h['symbol']}：短期方向 {h.get('st_dir')}（只推做多）")
@@ -10083,16 +10133,6 @@ def main() -> int:
             print("已推送模拟交易复盘。")
         return 0
     hits = gated
-
-    if args.dry_run:
-        RUN_STATS["skip"] = True
-        print("dry-run：不推送、不写状态。")
-        card = build_card_object(hits, "异动")
-        for el in card["elements"]:
-            text = (el.get("text") or {}).get("content")
-            if text:
-                print("\n" + "-" * 46 + "\n" + text)
-        return 0
 
     state = load_state()
     fresh = filter_recent(hits, cfg, state)
@@ -10135,8 +10175,11 @@ def main() -> int:
         print(f"  今日已了结盈亏 {_day_pnl:+.2f}u")
     if _dlabel:
         print(f"  ⚠️ {_dlabel}（生效上限 {_dcap}，门槛 {_dwr:.0f}%）")
-    picked, queued = select_push(fresh, cfg, _led0, state, dir_cap=_dcap, min_wr=_dwr)
     _predict_only = bool(cfg.get("predict_only"))
+    # predict_only 模式：不做仓位/方向/单轮上限控制——预测对所有达标币出报告
+    _p_dir_cap = 99 if _predict_only else _dcap
+    _p_min_wr = int(cfg.get("predict_min_winrate", 55)) if _predict_only else _dwr
+    picked, queued = select_push(fresh, cfg, _led0, state, dir_cap=_p_dir_cap, min_wr=_p_min_wr)
 
     # 排队池落盘：下一轮若仍达标会重新参与竞争（因为没打冷却戳），
     # 超过 TTL 的价格早就跑掉了，直接作废
@@ -10161,21 +10204,46 @@ def main() -> int:
 
     if _predict_only:
         # 纯预测模式：不开单、不落账、不结算；只输出预测报告。
-        if rep and sim_events and sim_report_due(sim_events, cfg, state):
+        if rep and sim_events and sim_report_due(sim_events, cfg, state) and not args.dry_run:
             push_text(rep, cfg)
             print("已推送交易复盘（旧持仓）。")
         _predict_reports = _build_predict_reports(picked, cfg)
-        if _predict_reports and not args.dry_run:
+        if args.dry_run:
+            RUN_STATS["skip"] = True
+            print(f"dry-run：生成 {len(_predict_reports)} 份预测报告（不推送、不写文件）。")
+            for r in _predict_reports[:3]:
+                print(f"  {r['symbol']} 倾向 {r['dir_pref']} blended={r['blended']:+.2f}")
+                for p, pd in r["predictions"].items():
+                    arrow = "↗" if pd["change_pct"]>1 else ("↘" if pd["change_pct"]<-1 else "→")
+                    print(f"    {p:>3s} {arrow} {pd['change_pct']:+.1f}%  涨{pd['p_up']*100:.0f}%/跌{pd['p_dn']*100:.0f}%")
+                fc = r["factors"]
+                top = sorted(fc.items(), key=lambda kv:-abs(kv[1]["contrib"]))[:3]
+                names={"msg":"消息","vol":"量价","pattern":"盘面","btc":"BTC","macro":"宏观"}
+                print("    主导：" + "、".join(f"{names.get(k,k)}{v['sign']:+.2f}" for k,v in top))
+        elif _predict_reports:
             push_predict_report(_predict_reports, cfg)
             _save_predictions(_predict_reports)
         mark_pushed(picked, state)
-        save_state(state)
+        if not args.dry_run:
+            save_state(state)
         RUN_STATS["pushed"] = len(picked)
         RUN_STATS["queued"] = len(_q)
         print(f"[predict] 输出 {len(_predict_reports)} 份预测报告（交易系统已关停）。")
         return 0
 
     fresh = picked
+
+    if args.dry_run:
+        RUN_STATS["skip"] = True
+        print("dry-run：不推送、不写状态。")
+        card = build_card_object(fresh, "异动")
+        for el in card["elements"]:
+            text = (el.get("text") or {}).get("content")
+            if text:
+                print("\n" + "-" * 46 + "\n" + text)
+        if not args.dry_run:
+            save_state(state)
+        return 0
 
     # 先播复盘（有了结事件或到每日战报时间才发），再发信号卡片
     if rep and sim_report_due(sim_events, cfg, state):
@@ -10265,7 +10333,7 @@ def _factor_contrib(hit: dict, cfg: dict) -> dict:
     mom = float(hit.get("momentum") or hit.get("ma_score") or 0)
     wr_norm = (float(hit.get("winrate") or 50) - 50) / 50  # 胜率归一到 -1~+1（以做多方计）
     # 做空时要翻号
-    _dir = hit.get("st_dir") or hit.get("dir_raw") or "做多"
+    _dir = hit.get("st_dir") or hit.get("st_dir_raw") or hit.get("dir_raw") or "做多"
     dir_sign = 1.0 if _dir == "做多" else -1.0
     p_sign = max(-1.0, min(1.0, mom * 0.5 + wr_norm * dir_sign * 0.5))
     p_conf = min(1.0, (abs(mom) * 0.4 + float(hit.get("winrate") or 50) / 100 * 0.6))
@@ -10389,9 +10457,14 @@ def _build_predict_reports(picked: list[dict], cfg: dict) -> list[dict]:
     for h in picked:
         sym = h.get("symbol") or ""
         if not sym: continue
+        if h.get("st_dir") not in ("做多", "做空"):
+            print(f"  [predict] 跳过 {sym}（st_dir={h.get('st_dir')}，无方向）")
+            continue
         info = _factor_contrib(h, cfg)
-        entry = info["entry"] or float(h.get("last") or 0)
-        if not entry: continue
+        entry = info["entry"] or float(h.get("last") or h.get("price") or h.get("_px_now") or 0)
+        if not entry:
+            print(f"  [predict] 跳过 {sym}（无 entry 价格，keys={list(h.keys())[:10]}）")
+            continue
         blended, contrib = _blend_dir(info["factors"], weights)
         per = {}
         for period in cfg.get("predict_periods") or ["1h","4h","1d","1w","1M"]:
