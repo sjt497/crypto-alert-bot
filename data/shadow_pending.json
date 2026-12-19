@@ -4286,5 +4286,16 @@
   "h": 8,
   "due": "2026-12-19T02:15:00Z",
   "ret": null
+ },
+ "BLESSUSDT|ema_stack_dn|1797642900000": {
+  "sym": "BLESSUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.009097,
+  "ts": "2026-12-19T01:36:24Z",
+  "h": 8,
+  "due": "2026-12-19T03:30:00Z",
+  "ret": null
  }
 }
