@@ -8492,8 +8492,9 @@ def _queue_prune(state: dict, hits: list, cfg: dict) -> dict:
 
 
 def _monitor_tail(cfg: dict, dry_run: bool, led: dict | None = None) -> None:
-    """轮末盯盘：有持仓才跑，1 分钟一次，最长 monitor_minutes 分钟。"""
-    if dry_run:
+    """轮末盯盘：有持仓才跑，1 分钟一次，最长 monitor_minutes 分钟。
+    predict_only 模式：完全跳过（不读账本、不盯盘、不推消息）。"""
+    if dry_run or bool(cfg.get("predict_only")):
         return
     _l = led if led is not None else sim_load()
     _ev = monitor_positions(cfg, _l, float(cfg["filters"].get("monitor_minutes", 8)))
