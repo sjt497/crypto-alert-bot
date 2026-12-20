@@ -7561,20 +7561,19 @@ def sim_report_due(events: list[dict], cfg: dict, state: dict) -> bool:
 def sim_round(cfg: dict, dry_run: bool = False) -> tuple[str, list[dict]]:
     """每轮固定跑一次：结算历史单 → 落盘 → 打印 → 返回（复盘文本, 本轮了结事件）。
 
-    必须放在任何「本轮没信号就 return」之前。否则妖币筛选把标的全淘汰时
-    （这是常态），历史单永远不会结算，群里永远收不到复盘——等于没做这个功能。
+    predict_only 模式：完全跳过——不盯盘、不结算、不落账、不生成任何交易复盘卡片，
+    连旧仓位的「持仓中 X 单」状态都不播，界面只保留预测报告。
     """
-    led = sim_load()
     _po = bool(cfg.get("predict_only"))
     if _po:
-        events = []
-        print("  ⏸  predict_only：跳过盯盘结算，账本冻结（旧仓位保留原状，不盯盘不结算不落账）")
-    else:
-        events = sim_settle(cfg, led)
-        if not dry_run:
-            sim_save(led)
+        print("  ⏸  predict_only：模拟交易/挂单/复盘卡片全部关停，界面只保留预测报告。")
+        return "", []
+    led = sim_load()
+    events = sim_settle(cfg, led)
+    if not dry_run:
+        sim_save(led)
     _open_n = sum(1 for t in led["trades"] if t.get("status") == "open")
-    print(f"  [模拟] 总资金 {led['equity']:.2f}u ｜ 未平仓 {_open_n} 单 ｜ 本轮了结 {len(events)} 单{'（账本冻结）' if _po else ''}")
+    print(f"  [模拟] 总资金 {led['equity']:.2f}u ｜ 未平仓 {_open_n} 单 ｜ 本轮了结 {len(events)} 单")
     rep = sim_report(events, led, cfg)
     # 手动操作（如主人指令砍仓）的播报：本地推不出去时存过盘，这里补进去并强制推一条
     _nt = _notice_take()
