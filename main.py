@@ -1252,6 +1252,7 @@ def _write_run_log() -> None:
             "push": st.get("push", []),
             # 四档周期分布（4h/1d/1w/1M 各命中几个）+ 共振命中数，用来判断档位是否失衡
             "cycles": st.get("cycles", []),
+            "predict_reports": st.get("predict_reports", 0),
         }
         # 每条候选都带上「被哪条规则拦下」：复盘只能看到「44 个高分单判观望」，
         # 却不知道是庄家派发、长短期冲突还是杠杆为 0 —— 那调参就是瞎调。
@@ -10228,6 +10229,7 @@ def main() -> int:
             save_state(state)
         RUN_STATS["pushed"] = len(picked)
         RUN_STATS["queued"] = len(_q)
+        RUN_STATS["predict_reports"] = len(_predict_reports)
         print(f"[predict] 输出 {len(_predict_reports)} 份预测报告（交易系统已关停）。")
         return 0
 
