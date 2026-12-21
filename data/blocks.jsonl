@@ -4030,3 +4030,18 @@
 {"k": "HOMEUSDT|2026-12-21T18", "ts": "2026-12-21T18:47:25Z", "sym": "HOMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 69%（自身 30 日中位 98%，0.703× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "SKYAIUSDT|2026-12-21T18", "ts": "2026-12-21T18:47:25Z", "sym": "SKYAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 79%（自身 30 日中位 92%，0.865× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "GALAUSDT|2026-12-21T18", "ts": "2026-12-21T18:47:25Z", "sym": "GALAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.7（基线 0.54，3.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SAPIENUSDT|2026-12-21T19", "ts": "2026-12-21T19:02:15Z", "sym": "SAPIENUSDT", "dir": "做多", "dir_raw": "做空", "fc": null, "wr": 56, "block": "冷却期内"}
+{"k": "RESOLVUSDT|2026-12-21T19", "ts": "2026-12-21T19:02:15Z", "sym": "RESOLVUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 62, "block": "观望：持仓量 5m +115.6%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "LUNAUSDT|2026-12-21T19", "ts": "2026-12-21T19:02:15Z", "sym": "LUNAUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 72, "block": "冷却期内"}
+{"k": "WETUSDT|2026-12-21T19", "ts": "2026-12-21T19:02:15Z", "sym": "WETUSDT", "dir": "做多", "dir_raw": "做空", "fc": null, "wr": 60, "block": "冷却期内"}
+{"k": "XPTUSDT|2026-12-21T19", "ts": "2026-12-21T19:02:15Z", "sym": "XPTUSDT", "dir": "观望", "dir_raw": "做多", "fc": null, "wr": 63, "block": "共振：1周看空、1日看空，都跟本次方向相反 → 不做逆大周期的单"}
+{"k": "HOMEUSDT|2026-12-21T19", "ts": "2026-12-21T19:02:15Z", "sym": "HOMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 67%（自身 30 日中位 98%，0.680× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "STRNUSDT|2026-12-21T19", "ts": "2026-12-21T19:02:15Z", "sym": "STRNUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.92，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SKYAIUSDT|2026-12-21T19", "ts": "2026-12-21T19:02:15Z", "sym": "SKYAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 82%（自身 30 日中位 92%，0.899× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "GRVTUSDT|2026-12-21T19", "ts": "2026-12-21T19:02:15Z", "sym": "GRVTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.33，1.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "FRAXUSDT|2026-12-21T19", "ts": "2026-12-21T19:02:15Z", "sym": "FRAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 85%（自身 30 日中位 100%，0.851× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "KATUSDT|2026-12-21T19", "ts": "2026-12-21T19:02:15Z", "sym": "KATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 88%（自身 30 日中位 100%，0.882× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "RIVERUSDT|2026-12-21T19", "ts": "2026-12-21T19:02:15Z", "sym": "RIVERUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 2.47，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "GALAUSDT|2026-12-21T19", "ts": "2026-12-21T19:02:15Z", "sym": "GALAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.7（基线 0.54，3.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CLUSDT|2026-12-21T19", "ts": "2026-12-21T19:02:15Z", "sym": "CLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 47% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "EDGEUSDT|2026-12-21T19", "ts": "2026-12-21T19:02:15Z", "sym": "EDGEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
