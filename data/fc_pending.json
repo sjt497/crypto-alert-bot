@@ -10399,46 +10399,6 @@
    "macro": -3.2
   }
  },
- "RESOLVUSDT|15m": {
-  "sym": "RESOLVUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 59,
-  "px": 0.008974,
-  "ts": "2026-12-21T17:55:18Z",
-  "due": "2026-12-21T18:10:17Z",
-  "cap": false,
-  "factors": {
-   "mom": -32.5,
-   "ma": -100.0,
-   "vol": -14.0,
-   "oi": 31.9,
-   "news": 0.0,
-   "btc": -12.2,
-   "fund": 70.0,
-   "macro": -3.2
-  }
- },
- "SAPIENUSDT|15m": {
-  "sym": "SAPIENUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 57,
-  "px": 0.04062,
-  "ts": "2026-12-21T17:55:56Z",
-  "due": "2026-12-21T18:10:55Z",
-  "cap": false,
-  "factors": {
-   "mom": -42.6,
-   "ma": -31.9,
-   "vol": 16.3,
-   "oi": -16.6,
-   "news": 0.0,
-   "btc": -12.2,
-   "fund": -2.0,
-   "macro": -3.2
-  }
- },
  "SAPIENUSDT|1h": {
   "sym": "SAPIENUSDT",
   "tf": "1h",
@@ -10576,6 +10536,46 @@
    "news": 0.0,
    "btc": -63.2,
    "fund": -0.0,
+   "macro": -3.2
+  }
+ },
+ "RESOLVUSDT|15m": {
+  "sym": "RESOLVUSDT",
+  "tf": "15m",
+  "dir": "震荡",
+  "conf": 43,
+  "px": 0.008946,
+  "ts": "2026-12-21T18:13:09Z",
+  "due": "2026-12-21T18:28:07Z",
+  "cap": false,
+  "factors": {
+   "mom": 12.1,
+   "ma": -100.0,
+   "vol": 13.6,
+   "oi": 29.7,
+   "news": 0.0,
+   "btc": -63.2,
+   "fund": 70.0,
+   "macro": -3.2
+  }
+ },
+ "SAPIENUSDT|15m": {
+  "sym": "SAPIENUSDT",
+  "tf": "15m",
+  "dir": "看空",
+  "conf": 56,
+  "px": 0.04076,
+  "ts": "2026-12-21T18:13:26Z",
+  "due": "2026-12-21T18:28:24Z",
+  "cap": false,
+  "factors": {
+   "mom": -28.2,
+   "ma": -30.7,
+   "vol": 16.2,
+   "oi": -14.6,
+   "news": 0.0,
+   "btc": -63.2,
+   "fund": -2.0,
    "macro": -3.2
   }
  }
