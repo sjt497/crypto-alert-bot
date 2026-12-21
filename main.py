@@ -9955,14 +9955,16 @@ def main() -> int:
     else:
         print("大盘：BTC 数据缺失，不做大盘过滤")
 
-    # 下单金额随权益浮动：把账本里的实时权益注入配置，_finalize_plan 用它算 10% 下单
-    try:
-        _led_eq = float((sim_load() or {}).get("equity") or 0.0)
-    except Exception:
-        _led_eq = 0.0
-    if _led_eq > 0:
-        cfg["filters"]["_equity_now"] = _led_eq
-        print(f"实时权益 {_led_eq:.2f}u → 单笔下单 {_led_eq * float(cfg['filters'].get('order_margin_pct', 10.0)) / 100.0:.1f}u")
+    # 下单金额随权益浮动：predict_only 模式不读账本，跳过
+    _eq_po = bool(cfg.get("predict_only"))
+    if not _eq_po:
+        try:
+            _led_eq = float((sim_load() or {}).get("equity") or 0.0)
+        except Exception:
+            _led_eq = 0.0
+        if _led_eq > 0:
+            cfg["filters"]["_equity_now"] = _led_eq
+            print(f"实时权益 {_led_eq:.2f}u → 单笔下单 {_led_eq * float(cfg['filters'].get('order_margin_pct', 10.0)) / 100.0:.1f}u")
     kept: list[dict] = []
     _rej: list[dict] = []          # 被妖币/股票前置筛选淘汰的，原因也要留痕
     _sr_quota = max(0, int(cfg["filters"].get("sr_max_per_round", 6)))
@@ -10016,11 +10018,13 @@ def main() -> int:
     if _rej:
         RUN_STATS["_all"] = list(hits) + _rej
 
-    # 优势位挂单池（主人第四条）：先看池里有没有成交/过期，再把新的优质位置加进去
-    _led_adv = sim_load()
-    _adv_notes = pending_round(cfg, _led_adv, tickers, hits, args.dry_run)
-    if _adv_notes and not args.dry_run:
-        push_text("\n".join(["🎯 **优势位挂单池**（挂在极值位等成交，最多 5 单）", ""] + _adv_notes), cfg)
+    # 优势位挂单池（主人第四条）：predict_only 模式彻底关停，不读挂单账本
+    _po = bool(cfg.get("predict_only"))
+    if not _po:
+        _led_adv = sim_load()
+        _adv_notes = pending_round(cfg, _led_adv, tickers, hits, args.dry_run)
+        if _adv_notes and not args.dry_run:
+            push_text("\n".join(["🎯 **优势位挂单池**（挂在极值位等成交，最多 5 单）", ""] + _adv_notes), cfg)
     if not hits:
         print("妖币前置筛选后无标的，本轮不推送。")
         _monitor_tail(cfg, args.dry_run)
@@ -10152,35 +10156,41 @@ def main() -> int:
 
     fresh.sort(key=lambda x: x.get("winrate", 0), reverse=True)
 
-    # ---- 同方向并发上限 + 单轮上限 + 账户回撤三档 ----
-    _led0 = sim_load()
-    _have = open_by_dir(_led0)
-    _dd, _dcap, _dwr, _dlabel = _drawdown_tier(_led0, cfg)
-    _day_cap = int(_eff_sim(cfg, "max_trades_per_day", 5))
-    _day_used = trades_today(_led0)
-    _wait_n = {"做多": 0, "做空": 0}
-    for _t1 in _led0.get("trades") or []:
-        if (_t1.get("status") == "open" and _t1.get("sr_setup")
-                and not _t1.get("filled")):
-            _wait_n[_t1.get("dir") or "做多"] += 1
-    print(f"  未平仓：做多 {_have.get('做多', 0)} 个 / 做空 {_have.get('做空', 0)} 个"
-          f"（另有左侧挂单等回踩 {_wait_n['做多'] + _wait_n['做空']} 笔"
-          f"：多 {_wait_n['做多']} / 空 {_wait_n['做空']}，不占同方向名额）"
-          f"（同方向上限 {_dcap}，单轮上限 {_eff_sim(cfg, 'max_new_per_round', 2)}，"
-          f"今日已做 {_day_used}/{_day_cap} 单）"
-          f"｜账户回撤 {_dd:.1f}%")
-    if _day_used >= _day_cap:
-        print(f"  ⚠️ 今日 {_day_used} 单已到上限 {_day_cap}，本轮不再开新仓")
-    _day_pnl = daily_realized_pnl(_led0)
-    if _day_pnl:
-        print(f"  今日已了结盈亏 {_day_pnl:+.2f}u")
-    if _dlabel:
-        print(f"  ⚠️ {_dlabel}（生效上限 {_dcap}，门槛 {_dwr:.0f}%）")
+    # ---- 同方向并发上限 + 单轮上限 + 账户回撤三档（predict_only 下跳过，不读账本） ----
+    _predict_only = bool(cfg.get("predict_only"))
+    if _predict_only:
+        _dcap, _dwr = 99, int(cfg.get("predict_min_winrate", 55))
+        print("  predict_only：跳过仓位/回撤/单日上限检查，对所有达标币出预测报告")
+    else:
+        _led0 = sim_load()
+        _have = open_by_dir(_led0)
+        _dd, _dcap, _dwr, _dlabel = _drawdown_tier(_led0, cfg)
+        _day_cap = int(_eff_sim(cfg, "max_trades_per_day", 5))
+        _day_used = trades_today(_led0)
+        _wait_n = {"做多": 0, "做空": 0}
+        for _t1 in _led0.get("trades") or []:
+            if (_t1.get("status") == "open" and _t1.get("sr_setup")
+                    and not _t1.get("filled")):
+                _wait_n[_t1.get("dir") or "做多"] += 1
+        print(f"  未平仓：做多 {_have.get('做多', 0)} 个 / 做空 {_have.get('做空', 0)} 个"
+              f"（另有左侧挂单等回踩 {_wait_n['做多'] + _wait_n['做空']} 笔"
+              f"：多 {_wait_n['做多']} / 空 {_wait_n['做空']}，不占同方向名额）"
+              f"（同方向上限 {_dcap}，单轮上限 {_eff_sim(cfg, 'max_new_per_round', 2)}，"
+              f"今日已做 {_day_used}/{_day_cap} 单）"
+              f"｜账户回撤 {_dd:.1f}%")
+        if _day_used >= _day_cap:
+            print(f"  ⚠️ 今日 {_day_used} 单已到上限 {_day_cap}，本轮不再开新仓")
+        _day_pnl = daily_realized_pnl(_led0)
+        if _day_pnl:
+            print(f"  今日已了结盈亏 {_day_pnl:+.2f}u")
+        if _dlabel:
+            print(f"  ⚠️ {_dlabel}（生效上限 {_dcap}，门槛 {_dwr:.0f}%）")
     _predict_only = bool(cfg.get("predict_only"))
     # predict_only 模式：不做仓位/方向/单轮上限控制——预测对所有达标币出报告
     _p_dir_cap = 99 if _predict_only else _dcap
     _p_min_wr = int(cfg.get("predict_min_winrate", 55)) if _predict_only else _dwr
-    picked, queued = select_push(fresh, cfg, _led0, state, dir_cap=_p_dir_cap, min_wr=_p_min_wr)
+    _p_led = _led0 if not _predict_only else {"trades": []}
+    picked, queued = select_push(fresh, cfg, _p_led, state, dir_cap=_p_dir_cap, min_wr=_p_min_wr)
 
     # 排队池落盘：下一轮若仍达标会重新参与竞争（因为没打冷却戳），
     # 超过 TTL 的价格早就跑掉了，直接作废
@@ -10506,7 +10516,7 @@ def _save_predictions(reports: list[dict]) -> None:
 
 def push_predict_report(reports: list[dict], cfg: dict) -> None:
     """飞书推送：每个币一段，列5周期方向+概率+关键因子。（不推送完整K线，太长）"""
-    if not reports or not _lark_enabled(cfg):
+    if not reports:
         return
     lines = ["📊 **纯预测报告**（不开单）\n"]
     for r in reports[:8]:
