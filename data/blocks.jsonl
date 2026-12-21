@@ -4150,3 +4150,6 @@
 {"k": "TQQQUSDT|2026-12-21T23", "ts": "2026-12-21T23:24:15Z", "sym": "TQQQUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股盘后（美东 18:23），只管理已有仓位不新开，不新开仓"}
 {"k": "CAPUSDT|2026-12-21T23", "ts": "2026-12-21T23:24:15Z", "sym": "CAPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 1.20，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "WLDUSDT|2026-12-21T23", "ts": "2026-12-21T23:24:15Z", "sym": "WLDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.80，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "HYUNDAIUSDT|2026-12-21T23", "ts": "2026-12-21T23:35:50Z", "sym": "HYUNDAIUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 80, "block": "冷却期内"}
+{"k": "SQQQUSDT|2026-12-21T23", "ts": "2026-12-21T23:35:50Z", "sym": "SQQQUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 66, "block": "冷却期内"}
+{"k": "LITUSDT|2026-12-21T23", "ts": "2026-12-21T23:35:50Z", "sym": "LITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.0（基线 0.13，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
