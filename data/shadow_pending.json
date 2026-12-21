@@ -4465,7 +4465,9 @@
   "ts": "2026-12-21T15:06:10Z",
   "h": 8,
   "due": "2026-12-21T17:00:00Z",
-  "ret": null
+  "ret": 0.071,
+  "hit": false,
+  "px_due": 42.21
  },
  "MUUSDT|ema_stack_dn|1797864300000": {
   "sym": "MUUSDT",
@@ -4476,7 +4478,9 @@
   "ts": "2026-12-21T15:06:21Z",
   "h": 8,
   "due": "2026-12-21T17:00:00Z",
-  "ret": null
+  "ret": 0.979,
+  "hit": false,
+  "px_due": 798.21
  },
  "TQQQUSDT|ema_stack_dn|1797864300000": {
   "sym": "TQQQUSDT",
@@ -4487,7 +4491,9 @@
   "ts": "2026-12-21T15:06:55Z",
   "h": 8,
   "due": "2026-12-21T17:00:00Z",
-  "ret": null
+  "ret": -0.037,
+  "hit": false,
+  "px_due": 53.35
  },
  "NBISUSDT|ema_stack_dn|1797864300000": {
   "sym": "NBISUSDT",
@@ -4498,7 +4504,9 @@
   "ts": "2026-12-21T15:07:14Z",
   "h": 8,
   "due": "2026-12-21T17:00:00Z",
-  "ret": null
+  "ret": 1.554,
+  "hit": false,
+  "px_due": 101.28
  },
  "METAUSDT|ema_stack_up|1797864300000": {
   "sym": "METAUSDT",
@@ -4509,7 +4517,9 @@
   "ts": "2026-12-21T15:07:19Z",
   "h": 8,
   "due": "2026-12-21T17:00:00Z",
-  "ret": null
+  "ret": -0.58,
+  "hit": false,
+  "px_due": 729.89
  },
  "DRAMUSDT|ema_stack_dn|1797864300000": {
   "sym": "DRAMUSDT",
@@ -4520,7 +4530,9 @@
   "ts": "2026-12-21T15:07:26Z",
   "h": 8,
   "due": "2026-12-21T17:00:00Z",
-  "ret": null
+  "ret": 0.072,
+  "hit": false,
+  "px_due": 41.58
  },
  "AVGOUSDT|ema_stack_up|1797864300000": {
   "sym": "AVGOUSDT",
@@ -4531,7 +4543,9 @@
   "ts": "2026-12-21T15:07:37Z",
   "h": 8,
   "due": "2026-12-21T17:00:00Z",
-  "ret": null
+  "ret": -0.459,
+  "hit": false,
+  "px_due": 392.63
  },
  "XPTUSDT|ema_stack_dn|1797864300000": {
   "sym": "XPTUSDT",
@@ -4542,7 +4556,9 @@
   "ts": "2026-12-21T15:09:55Z",
   "h": 8,
   "due": "2026-12-21T17:00:00Z",
-  "ret": null
+  "ret": 0.248,
+  "hit": false,
+  "px_due": 1326.14
  },
  "SNXXUSDT|oversold_bounce|1797865200000": {
   "sym": "SNXXUSDT",
