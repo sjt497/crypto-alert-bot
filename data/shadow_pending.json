@@ -4531,5 +4531,16 @@
   "h": 8,
   "due": "2026-12-21T17:00:00Z",
   "ret": null
+ },
+ "SNXXUSDT|oversold_bounce|1797865200000": {
+  "sym": "SNXXUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 15.5,
+  "ts": "2026-12-21T15:21:35Z",
+  "h": 8,
+  "due": "2026-12-21T17:15:00Z",
+  "ret": null
  }
 }
