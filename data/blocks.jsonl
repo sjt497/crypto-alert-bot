@@ -4063,3 +4063,6 @@
 {"k": "CLUSDT|2026-12-21T20", "ts": "2026-12-21T20:14:06Z", "sym": "CLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 47% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "WLFIUSDT|2026-12-21T20", "ts": "2026-12-21T20:14:06Z", "sym": "WLFIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.52，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "WUSDT|2026-12-21T20", "ts": "2026-12-21T20:28:24Z", "sym": "WUSDT", "dir": "观望", "dir_raw": "做多", "fc": null, "wr": 65, "block": "共振：1周看空、1日看空，都跟本次方向相反 → 不做逆大周期的单"}
+{"k": "JELLYJELLYUSDT|2026-12-21T20", "ts": "2026-12-21T20:39:00Z", "sym": "JELLYJELLYUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 64, "block": "观望：现价进（前低 0.02376 → 等不到反抽（回归概率 41%），不挂第二腿，现"}
+{"k": "ARBUSDT|2026-12-21T20", "ts": "2026-12-21T20:39:00Z", "sym": "ARBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.27，1.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "LIGHTUSDT|2026-12-21T20", "ts": "2026-12-21T20:39:00Z", "sym": "LIGHTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.15，4.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
