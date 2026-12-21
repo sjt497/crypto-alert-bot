@@ -4575,5 +4575,16 @@
   "h": 8,
   "due": "2026-12-21T17:45:00Z",
   "ret": null
+ },
+ "RESOLVUSDT|ema_stack_dn|1797868800000": {
+  "sym": "RESOLVUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.00887,
+  "ts": "2026-12-21T16:16:51Z",
+  "h": 8,
+  "due": "2026-12-21T18:15:00Z",
+  "ret": null
  }
 }
