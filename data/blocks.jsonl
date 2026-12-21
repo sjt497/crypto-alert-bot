@@ -4153,3 +4153,4 @@
 {"k": "HYUNDAIUSDT|2026-12-21T23", "ts": "2026-12-21T23:35:50Z", "sym": "HYUNDAIUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 80, "block": "冷却期内"}
 {"k": "SQQQUSDT|2026-12-21T23", "ts": "2026-12-21T23:35:50Z", "sym": "SQQQUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 66, "block": "冷却期内"}
 {"k": "LITUSDT|2026-12-21T23", "ts": "2026-12-21T23:35:50Z", "sym": "LITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.0（基线 0.13，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "KORUUSDT|2026-12-21T23", "ts": "2026-12-21T23:38:46Z", "sym": "KORUUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 72, "block": "冷却期内"}
