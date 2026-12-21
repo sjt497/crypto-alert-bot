@@ -4652,5 +4652,16 @@
   "ret": -0.675,
   "hit": false,
   "px_due": 0.03974
+ },
+ "JELLYJELLYUSDT|ema_stack_dn|1797891300000": {
+  "sym": "JELLYJELLYUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.02321,
+  "ts": "2026-12-21T22:39:27Z",
+  "h": 8,
+  "due": "2026-12-22T00:30:00Z",
+  "ret": null
  }
 }
