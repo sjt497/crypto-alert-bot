@@ -4337,7 +4337,9 @@
   "ts": "2026-12-19T20:31:04Z",
   "h": 8,
   "due": "2026-12-19T22:30:00Z",
-  "ret": null
+  "ret": 11.413,
+  "hit": true,
+  "px_due": 0.27832
  },
  "OUSDT|ema_stack_dn|1797711300000": {
   "sym": "OUSDT",
@@ -4348,7 +4350,9 @@
   "ts": "2026-12-19T20:31:17Z",
   "h": 8,
   "due": "2026-12-19T22:30:00Z",
-  "ret": null
+  "ret": -3.127,
+  "hit": true,
+  "px_due": 0.5328
  },
  "MMTUSDT|oversold_bounce|1797711300000": {
   "sym": "MMTUSDT",
@@ -4359,6 +4363,85 @@
   "ts": "2026-12-19T20:41:26Z",
   "h": 8,
   "due": "2026-12-19T22:30:00Z",
+  "ret": -1.38,
+  "hit": false,
+  "px_due": 0.1644
+ },
+ "NBISUSDT|ema_stack_dn|1797863400000": {
+  "sym": "NBISUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 100.58,
+  "ts": "2026-12-21T14:51:44Z",
+  "h": 8,
+  "due": "2026-12-21T16:45:00Z",
+  "ret": null
+ },
+ "SNXXUSDT|ema_stack_dn|1797863400000": {
+  "sym": "SNXXUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 15.472,
+  "ts": "2026-12-21T14:51:48Z",
+  "h": 8,
+  "due": "2026-12-21T16:45:00Z",
+  "ret": null
+ },
+ "SOXLUSDT|ema_stack_dn|1797863400000": {
+  "sym": "SOXLUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 42.98,
+  "ts": "2026-12-21T14:52:03Z",
+  "h": 8,
+  "due": "2026-12-21T16:45:00Z",
+  "ret": null
+ },
+ "INTCUSDT|ema_stack_dn|1797863400000": {
+  "sym": "INTCUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 56.92,
+  "ts": "2026-12-21T14:52:41Z",
+  "h": 8,
+  "due": "2026-12-21T16:45:00Z",
+  "ret": null
+ },
+ "AVGOUSDT|ema_stack_up|1797863400000": {
+  "sym": "AVGOUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 397.57,
+  "ts": "2026-12-21T14:55:21Z",
+  "h": 8,
+  "due": "2026-12-21T16:45:00Z",
+  "ret": null
+ },
+ "AVGOUSDT|break_20h|1797863400000": {
+  "sym": "AVGOUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 397.57,
+  "ts": "2026-12-21T14:55:21Z",
+  "h": 12,
+  "due": "2026-12-21T17:45:00Z",
+  "ret": null
+ },
+ "XAGUSDT|ema_stack_dn|1797863400000": {
+  "sym": "XAGUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 42.2,
+  "ts": "2026-12-21T14:55:27Z",
+  "h": 8,
+  "due": "2026-12-21T16:45:00Z",
   "ret": null
  }
 }
