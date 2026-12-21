@@ -4637,5 +4637,16 @@
   "h": 8,
   "due": "2026-12-21T20:15:00Z",
   "ret": null
+ },
+ "SAPIENUSDT|oversold_bounce|1797880500000": {
+  "sym": "SAPIENUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.04001,
+  "ts": "2026-12-21T19:31:08Z",
+  "h": 8,
+  "due": "2026-12-21T21:30:00Z",
+  "ret": null
  }
 }
