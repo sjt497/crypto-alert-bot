@@ -4542,5 +4542,27 @@
   "h": 8,
   "due": "2026-12-21T17:15:00Z",
   "ret": null
+ },
+ "WUSDT|ema_stack_dn|1797866100000": {
+  "sym": "WUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.005934,
+  "ts": "2026-12-21T15:36:50Z",
+  "h": 8,
+  "due": "2026-12-21T17:30:00Z",
+  "ret": null
+ },
+ "SAPIENUSDT|oversold_bounce|1797866100000": {
+  "sym": "SAPIENUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.04111,
+  "ts": "2026-12-21T15:38:03Z",
+  "h": 8,
+  "due": "2026-12-21T17:30:00Z",
+  "ret": null
  }
 }
