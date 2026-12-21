@@ -4002,3 +4002,7 @@
 {"k": "WDCUSDT|2026-12-21T17", "ts": "2026-12-21T17:03:09Z", "sym": "WDCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
 {"k": "CLUSDT|2026-12-21T17", "ts": "2026-12-21T17:03:09Z", "sym": "CLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 46% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "OKBUSDT|2026-12-21T17", "ts": "2026-12-21T17:03:09Z", "sym": "OKBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.26，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "RESOLVUSDT|2026-12-21T17", "ts": "2026-12-21T17:17:12Z", "sym": "RESOLVUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 63, "block": "观望：费率 -0.191% 空头极度拥挤，做空易被轧空"}
+{"k": "SQQQUSDT|2026-12-21T17", "ts": "2026-12-21T17:17:12Z", "sym": "SQQQUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 73, "block": "冷却期内"}
+{"k": "XPTUSDT|2026-12-21T17", "ts": "2026-12-21T17:17:12Z", "sym": "XPTUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 59, "block": "观望：现价进（量价无异常 → 等不到反抽（回归概率 50%），不挂第二腿，现价 100"}
+{"k": "BASEDUSDT|2026-12-21T17", "ts": "2026-12-21T17:17:12Z", "sym": "BASEDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4（基线 2.58，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
