@@ -4126,3 +4126,5 @@
 {"k": "EDENUSDT|2026-12-21T22", "ts": "2026-12-21T22:24:00Z", "sym": "EDENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.8（基线 1.66，1.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "NOTUSDT|2026-12-21T22", "ts": "2026-12-21T22:24:00Z", "sym": "NOTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 94%（自身 30 日中位 99%，0.947× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "XDPUSDT|2026-12-21T22", "ts": "2026-12-21T22:40:22Z", "sym": "XDPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.7（基线 0.61，2.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ENAUSDT|2026-12-21T22", "ts": "2026-12-21T22:54:56Z", "sym": "ENAUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 38, "block": "排队：本轮已满 3 个"}
+{"k": "WLDUSDT|2026-12-21T22", "ts": "2026-12-21T22:54:56Z", "sym": "WLDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.80，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
