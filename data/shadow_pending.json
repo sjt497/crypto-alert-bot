@@ -4582,7 +4582,9 @@
   "ts": "2026-12-21T15:36:50Z",
   "h": 8,
   "due": "2026-12-21T17:30:00Z",
-  "ret": null
+  "ret": 3.151,
+  "hit": false,
+  "px_due": 0.006121
  },
  "SAPIENUSDT|oversold_bounce|1797866100000": {
   "sym": "SAPIENUSDT",
@@ -4593,7 +4595,9 @@
   "ts": "2026-12-21T15:38:03Z",
   "h": 8,
   "due": "2026-12-21T17:30:00Z",
-  "ret": null
+  "ret": -0.827,
+  "hit": false,
+  "px_due": 0.04077
  },
  "WUSDT|ema_stack_dn|1797867000000": {
   "sym": "WUSDT",
