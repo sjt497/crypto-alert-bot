@@ -9899,26 +9899,6 @@
    "macro": -3.1
   }
  },
- "INITUSDT|1h": {
-  "sym": "INITUSDT",
-  "tf": "1h",
-  "dir": "看空",
-  "conf": 53,
-  "px": 0.22024,
-  "ts": "2026-12-21T20:38:03Z",
-  "due": "2026-12-21T21:38:05Z",
-  "cap": false,
-  "factors": {
-   "mom": -66.4,
-   "ma": 0.0,
-   "vol": 58.0,
-   "oi": -37.5,
-   "news": 0.0,
-   "btc": -30.8,
-   "fund": -70.0,
-   "macro": -3.1
-  }
- },
  "INITUSDT|4h": {
   "sym": "INITUSDT",
   "tf": "4h",
@@ -9979,26 +9959,6 @@
    "macro": -3.1
   }
  },
- "JELLYJELLYUSDT|1h": {
-  "sym": "JELLYJELLYUSDT",
-  "tf": "1h",
-  "dir": "看空",
-  "conf": 51,
-  "px": 0.02389,
-  "ts": "2026-12-21T20:38:31Z",
-  "due": "2026-12-21T21:38:34Z",
-  "cap": false,
-  "factors": {
-   "mom": -41.5,
-   "ma": 0.0,
-   "vol": -18.5,
-   "oi": 11.0,
-   "news": 0.0,
-   "btc": -30.8,
-   "fund": 35.0,
-   "macro": -3.1
-  }
- },
  "JELLYJELLYUSDT|4h": {
   "sym": "JELLYJELLYUSDT",
   "tf": "4h",
@@ -10035,26 +9995,6 @@
    "oi": 9.0,
    "news": 0.0,
    "btc": -40.1,
-   "fund": -0.0,
-   "macro": -3.1
-  }
- },
- "XPTUSDT|1h": {
-  "sym": "XPTUSDT",
-  "tf": "1h",
-  "dir": "震荡",
-  "conf": 43,
-  "px": 1324.58,
-  "ts": "2026-12-21T20:38:40Z",
-  "due": "2026-12-21T21:38:43Z",
-  "cap": false,
-  "factors": {
-   "mom": -29.0,
-   "ma": 0.0,
-   "vol": 19.5,
-   "oi": 11.8,
-   "news": 0.0,
-   "btc": -30.8,
    "fund": -0.0,
    "macro": -3.1
   }
@@ -10104,18 +10044,18 @@
   "tf": "1h",
   "dir": "震荡",
   "conf": 48,
-  "px": 0.006099,
-  "ts": "2026-12-21T20:38:54Z",
-  "due": "2026-12-21T21:38:57Z",
+  "px": 0.00606,
+  "ts": "2026-12-21T21:39:30Z",
+  "due": "2026-12-21T22:39:33Z",
   "cap": false,
   "factors": {
-   "mom": 10.3,
+   "mom": -9.1,
    "ma": 0.0,
-   "vol": -18.1,
-   "oi": -11.9,
+   "vol": 18.9,
+   "oi": -11.5,
    "news": 0.0,
-   "btc": -30.8,
-   "fund": -1.7,
+   "btc": -40.1,
+   "fund": -2.0,
    "macro": -3.1
   }
  },
@@ -10296,6 +10236,46 @@
    "news": 0.0,
    "btc": -40.1,
    "fund": 11.6,
+   "macro": -3.1
+  }
+ },
+ "JELLYJELLYUSDT|1h": {
+  "sym": "JELLYJELLYUSDT",
+  "tf": "1h",
+  "dir": "看空",
+  "conf": 50,
+  "px": 0.02418,
+  "ts": "2026-12-21T21:39:35Z",
+  "due": "2026-12-21T22:39:38Z",
+  "cap": false,
+  "factors": {
+   "mom": -20.5,
+   "ma": 0.0,
+   "vol": -19.1,
+   "oi": 0.2,
+   "news": 0.0,
+   "btc": -40.1,
+   "fund": 6.3,
+   "macro": -3.1
+  }
+ },
+ "XPTUSDT|1h": {
+  "sym": "XPTUSDT",
+  "tf": "1h",
+  "dir": "看空",
+  "conf": 51,
+  "px": 1328.67,
+  "ts": "2026-12-21T21:40:24Z",
+  "due": "2026-12-21T22:40:26Z",
+  "cap": false,
+  "factors": {
+   "mom": -26.0,
+   "ma": 0.0,
+   "vol": -20.3,
+   "oi": 7.3,
+   "news": 0.0,
+   "btc": -40.1,
+   "fund": -0.0,
    "macro": -3.1
   }
  }
