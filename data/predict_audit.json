@@ -1,10 +1,13 @@
 {
  "done": [
   "TSLAUSDT-20261221T2310:1h",
-  "TQQQUSDT-20261221T2255:1h",
-  "ZHIPUUSDT-20261221T2255:1h",
-  "DRAMUSDT-20261221T2255:1h",
   "AVGOUSDT-20261221T2310:1h",
+  "LITEUSDT-20261221T2323:1h",
+  "ZHIPUUSDT-20261221T2255:1h",
+  "SKHYUSDT-20261221T2323:1h",
+  "KUAISHOUUSDT-20261221T2323:1h",
+  "TQQQUSDT-20261221T2255:1h",
+  "DRAMUSDT-20261221T2255:1h",
   "LUNAUSDT-20261221T2310:1h"
  ],
  "scores": [
@@ -142,14 +145,95 @@
    "dir_right": false,
    "p_chg": 0.51,
    "r_chg": -0.88
+  },
+  {
+   "id": "ZHIPUUSDT-20261221T2255",
+   "sym": "ZHIPUUSDT",
+   "period": "1h",
+   "sim": 0.986,
+   "dir_right": true,
+   "p_chg": -0.45,
+   "r_chg": -0.45
+  },
+  {
+   "id": "TQQQUSDT-20261221T2255",
+   "sym": "TQQQUSDT",
+   "period": "1h",
+   "sim": 0.952,
+   "dir_right": true,
+   "p_chg": 0.35,
+   "r_chg": 1.39
+  },
+  {
+   "id": "DRAMUSDT-20261221T2255",
+   "sym": "DRAMUSDT",
+   "period": "1h",
+   "sim": 0.966,
+   "dir_right": false,
+   "p_chg": -0.53,
+   "r_chg": 0.24
+  },
+  {
+   "id": "AVGOUSDT-20261221T2310",
+   "sym": "AVGOUSDT",
+   "period": "1h",
+   "sim": 0.986,
+   "dir_right": false,
+   "p_chg": -0.13,
+   "r_chg": 0.01
+  },
+  {
+   "id": "LUNAUSDT-20261221T2310",
+   "sym": "LUNAUSDT",
+   "period": "1h",
+   "sim": 0.971,
+   "dir_right": false,
+   "p_chg": 0.18,
+   "r_chg": -0.48
+  },
+  {
+   "id": "TSLAUSDT-20261221T2310",
+   "sym": "TSLAUSDT",
+   "period": "1h",
+   "sim": 0.953,
+   "dir_right": false,
+   "p_chg": 0.51,
+   "r_chg": -0.88
+  },
+  {
+   "id": "KUAISHOUUSDT-20261221T2323",
+   "sym": "KUAISHOUUSDT",
+   "period": "1h",
+   "sim": 0.986,
+   "dir_right": true,
+   "p_chg": -0.1,
+   "r_chg": -0.64
+  },
+  {
+   "id": "LITEUSDT-20261221T2323",
+   "sym": "LITEUSDT",
+   "period": "1h",
+   "sim": 0.977,
+   "dir_right": true,
+   "p_chg": -0.43,
+   "r_chg": -0.62
+  },
+  {
+   "id": "SKHYUSDT-20261221T2323",
+   "sym": "SKHYUSDT",
+   "period": "1h",
+   "sim": 0.972,
+   "dir_right": false,
+   "p_chg": -0.26,
+   "r_chg": 0.16
   }
  ],
  "by_period": {
   "1h": {
-   "n": 15,
-   "sim_sum": 14.620783488454926,
-   "dir_right": 6
+   "n": 24,
+   "sim_sum": 23.369102216778977,
+   "dir_right": 10
   }
  },
- "updated_at": "2026-12-22T00:23:12+08:00"
+ "updated_at": "2026-12-22T00:30:47+08:00"
 }
