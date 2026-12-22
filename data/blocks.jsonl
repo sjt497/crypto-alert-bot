@@ -4288,3 +4288,6 @@
 {"k": "SKYAIUSDT|2026-12-22T04", "ts": "2026-12-22T04:21:09Z", "sym": "SKYAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 79%（自身 30 日中位 92%，0.864× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "GRASSUSDT|2026-12-22T04", "ts": "2026-12-22T04:35:33Z", "sym": "GRASSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.23，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "MUUUSDT|2026-12-22T04", "ts": "2026-12-22T04:35:33Z", "sym": "MUUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 4.87，0.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BASEDUSDT|2026-12-22T04", "ts": "2026-12-22T04:51:58Z", "sym": "BASEDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4（基线 2.58，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "NVDAUSDT|2026-12-22T04", "ts": "2026-12-22T04:51:58Z", "sym": "NVDAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股休市（美东 23:51），不新开仓"}
+{"k": "DELLUSDT|2026-12-22T04", "ts": "2026-12-22T04:51:58Z", "sym": "DELLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $3.18M < $5.00M（流动性不够，滑点大）"}
