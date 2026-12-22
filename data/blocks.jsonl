@@ -4286,3 +4286,5 @@
 {"k": "BEUSDT|2026-12-22T04", "ts": "2026-12-22T04:21:09Z", "sym": "BEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.7（基线 3.17，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ARMUSDT|2026-12-22T04", "ts": "2026-12-22T04:21:09Z", "sym": "ARMUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $3.89M < $5.00M（流动性不够，滑点大）"}
 {"k": "SKYAIUSDT|2026-12-22T04", "ts": "2026-12-22T04:21:09Z", "sym": "SKYAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 79%（自身 30 日中位 92%，0.864× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "GRASSUSDT|2026-12-22T04", "ts": "2026-12-22T04:35:33Z", "sym": "GRASSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.23，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MUUUSDT|2026-12-22T04", "ts": "2026-12-22T04:35:33Z", "sym": "MUUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 4.87，0.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
