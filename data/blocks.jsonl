@@ -4586,3 +4586,4 @@
 {"k": "ZECUSDT|2026-12-22T14", "ts": "2026-12-22T14:33:42Z", "sym": "ZECUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 58, "block": "冷却期内"}
 {"k": "COHRUSDT|2026-12-22T14", "ts": "2026-12-22T14:33:42Z", "sym": "COHRUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 1.78，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "CRCLUSDT|2026-12-22T14", "ts": "2026-12-22T14:33:42Z", "sym": "CRCLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：Vol/OI 0.2 过低（几乎没换手，死水）"}
+{"k": "RKLBUSDT|2026-12-22T14", "ts": "2026-12-22T14:46:00Z", "sym": "RKLBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 6.0（基线 2.06，2.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
