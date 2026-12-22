@@ -4924,3 +4924,5 @@
 {"k": "STRNUSDT|2026-12-22T23", "ts": "2026-12-22T23:11:37Z", "sym": "STRNUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.92，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "OPENAIUSDT|2026-12-22T23", "ts": "2026-12-22T23:11:37Z", "sym": "OPENAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 49% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "ADAUSDT|2026-12-22T23", "ts": "2026-12-22T23:21:09Z", "sym": "ADAUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 62, "block": "冷却期内"}
+{"k": "CYPHUSDT|2026-12-22T23", "ts": "2026-12-22T23:38:56Z", "sym": "CYPHUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.25，1.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "HOMEUSDT|2026-12-22T23", "ts": "2026-12-22T23:38:56Z", "sym": "HOMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 80%（自身 30 日中位 98%，0.820× < 0.95× —— 控盘相对下降，庄家在撤）"}
