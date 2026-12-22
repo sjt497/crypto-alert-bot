@@ -4974,7 +4974,9 @@
   "ts": "2026-12-22T12:26:07Z",
   "h": 8,
   "due": "2026-12-22T14:15:00Z",
-  "ret": null
+  "ret": -4.028,
+  "hit": false,
+  "px_due": 0.03312
  },
  "WETUSDT|break_20h|1797940800000": {
   "sym": "WETUSDT",
@@ -5139,6 +5141,50 @@
   "ts": "2026-12-22T13:39:59Z",
   "h": 8,
   "due": "2026-12-22T15:30:00Z",
+  "ret": null
+ },
+ "SOXLUSDT|ema_stack_dn|1797948000000": {
+  "sym": "SOXLUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 37.98,
+  "ts": "2026-12-22T14:28:43Z",
+  "h": 8,
+  "due": "2026-12-22T16:15:00Z",
+  "ret": null
+ },
+ "SNXXUSDT|ema_stack_dn|1797948000000": {
+  "sym": "SNXXUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 14.312,
+  "ts": "2026-12-22T14:28:56Z",
+  "h": 8,
+  "due": "2026-12-22T16:15:00Z",
+  "ret": null
+ },
+ "SNXXUSDT|oversold_bounce|1797948000000": {
+  "sym": "SNXXUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 14.312,
+  "ts": "2026-12-22T14:28:56Z",
+  "h": 8,
+  "due": "2026-12-22T16:15:00Z",
+  "ret": null
+ },
+ "GRASSUSDT|oversold_bounce|1797948900000": {
+  "sym": "GRASSUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.3032,
+  "ts": "2026-12-22T14:30:37Z",
+  "h": 8,
+  "due": "2026-12-22T16:30:00Z",
   "ret": null
  }
 }
