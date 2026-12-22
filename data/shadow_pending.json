@@ -5065,7 +5065,9 @@
   "ts": "2026-12-22T13:23:35Z",
   "h": 12,
   "due": "2026-12-22T16:15:00Z",
-  "ret": null
+  "ret": -0.566,
+  "hit": false,
+  "px_due": 91.39
  },
  "KATUSDT|ema_stack_dn|1797944400000": {
   "sym": "KATUSDT",
@@ -5180,7 +5182,9 @@
   "ts": "2026-12-22T14:28:43Z",
   "h": 8,
   "due": "2026-12-22T16:15:00Z",
-  "ret": null
+  "ret": -3.607,
+  "hit": true,
+  "px_due": 36.61
  },
  "SNXXUSDT|ema_stack_dn|1797948000000": {
   "sym": "SNXXUSDT",
@@ -5191,7 +5195,9 @@
   "ts": "2026-12-22T14:28:56Z",
   "h": 8,
   "due": "2026-12-22T16:15:00Z",
-  "ret": null
+  "ret": -0.943,
+  "hit": true,
+  "px_due": 14.177
  },
  "SNXXUSDT|oversold_bounce|1797948000000": {
   "sym": "SNXXUSDT",
@@ -5202,7 +5208,9 @@
   "ts": "2026-12-22T14:28:56Z",
   "h": 8,
   "due": "2026-12-22T16:15:00Z",
-  "ret": null
+  "ret": -0.943,
+  "hit": false,
+  "px_due": 14.177
  },
  "GRASSUSDT|oversold_bounce|1797948900000": {
   "sym": "GRASSUSDT",
@@ -5389,6 +5397,17 @@
   "ts": "2026-12-22T16:03:52Z",
   "h": 8,
   "due": "2026-12-22T18:00:00Z",
+  "ret": null
+ },
+ "COINUSDT|ema_stack_dn|1797955200000": {
+  "sym": "COINUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 94.19,
+  "ts": "2026-12-22T16:18:44Z",
+  "h": 8,
+  "due": "2026-12-22T18:15:00Z",
   "ret": null
  }
 }
