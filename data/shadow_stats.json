@@ -1,11 +1,11 @@
 {
  "by_factor": {
   "ema_stack_dn": {
-   "n": 86,
+   "n": 87,
    "hits": 34,
-   "ret_sum": 14.1323,
+   "ret_sum": 15.6061,
    "long_n": 0,
-   "short_n": 86
+   "short_n": 87
   },
   "ema_stack_up": {
    "n": 128,
@@ -22,10 +22,10 @@
    "short_n": 0
   },
   "oversold_bounce": {
-   "n": 60,
+   "n": 61,
    "hits": 23,
-   "ret_sum": 44.629,
-   "long_n": 60,
+   "ret_sum": 39.329,
+   "long_n": 61,
    "short_n": 0
   },
   "range_high_vol": {
@@ -37,7 +37,7 @@
   }
  },
  "all": {
-  "n": 371,
-  "ret_sum": 82.8375
+  "n": 373,
+  "ret_sum": 79.0113
  }
 }

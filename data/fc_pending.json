@@ -2439,26 +2439,6 @@
    "macro": -38.0
   }
  },
- "PUMPUSDT|1w": {
-  "sym": "PUMPUSDT",
-  "tf": "1w",
-  "dir": "看空",
-  "conf": 45,
-  "px": 0.002237,
-  "ts": "2026-12-15T07:54:43Z",
-  "due": "2026-12-22T07:54:43Z",
-  "cap": false,
-  "factors": {
-   "mom": -42.3,
-   "ma": 0.0,
-   "vol": 11.4,
-   "oi": -34.7,
-   "news": 0.0,
-   "btc": -100.0,
-   "fund": -1.5,
-   "macro": -37.6
-  }
- },
  "PUMPUSDT|1M": {
   "sym": "PUMPUSDT",
   "tf": "1M",
@@ -10119,46 +10099,6 @@
    "macro": -2.8
   }
  },
- "KATUSDT|15m": {
-  "sym": "KATUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 50,
-  "px": 0.002383,
-  "ts": "2026-12-22T07:44:53Z",
-  "due": "2026-12-22T07:59:52Z",
-  "cap": false,
-  "factors": {
-   "mom": 14.8,
-   "ma": -90.9,
-   "vol": -14.0,
-   "oi": 10.7,
-   "news": 0.0,
-   "btc": -33.6,
-   "fund": 13.7,
-   "macro": -2.8
-  }
- },
- "SAPIENUSDT|15m": {
-  "sym": "SAPIENUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 63,
-  "px": 0.0394,
-  "ts": "2026-12-22T07:48:00Z",
-  "due": "2026-12-22T08:02:58Z",
-  "cap": false,
-  "factors": {
-   "mom": -43.9,
-   "ma": -82.4,
-   "vol": 14.8,
-   "oi": -30.9,
-   "news": 0.0,
-   "btc": -33.6,
-   "fund": 10.3,
-   "macro": -2.8
-  }
- },
  "SAPIENUSDT|1h": {
   "sym": "SAPIENUSDT",
   "tf": "1h",
@@ -10176,26 +10116,6 @@
    "news": 0.0,
    "btc": -33.6,
    "fund": 7.9,
-   "macro": -2.8
-  }
- },
- "WETUSDT|15m": {
-  "sym": "WETUSDT",
-  "tf": "15m",
-  "dir": "震荡",
-  "conf": 46,
-  "px": 0.03192,
-  "ts": "2026-12-22T07:43:33Z",
-  "due": "2026-12-22T07:58:32Z",
-  "cap": false,
-  "factors": {
-   "mom": 7.7,
-   "ma": -39.3,
-   "vol": 15.1,
-   "oi": 22.1,
-   "news": 0.0,
-   "btc": -33.6,
-   "fund": -4.0,
    "macro": -2.8
   }
  },
@@ -10276,6 +10196,66 @@
    "news": 0.0,
    "btc": -33.6,
    "fund": 10.8,
+   "macro": -2.8
+  }
+ },
+ "WETUSDT|15m": {
+  "sym": "WETUSDT",
+  "tf": "15m",
+  "dir": "看多",
+  "conf": 53,
+  "px": 0.03236,
+  "ts": "2026-12-22T08:04:36Z",
+  "due": "2026-12-22T08:19:34Z",
+  "cap": false,
+  "factors": {
+   "mom": 60.2,
+   "ma": 20.6,
+   "vol": -25.0,
+   "oi": 23.8,
+   "news": 0.0,
+   "btc": -38.1,
+   "fund": -4.0,
+   "macro": -2.8
+  }
+ },
+ "KATUSDT|15m": {
+  "sym": "KATUSDT",
+  "tf": "15m",
+  "dir": "看空",
+  "conf": 60,
+  "px": 0.002361,
+  "ts": "2026-12-22T08:04:48Z",
+  "due": "2026-12-22T08:19:46Z",
+  "cap": false,
+  "factors": {
+   "mom": -23.8,
+   "ma": -91.2,
+   "vol": -19.7,
+   "oi": 8.7,
+   "news": 0.0,
+   "btc": -38.1,
+   "fund": 35.0,
+   "macro": -2.8
+  }
+ },
+ "SAPIENUSDT|15m": {
+  "sym": "SAPIENUSDT",
+  "tf": "15m",
+  "dir": "看空",
+  "conf": 73,
+  "px": 0.03925,
+  "ts": "2026-12-22T08:05:13Z",
+  "due": "2026-12-22T08:20:12Z",
+  "cap": false,
+  "factors": {
+   "mom": -61.5,
+   "ma": -83.0,
+   "vol": -19.2,
+   "oi": -29.5,
+   "news": 0.0,
+   "btc": -38.1,
+   "fund": 11.1,
    "macro": -2.8
   }
  }
