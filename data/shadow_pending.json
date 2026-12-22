@@ -4701,7 +4701,9 @@
   "ts": "2026-12-22T00:03:51Z",
   "h": 12,
   "due": "2026-12-22T03:00:00Z",
-  "ret": null
+  "ret": -0.011,
+  "hit": false,
+  "px_due": 0.009249
  },
  "SAPIENUSDT|ema_stack_up|1797899400000": {
   "sym": "SAPIENUSDT",
@@ -4736,7 +4738,9 @@
   "ts": "2026-12-22T01:11:45Z",
   "h": 8,
   "due": "2026-12-22T03:00:00Z",
-  "ret": null
+  "ret": 0.75,
+  "hit": false,
+  "px_due": 0.006048
  },
  "KATUSDT|oversold_bounce|1797903900000": {
   "sym": "KATUSDT",
