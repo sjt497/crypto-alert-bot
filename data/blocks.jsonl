@@ -4483,3 +4483,4 @@
 {"k": "ADAUSDT|2026-12-22T10", "ts": "2026-12-22T10:20:22Z", "sym": "ADAUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 54, "block": "冷却期内"}
 {"k": "BMNRUSDT|2026-12-22T10", "ts": "2026-12-22T10:20:22Z", "sym": "BMNRUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 60, "block": "冷却期内"}
 {"k": "GWEIUSDT|2026-12-22T10", "ts": "2026-12-22T10:20:22Z", "sym": "GWEIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 21% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "BMTUSDT|2026-12-22T10", "ts": "2026-12-22T10:36:29Z", "sym": "BMTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 90%（自身 30 日中位 98%，0.920× < 0.95× —— 控盘相对下降，庄家在撤）"}
