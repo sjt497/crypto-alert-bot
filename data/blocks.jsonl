@@ -4447,3 +4447,8 @@
 {"k": "MRVLUSDT|2026-12-22T08", "ts": "2026-12-22T08:19:34Z", "sym": "MRVLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股休市（美东 03:19），不新开仓"}
 {"k": "ARXUSDT|2026-12-22T08", "ts": "2026-12-22T08:19:34Z", "sym": "ARXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.15，4.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "OUSDT|2026-12-22T08", "ts": "2026-12-22T08:35:16Z", "sym": "OUSDT", "dir": "做空", "dir_raw": "观望", "fc": null, "wr": 41, "block": "胜率 41% < 该币门槛 55%"}
+{"k": "ADAUSDT|2026-12-22T08", "ts": "2026-12-22T08:50:02Z", "sym": "ADAUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 51, "block": "排队：本轮已满 3 个"}
+{"k": "INITUSDT|2026-12-22T08", "ts": "2026-12-22T08:50:02Z", "sym": "INITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 79%（自身 30 日中位 97%，0.813× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "LIGHTUSDT|2026-12-22T08", "ts": "2026-12-22T08:50:02Z", "sym": "LIGHTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.15，4.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SKYAIUSDT|2026-12-22T08", "ts": "2026-12-22T08:50:02Z", "sym": "SKYAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 80%（自身 30 日中位 92%，0.878× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "CCUSDT|2026-12-22T08", "ts": "2026-12-22T08:50:02Z", "sym": "CCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9（基线 0.56，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
