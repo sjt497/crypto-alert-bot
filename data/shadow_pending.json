@@ -5338,7 +5338,9 @@
   "ts": "2026-12-22T14:51:58Z",
   "h": 12,
   "due": "2026-12-22T17:45:00Z",
-  "ret": null
+  "ret": -0.963,
+  "hit": false,
+  "px_due": 41.13
  },
  "ORCLUSDT|ema_stack_dn|1797949800000": {
   "sym": "ORCLUSDT",
@@ -5460,6 +5462,17 @@
   "ts": "2026-12-22T17:32:47Z",
   "h": 8,
   "due": "2026-12-22T19:30:00Z",
+  "ret": null
+ },
+ "UPUSDT|oversold_bounce|1797960600000": {
+  "sym": "UPUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.0402,
+  "ts": "2026-12-22T17:58:36Z",
+  "h": 8,
+  "due": "2026-12-22T19:45:00Z",
   "ret": null
  }
 }
