@@ -4886,3 +4886,4 @@
 {"k": "WDCUSDT|2026-12-22T21", "ts": "2026-12-22T21:24:43Z", "sym": "WDCUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 46, "block": "冷却期内"}
 {"k": "BEUSDT|2026-12-22T21", "ts": "2026-12-22T21:24:43Z", "sym": "BEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.7（基线 3.17，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "MSTUUSDT|2026-12-22T21", "ts": "2026-12-22T21:30:07Z", "sym": "MSTUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.41，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "INITUSDT|2026-12-22T21", "ts": "2026-12-22T21:52:51Z", "sym": "INITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 97%，0.904× < 0.95× —— 控盘相对下降，庄家在撤）"}

@@ -5494,7 +5494,9 @@
   "ts": "2026-12-22T18:49:47Z",
   "h": 12,
   "due": "2026-12-22T21:45:00Z",
-  "ret": null
+  "ret": 3.524,
+  "hit": true,
+  "px_due": 0.3173
  },
  "OUSDT|oversold_bounce|1797970500000": {
   "sym": "OUSDT",

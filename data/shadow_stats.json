@@ -15,10 +15,10 @@
    "short_n": 0
   },
   "break_20h": {
-   "n": 99,
-   "hits": 46,
-   "ret_sum": 9.3118,
-   "long_n": 99,
+   "n": 100,
+   "hits": 47,
+   "ret_sum": 12.8355,
+   "long_n": 100,
    "short_n": 0
   },
   "oversold_bounce": {
@@ -37,7 +37,7 @@
   }
  },
  "all": {
-  "n": 422,
-  "ret_sum": 36.445
+  "n": 423,
+  "ret_sum": 39.9687
  }
 }
