@@ -4752,5 +4752,27 @@
   "h": 8,
   "due": "2026-12-22T04:00:00Z",
   "ret": null
+ },
+ "KATUSDT|ema_stack_up|1797908400000": {
+  "sym": "KATUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.002503,
+  "ts": "2026-12-22T03:20:16Z",
+  "h": 8,
+  "due": "2026-12-22T05:15:00Z",
+  "ret": null
+ },
+ "SAPIENUSDT|ema_stack_dn|1797908400000": {
+  "sym": "SAPIENUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.03938,
+  "ts": "2026-12-22T03:21:28Z",
+  "h": 8,
+  "due": "2026-12-22T05:15:00Z",
+  "ret": null
  }
 }
