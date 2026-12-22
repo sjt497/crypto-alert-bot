@@ -5401,7 +5401,9 @@
   "ts": "2026-12-22T15:19:06Z",
   "h": 8,
   "due": "2026-12-22T17:15:00Z",
-  "ret": null
+  "ret": -1.34,
+  "hit": false,
+  "px_due": 0.3167
  },
  "MRVLUSDT|ema_stack_dn|1797951600000": {
   "sym": "MRVLUSDT",
@@ -5412,7 +5414,9 @@
   "ts": "2026-12-22T15:19:24Z",
   "h": 8,
   "due": "2026-12-22T17:15:00Z",
-  "ret": null
+  "ret": -0.87,
+  "hit": true,
+  "px_due": 158.32
  },
  "COINUSDT|ema_stack_dn|1797954300000": {
   "sym": "COINUSDT",
