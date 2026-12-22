@@ -4467,3 +4467,5 @@
 {"k": "HYUNDAIUSDT|2026-12-22T09", "ts": "2026-12-22T09:10:25Z", "sym": "HYUNDAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 50% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "CLUSDT|2026-12-22T09", "ts": "2026-12-22T09:10:25Z", "sym": "CLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 47% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "HOMEUSDT|2026-12-22T09", "ts": "2026-12-22T09:10:25Z", "sym": "HOMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 72%（自身 30 日中位 98%，0.736× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "BMNRUSDT|2026-12-22T09", "ts": "2026-12-22T09:38:55Z", "sym": "BMNRUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 65, "block": "冷却期内"}
+{"k": "SKYAIUSDT|2026-12-22T09", "ts": "2026-12-22T09:38:55Z", "sym": "SKYAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 76%（自身 30 日中位 92%，0.832× < 0.95× —— 控盘相对下降，庄家在撤）"}
