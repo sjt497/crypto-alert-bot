@@ -10019,26 +10019,6 @@
    "macro": -3.0
   }
  },
- "KATUSDT|15m": {
-  "sym": "KATUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 50,
-  "px": 0.00257,
-  "ts": "2026-12-22T00:04:07Z",
-  "due": "2026-12-22T00:19:05Z",
-  "cap": false,
-  "factors": {
-   "mom": -42.7,
-   "ma": -13.6,
-   "vol": 25.0,
-   "oi": -0.8,
-   "news": 0.0,
-   "btc": -17.6,
-   "fund": 70.0,
-   "macro": -3.0
-  }
- },
  "KATUSDT|1h": {
   "sym": "KATUSDT",
   "tf": "1h",
