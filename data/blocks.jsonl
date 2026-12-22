@@ -4775,3 +4775,11 @@
 {"k": "OPENAIUSDT|2026-12-22T20", "ts": "2026-12-22T20:07:00Z", "sym": "OPENAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 49% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "MIRAUSDT|2026-12-22T20", "ts": "2026-12-22T20:07:00Z", "sym": "MIRAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 90%（自身 30 日中位 99%，0.917× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "OUSDT|2026-12-22T20", "ts": "2026-12-22T20:07:00Z", "sym": "OUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 85%（自身 30 日中位 92%，0.927× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "VVVUSDT|2026-12-22T20", "ts": "2026-12-22T20:21:56Z", "sym": "VVVUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 41, "block": "排队：本轮已满 3 个"}
+{"k": "TAOUSDT|2026-12-22T20", "ts": "2026-12-22T20:21:56Z", "sym": "TAOUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 40, "block": "左侧做多挂单已有 4 笔（上限 4），等回踩消化完再挂"}
+{"k": "GRASSUSDT|2026-12-22T20", "ts": "2026-12-22T20:21:56Z", "sym": "GRASSUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 56, "block": "观望：多空证据打平，等方向明朗"}
+{"k": "BCHUSDT|2026-12-22T20", "ts": "2026-12-22T20:21:56Z", "sym": "BCHUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 54, "block": "排队：本轮已满 3 个"}
+{"k": "NEARUSDT|2026-12-22T20", "ts": "2026-12-22T20:21:56Z", "sym": "NEARUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.6（基线 1.32，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "LITUSDT|2026-12-22T20", "ts": "2026-12-22T20:21:56Z", "sym": "LITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.13，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ZROUSDT|2026-12-22T20", "ts": "2026-12-22T20:21:56Z", "sym": "ZROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.15，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "LTCUSDT|2026-12-22T20", "ts": "2026-12-22T20:21:56Z", "sym": "LTCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
