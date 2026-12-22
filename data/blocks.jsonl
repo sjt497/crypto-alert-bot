@@ -4883,3 +4883,5 @@
 {"k": "AMDUSDT|2026-12-22T21", "ts": "2026-12-22T21:17:21Z", "sym": "AMDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股盘后（美东 16:14），只管理已有仓位不新开，不新开仓"}
 {"k": "OPUSDT|2026-12-22T21", "ts": "2026-12-22T21:17:21Z", "sym": "OPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.5（基线 1.20，1.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "AMZNUSDT|2026-12-22T21", "ts": "2026-12-22T21:17:21Z", "sym": "AMZNUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $3.54M < $5.00M（流动性不够，滑点大）"}
+{"k": "WDCUSDT|2026-12-22T21", "ts": "2026-12-22T21:24:43Z", "sym": "WDCUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 46, "block": "冷却期内"}
+{"k": "BEUSDT|2026-12-22T21", "ts": "2026-12-22T21:24:43Z", "sym": "BEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.7（基线 3.17，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
