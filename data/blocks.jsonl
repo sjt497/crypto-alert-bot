@@ -4758,3 +4758,4 @@
 {"k": "BARDUSDT|2026-12-22T19", "ts": "2026-12-22T19:03:46Z", "sym": "BARDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9（基线 0.95，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "GRASSUSDT|2026-12-22T19", "ts": "2026-12-22T19:19:24Z", "sym": "GRASSUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 55, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
 {"k": "BTWUSDT|2026-12-22T19", "ts": "2026-12-22T19:34:26Z", "sym": "BTWUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 0.22，5.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "FILUSDT|2026-12-22T19", "ts": "2026-12-22T19:52:26Z", "sym": "FILUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.12，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
