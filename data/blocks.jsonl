@@ -4300,3 +4300,5 @@
 {"k": "HYUNDAIUSDT|2026-12-22T05", "ts": "2026-12-22T05:06:02Z", "sym": "HYUNDAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 50% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "BEUSDT|2026-12-22T05", "ts": "2026-12-22T05:06:02Z", "sym": "BEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.6（基线 3.17，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "CLUSDT|2026-12-22T05", "ts": "2026-12-22T05:06:02Z", "sym": "CLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 46% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "OUSDT|2026-12-22T05", "ts": "2026-12-22T05:21:04Z", "sym": "OUSDT", "dir": "做空", "dir_raw": "观望", "fc": null, "wr": 41, "block": "胜率 41% < 该币门槛 55%"}
+{"k": "ZHIPUUSDT|2026-12-22T05", "ts": "2026-12-22T05:21:04Z", "sym": "ZHIPUUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 46, "block": "冷却期内"}

@@ -4766,7 +4766,9 @@
   "ts": "2026-12-22T03:20:16Z",
   "h": 8,
   "due": "2026-12-22T05:15:00Z",
-  "ret": null
+  "ret": -5.873,
+  "hit": false,
+  "px_due": 0.002356
  },
  "SAPIENUSDT|ema_stack_dn|1797908400000": {
   "sym": "SAPIENUSDT",
@@ -4777,7 +4779,9 @@
   "ts": "2026-12-22T03:21:28Z",
   "h": 8,
   "due": "2026-12-22T05:15:00Z",
-  "ret": null
+  "ret": 2.616,
+  "hit": false,
+  "px_due": 0.04041
  },
  "INITUSDT|ema_stack_dn|1797912000000": {
   "sym": "INITUSDT",
@@ -4799,6 +4803,17 @@
   "ts": "2026-12-22T05:06:00Z",
   "h": 8,
   "due": "2026-12-22T07:00:00Z",
+  "ret": null
+ },
+ "OUSDT|ema_stack_dn|1797915600000": {
+  "sym": "OUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.3008,
+  "ts": "2026-12-22T05:20:30Z",
+  "h": 8,
+  "due": "2026-12-22T07:15:00Z",
   "ret": null
  }
 }
