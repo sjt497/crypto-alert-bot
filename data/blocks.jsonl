@@ -4577,3 +4577,5 @@
 {"k": "OPENAIUSDT|2026-12-22T14", "ts": "2026-12-22T14:02:04Z", "sym": "OPENAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 48% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "FRAXUSDT|2026-12-22T14", "ts": "2026-12-22T14:02:04Z", "sym": "FRAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 91%（自身 30 日中位 100%，0.909× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "SNDKUSDT|2026-12-22T14", "ts": "2026-12-22T14:02:04Z", "sym": "SNDKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 1.53，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MIRAUSDT|2026-12-22T14", "ts": "2026-12-22T14:15:12Z", "sym": "MIRAUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 56, "block": "观望：费率 -2.000% 空头极度拥挤，做空易被轧空"}
+{"k": "ENSOUSDT|2026-12-22T14", "ts": "2026-12-22T14:15:12Z", "sym": "ENSOUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 61, "block": "观望：持仓量 5m +42.6%（Gate）但现货没放量，疑似空头挤压/诱多"}
