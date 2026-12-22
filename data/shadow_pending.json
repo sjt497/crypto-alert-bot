@@ -4688,7 +4688,9 @@
   "ts": "2026-12-21T23:24:03Z",
   "h": 12,
   "due": "2026-12-22T02:15:00Z",
-  "ret": null
+  "ret": 0.016,
+  "hit": false,
+  "px_due": 1329.77
  },
  "RESOLVUSDT|break_20h|1797896700000": {
   "sym": "RESOLVUSDT",
