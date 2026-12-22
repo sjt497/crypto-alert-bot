@@ -10039,46 +10039,6 @@
    "macro": -2.8
   }
  },
- "WETUSDT|4h": {
-  "sym": "WETUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 53,
-  "px": 0.03236,
-  "ts": "2026-12-22T07:52:02Z",
-  "due": "2026-12-22T11:52:05Z",
-  "cap": false,
-  "factors": {
-   "mom": 27.9,
-   "ma": 86.5,
-   "vol": -59.7,
-   "oi": 22.1,
-   "news": 0.0,
-   "btc": -33.6,
-   "fund": -4.0,
-   "macro": -2.8
-  }
- },
- "SAPIENUSDT|4h": {
-  "sym": "SAPIENUSDT",
-  "tf": "4h",
-  "dir": "看空",
-  "conf": 56,
-  "px": 0.03938,
-  "ts": "2026-12-22T07:55:07Z",
-  "due": "2026-12-22T11:55:10Z",
-  "cap": false,
-  "factors": {
-   "mom": 6.4,
-   "ma": -40.0,
-   "vol": -24.9,
-   "oi": -29.7,
-   "news": 0.0,
-   "btc": -33.6,
-   "fund": 10.8,
-   "macro": -2.8
-  }
- },
  "OUSDT|4h": {
   "sym": "OUSDT",
   "tf": "4h",
@@ -10439,26 +10399,6 @@
    "macro": -2.7
   }
  },
- "HYUNDAIUSDT|1h": {
-  "sym": "HYUNDAIUSDT",
-  "tf": "1h",
-  "dir": "震荡",
-  "conf": 45,
-  "px": 234.17,
-  "ts": "2026-12-22T10:48:30Z",
-  "due": "2026-12-22T11:48:33Z",
-  "cap": false,
-  "factors": {
-   "mom": -36.1,
-   "ma": 0.0,
-   "vol": 18.8,
-   "oi": -29.2,
-   "news": 0.0,
-   "btc": 26.3,
-   "fund": -0.0,
-   "macro": -2.7
-  }
- },
  "KATUSDT|1h": {
   "sym": "KATUSDT",
   "tf": "1h",
@@ -10579,46 +10519,6 @@
    "macro": -2.7
   }
  },
- "FOGOUSDT|15m": {
-  "sym": "FOGOUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 49,
-  "px": 0.001257,
-  "ts": "2026-12-22T11:32:14Z",
-  "due": "2026-12-22T11:47:12Z",
-  "cap": false,
-  "factors": {
-   "mom": -76.0,
-   "ma": -12.6,
-   "vol": 13.8,
-   "oi": 3.6,
-   "news": 0.0,
-   "btc": 53.6,
-   "fund": -2.0,
-   "macro": -2.7
-  }
- },
- "HYUNDAIUSDT|15m": {
-  "sym": "HYUNDAIUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 56,
-  "px": 234.13,
-  "ts": "2026-12-22T11:33:57Z",
-  "due": "2026-12-22T11:48:55Z",
-  "cap": false,
-  "factors": {
-   "mom": -41.3,
-   "ma": -80.5,
-   "vol": 12.4,
-   "oi": -29.7,
-   "news": 0.0,
-   "btc": 53.6,
-   "fund": -0.0,
-   "macro": -2.7
-  }
- },
  "KATUSDT|15m": {
   "sym": "KATUSDT",
   "tf": "15m",
@@ -10696,6 +10596,86 @@
    "news": 0.0,
    "btc": 53.6,
    "fund": 12.0,
+   "macro": -2.7
+  }
+ },
+ "FOGOUSDT|15m": {
+  "sym": "FOGOUSDT",
+  "tf": "15m",
+  "dir": "震荡",
+  "conf": 44,
+  "px": 0.001277,
+  "ts": "2026-12-22T11:57:06Z",
+  "due": "2026-12-22T12:12:05Z",
+  "cap": false,
+  "factors": {
+   "mom": -41.5,
+   "ma": -14.4,
+   "vol": 21.3,
+   "oi": 3.5,
+   "news": 0.0,
+   "btc": 53.6,
+   "fund": -2.0,
+   "macro": -2.7
+  }
+ },
+ "WETUSDT|4h": {
+  "sym": "WETUSDT",
+  "tf": "4h",
+  "dir": "看多",
+  "conf": 70,
+  "px": 0.03338,
+  "ts": "2026-12-22T11:57:15Z",
+  "due": "2026-12-22T15:57:17Z",
+  "cap": false,
+  "factors": {
+   "mom": 46.5,
+   "ma": 86.6,
+   "vol": -5.1,
+   "oi": 17.4,
+   "news": 0.0,
+   "btc": 53.6,
+   "fund": 9.5,
+   "macro": -2.7
+  }
+ },
+ "HYUNDAIUSDT|15m": {
+  "sym": "HYUNDAIUSDT",
+  "tf": "15m",
+  "dir": "看空",
+  "conf": 51,
+  "px": 234.44,
+  "ts": "2026-12-22T11:58:42Z",
+  "due": "2026-12-22T12:13:40Z",
+  "cap": false,
+  "factors": {
+   "mom": -23.9,
+   "ma": -40.7,
+   "vol": 19.1,
+   "oi": -31.1,
+   "news": 0.0,
+   "btc": 53.6,
+   "fund": -0.0,
+   "macro": -2.7
+  }
+ },
+ "HYUNDAIUSDT|1h": {
+  "sym": "HYUNDAIUSDT",
+  "tf": "1h",
+  "dir": "震荡",
+  "conf": 41,
+  "px": 234.44,
+  "ts": "2026-12-22T11:58:42Z",
+  "due": "2026-12-22T12:58:45Z",
+  "cap": false,
+  "factors": {
+   "mom": -17.2,
+   "ma": 0.0,
+   "vol": 18.6,
+   "oi": -31.1,
+   "news": 0.0,
+   "btc": 53.6,
+   "fund": -0.0,
    "macro": -2.7
   }
  }
