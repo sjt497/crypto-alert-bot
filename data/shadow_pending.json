@@ -5004,5 +5004,27 @@
   "h": 8,
   "due": "2026-12-22T14:45:00Z",
   "ret": null
+ },
+ "TQQQUSDT|ema_stack_dn|1797943500000": {
+  "sym": "TQQQUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 51.82,
+  "ts": "2026-12-22T13:10:34Z",
+  "h": 8,
+  "due": "2026-12-22T15:00:00Z",
+  "ret": null
+ },
+ "XAGUSDT|ema_stack_dn|1797943500000": {
+  "sym": "XAGUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 40.86,
+  "ts": "2026-12-22T13:11:04Z",
+  "h": 8,
+  "due": "2026-12-22T15:00:00Z",
+  "ret": null
  }
 }
