@@ -10179,26 +10179,6 @@
    "macro": -2.9
   }
  },
- "XPTUSDT|1h": {
-  "sym": "XPTUSDT",
-  "tf": "1h",
-  "dir": "震荡",
-  "conf": 38,
-  "px": 1317.36,
-  "ts": "2026-12-22T04:35:28Z",
-  "due": "2026-12-22T05:35:31Z",
-  "cap": false,
-  "factors": {
-   "mom": -58.1,
-   "ma": 0.0,
-   "vol": 20.3,
-   "oi": 2.3,
-   "news": 0.0,
-   "btc": 62.5,
-   "fund": -0.0,
-   "macro": -2.9
-  }
- },
  "OUSDT|15m": {
   "sym": "OUSDT",
   "tf": "15m",
