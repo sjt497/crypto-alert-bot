@@ -4633,3 +4633,10 @@
 {"k": "UPUSDT|2026-12-22T15", "ts": "2026-12-22T15:06:43Z", "sym": "UPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 85%（自身 30 日中位 98%，0.874× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "OUSDT|2026-12-22T15", "ts": "2026-12-22T15:06:43Z", "sym": "OUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 92%，0.944× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "RKLBUSDT|2026-12-22T15", "ts": "2026-12-22T15:06:43Z", "sym": "RKLBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 5.4（基线 2.06，2.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MRVLUSDT|2026-12-22T15", "ts": "2026-12-22T15:20:10Z", "sym": "MRVLUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 55, "block": "观望：观望（反抽概率只有 32%，等不到反抽；且价格已走完一段，追空容易卖在坑底，宁可"}
+{"k": "WETUSDT|2026-12-22T15", "ts": "2026-12-22T15:20:10Z", "sym": "WETUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 61, "block": "观望：费率 -0.267% 空头极度拥挤，做空易被轧空"}
+{"k": "MINIMAXUSDT|2026-12-22T15", "ts": "2026-12-22T15:20:10Z", "sym": "MINIMAXUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 49, "block": "排队：本轮已满 3 个"}
+{"k": "USARUSDT|2026-12-22T15", "ts": "2026-12-22T15:20:10Z", "sym": "USARUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.48，1.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "OPENAIUSDT|2026-12-22T15", "ts": "2026-12-22T15:20:10Z", "sym": "OPENAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 49% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "MIRAUSDT|2026-12-22T15", "ts": "2026-12-22T15:20:10Z", "sym": "MIRAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 5.5（基线 1.25，4.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "QCOMUSDT|2026-12-22T15", "ts": "2026-12-22T15:20:10Z", "sym": "QCOMUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 1.81，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
