@@ -5128,7 +5128,9 @@
   "ts": "2026-12-22T13:38:16Z",
   "h": 8,
   "due": "2026-12-22T15:30:00Z",
-  "ret": null
+  "ret": 0.793,
+  "hit": false,
+  "px_due": 14.236
  },
  "KATUSDT|oversold_bounce|1797945300000": {
   "sym": "KATUSDT",
@@ -5139,7 +5141,9 @@
   "ts": "2026-12-22T13:38:30Z",
   "h": 8,
   "due": "2026-12-22T15:30:00Z",
-  "ret": null
+  "ret": 0.089,
+  "hit": false,
+  "px_due": 0.002244
  },
  "GRASSUSDT|oversold_bounce|1797945300000": {
   "sym": "GRASSUSDT",
@@ -5150,7 +5154,9 @@
   "ts": "2026-12-22T13:39:45Z",
   "h": 8,
   "due": "2026-12-22T15:30:00Z",
-  "ret": null
+  "ret": -1.442,
+  "hit": false,
+  "px_due": 0.3007
  },
  "DRAMUSDT|ema_stack_dn|1797945300000": {
   "sym": "DRAMUSDT",
@@ -5161,7 +5167,9 @@
   "ts": "2026-12-22T13:39:59Z",
   "h": 8,
   "due": "2026-12-22T15:30:00Z",
-  "ret": null
+  "ret": 1.136,
+  "hit": false,
+  "px_due": 40.06
  },
  "SOXLUSDT|ema_stack_dn|1797948000000": {
   "sym": "SOXLUSDT",
