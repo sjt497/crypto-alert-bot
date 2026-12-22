@@ -4179,3 +4179,7 @@
 {"k": "SAMSUNGUSDT|2026-12-22T00", "ts": "2026-12-22T00:24:04Z", "sym": "SAMSUNGUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 84, "block": "冷却期内"}
 {"k": "SKHYNIXUSDT|2026-12-22T00", "ts": "2026-12-22T00:24:04Z", "sym": "SKHYNIXUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 57, "block": "冷却期内"}
 {"k": "PONSUSDT|2026-12-22T00", "ts": "2026-12-22T00:24:04Z", "sym": "PONSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.0（基线 0.09，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "INITUSDT|2026-12-22T00", "ts": "2026-12-22T00:59:03Z", "sym": "INITUSDT", "dir": "做空", "dir_raw": "观望", "fc": null, "wr": 48, "block": "胜率 48% < 该币门槛 55%"}
+{"k": "FOGOUSDT|2026-12-22T00", "ts": "2026-12-22T00:59:03Z", "sym": "FOGOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.4（基线 0.80，3.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "NVDLUSDT|2026-12-22T00", "ts": "2026-12-22T00:59:03Z", "sym": "NVDLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.19，4.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BIGTIMEUSDT|2026-12-22T00", "ts": "2026-12-22T00:59:03Z", "sym": "BIGTIMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.7（基线 1.28，2.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
