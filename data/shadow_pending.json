@@ -5442,7 +5442,9 @@
   "ts": "2026-12-22T16:18:44Z",
   "h": 8,
   "due": "2026-12-22T18:15:00Z",
-  "ret": null
+  "ret": -0.987,
+  "hit": true,
+  "px_due": 93.26
  },
  "GRASSUSDT|oversold_bounce|1797956100000": {
   "sym": "GRASSUSDT",

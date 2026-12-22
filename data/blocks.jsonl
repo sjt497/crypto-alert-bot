@@ -4737,3 +4737,5 @@
 {"k": "ARBUSDT|2026-12-22T18", "ts": "2026-12-22T18:02:03Z", "sym": "ARBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.29，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "OKBUSDT|2026-12-22T18", "ts": "2026-12-22T18:16:13Z", "sym": "OKBUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 57, "block": "冷却期内"}
 {"k": "SKYAIUSDT|2026-12-22T18", "ts": "2026-12-22T18:16:13Z", "sym": "SKYAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 72%（自身 30 日中位 92%，0.786× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "MIRAUSDT|2026-12-22T18", "ts": "2026-12-22T18:22:28Z", "sym": "MIRAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 89%（自身 30 日中位 99%，0.907× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "FILUSDT|2026-12-22T18", "ts": "2026-12-22T18:22:28Z", "sym": "FILUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.12，1.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
