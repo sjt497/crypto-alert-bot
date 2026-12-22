@@ -4503,3 +4503,6 @@
 {"k": "GRASSUSDT|2026-12-22T11", "ts": "2026-12-22T11:04:49Z", "sym": "GRASSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 94%（自身 30 日中位 99%，0.948× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "CASHCATUSDT|2026-12-22T11", "ts": "2026-12-22T11:04:49Z", "sym": "CASHCATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.0（基线 0.12，0.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "CLUSDT|2026-12-22T11", "ts": "2026-12-22T11:04:49Z", "sym": "CLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 48% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "KATUSDT|2026-12-22T11", "ts": "2026-12-22T11:19:32Z", "sym": "KATUSDT", "dir": "做多", "dir_raw": "做空", "fc": null, "wr": 63, "block": "冷却期内"}
+{"k": "PIEVERSEUSDT|2026-12-22T11", "ts": "2026-12-22T11:19:32Z", "sym": "PIEVERSEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.5（基线 0.60，2.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ARXUSDT|2026-12-22T11", "ts": "2026-12-22T11:19:32Z", "sym": "ARXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.15，4.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
