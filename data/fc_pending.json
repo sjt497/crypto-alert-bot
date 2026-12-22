@@ -9999,26 +9999,6 @@
    "macro": -2.8
   }
  },
- "HYUNDAIUSDT|4h": {
-  "sym": "HYUNDAIUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 65,
-  "px": 234.96,
-  "ts": "2026-12-22T09:38:45Z",
-  "due": "2026-12-22T13:38:47Z",
-  "cap": false,
-  "factors": {
-   "mom": 73.2,
-   "ma": 100.0,
-   "vol": -30.6,
-   "oi": -30.6,
-   "news": 0.0,
-   "btc": 51.0,
-   "fund": -0.0,
-   "macro": -2.7
-  }
- },
  "HYUNDAIUSDT|1d": {
   "sym": "HYUNDAIUSDT",
   "tf": "1d",
@@ -10839,26 +10819,6 @@
    "macro": -2.6
   }
  },
- "BZUSDT|15m": {
-  "sym": "BZUSDT",
-  "tf": "15m",
-  "dir": "看多",
-  "conf": 69,
-  "px": 91.45,
-  "ts": "2026-12-22T13:23:35Z",
-  "due": "2026-12-22T13:38:33Z",
-  "cap": false,
-  "factors": {
-   "mom": 94.6,
-   "ma": 87.9,
-   "vol": -7.0,
-   "oi": 15.3,
-   "news": 0.0,
-   "btc": 9.2,
-   "fund": -0.0,
-   "macro": -2.6
-  }
- },
  "BZUSDT|1h": {
   "sym": "BZUSDT",
   "tf": "1h",
@@ -11056,6 +11016,66 @@
    "news": 0.0,
    "btc": 9.2,
    "fund": -1.8,
+   "macro": -5.6
+  }
+ },
+ "INITUSDT|15m": {
+  "sym": "INITUSDT",
+  "tf": "15m",
+  "dir": "看多",
+  "conf": 53,
+  "px": 0.19483,
+  "ts": "2026-12-22T13:42:00Z",
+  "due": "2026-12-22T13:56:59Z",
+  "cap": false,
+  "factors": {
+   "mom": 69.2,
+   "ma": 100.0,
+   "vol": -13.4,
+   "oi": -36.3,
+   "news": -70.0,
+   "btc": 9.2,
+   "fund": 70.0,
+   "macro": -5.6
+  }
+ },
+ "INITUSDT|1h": {
+  "sym": "INITUSDT",
+  "tf": "1h",
+  "dir": "震荡",
+  "conf": 43,
+  "px": 0.19483,
+  "ts": "2026-12-22T13:42:00Z",
+  "due": "2026-12-22T14:42:03Z",
+  "cap": false,
+  "factors": {
+   "mom": 5.9,
+   "ma": 0.0,
+   "vol": 49.6,
+   "oi": -36.3,
+   "news": -70.0,
+   "btc": 9.2,
+   "fund": 70.0,
+   "macro": -5.6
+  }
+ },
+ "INITUSDT|4h": {
+  "sym": "INITUSDT",
+  "tf": "4h",
+  "dir": "看空",
+  "conf": 66,
+  "px": 0.19483,
+  "ts": "2026-12-22T13:42:00Z",
+  "due": "2026-12-22T17:42:03Z",
+  "cap": false,
+  "factors": {
+   "mom": -51.4,
+   "ma": -40.0,
+   "vol": -59.4,
+   "oi": -36.3,
+   "news": -70.0,
+   "btc": 9.2,
+   "fund": 70.0,
    "macro": -5.6
   }
  }
