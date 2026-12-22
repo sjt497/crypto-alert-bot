@@ -9699,26 +9699,6 @@
    "macro": -2.7
   }
  },
- "GRASSUSDT|4h": {
-  "sym": "GRASSUSDT",
-  "tf": "4h",
-  "dir": "震荡",
-  "conf": 47,
-  "px": 0.3028,
-  "ts": "2026-12-22T15:20:03Z",
-  "due": "2026-12-22T19:20:06Z",
-  "cap": false,
-  "factors": {
-   "mom": -37.6,
-   "ma": -26.6,
-   "vol": 58.7,
-   "oi": -31.7,
-   "news": 0.0,
-   "btc": 35.0,
-   "fund": -2.0,
-   "macro": -5.6
-  }
- },
  "GRASSUSDT|1d": {
   "sym": "GRASSUSDT",
   "tf": "1d",
@@ -10153,26 +10133,6 @@
    "ma": 0.0,
    "vol": 18.8,
    "oi": -46.8,
-   "news": 0.0,
-   "btc": 35.0,
-   "fund": -0.0,
-   "macro": -5.6
-  }
- },
- "MRVLUSDT|4h": {
-  "sym": "MRVLUSDT",
-  "tf": "4h",
-  "dir": "看空",
-  "conf": 52,
-  "px": 160.65,
-  "ts": "2026-12-22T15:19:24Z",
-  "due": "2026-12-22T19:19:27Z",
-  "cap": false,
-  "factors": {
-   "mom": -63.9,
-   "ma": -25.4,
-   "vol": -55.2,
-   "oi": 31.8,
    "news": 0.0,
    "btc": 35.0,
    "fund": -0.0,
@@ -10776,6 +10736,26 @@
    "news": 0.0,
    "btc": 29.3,
    "fund": 0.2,
+   "macro": -5.5
+  }
+ },
+ "GRASSUSDT|4h": {
+  "sym": "GRASSUSDT",
+  "tf": "4h",
+  "dir": "震荡",
+  "conf": 47,
+  "px": 0.3014,
+  "ts": "2026-12-22T19:21:54Z",
+  "due": "2026-12-22T23:21:57Z",
+  "cap": false,
+  "factors": {
+   "mom": -23.5,
+   "ma": -29.0,
+   "vol": 58.7,
+   "oi": -36.3,
+   "news": 0.0,
+   "btc": 29.3,
+   "fund": -2.0,
    "macro": -5.5
   }
  }
