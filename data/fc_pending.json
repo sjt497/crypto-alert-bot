@@ -2359,26 +2359,6 @@
    "macro": -38.4
   }
  },
- "MEMEUSDT|1w": {
-  "sym": "MEMEUSDT",
-  "tf": "1w",
-  "dir": "看空",
-  "conf": 45,
-  "px": 0.0003651,
-  "ts": "2026-12-15T05:42:53Z",
-  "due": "2026-12-22T05:42:53Z",
-  "cap": false,
-  "factors": {
-   "mom": -35.4,
-   "ma": 0.0,
-   "vol": -60.0,
-   "oi": -10.1,
-   "news": 0.0,
-   "btc": -84.8,
-   "fund": 70.0,
-   "macro": -38.0
-  }
- },
  "MEMEUSDT|1M": {
   "sym": "MEMEUSDT",
   "tf": "1M",
