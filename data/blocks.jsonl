@@ -4381,3 +4381,5 @@
 {"k": "CLUSDT|2026-12-22T06", "ts": "2026-12-22T06:10:06Z", "sym": "CLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 47% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "PEPEUSDT|2026-12-22T06", "ts": "2026-12-22T06:10:06Z", "sym": "PEPEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
 {"k": "HYUNDAIUSDT|2026-12-22T06", "ts": "2026-12-22T06:10:06Z", "sym": "HYUNDAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "STRKUSDT|2026-12-22T06", "ts": "2026-12-22T06:40:18Z", "sym": "STRKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.5（基线 1.40，1.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CAPUSDT|2026-12-22T06", "ts": "2026-12-22T06:40:18Z", "sym": "CAPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 1.20，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
