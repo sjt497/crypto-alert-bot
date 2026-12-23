@@ -5949,7 +5949,9 @@
   "ts": "2026-12-23T07:31:04Z",
   "h": 8,
   "due": "2026-12-23T09:30:00Z",
-  "ret": null
+  "ret": 3.079,
+  "hit": false,
+  "px_due": 0.01473
  },
  "UPUSDT|ema_stack_dn|1798010100000": {
   "sym": "UPUSDT",
@@ -5960,7 +5962,9 @@
   "ts": "2026-12-23T07:31:08Z",
   "h": 8,
   "due": "2026-12-23T09:30:00Z",
-  "ret": null
+  "ret": -4.847,
+  "hit": true,
+  "px_due": 0.0373
  },
  "GRASSUSDT|ema_stack_dn|1798010100000": {
   "sym": "GRASSUSDT",
@@ -5971,7 +5975,9 @@
   "ts": "2026-12-23T07:31:23Z",
   "h": 8,
   "due": "2026-12-23T09:30:00Z",
-  "ret": null
+  "ret": -0.63,
+  "hit": true,
+  "px_due": 0.2995
  },
  "BMTUSDT|oversold_bounce|1798011000000": {
   "sym": "BMTUSDT",
@@ -6070,6 +6076,17 @@
   "ts": "2026-12-23T09:25:21Z",
   "h": 8,
   "due": "2026-12-23T11:15:00Z",
+  "ret": null
+ },
+ "BZUSDT|ema_stack_dn|1798017300000": {
+  "sym": "BZUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 88.72,
+  "ts": "2026-12-23T09:38:32Z",
+  "h": 8,
+  "due": "2026-12-23T11:30:00Z",
   "ret": null
  }
 }
