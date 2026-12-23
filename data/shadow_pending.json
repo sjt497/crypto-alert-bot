@@ -5585,7 +5585,9 @@
   "ts": "2026-12-22T21:05:38Z",
   "h": 12,
   "due": "2026-12-23T00:00:00Z",
-  "ret": null
+  "ret": 0.029,
+  "hit": false,
+  "px_due": 0.03436
  },
  "GRASSUSDT|ema_stack_up|1797973200000": {
   "sym": "GRASSUSDT",
