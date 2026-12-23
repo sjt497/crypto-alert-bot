@@ -6704,5 +6704,16 @@
   "h": 12,
   "due": "2026-12-24T01:15:00Z",
   "ret": null
+ },
+ "SKYAIUSDT|ema_stack_dn|1798067700000": {
+  "sym": "SKYAIUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.09216,
+  "ts": "2026-12-23T23:41:29Z",
+  "h": 8,
+  "due": "2026-12-24T01:30:00Z",
+  "ret": null
  }
 }
