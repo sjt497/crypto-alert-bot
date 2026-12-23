@@ -10539,26 +10539,6 @@
    "macro": -3.0
   }
  },
- "INITUSDT|4h": {
-  "sym": "INITUSDT",
-  "tf": "4h",
-  "dir": "看空",
-  "conf": 63,
-  "px": 0.16606,
-  "ts": "2026-12-23T06:04:48Z",
-  "due": "2026-12-23T10:04:51Z",
-  "cap": false,
-  "factors": {
-   "mom": -17.2,
-   "ma": -40.0,
-   "vol": -25.5,
-   "oi": -38.2,
-   "news": -70.0,
-   "btc": 10.2,
-   "fund": 5.0,
-   "macro": -3.0
-  }
- },
  "INITUSDT|1d": {
   "sym": "INITUSDT",
   "tf": "1d",
@@ -11119,46 +11099,6 @@
    "macro": -3.0
   }
  },
- "KATUSDT|15m": {
-  "sym": "KATUSDT",
-  "tf": "15m",
-  "dir": "看多",
-  "conf": 57,
-  "px": 0.00238,
-  "ts": "2026-12-23T09:41:26Z",
-  "due": "2026-12-23T09:56:25Z",
-  "cap": false,
-  "factors": {
-   "mom": 37.3,
-   "ma": 27.0,
-   "vol": -13.9,
-   "oi": 15.0,
-   "news": 0.0,
-   "btc": 13.7,
-   "fund": 0.5,
-   "macro": -3.0
-  }
- },
- "MSTUUSDT|15m": {
-  "sym": "MSTUUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 56,
-  "px": 5.006,
-  "ts": "2026-12-23T09:41:13Z",
-  "due": "2026-12-23T09:56:12Z",
-  "cap": false,
-  "factors": {
-   "mom": -62.2,
-   "ma": 46.0,
-   "vol": -8.7,
-   "oi": -49.1,
-   "news": 0.0,
-   "btc": 13.7,
-   "fund": -0.0,
-   "macro": -3.0
-  }
- },
  "GRASSUSDT|1h": {
   "sym": "GRASSUSDT",
   "tf": "1h",
@@ -11236,26 +11176,6 @@
    "news": 0.0,
    "btc": 13.7,
    "fund": 35.0,
-   "macro": -3.0
-  }
- },
- "BMTUSDT|15m": {
-  "sym": "BMTUSDT",
-  "tf": "15m",
-  "dir": "看多",
-  "conf": 64,
-  "px": 0.01474,
-  "ts": "2026-12-23T09:38:25Z",
-  "due": "2026-12-23T09:53:23Z",
-  "cap": false,
-  "factors": {
-   "mom": 88.1,
-   "ma": 14.8,
-   "vol": 19.3,
-   "oi": 0.3,
-   "news": 0.0,
-   "btc": 13.7,
-   "fund": 70.0,
    "macro": -3.0
   }
  },
@@ -11396,6 +11316,26 @@
    "news": 0.0,
    "btc": 13.7,
    "fund": -2.0,
+   "macro": -3.0
+  }
+ },
+ "MSTUUSDT|15m": {
+  "sym": "MSTUUSDT",
+  "tf": "15m",
+  "dir": "看空",
+  "conf": 58,
+  "px": 5.031,
+  "ts": "2026-12-23T10:07:19Z",
+  "due": "2026-12-23T10:22:18Z",
+  "cap": false,
+  "factors": {
+   "mom": -37.5,
+   "ma": -77.1,
+   "vol": 2.8,
+   "oi": -36.5,
+   "news": 0.0,
+   "btc": 15.2,
+   "fund": -0.0,
    "macro": -3.0
   }
  }

@@ -6001,7 +6001,9 @@
   "ts": "2026-12-23T08:06:19Z",
   "h": 8,
   "due": "2026-12-23T10:00:00Z",
-  "ret": null
+  "ret": 0.897,
+  "hit": false,
+  "px_due": 0.01462
  },
  "MIRAUSDT|oversold_bounce|1798011900000": {
   "sym": "MIRAUSDT",
@@ -6012,7 +6014,9 @@
   "ts": "2026-12-23T08:07:37Z",
   "h": 8,
   "due": "2026-12-23T10:00:00Z",
-  "ret": null
+  "ret": 2.192,
+  "hit": true,
+  "px_due": 0.02564
  },
  "MIRAUSDT|ema_stack_dn|1798012800000": {
   "sym": "MIRAUSDT",
@@ -6111,6 +6115,28 @@
   "ts": "2026-12-23T09:54:01Z",
   "h": 8,
   "due": "2026-12-23T11:45:00Z",
+  "ret": null
+ },
+ "UPUSDT|oversold_bounce|1798019100000": {
+  "sym": "UPUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.0376,
+  "ts": "2026-12-23T10:07:27Z",
+  "h": 8,
+  "due": "2026-12-23T12:00:00Z",
+  "ret": null
+ },
+ "CHZUSDT|oversold_bounce|1798019100000": {
+  "sym": "CHZUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.006444,
+  "ts": "2026-12-23T10:07:48Z",
+  "h": 8,
+  "due": "2026-12-23T12:00:00Z",
   "ret": null
  }
 }
