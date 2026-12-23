@@ -5408,3 +5408,8 @@
 {"k": "COHRUSDT|2026-12-23T15", "ts": "2026-12-23T15:25:30Z", "sym": "COHRUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.1（基线 1.78，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "MRNAUSDT|2026-12-23T15", "ts": "2026-12-23T15:25:30Z", "sym": "MRNAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.13，1.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "LITEUSDT|2026-12-23T15", "ts": "2026-12-23T15:25:30Z", "sym": "LITEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "NBISUSDT|2026-12-23T15", "ts": "2026-12-23T15:40:12Z", "sym": "NBISUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 78, "block": "观望：挂单 93.4435–93.6497（反抽 52% 位距 0.89%（摆动 2."}
+{"k": "OUSDT|2026-12-23T15", "ts": "2026-12-23T15:40:12Z", "sym": "OUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 52, "block": "排队：本轮已满 3 个"}
+{"k": "STRNUSDT|2026-12-23T15", "ts": "2026-12-23T15:40:12Z", "sym": "STRNUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.92，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CASHCATUSDT|2026-12-23T15", "ts": "2026-12-23T15:40:12Z", "sym": "CASHCATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.0（基线 0.12，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CCUSDT|2026-12-23T15", "ts": "2026-12-23T15:40:12Z", "sym": "CCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.56，1.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

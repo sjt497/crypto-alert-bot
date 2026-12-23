@@ -6550,5 +6550,27 @@
   "h": 8,
   "due": "2026-12-23T17:30:00Z",
   "ret": null
+ },
+ "NBISUSDT|ema_stack_dn|1798038900000": {
+  "sym": "NBISUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 92.63,
+  "ts": "2026-12-23T15:36:46Z",
+  "h": 8,
+  "due": "2026-12-23T17:30:00Z",
+  "ret": null
+ },
+ "CRMLUSDT|ema_stack_up|1798038900000": {
+  "sym": "CRMLUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 3.1067,
+  "ts": "2026-12-23T15:37:13Z",
+  "h": 8,
+  "due": "2026-12-23T17:30:00Z",
+  "ret": null
  }
 }
