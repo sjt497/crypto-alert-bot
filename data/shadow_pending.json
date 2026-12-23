@@ -5695,5 +5695,16 @@
   "h": 8,
   "due": "2026-12-23T04:30:00Z",
   "ret": null
+ },
+ "KATUSDT|oversold_bounce|1797993000000": {
+  "sym": "KATUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.002296,
+  "ts": "2026-12-23T02:45:46Z",
+  "h": 8,
+  "due": "2026-12-23T04:45:00Z",
+  "ret": null
  }
 }
