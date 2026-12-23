@@ -4992,3 +4992,5 @@
 {"k": "FRAXUSDT|2026-12-23T02", "ts": "2026-12-23T02:01:36Z", "sym": "FRAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 92%（自身 30 日中位 100%，0.920× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "OPENAIUSDT|2026-12-23T02", "ts": "2026-12-23T02:01:36Z", "sym": "OPENAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 48% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "BMTUSDT|2026-12-23T02", "ts": "2026-12-23T02:01:36Z", "sym": "BMTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 93%（自身 30 日中位 98%，0.945× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "ZHONGJIUSDT|2026-12-23T02", "ts": "2026-12-23T02:15:53Z", "sym": "ZHONGJIUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 68, "block": "冷却期内"}
+{"k": "OUSDT|2026-12-23T02", "ts": "2026-12-23T02:15:53Z", "sym": "OUSDT", "dir": "做空", "dir_raw": "观望", "fc": null, "wr": 48, "block": "胜率 48% < 该币门槛 55%"}
