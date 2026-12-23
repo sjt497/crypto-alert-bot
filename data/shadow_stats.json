@@ -29,15 +29,15 @@
    "short_n": 0
   },
   "range_high_vol": {
-   "n": 1,
+   "n": 2,
    "hits": 0,
-   "ret_sum": 0.1923,
+   "ret_sum": 1.6317,
    "long_n": 0,
-   "short_n": 1
+   "short_n": 2
   }
  },
  "all": {
-  "n": 514,
-  "ret_sum": 61.7343
+  "n": 515,
+  "ret_sum": 63.1737
  }
 }
