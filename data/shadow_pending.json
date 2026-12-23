@@ -5830,5 +5830,16 @@
   "h": 12,
   "due": "2026-12-23T08:15:00Z",
   "ret": null
+ },
+ "BMTUSDT|oversold_bounce|1798002900000": {
+  "sym": "BMTUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.0146,
+  "ts": "2026-12-23T05:37:32Z",
+  "h": 8,
+  "due": "2026-12-23T07:30:00Z",
+  "ret": null
  }
 }
