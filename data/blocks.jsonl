@@ -5078,3 +5078,4 @@
 {"k": "OPENAIUSDT|2026-12-23T06", "ts": "2026-12-23T06:05:21Z", "sym": "OPENAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 49% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "AEONUSDT|2026-12-23T06", "ts": "2026-12-23T06:19:55Z", "sym": "AEONUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.45，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ALLOUSDT|2026-12-23T06", "ts": "2026-12-23T06:19:55Z", "sym": "ALLOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.31，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "OUSDT|2026-12-23T06", "ts": "2026-12-23T06:33:26Z", "sym": "OUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 92%，0.944× < 0.95× —— 控盘相对下降，庄家在撤）"}

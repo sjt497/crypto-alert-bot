@@ -5793,7 +5793,9 @@
   "ts": "2026-12-23T04:36:03Z",
   "h": 8,
   "due": "2026-12-23T06:30:00Z",
-  "ret": null
+  "ret": -1.705,
+  "hit": false,
+  "px_due": 0.02536
  },
  "XPTUSDT|ema_stack_dn|1798000200000": {
   "sym": "XPTUSDT",
