@@ -6482,7 +6482,9 @@
   "ts": "2026-12-23T14:53:00Z",
   "h": 12,
   "due": "2026-12-23T17:45:00Z",
-  "ret": null
+  "ret": 0.577,
+  "hit": true,
+  "px_due": 38.38
  },
  "AVGOUSDT|ema_stack_up|1798036200000": {
   "sym": "AVGOUSDT",
@@ -6545,7 +6547,9 @@
   "ts": "2026-12-23T14:54:52Z",
   "h": 12,
   "due": "2026-12-23T17:45:00Z",
-  "ret": null
+  "ret": 0.043,
+  "hit": false,
+  "px_due": 207.28
  },
  "CHZUSDT|ema_stack_dn|1798036200000": {
   "sym": "CHZUSDT",
