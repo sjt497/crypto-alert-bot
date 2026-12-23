@@ -6539,5 +6539,16 @@
   "h": 8,
   "due": "2026-12-23T17:15:00Z",
   "ret": null
+ },
+ "CHZUSDT|oversold_bounce|1798038900000": {
+  "sym": "CHZUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.006182,
+  "ts": "2026-12-23T15:30:24Z",
+  "h": 8,
+  "due": "2026-12-23T17:30:00Z",
+  "ret": null
  }
 }
