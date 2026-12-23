@@ -4994,3 +4994,7 @@
 {"k": "BMTUSDT|2026-12-23T02", "ts": "2026-12-23T02:01:36Z", "sym": "BMTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 93%（自身 30 日中位 98%，0.945× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "ZHONGJIUSDT|2026-12-23T02", "ts": "2026-12-23T02:15:53Z", "sym": "ZHONGJIUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 68, "block": "冷却期内"}
 {"k": "OUSDT|2026-12-23T02", "ts": "2026-12-23T02:15:53Z", "sym": "OUSDT", "dir": "做空", "dir_raw": "观望", "fc": null, "wr": 48, "block": "胜率 48% < 该币门槛 55%"}
+{"k": "SNXXUSDT|2026-12-23T02", "ts": "2026-12-23T02:25:18Z", "sym": "SNXXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股休市（美东 21:24），不新开仓"}
+{"k": "ARMUSDT|2026-12-23T02", "ts": "2026-12-23T02:25:18Z", "sym": "ARMUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $3.81M < $5.00M（流动性不够，滑点大）"}
+{"k": "USARUSDT|2026-12-23T02", "ts": "2026-12-23T02:25:18Z", "sym": "USARUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.5（基线 0.48，3.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "AVGOUSDT|2026-12-23T02", "ts": "2026-12-23T02:25:18Z", "sym": "AVGOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股休市（美东 21:24），不新开仓"}
