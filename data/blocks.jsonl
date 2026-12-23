@@ -5447,3 +5447,6 @@
 {"k": "CAPUSDT|2026-12-23T16", "ts": "2026-12-23T16:19:20Z", "sym": "CAPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 1.20，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "SOXSUSDT|2026-12-23T16", "ts": "2026-12-23T16:19:20Z", "sym": "SOXSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.0（基线 3.43，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "QUANTUSDT|2026-12-23T16", "ts": "2026-12-23T16:19:20Z", "sym": "QUANTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "SKHYNIXUSDT|2026-12-23T16", "ts": "2026-12-23T16:25:33Z", "sym": "SKHYNIXUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 67, "block": "冷却期内"}
+{"k": "MPUSDT|2026-12-23T16", "ts": "2026-12-23T16:25:33Z", "sym": "MPUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 80, "block": "冷却期内"}
+{"k": "WDCUSDT|2026-12-23T16", "ts": "2026-12-23T16:25:33Z", "sym": "WDCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.8（基线 2.20，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
