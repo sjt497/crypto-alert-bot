@@ -6274,7 +6274,9 @@
   "ts": "2026-12-23T14:00:45Z",
   "h": 8,
   "due": "2026-12-23T16:00:00Z",
-  "ret": null
+  "ret": 2.574,
+  "hit": false,
+  "px_due": 37.46
  },
  "XAGUSDT|ema_stack_dn|1798033500000": {
   "sym": "XAGUSDT",
@@ -6285,7 +6287,9 @@
   "ts": "2026-12-23T14:02:17Z",
   "h": 8,
   "due": "2026-12-23T16:00:00Z",
-  "ret": null
+  "ret": 0.587,
+  "hit": false,
+  "px_due": 41.12
  },
  "MUUSDT|ema_stack_dn|1798033500000": {
   "sym": "MUUSDT",
@@ -6296,7 +6300,9 @@
   "ts": "2026-12-23T14:04:14Z",
   "h": 8,
   "due": "2026-12-23T16:00:00Z",
-  "ret": null
+  "ret": -0.19,
+  "hit": false,
+  "px_due": 762.57
  },
  "CHZUSDT|ema_stack_dn|1798033500000": {
   "sym": "CHZUSDT",
@@ -6307,7 +6313,9 @@
   "ts": "2026-12-23T14:04:20Z",
   "h": 8,
   "due": "2026-12-23T16:00:00Z",
-  "ret": null
+  "ret": 0.113,
+  "hit": false,
+  "px_due": 0.006214
  },
  "XAUUSDT|ema_stack_dn|1798033500000": {
   "sym": "XAUUSDT",
@@ -6318,7 +6326,9 @@
   "ts": "2026-12-23T14:06:01Z",
   "h": 8,
   "due": "2026-12-23T16:00:00Z",
-  "ret": null
+  "ret": 0.037,
+  "hit": false,
+  "px_due": 3587.55
  },
  "CHZUSDT|ema_stack_dn|1798034400000": {
   "sym": "CHZUSDT",
