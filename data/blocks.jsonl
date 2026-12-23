@@ -5059,3 +5059,6 @@
 {"k": "ENAUSDT|2026-12-23T05", "ts": "2026-12-23T05:10:09Z", "sym": "ENAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.20，1.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "RIVERUSDT|2026-12-23T05", "ts": "2026-12-23T05:10:09Z", "sym": "RIVERUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 2.47，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "OPENAIUSDT|2026-12-23T05", "ts": "2026-12-23T05:10:09Z", "sym": "OPENAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 49% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "KATUSDT|2026-12-23T05", "ts": "2026-12-23T05:24:06Z", "sym": "KATUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 59, "block": "冷却期内"}
+{"k": "MINIMAXUSDT|2026-12-23T05", "ts": "2026-12-23T05:24:06Z", "sym": "MINIMAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.9（基线 2.70，1.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "GALAUSDT|2026-12-23T05", "ts": "2026-12-23T05:24:06Z", "sym": "GALAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.6（基线 0.54，4.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
