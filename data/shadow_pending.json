@@ -6118,7 +6118,9 @@
   "ts": "2026-12-23T09:53:37Z",
   "h": 8,
   "due": "2026-12-23T11:45:00Z",
-  "ret": null
+  "ret": 0.192,
+  "hit": false,
+  "px_due": 88.72
  },
  "GALAUSDT|ema_stack_up|1798018200000": {
   "sym": "GALAUSDT",
@@ -6129,7 +6131,9 @@
   "ts": "2026-12-23T09:54:01Z",
   "h": 8,
   "due": "2026-12-23T11:45:00Z",
-  "ret": null
+  "ret": -3.321,
+  "hit": false,
+  "px_due": 0.000815
  },
  "UPUSDT|oversold_bounce|1798019100000": {
   "sym": "UPUSDT",
