@@ -11259,26 +11259,6 @@
    "macro": -19.8
   }
  },
- "CRMLUSDT|15m": {
-  "sym": "CRMLUSDT",
-  "tf": "15m",
-  "dir": "震荡",
-  "conf": 39,
-  "px": 3.4933,
-  "ts": "2026-12-23T19:47:59Z",
-  "due": "2026-12-23T20:02:57Z",
-  "cap": false,
-  "factors": {
-   "mom": -2.4,
-   "ma": 100.0,
-   "vol": -16.4,
-   "oi": -1.8,
-   "news": 0.0,
-   "btc": -13.4,
-   "fund": -0.0,
-   "macro": -21.1
-  }
- },
  "CRMLUSDT|4h": {
   "sym": "CRMLUSDT",
   "tf": "4h",
