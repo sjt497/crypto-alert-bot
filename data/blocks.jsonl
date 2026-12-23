@@ -5146,3 +5146,5 @@
 {"k": "MRVLUSDT|2026-12-23T08", "ts": "2026-12-23T08:07:48Z", "sym": "MRVLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股休市（美东 03:07），不新开仓"}
 {"k": "OUSDT|2026-12-23T08", "ts": "2026-12-23T08:07:48Z", "sym": "OUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
 {"k": "BEUSDT|2026-12-23T08", "ts": "2026-12-23T08:07:48Z", "sym": "BEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.0（基线 3.17，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "UVXYUSDT|2026-12-23T08", "ts": "2026-12-23T08:22:12Z", "sym": "UVXYUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 53, "block": "冷却期内"}
+{"k": "STRKUSDT|2026-12-23T08", "ts": "2026-12-23T08:22:12Z", "sym": "STRKUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 53, "block": "冷却期内"}
