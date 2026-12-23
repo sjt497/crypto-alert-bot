@@ -11119,26 +11119,6 @@
    "macro": -3.0
   }
  },
- "CRMLUSDT|4h": {
-  "sym": "CRMLUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 61,
-  "px": 3.073,
-  "ts": "2026-12-23T15:37:13Z",
-  "due": "2026-12-23T19:37:16Z",
-  "cap": false,
-  "factors": {
-   "mom": 93.8,
-   "ma": 90.5,
-   "vol": 60.0,
-   "oi": -45.2,
-   "news": 0.0,
-   "btc": -51.0,
-   "fund": -0.0,
-   "macro": -3.0
-  }
- },
  "CRMLUSDT|1d": {
   "sym": "CRMLUSDT",
   "tf": "1d",
@@ -11397,6 +11377,46 @@
    "btc": -13.4,
    "fund": -3.6,
    "macro": -21.2
+  }
+ },
+ "CRMLUSDT|15m": {
+  "sym": "CRMLUSDT",
+  "tf": "15m",
+  "dir": "震荡",
+  "conf": 39,
+  "px": 3.4933,
+  "ts": "2026-12-23T19:47:59Z",
+  "due": "2026-12-23T20:02:57Z",
+  "cap": false,
+  "factors": {
+   "mom": -2.4,
+   "ma": 100.0,
+   "vol": -16.4,
+   "oi": -1.8,
+   "news": 0.0,
+   "btc": -13.4,
+   "fund": -0.0,
+   "macro": -21.1
+  }
+ },
+ "CRMLUSDT|4h": {
+  "sym": "CRMLUSDT",
+  "tf": "4h",
+  "dir": "看多",
+  "conf": 64,
+  "px": 3.4933,
+  "ts": "2026-12-23T19:47:59Z",
+  "due": "2026-12-23T23:48:02Z",
+  "cap": false,
+  "factors": {
+   "mom": 99.0,
+   "ma": 100.0,
+   "vol": 60.0,
+   "oi": -1.8,
+   "news": 0.0,
+   "btc": -13.4,
+   "fund": -0.0,
+   "macro": -21.1
   }
  }
 }
