@@ -6388,5 +6388,38 @@
   "h": 8,
   "due": "2026-12-23T16:15:00Z",
   "ret": null
+ },
+ "CHZUSDT|ema_stack_dn|1798035300000": {
+  "sym": "CHZUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.006156,
+  "ts": "2026-12-23T14:36:07Z",
+  "h": 8,
+  "due": "2026-12-23T16:30:00Z",
+  "ret": null
+ },
+ "CLUSDT|ema_stack_dn|1798035300000": {
+  "sym": "CLUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 81.47,
+  "ts": "2026-12-23T14:36:18Z",
+  "h": 8,
+  "due": "2026-12-23T16:30:00Z",
+  "ret": null
+ },
+ "MUUSDT|ema_stack_dn|1798035300000": {
+  "sym": "MUUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 762.39,
+  "ts": "2026-12-23T14:39:27Z",
+  "h": 8,
+  "due": "2026-12-23T16:30:00Z",
+  "ret": null
  }
 }
