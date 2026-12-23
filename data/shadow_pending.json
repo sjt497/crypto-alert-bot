@@ -5719,5 +5719,16 @@
   "h": 8,
   "due": "2026-12-23T04:45:00Z",
   "ret": null
+ },
+ "MIRAUSDT|oversold_bounce|1797996600000": {
+  "sym": "MIRAUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.02566,
+  "ts": "2026-12-23T03:53:09Z",
+  "h": 8,
+  "due": "2026-12-23T05:45:00Z",
+  "ret": null
  }
 }
