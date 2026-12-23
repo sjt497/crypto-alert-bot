@@ -5498,3 +5498,6 @@
 {"k": "FFUSDT|2026-12-23T18", "ts": "2026-12-23T18:16:38Z", "sym": "FFUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 46, "block": "冷却期内"}
 {"k": "TRBUSDT|2026-12-23T18", "ts": "2026-12-23T18:16:38Z", "sym": "TRBUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 77, "block": "冷却期内"}
 {"k": "CHZUSDT|2026-12-23T18", "ts": "2026-12-23T18:16:38Z", "sym": "CHZUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 62, "block": "冷却期内"}
+{"k": "NVDAUSDT|2026-12-23T18", "ts": "2026-12-23T18:22:49Z", "sym": "NVDAUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 50, "block": "胜率 50% < 该币门槛 55%"}
+{"k": "NVDLUSDT|2026-12-23T18", "ts": "2026-12-23T18:22:49Z", "sym": "NVDLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.19，1.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "LDOUSDT|2026-12-23T18", "ts": "2026-12-23T18:22:49Z", "sym": "LDOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.12，1.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
