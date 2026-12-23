@@ -5650,7 +5650,9 @@
   "ts": "2026-12-23T00:59:44Z",
   "h": 8,
   "due": "2026-12-23T02:45:00Z",
-  "ret": null
+  "ret": -3.148,
+  "hit": false,
+  "px_due": 0.04
  },
  "KATUSDT|oversold_bounce|1797990300000": {
   "sym": "KATUSDT",
@@ -5703,6 +5705,17 @@
   "score": 1.0,
   "px": 0.002296,
   "ts": "2026-12-23T02:45:46Z",
+  "h": 8,
+  "due": "2026-12-23T04:45:00Z",
+  "ret": null
+ },
+ "BMTUSDT|oversold_bounce|1797993000000": {
+  "sym": "BMTUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.01482,
+  "ts": "2026-12-23T02:51:06Z",
   "h": 8,
   "due": "2026-12-23T04:45:00Z",
   "ret": null
