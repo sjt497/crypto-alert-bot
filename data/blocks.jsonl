@@ -5473,3 +5473,4 @@
 {"k": "ZHONGJIUSDT|2026-12-23T17", "ts": "2026-12-23T17:06:24Z", "sym": "ZHONGJIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.70，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "OPENAIUSDT|2026-12-23T17", "ts": "2026-12-23T17:06:24Z", "sym": "OPENAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 48% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "SQQQUSDT|2026-12-23T17", "ts": "2026-12-23T17:06:24Z", "sym": "SQQQUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9（基线 0.27，3.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "FFUSDT|2026-12-23T17", "ts": "2026-12-23T17:24:28Z", "sym": "FFUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 53, "block": "冷却期内"}
