@@ -5087,3 +5087,4 @@
 {"k": "CHZUSDT|2026-12-23T07", "ts": "2026-12-23T07:01:14Z", "sym": "CHZUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 68, "block": "观望：现价进（前低 0.006523 → 等不到反抽（回归概率 45%），不挂第二腿，"}
 {"k": "HOMEUSDT|2026-12-23T07", "ts": "2026-12-23T07:01:14Z", "sym": "HOMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 77%（自身 30 日中位 98%，0.788× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "OPENAIUSDT|2026-12-23T07", "ts": "2026-12-23T07:01:14Z", "sym": "OPENAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 49% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "MINIMAXUSDT|2026-12-23T07", "ts": "2026-12-23T07:16:11Z", "sym": "MINIMAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 4.7（基线 2.70，1.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

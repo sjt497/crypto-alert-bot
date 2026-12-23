@@ -5910,5 +5910,16 @@
   "h": 8,
   "due": "2026-12-23T09:00:00Z",
   "ret": null
+ },
+ "GRASSUSDT|ema_stack_dn|1798009200000": {
+  "sym": "GRASSUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.3,
+  "ts": "2026-12-23T07:16:02Z",
+  "h": 8,
+  "due": "2026-12-23T09:15:00Z",
+  "ret": null
  }
 }
