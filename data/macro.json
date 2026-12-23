@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-24T01:44:06+08:00",
- "stance": 0.044,
+ "updated_at": "2026-12-24T01:58:23+08:00",
+ "stance": 0.375,
  "evidence": [
   {
    "ts": "2026-12-12T12:55:45+08:00",
@@ -48,6 +48,17 @@
     "鸽:完成加息",
     "鸽:收尾",
     "鹰:加息"
+   ]
+  },
+  {
+   "ts": "2026-12-24T01:58:23+08:00",
+   "src": "Cointelegraph RSS",
+   "tag": "鹰",
+   "delta": 0.5,
+   "h": "9617a6d62d15",
+   "text": "Bitcoin trades near $47K as US inflation fuels rate hike expectations",
+   "hits": [
+    "鹰:rate hike"
    ]
   }
  ]
