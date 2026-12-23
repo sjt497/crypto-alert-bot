@@ -5525,3 +5525,9 @@
 {"k": "EDGEUSDT|2026-12-23T19", "ts": "2026-12-23T19:07:58Z", "sym": "EDGEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
 {"k": "OPENAIUSDT|2026-12-23T19", "ts": "2026-12-23T19:07:58Z", "sym": "OPENAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 49% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "SOLUSDT|2026-12-23T19", "ts": "2026-12-23T19:07:58Z", "sym": "SOLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.67，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CRMLUSDT|2026-12-23T19", "ts": "2026-12-23T19:18:53Z", "sym": "CRMLUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 64, "block": "观望：15m 涨 2.8% 但现货量仅 0.3 倍，疑似画门"}
+{"k": "CHZUSDT|2026-12-23T19", "ts": "2026-12-23T19:18:53Z", "sym": "CHZUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 60, "block": "冷却期内"}
+{"k": "TRBUSDT|2026-12-23T19", "ts": "2026-12-23T19:18:53Z", "sym": "TRBUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 79, "block": "冷却期内"}
+{"k": "BSBUSDT|2026-12-23T19", "ts": "2026-12-23T19:18:53Z", "sym": "BSBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9（基线 0.25，3.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BASEDUSDT|2026-12-23T19", "ts": "2026-12-23T19:18:53Z", "sym": "BASEDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.6（基线 2.58，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "UNIUSDT|2026-12-23T19", "ts": "2026-12-23T19:18:53Z", "sym": "UNIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 0.62，1.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

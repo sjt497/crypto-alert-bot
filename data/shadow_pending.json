@@ -6667,5 +6667,16 @@
   "ret": 2.033,
   "hit": true,
   "px_due": 4.819
+ },
+ "CLUSDT|ema_stack_dn|1798052400000": {
+  "sym": "CLUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 80.95,
+  "ts": "2026-12-23T19:18:41Z",
+  "h": 8,
+  "due": "2026-12-23T21:15:00Z",
+  "ret": null
  }
 }
