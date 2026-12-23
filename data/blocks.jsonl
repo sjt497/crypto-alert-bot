@@ -5203,3 +5203,5 @@
 {"k": "DIAUSDT|2026-12-23T10", "ts": "2026-12-23T10:22:47Z", "sym": "DIAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：涨幅榜但派发期不追（清算 $127.73K）"}
 {"k": "EGLDUSDT|2026-12-23T10", "ts": "2026-12-23T10:22:47Z", "sym": "EGLDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.44，1.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "CAPUSDT|2026-12-23T10", "ts": "2026-12-23T10:22:47Z", "sym": "CAPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 1.20，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "KATUSDT|2026-12-23T10", "ts": "2026-12-23T10:35:40Z", "sym": "KATUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 59, "block": "观望：持仓量 5m +110.5%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "WLFIUSDT|2026-12-23T10", "ts": "2026-12-23T10:35:40Z", "sym": "WLFIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.65，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

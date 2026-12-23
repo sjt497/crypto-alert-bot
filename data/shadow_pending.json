@@ -6166,5 +6166,16 @@
   "h": 12,
   "due": "2026-12-23T13:15:00Z",
   "ret": null
+ },
+ "GALAUSDT|ema_stack_up|1798020900000": {
+  "sym": "GALAUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.000832,
+  "ts": "2026-12-23T10:34:07Z",
+  "h": 8,
+  "due": "2026-12-23T12:30:00Z",
+  "ret": null
  }
 }
