@@ -5413,3 +5413,4 @@
 {"k": "STRNUSDT|2026-12-23T15", "ts": "2026-12-23T15:40:12Z", "sym": "STRNUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.92，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "CASHCATUSDT|2026-12-23T15", "ts": "2026-12-23T15:40:12Z", "sym": "CASHCATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.0（基线 0.12，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "CCUSDT|2026-12-23T15", "ts": "2026-12-23T15:40:12Z", "sym": "CCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.56，1.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ZROUSDT|2026-12-23T15", "ts": "2026-12-23T15:51:56Z", "sym": "ZROUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 45, "block": "冷却期内"}
