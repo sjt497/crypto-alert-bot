@@ -5611,7 +5611,9 @@
   "ts": "2026-12-22T21:20:01Z",
   "h": 12,
   "due": "2026-12-23T00:15:00Z",
-  "ret": null
+  "ret": -1.733,
+  "hit": false,
+  "px_due": 0.3119
  },
  "WETUSDT|ema_stack_up|1797973200000": {
   "sym": "WETUSDT",
