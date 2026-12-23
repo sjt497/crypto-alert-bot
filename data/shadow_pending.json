@@ -6144,7 +6144,9 @@
   "ts": "2026-12-23T10:07:27Z",
   "h": 8,
   "due": "2026-12-23T12:00:00Z",
-  "ret": null
+  "ret": -4.255,
+  "hit": false,
+  "px_due": 0.036
  },
  "CHZUSDT|oversold_bounce|1798019100000": {
   "sym": "CHZUSDT",
@@ -6155,7 +6157,9 @@
   "ts": "2026-12-23T10:07:48Z",
   "h": 8,
   "due": "2026-12-23T12:00:00Z",
-  "ret": null
+  "ret": -2.312,
+  "hit": false,
+  "px_due": 0.006295
  },
  "MSTUUSDT|ema_stack_up|1798020000000": {
   "sym": "MSTUUSDT",
