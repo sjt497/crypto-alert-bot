@@ -6254,5 +6254,60 @@
   "h": 8,
   "due": "2026-12-23T15:15:00Z",
   "ret": null
+ },
+ "SOXLUSDT|ema_stack_dn|1798033500000": {
+  "sym": "SOXLUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 36.52,
+  "ts": "2026-12-23T14:00:45Z",
+  "h": 8,
+  "due": "2026-12-23T16:00:00Z",
+  "ret": null
+ },
+ "XAGUSDT|ema_stack_dn|1798033500000": {
+  "sym": "XAGUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 40.88,
+  "ts": "2026-12-23T14:02:17Z",
+  "h": 8,
+  "due": "2026-12-23T16:00:00Z",
+  "ret": null
+ },
+ "MUUSDT|ema_stack_dn|1798033500000": {
+  "sym": "MUUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 764.02,
+  "ts": "2026-12-23T14:04:14Z",
+  "h": 8,
+  "due": "2026-12-23T16:00:00Z",
+  "ret": null
+ },
+ "CHZUSDT|ema_stack_dn|1798033500000": {
+  "sym": "CHZUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.006207,
+  "ts": "2026-12-23T14:04:20Z",
+  "h": 8,
+  "due": "2026-12-23T16:00:00Z",
+  "ret": null
+ },
+ "XAUUSDT|ema_stack_dn|1798033500000": {
+  "sym": "XAUUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 3586.21,
+  "ts": "2026-12-23T14:06:01Z",
+  "h": 8,
+  "due": "2026-12-23T16:00:00Z",
+  "ret": null
  }
 }
