@@ -5767,7 +5767,9 @@
   "ts": "2026-12-23T04:20:30Z",
   "h": 8,
   "due": "2026-12-23T06:15:00Z",
-  "ret": null
+  "ret": 0.46,
+  "hit": true,
+  "px_due": 0.03492
  },
  "MIRAUSDT|oversold_bounce|1797998400000": {
   "sym": "MIRAUSDT",
@@ -5778,7 +5780,9 @@
   "ts": "2026-12-23T04:21:03Z",
   "h": 8,
   "due": "2026-12-23T06:15:00Z",
-  "ret": null
+  "ret": -0.429,
+  "hit": false,
+  "px_due": 0.02556
  },
  "MIRAUSDT|oversold_bounce|1797999300000": {
   "sym": "MIRAUSDT",
