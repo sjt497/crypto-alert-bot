@@ -6677,7 +6677,9 @@
   "ts": "2026-12-23T19:18:41Z",
   "h": 8,
   "due": "2026-12-23T21:15:00Z",
-  "ret": null
+  "ret": 0.42,
+  "hit": false,
+  "px_due": 81.29
  },
  "CHZUSDT|range_high_vol|1798053300000": {
   "sym": "CHZUSDT",
