@@ -6105,7 +6105,9 @@
   "ts": "2026-12-23T09:38:32Z",
   "h": 8,
   "due": "2026-12-23T11:30:00Z",
-  "ret": null
+  "ret": -0.372,
+  "hit": true,
+  "px_due": 88.39
  },
  "BZUSDT|ema_stack_dn|1798018200000": {
   "sym": "BZUSDT",
