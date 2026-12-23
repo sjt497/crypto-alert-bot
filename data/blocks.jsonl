@@ -4969,3 +4969,4 @@
 {"k": "BANKUSDT|2026-12-23T01", "ts": "2026-12-23T01:15:16Z", "sym": "BANKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 92%（自身 30 日中位 98%，0.946× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "MMTUSDT|2026-12-23T01", "ts": "2026-12-23T01:27:13Z", "sym": "MMTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 1.38，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "BMTUSDT|2026-12-23T01", "ts": "2026-12-23T01:27:13Z", "sym": "BMTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 89%（自身 30 日中位 98%，0.912× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "UNITREEUSDT|2026-12-23T01", "ts": "2026-12-23T01:31:33Z", "sym": "UNITREEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.77，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
