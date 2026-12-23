@@ -5150,3 +5150,6 @@
 {"k": "STRKUSDT|2026-12-23T08", "ts": "2026-12-23T08:22:12Z", "sym": "STRKUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 53, "block": "冷却期内"}
 {"k": "SKYAIUSDT|2026-12-23T08", "ts": "2026-12-23T08:35:49Z", "sym": "SKYAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 74%（自身 30 日中位 92%，0.804× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "MEMEUSDT|2026-12-23T08", "ts": "2026-12-23T08:35:49Z", "sym": "MEMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.5（基线 0.41，3.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "KATUSDT|2026-12-23T08", "ts": "2026-12-23T08:42:29Z", "sym": "KATUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 57, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
+{"k": "WETUSDT|2026-12-23T08", "ts": "2026-12-23T08:42:29Z", "sym": "WETUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 74, "block": "观望：现价进（离 15m 20MA +1.0%、前低 0.03451 → 等不到反抽（"}
+{"k": "PIEVERSEUSDT|2026-12-23T08", "ts": "2026-12-23T08:42:29Z", "sym": "PIEVERSEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 0.64，1.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
