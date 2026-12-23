@@ -5246,3 +5246,5 @@
 {"k": "OPENAIUSDT|2026-12-23T12", "ts": "2026-12-23T12:00:35Z", "sym": "OPENAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 49% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "OUSDT|2026-12-23T12", "ts": "2026-12-23T12:14:35Z", "sym": "OUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 84%（自身 30 日中位 92%，0.919× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "OKBUSDT|2026-12-23T12", "ts": "2026-12-23T12:14:35Z", "sym": "OKBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.26，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "RIVERUSDT|2026-12-23T12", "ts": "2026-12-23T12:19:36Z", "sym": "RIVERUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 65, "block": "冷却期内"}
+{"k": "WLFIUSDT|2026-12-23T12", "ts": "2026-12-23T12:19:36Z", "sym": "WLFIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.65，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

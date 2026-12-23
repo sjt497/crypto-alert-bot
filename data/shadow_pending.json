@@ -6170,7 +6170,9 @@
   "ts": "2026-12-23T10:22:04Z",
   "h": 8,
   "due": "2026-12-23T12:15:00Z",
-  "ret": null
+  "ret": -0.099,
+  "hit": false,
+  "px_due": 5.07
  },
  "NVDAUSDT|break_20h|1798020000000": {
   "sym": "NVDAUSDT",
