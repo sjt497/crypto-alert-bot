@@ -6678,5 +6678,16 @@
   "h": 8,
   "due": "2026-12-23T21:15:00Z",
   "ret": null
+ },
+ "CHZUSDT|range_high_vol|1798053300000": {
+  "sym": "CHZUSDT",
+  "f": "range_high_vol",
+  "dir": "空",
+  "score": -1.0,
+  "px": 0.006322,
+  "ts": "2026-12-23T19:37:02Z",
+  "h": 8,
+  "due": "2026-12-23T21:30:00Z",
+  "ret": null
  }
 }
