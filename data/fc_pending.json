@@ -10199,26 +10199,6 @@
    "macro": -3.0
   }
  },
- "UPUSDT|4h": {
-  "sym": "UPUSDT",
-  "tf": "4h",
-  "dir": "看空",
-  "conf": 58,
-  "px": 0.0351,
-  "ts": "2026-12-23T14:28:16Z",
-  "due": "2026-12-23T18:28:19Z",
-  "cap": false,
-  "factors": {
-   "mom": -9.6,
-   "ma": -40.0,
-   "vol": 11.1,
-   "oi": -52.2,
-   "news": 0.0,
-   "btc": -46.3,
-   "fund": -2.0,
-   "macro": -3.0
-  }
- },
  "GALAUSDT|1d": {
   "sym": "GALAUSDT",
   "tf": "1d",

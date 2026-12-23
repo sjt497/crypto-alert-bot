@@ -6651,7 +6651,9 @@
   "ts": "2026-12-23T16:34:48Z",
   "h": 8,
   "due": "2026-12-23T18:30:00Z",
-  "ret": null
+  "ret": 3.485,
+  "hit": true,
+  "px_due": 4.84
  },
  "MSTUUSDT|oversold_bounce|1798043400000": {
   "sym": "MSTUUSDT",
