@@ -4938,3 +4938,4 @@
 {"k": "HOMEUSDT|2026-12-23T00", "ts": "2026-12-23T00:06:05Z", "sym": "HOMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 78%（自身 30 日中位 98%，0.800× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "OPENAIUSDT|2026-12-23T00", "ts": "2026-12-23T00:06:05Z", "sym": "OPENAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 49% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "BMTUSDT|2026-12-23T00", "ts": "2026-12-23T00:06:05Z", "sym": "BMTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 92%（自身 30 日中位 98%，0.940× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "MINIMAXUSDT|2026-12-23T00", "ts": "2026-12-23T00:08:54Z", "sym": "MINIMAXUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 49, "block": "冷却期内"}
