@@ -5656,3 +5656,4 @@
 {"k": "ANTHROPICUSDT|2026-12-23T23", "ts": "2026-12-23T23:42:10Z", "sym": "ANTHROPICUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
 {"k": "OUSDT|2026-12-23T23", "ts": "2026-12-23T23:47:10Z", "sym": "OUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 84%（自身 30 日中位 92%，0.919× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "STRNUSDT|2026-12-23T23", "ts": "2026-12-23T23:47:10Z", "sym": "STRNUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.92，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MPUSDT|2026-12-23T23", "ts": "2026-12-23T23:55:57Z", "sym": "MPUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 60, "block": "冷却期内"}
