@@ -6569,7 +6569,9 @@
   "ts": "2026-12-23T15:09:28Z",
   "h": 8,
   "due": "2026-12-23T17:00:00Z",
-  "ret": null
+  "ret": -0.129,
+  "hit": false,
+  "px_due": 0.00617
  },
  "COINUSDT|ema_stack_dn|1798038000000": {
   "sym": "COINUSDT",
