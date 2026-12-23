@@ -5044,3 +5044,6 @@
 {"k": "OPENAIUSDT|2026-12-23T04", "ts": "2026-12-23T04:08:26Z", "sym": "OPENAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 49% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "USARUSDT|2026-12-23T04", "ts": "2026-12-23T04:08:26Z", "sym": "USARUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.5（基线 0.48，3.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "CXMTUSDT|2026-12-23T04", "ts": "2026-12-23T04:08:26Z", "sym": "CXMTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9（基线 1.72，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CHZUSDT|2026-12-23T04", "ts": "2026-12-23T04:21:49Z", "sym": "CHZUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 66, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
+{"k": "RIVERUSDT|2026-12-23T04", "ts": "2026-12-23T04:21:49Z", "sym": "RIVERUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 2.47，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ZHIPUUSDT|2026-12-23T04", "ts": "2026-12-23T04:21:49Z", "sym": "ZHIPUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.5（基线 1.10，1.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
