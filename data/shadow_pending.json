@@ -6493,7 +6493,9 @@
   "ts": "2026-12-23T14:53:21Z",
   "h": 8,
   "due": "2026-12-23T16:45:00Z",
-  "ret": null
+  "ret": -0.151,
+  "hit": false,
+  "px_due": 396.14
  },
  "SNXXUSDT|ema_stack_dn|1798036200000": {
   "sym": "SNXXUSDT",
@@ -6504,7 +6506,9 @@
   "ts": "2026-12-23T14:53:44Z",
   "h": 8,
   "due": "2026-12-23T16:45:00Z",
-  "ret": null
+  "ret": -0.238,
+  "hit": true,
+  "px_due": 14.263
  },
  "NVDAUSDT|ema_stack_up|1798036200000": {
   "sym": "NVDAUSDT",
@@ -6515,7 +6519,9 @@
   "ts": "2026-12-23T14:54:02Z",
   "h": 8,
   "due": "2026-12-23T16:45:00Z",
-  "ret": null
+  "ret": -0.183,
+  "hit": false,
+  "px_due": 136.01
  },
  "PLTRUSDT|ema_stack_up|1798036200000": {
   "sym": "PLTRUSDT",
@@ -6526,7 +6532,9 @@
   "ts": "2026-12-23T14:54:52Z",
   "h": 8,
   "due": "2026-12-23T16:45:00Z",
-  "ret": null
+  "ret": 0.328,
+  "hit": true,
+  "px_due": 207.87
  },
  "PLTRUSDT|break_20h|1798036200000": {
   "sym": "PLTRUSDT",
@@ -6548,7 +6556,9 @@
   "ts": "2026-12-23T14:57:52Z",
   "h": 8,
   "due": "2026-12-23T16:45:00Z",
-  "ret": null
+  "ret": 0.91,
+  "hit": false,
+  "px_due": 0.00621
  },
  "CHZUSDT|oversold_bounce|1798037100000": {
   "sym": "CHZUSDT",
@@ -6625,6 +6635,17 @@
   "ts": "2026-12-23T16:34:48Z",
   "h": 8,
   "due": "2026-12-23T18:30:00Z",
+  "ret": null
+ },
+ "MSTUUSDT|oversold_bounce|1798043400000": {
+  "sym": "MSTUUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 4.723,
+  "ts": "2026-12-23T16:49:56Z",
+  "h": 8,
+  "due": "2026-12-23T18:45:00Z",
   "ret": null
  }
 }
