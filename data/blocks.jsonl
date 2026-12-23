@@ -5248,3 +5248,4 @@
 {"k": "OKBUSDT|2026-12-23T12", "ts": "2026-12-23T12:14:35Z", "sym": "OKBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.26，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "RIVERUSDT|2026-12-23T12", "ts": "2026-12-23T12:19:36Z", "sym": "RIVERUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 65, "block": "冷却期内"}
 {"k": "WLFIUSDT|2026-12-23T12", "ts": "2026-12-23T12:19:36Z", "sym": "WLFIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.65，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ASTERUSDT|2026-12-23T12", "ts": "2026-12-23T12:29:08Z", "sym": "ASTERUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 59, "block": "冷却期内"}
