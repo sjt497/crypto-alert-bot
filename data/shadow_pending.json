@@ -6595,7 +6595,9 @@
   "ts": "2026-12-23T15:30:24Z",
   "h": 8,
   "due": "2026-12-23T17:30:00Z",
-  "ret": null
+  "ret": 0.0,
+  "hit": false,
+  "px_due": 0.006182
  },
  "NBISUSDT|ema_stack_dn|1798038900000": {
   "sym": "NBISUSDT",
@@ -6606,7 +6608,9 @@
   "ts": "2026-12-23T15:36:46Z",
   "h": 8,
   "due": "2026-12-23T17:30:00Z",
-  "ret": null
+  "ret": 0.734,
+  "hit": false,
+  "px_due": 93.31
  },
  "CRMLUSDT|ema_stack_up|1798038900000": {
   "sym": "CRMLUSDT",
@@ -6617,7 +6621,9 @@
   "ts": "2026-12-23T15:37:13Z",
   "h": 8,
   "due": "2026-12-23T17:30:00Z",
-  "ret": null
+  "ret": 7.831,
+  "hit": true,
+  "px_due": 3.35
  },
  "MSTUUSDT|oversold_bounce|1798041600000": {
   "sym": "MSTUUSDT",
