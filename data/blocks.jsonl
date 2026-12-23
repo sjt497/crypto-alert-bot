@@ -5199,3 +5199,7 @@
 {"k": "MEMEUSDT|2026-12-23T10", "ts": "2026-12-23T10:07:51Z", "sym": "MEMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.5（基线 0.41，3.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "OPENAIUSDT|2026-12-23T10", "ts": "2026-12-23T10:07:51Z", "sym": "OPENAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 49% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "BMTUSDT|2026-12-23T10", "ts": "2026-12-23T10:07:51Z", "sym": "BMTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 92%（自身 30 日中位 98%，0.939× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "NVDAUSDT|2026-12-23T10", "ts": "2026-12-23T10:22:47Z", "sym": "NVDAUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 73, "block": "观望：现价进（离 15m 20MA +1.1%、前高 136.01 → 等不到回踩（回"}
+{"k": "DIAUSDT|2026-12-23T10", "ts": "2026-12-23T10:22:47Z", "sym": "DIAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：涨幅榜但派发期不追（清算 $127.73K）"}
+{"k": "EGLDUSDT|2026-12-23T10", "ts": "2026-12-23T10:22:47Z", "sym": "EGLDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.44，1.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CAPUSDT|2026-12-23T10", "ts": "2026-12-23T10:22:47Z", "sym": "CAPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 1.20，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

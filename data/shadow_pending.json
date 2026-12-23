@@ -6027,7 +6027,9 @@
   "ts": "2026-12-23T08:19:55Z",
   "h": 8,
   "due": "2026-12-23T10:15:00Z",
-  "ret": null
+  "ret": 1.107,
+  "hit": false,
+  "px_due": 0.02558
  },
  "MSTUUSDT|ema_stack_up|1798012800000": {
   "sym": "MSTUUSDT",
@@ -6038,7 +6040,9 @@
   "ts": "2026-12-23T08:20:13Z",
   "h": 8,
   "due": "2026-12-23T10:15:00Z",
-  "ret": null
+  "ret": -0.825,
+  "hit": false,
+  "px_due": 5.047
  },
  "CHZUSDT|oversold_bounce|1798012800000": {
   "sym": "CHZUSDT",
@@ -6049,7 +6053,9 @@
   "ts": "2026-12-23T08:20:38Z",
   "h": 8,
   "due": "2026-12-23T10:15:00Z",
-  "ret": null
+  "ret": -0.404,
+  "hit": false,
+  "px_due": 0.006406
  },
  "GALAUSDT|ema_stack_up|1798014600000": {
   "sym": "GALAUSDT",
@@ -6137,6 +6143,28 @@
   "ts": "2026-12-23T10:07:48Z",
   "h": 8,
   "due": "2026-12-23T12:00:00Z",
+  "ret": null
+ },
+ "MSTUUSDT|ema_stack_up|1798020000000": {
+  "sym": "MSTUUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 5.075,
+  "ts": "2026-12-23T10:22:04Z",
+  "h": 8,
+  "due": "2026-12-23T12:15:00Z",
+  "ret": null
+ },
+ "NVDAUSDT|break_20h|1798020000000": {
+  "sym": "NVDAUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 136.33,
+  "ts": "2026-12-23T10:22:11Z",
+  "h": 12,
+  "due": "2026-12-23T13:15:00Z",
   "ret": null
  }
 }
