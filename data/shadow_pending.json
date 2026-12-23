@@ -5856,7 +5856,9 @@
   "ts": "2026-12-23T05:37:32Z",
   "h": 8,
   "due": "2026-12-23T07:30:00Z",
-  "ret": null
+  "ret": -1.644,
+  "hit": false,
+  "px_due": 0.01436
  },
  "UPUSDT|ema_stack_dn|1798003800000": {
   "sym": "UPUSDT",
