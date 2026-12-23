@@ -5079,3 +5079,11 @@
 {"k": "AEONUSDT|2026-12-23T06", "ts": "2026-12-23T06:19:55Z", "sym": "AEONUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.45，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ALLOUSDT|2026-12-23T06", "ts": "2026-12-23T06:19:55Z", "sym": "ALLOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.31，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "OUSDT|2026-12-23T06", "ts": "2026-12-23T06:33:26Z", "sym": "OUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 92%，0.944× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "OUSDT|2026-12-23T07", "ts": "2026-12-23T07:01:14Z", "sym": "OUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 56, "block": "观望：不接刀（24h 跌 33%，结构位也会被砸穿）"}
+{"k": "MIRAUSDT|2026-12-23T07", "ts": "2026-12-23T07:01:14Z", "sym": "MIRAUSDT", "dir": "做多", "dir_raw": "做空", "fc": null, "wr": 58, "block": "冷却期内"}
+{"k": "BMTUSDT|2026-12-23T07", "ts": "2026-12-23T07:01:14Z", "sym": "BMTUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 52, "block": "胜率 52% < 该币门槛 55%"}
+{"k": "UPUSDT|2026-12-23T07", "ts": "2026-12-23T07:01:14Z", "sym": "UPUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 47, "block": "胜率 47% < 该币门槛 55%"}
+{"k": "GRASSUSDT|2026-12-23T07", "ts": "2026-12-23T07:01:14Z", "sym": "GRASSUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 53, "block": "胜率 53% < 该币门槛 55%"}
+{"k": "CHZUSDT|2026-12-23T07", "ts": "2026-12-23T07:01:14Z", "sym": "CHZUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 68, "block": "观望：现价进（前低 0.006523 → 等不到反抽（回归概率 45%），不挂第二腿，"}
+{"k": "HOMEUSDT|2026-12-23T07", "ts": "2026-12-23T07:01:14Z", "sym": "HOMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 77%（自身 30 日中位 98%，0.788× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "OPENAIUSDT|2026-12-23T07", "ts": "2026-12-23T07:01:14Z", "sym": "OPENAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 49% < 绝对地板 50%（做市商盘，不是庄盘）"}
