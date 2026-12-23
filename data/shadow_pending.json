@@ -5741,7 +5741,9 @@
   "ts": "2026-12-23T03:53:09Z",
   "h": 8,
   "due": "2026-12-23T05:45:00Z",
-  "ret": null
+  "ret": -0.117,
+  "hit": false,
+  "px_due": 0.02563
  },
  "GRASSUSDT|oversold_bounce|1797997500000": {
   "sym": "GRASSUSDT",
@@ -5840,6 +5842,28 @@
   "ts": "2026-12-23T05:37:32Z",
   "h": 8,
   "due": "2026-12-23T07:30:00Z",
+  "ret": null
+ },
+ "UPUSDT|ema_stack_dn|1798003800000": {
+  "sym": "UPUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.0391,
+  "ts": "2026-12-23T05:49:41Z",
+  "h": 8,
+  "due": "2026-12-23T07:45:00Z",
+  "ret": null
+ },
+ "KATUSDT|ema_stack_up|1798003800000": {
+  "sym": "KATUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.002376,
+  "ts": "2026-12-23T05:49:45Z",
+  "h": 8,
+  "due": "2026-12-23T07:45:00Z",
   "ret": null
  }
 }
