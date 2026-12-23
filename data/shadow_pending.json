@@ -6194,7 +6194,9 @@
   "ts": "2026-12-23T10:34:07Z",
   "h": 8,
   "due": "2026-12-23T12:30:00Z",
-  "ret": null
+  "ret": -1.803,
+  "hit": false,
+  "px_due": 0.000817
  },
  "CHZUSDT|ema_stack_dn|1798027200000": {
   "sym": "CHZUSDT",
@@ -6205,6 +6207,28 @@
   "ts": "2026-12-23T12:28:49Z",
   "h": 8,
   "due": "2026-12-23T14:15:00Z",
+  "ret": null
+ },
+ "CHZUSDT|oversold_bounce|1798029000000": {
+  "sym": "CHZUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.006302,
+  "ts": "2026-12-23T12:58:07Z",
+  "h": 8,
+  "due": "2026-12-23T14:45:00Z",
+  "ret": null
+ },
+ "GALAUSDT|oversold_bounce|1798029000000": {
+  "sym": "GALAUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.000817,
+  "ts": "2026-12-23T12:59:38Z",
+  "h": 8,
+  "due": "2026-12-23T14:45:00Z",
   "ret": null
  }
 }
