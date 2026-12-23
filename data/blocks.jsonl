@@ -5148,3 +5148,5 @@
 {"k": "BEUSDT|2026-12-23T08", "ts": "2026-12-23T08:07:48Z", "sym": "BEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.0（基线 3.17，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "UVXYUSDT|2026-12-23T08", "ts": "2026-12-23T08:22:12Z", "sym": "UVXYUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 53, "block": "冷却期内"}
 {"k": "STRKUSDT|2026-12-23T08", "ts": "2026-12-23T08:22:12Z", "sym": "STRKUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 53, "block": "冷却期内"}
+{"k": "SKYAIUSDT|2026-12-23T08", "ts": "2026-12-23T08:35:49Z", "sym": "SKYAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 74%（自身 30 日中位 92%，0.804× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "MEMEUSDT|2026-12-23T08", "ts": "2026-12-23T08:35:49Z", "sym": "MEMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.5（基线 0.41，3.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
