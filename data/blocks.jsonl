@@ -4963,3 +4963,7 @@
 {"k": "SKHYUSDT|2026-12-23T01", "ts": "2026-12-23T01:00:52Z", "sym": "SKHYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.2（基线 3.07，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "BEUSDT|2026-12-23T01", "ts": "2026-12-23T01:00:52Z", "sym": "BEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.8（基线 3.17，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "OPENAIUSDT|2026-12-23T01", "ts": "2026-12-23T01:00:52Z", "sym": "OPENAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 48% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "GRASSUSDT|2026-12-23T01", "ts": "2026-12-23T01:15:16Z", "sym": "GRASSUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 56, "block": "观望：放量砸盘但价格仍在 15m 20 均线上方，属多头洗盘"}
+{"k": "CHZUSDT|2026-12-23T01", "ts": "2026-12-23T01:15:16Z", "sym": "CHZUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 57, "block": "观望：费率 -0.194% 空头极度拥挤，做空易被轧空"}
+{"k": "KATUSDT|2026-12-23T01", "ts": "2026-12-23T01:15:16Z", "sym": "KATUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 51, "block": "冷却期内"}
+{"k": "BANKUSDT|2026-12-23T01", "ts": "2026-12-23T01:15:16Z", "sym": "BANKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 92%（自身 30 日中位 98%，0.946× < 0.95× —— 控盘相对下降，庄家在撤）"}
