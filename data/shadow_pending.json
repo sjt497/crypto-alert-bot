@@ -7239,7 +7239,9 @@
   "ts": "2026-12-24T14:47:39Z",
   "h": 8,
   "due": "2026-12-24T16:45:00Z",
-  "ret": null
+  "ret": -0.778,
+  "hit": true,
+  "px_due": 2.6638
  },
  "SOXLUSDT|ema_stack_up|1798123500000": {
   "sym": "SOXLUSDT",
@@ -7250,7 +7252,9 @@
   "ts": "2026-12-24T15:10:14Z",
   "h": 8,
   "due": "2026-12-24T17:00:00Z",
-  "ret": null
+  "ret": -1.479,
+  "hit": false,
+  "px_due": 39.97
  },
  "AMDUSDT|ema_stack_up|1798123500000": {
   "sym": "AMDUSDT",
@@ -7261,7 +7265,9 @@
   "ts": "2026-12-24T15:10:24Z",
   "h": 8,
   "due": "2026-12-24T17:00:00Z",
-  "ret": null
+  "ret": -0.75,
+  "hit": false,
+  "px_due": 488.21
  },
  "AMDUSDT|break_20h|1798123500000": {
   "sym": "AMDUSDT",
@@ -7283,7 +7289,9 @@
   "ts": "2026-12-24T15:10:46Z",
   "h": 8,
   "due": "2026-12-24T17:00:00Z",
-  "ret": null
+  "ret": -0.147,
+  "hit": false,
+  "px_due": 142.78
  },
  "NVDAUSDT|break_20h|1798123500000": {
   "sym": "NVDAUSDT",
@@ -7305,7 +7313,9 @@
   "ts": "2026-12-24T15:10:54Z",
   "h": 8,
   "due": "2026-12-24T17:00:00Z",
-  "ret": null
+  "ret": 0.628,
+  "hit": true,
+  "px_due": 0.01602
  },
  "COINUSDT|ema_stack_up|1798124400000": {
   "sym": "COINUSDT",
