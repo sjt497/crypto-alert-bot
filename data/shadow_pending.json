@@ -7002,7 +7002,9 @@
   "ts": "2026-12-24T12:31:44Z",
   "h": 8,
   "due": "2026-12-24T14:30:00Z",
-  "ret": null
+  "ret": -4.462,
+  "hit": true,
+  "px_due": 0.167
  },
  "MPUSDT|ema_stack_dn|1798115400000": {
   "sym": "MPUSDT",

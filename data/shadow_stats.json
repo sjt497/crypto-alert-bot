@@ -1,11 +1,11 @@
 {
  "by_factor": {
   "ema_stack_dn": {
-   "n": 157,
-   "hits": 58,
-   "ret_sum": 7.3061,
+   "n": 158,
+   "hits": 59,
+   "ret_sum": 2.8439,
    "long_n": 0,
-   "short_n": 157
+   "short_n": 158
   },
   "ema_stack_up": {
    "n": 153,
@@ -37,7 +37,7 @@
   }
  },
  "all": {
-  "n": 538,
-  "ret_sum": 56.5464
+  "n": 539,
+  "ret_sum": 52.0842
  }
 }
