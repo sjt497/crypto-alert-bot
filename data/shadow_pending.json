@@ -7284,5 +7284,27 @@
   "h": 8,
   "due": "2026-12-24T17:00:00Z",
   "ret": null
+ },
+ "COINUSDT|ema_stack_up|1798124400000": {
+  "sym": "COINUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 102.94,
+  "ts": "2026-12-24T15:28:08Z",
+  "h": 8,
+  "due": "2026-12-24T17:15:00Z",
+  "ret": null
+ },
+ "COINUSDT|break_20h|1798124400000": {
+  "sym": "COINUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 102.94,
+  "ts": "2026-12-24T15:28:08Z",
+  "h": 12,
+  "due": "2026-12-24T18:15:00Z",
+  "ret": null
  }
 }
