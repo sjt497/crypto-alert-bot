@@ -6846,7 +6846,9 @@
   "ts": "2026-12-24T06:22:53Z",
   "h": 8,
   "due": "2026-12-24T08:15:00Z",
-  "ret": null
+  "ret": 0.359,
+  "hit": false,
+  "px_due": 80.96
  },
  "MPUSDT|oversold_bounce|1798092000000": {
   "sym": "MPUSDT",
@@ -6857,7 +6859,9 @@
   "ts": "2026-12-24T06:22:57Z",
   "h": 8,
   "due": "2026-12-24T08:15:00Z",
-  "ret": null
+  "ret": -0.142,
+  "hit": false,
+  "px_due": 38.049
  },
  "MPUSDT|ema_stack_dn|1798096500000": {
   "sym": "MPUSDT",
@@ -6879,6 +6883,17 @@
   "ts": "2026-12-24T08:08:08Z",
   "h": 8,
   "due": "2026-12-24T10:00:00Z",
+  "ret": null
+ },
+ "MPUSDT|ema_stack_dn|1798099200000": {
+  "sym": "MPUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 38.016,
+  "ts": "2026-12-24T08:23:03Z",
+  "h": 8,
+  "due": "2026-12-24T10:15:00Z",
   "ret": null
  }
 }
