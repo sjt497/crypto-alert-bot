@@ -9839,26 +9839,6 @@
    "macro": -18.2
   }
  },
- "CYPHUSDT|1d": {
-  "sym": "CYPHUSDT",
-  "tf": "1d",
-  "dir": "看多",
-  "conf": 61,
-  "px": 11.8633,
-  "ts": "2026-12-23T21:31:07Z",
-  "due": "2026-12-24T21:31:07Z",
-  "cap": false,
-  "factors": {
-   "mom": 12.8,
-   "ma": 100.0,
-   "vol": 46.6,
-   "oi": -15.8,
-   "news": 0.0,
-   "btc": 36.7,
-   "fund": -0.0,
-   "macro": -20.9
-  }
- },
  "CYPHUSDT|3d": {
   "sym": "CYPHUSDT",
   "tf": "3d",
