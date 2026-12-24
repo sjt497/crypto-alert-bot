@@ -5741,3 +5741,5 @@
 {"k": "USARUSDT|2026-12-24T04", "ts": "2026-12-24T04:08:10Z", "sym": "USARUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 50% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "MONUSDT|2026-12-24T04", "ts": "2026-12-24T04:08:10Z", "sym": "MONUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.1（基线 1.26，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "UNIUSDT|2026-12-24T04", "ts": "2026-12-24T04:08:10Z", "sym": "UNIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.62，1.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CLUSDT|2026-12-24T04", "ts": "2026-12-24T04:22:43Z", "sym": "CLUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 59, "block": "观望：多空证据打平，等方向明朗"}
+{"k": "INITUSDT|2026-12-24T04", "ts": "2026-12-24T04:22:43Z", "sym": "INITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 4.1（基线 1.09，3.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
