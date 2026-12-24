@@ -7418,7 +7418,9 @@
   "ts": "2026-12-24T21:12:01Z",
   "h": 8,
   "due": "2026-12-24T23:00:00Z",
-  "ret": null
+  "ret": -1.176,
+  "hit": false,
+  "px_due": 0.01597
  },
  "BMTUSDT|ema_stack_up|1798146000000": {
   "sym": "BMTUSDT",
