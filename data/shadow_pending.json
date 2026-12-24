@@ -6716,7 +6716,9 @@
   "ts": "2026-12-23T23:41:29Z",
   "h": 8,
   "due": "2026-12-24T01:30:00Z",
-  "ret": null
+  "ret": 1.454,
+  "hit": false,
+  "px_due": 0.0935
  },
  "MPUSDT|oversold_bounce|1798069500000": {
   "sym": "MPUSDT",
