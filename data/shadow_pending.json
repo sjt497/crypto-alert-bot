@@ -6726,5 +6726,27 @@
   "h": 8,
   "due": "2026-12-24T02:00:00Z",
   "ret": null
+ },
+ "CRMLUSDT|oversold_bounce|1798070400000": {
+  "sym": "CRMLUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 2.7323,
+  "ts": "2026-12-24T00:21:46Z",
+  "h": 8,
+  "due": "2026-12-24T02:15:00Z",
+  "ret": null
+ },
+ "MPUSDT|oversold_bounce|1798070400000": {
+  "sym": "MPUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 38.814,
+  "ts": "2026-12-24T00:21:53Z",
+  "h": 8,
+  "due": "2026-12-24T02:15:00Z",
+  "ret": null
  }
 }
