@@ -5688,3 +5688,8 @@
 {"k": "KATUSDT|2026-12-24T01", "ts": "2026-12-24T01:13:09Z", "sym": "KATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.1（基线 0.61，3.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "STRNUSDT|2026-12-24T01", "ts": "2026-12-24T01:13:09Z", "sym": "STRNUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.92，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "CCUSDT|2026-12-24T01", "ts": "2026-12-24T01:13:09Z", "sym": "CCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.56，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "INITUSDT|2026-12-24T01", "ts": "2026-12-24T01:27:50Z", "sym": "INITUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 40, "block": "冷却期内"}
+{"k": "UNITREEUSDT|2026-12-24T01", "ts": "2026-12-24T01:27:50Z", "sym": "UNITREEUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 64, "block": "冷却期内"}
+{"k": "CLUSDT|2026-12-24T01", "ts": "2026-12-24T01:27:50Z", "sym": "CLUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 54, "block": "观望：多空证据打平，等方向明朗"}
+{"k": "SKYAIUSDT|2026-12-24T01", "ts": "2026-12-24T01:27:50Z", "sym": "SKYAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 77%（自身 30 日中位 92%，0.844× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "MMTUSDT|2026-12-24T01", "ts": "2026-12-24T01:27:50Z", "sym": "MMTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 1.27，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

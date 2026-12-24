@@ -6703,7 +6703,9 @@
   "ts": "2026-12-23T22:23:07Z",
   "h": 12,
   "due": "2026-12-24T01:15:00Z",
-  "ret": null
+  "ret": -1.164,
+  "hit": false,
+  "px_due": 4.926
  },
  "SKYAIUSDT|ema_stack_dn|1798067700000": {
   "sym": "SKYAIUSDT",
