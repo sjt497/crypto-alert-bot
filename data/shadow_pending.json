@@ -6895,5 +6895,27 @@
   "h": 8,
   "due": "2026-12-24T10:15:00Z",
   "ret": null
+ },
+ "MPUSDT|ema_stack_dn|1798101900000": {
+  "sym": "MPUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 37.966,
+  "ts": "2026-12-24T09:01:29Z",
+  "h": 8,
+  "due": "2026-12-24T11:00:00Z",
+  "ret": null
+ },
+ "CRMLUSDT|ema_stack_dn|1798101900000": {
+  "sym": "CRMLUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 2.7974,
+  "ts": "2026-12-24T09:01:41Z",
+  "h": 8,
+  "due": "2026-12-24T11:00:00Z",
+  "ret": null
  }
 }
