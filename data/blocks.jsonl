@@ -5939,3 +5939,7 @@
 {"k": "USARUSDT|2026-12-24T12", "ts": "2026-12-24T12:05:10Z", "sym": "USARUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 49% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "DIAUSDT|2026-12-24T12", "ts": "2026-12-24T12:05:10Z", "sym": "DIAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 86%（自身 30 日中位 100%，0.856× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "OKBUSDT|2026-12-24T12", "ts": "2026-12-24T12:05:10Z", "sym": "OKBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.26，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MPUSDT|2026-12-24T12", "ts": "2026-12-24T12:17:50Z", "sym": "MPUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 70, "block": "冷却期内"}
+{"k": "GPROUSDT|2026-12-24T12", "ts": "2026-12-24T12:17:50Z", "sym": "GPROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 100%，0.867× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "ZECUSDT|2026-12-24T12", "ts": "2026-12-24T12:17:50Z", "sym": "ZECUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.4（基线 1.76，1.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "PIUSDT|2026-12-24T12", "ts": "2026-12-24T12:17:50Z", "sym": "PIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.91，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
