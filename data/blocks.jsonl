@@ -5674,3 +5674,6 @@
 {"k": "STRKUSDT|2026-12-24T00", "ts": "2026-12-24T00:22:18Z", "sym": "STRKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9（基线 1.62，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "KATUSDT|2026-12-24T00", "ts": "2026-12-24T00:22:18Z", "sym": "KATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.1（基线 0.61，3.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "EGLDUSDT|2026-12-24T00", "ts": "2026-12-24T00:22:18Z", "sym": "EGLDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.44，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "INITUSDT|2026-12-24T00", "ts": "2026-12-24T00:59:01Z", "sym": "INITUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 65, "block": "观望：费率 -0.362% 空头极度拥挤，做空易被轧空"}
+{"k": "CCUSDT|2026-12-24T00", "ts": "2026-12-24T00:59:01Z", "sym": "CCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.56，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "RESOLVUSDT|2026-12-24T00", "ts": "2026-12-24T00:59:01Z", "sym": "RESOLVUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.3（基线 0.56，2.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
