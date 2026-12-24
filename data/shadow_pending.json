@@ -7080,7 +7080,9 @@
   "ts": "2026-12-24T14:45:29Z",
   "h": 8,
   "due": "2026-12-24T16:45:00Z",
-  "ret": null
+  "ret": -3.412,
+  "hit": false,
+  "px_due": 15.429
  },
  "SNXXUSDT|break_20h|1798122600000": {
   "sym": "SNXXUSDT",
@@ -7102,7 +7104,9 @@
   "ts": "2026-12-24T14:45:58Z",
   "h": 8,
   "due": "2026-12-24T16:45:00Z",
-  "ret": null
+  "ret": -0.041,
+  "hit": false,
+  "px_due": 96.62
  },
  "SOXLUSDT|ema_stack_up|1798122600000": {
   "sym": "SOXLUSDT",
@@ -7113,7 +7117,9 @@
   "ts": "2026-12-24T14:46:10Z",
   "h": 8,
   "due": "2026-12-24T16:45:00Z",
-  "ret": null
+  "ret": -0.625,
+  "hit": false,
+  "px_due": 39.77
  },
  "NVDAUSDT|ema_stack_up|1798122600000": {
   "sym": "NVDAUSDT",
@@ -7124,7 +7130,9 @@
   "ts": "2026-12-24T14:46:30Z",
   "h": 8,
   "due": "2026-12-24T16:45:00Z",
-  "ret": null
+  "ret": 0.239,
+  "hit": true,
+  "px_due": 142.61
  },
  "NVDAUSDT|break_20h|1798122600000": {
   "sym": "NVDAUSDT",
@@ -7146,7 +7154,9 @@
   "ts": "2026-12-24T14:46:34Z",
   "h": 8,
   "due": "2026-12-24T16:45:00Z",
-  "ret": null
+  "ret": -1.077,
+  "hit": false,
+  "px_due": 770.05
  },
  "MUUSDT|break_20h|1798122600000": {
   "sym": "MUUSDT",
@@ -7168,7 +7178,9 @@
   "ts": "2026-12-24T14:46:42Z",
   "h": 8,
   "due": "2026-12-24T16:45:00Z",
-  "ret": null
+  "ret": 0.146,
+  "hit": false,
+  "px_due": 54.9
  },
  "TQQQUSDT|break_20h|1798122600000": {
   "sym": "TQQQUSDT",
@@ -7190,7 +7202,9 @@
   "ts": "2026-12-24T14:46:57Z",
   "h": 8,
   "due": "2026-12-24T16:45:00Z",
-  "ret": null
+  "ret": -0.511,
+  "hit": false,
+  "px_due": 40.86
  },
  "DRAMUSDT|break_20h|1798122600000": {
   "sym": "DRAMUSDT",
@@ -7212,7 +7226,9 @@
   "ts": "2026-12-24T14:47:35Z",
   "h": 8,
   "due": "2026-12-24T16:45:00Z",
-  "ret": null
+  "ret": 0.198,
+  "hit": false,
+  "px_due": 80.86
  },
  "CRMLUSDT|ema_stack_dn|1798122600000": {
   "sym": "CRMLUSDT",
