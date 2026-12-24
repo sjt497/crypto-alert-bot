@@ -7326,7 +7326,9 @@
   "ts": "2026-12-24T15:28:08Z",
   "h": 8,
   "due": "2026-12-24T17:15:00Z",
-  "ret": null
+  "ret": -0.68,
+  "hit": false,
+  "px_due": 102.24
  },
  "COINUSDT|break_20h|1798124400000": {
   "sym": "COINUSDT",
