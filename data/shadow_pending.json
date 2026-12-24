@@ -7288,7 +7288,9 @@
   "ts": "2026-12-24T15:10:24Z",
   "h": 12,
   "due": "2026-12-24T18:00:00Z",
-  "ret": null
+  "ret": -1.956,
+  "hit": false,
+  "px_due": 482.28
  },
  "NVDAUSDT|ema_stack_up|1798123500000": {
   "sym": "NVDAUSDT",
@@ -7312,7 +7314,9 @@
   "ts": "2026-12-24T15:10:46Z",
   "h": 12,
   "due": "2026-12-24T18:00:00Z",
-  "ret": null
+  "ret": -0.944,
+  "hit": false,
+  "px_due": 141.64
  },
  "BMTUSDT|oversold_bounce|1798123500000": {
   "sym": "BMTUSDT",
@@ -7363,5 +7367,16 @@
   "ret": 0.029,
   "hit": false,
   "px_due": 101.84
+ },
+ "CLUSDT|ema_stack_dn|1798134300000": {
+  "sym": "CLUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 80.57,
+  "ts": "2026-12-24T18:13:28Z",
+  "h": 8,
+  "due": "2026-12-24T20:00:00Z",
+  "ret": null
  }
 }
