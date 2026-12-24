@@ -6794,7 +6794,9 @@
   "ts": "2026-12-24T04:56:11Z",
   "h": 8,
   "due": "2026-12-24T06:45:00Z",
-  "ret": null
+  "ret": 0.0,
+  "hit": false,
+  "px_due": 80.87
  },
  "CRMLUSDT|ema_stack_dn|1798087500000": {
   "sym": "CRMLUSDT",
@@ -6805,7 +6807,9 @@
   "ts": "2026-12-24T05:09:54Z",
   "h": 8,
   "due": "2026-12-24T07:00:00Z",
-  "ret": null
+  "ret": 0.178,
+  "hit": false,
+  "px_due": 2.8153
  },
  "CLUSDT|ema_stack_dn|1798087500000": {
   "sym": "CLUSDT",
@@ -6816,7 +6820,9 @@
   "ts": "2026-12-24T05:10:08Z",
   "h": 8,
   "due": "2026-12-24T07:00:00Z",
-  "ret": null
+  "ret": -0.124,
+  "hit": false,
+  "px_due": 80.76
  },
  "CLUSDT|ema_stack_dn|1798091100000": {
   "sym": "CLUSDT",
