@@ -6294,3 +6294,4 @@
 {"k": "PUMPUSDT|2026-12-24T23", "ts": "2026-12-24T23:14:43Z", "sym": "PUMPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
 {"k": "ENAUSDT|2026-12-24T23", "ts": "2026-12-24T23:24:47Z", "sym": "ENAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
 {"k": "MSTUUSDT|2026-12-24T23", "ts": "2026-12-24T23:46:34Z", "sym": "MSTUUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 84, "block": "冷却期内"}
+{"k": "SKYAIUSDT|2026-12-24T23", "ts": "2026-12-24T23:55:33Z", "sym": "SKYAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 85%（自身 30 日中位 92%，0.927× < 0.95× —— 控盘相对下降，庄家在撤）"}
