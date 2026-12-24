@@ -5319,26 +5319,6 @@
    "macro": -8.1
   }
  },
- "CRVUSDT|1w": {
-  "sym": "CRVUSDT",
-  "tf": "1w",
-  "dir": "震荡",
-  "conf": 26,
-  "px": 0.1306,
-  "ts": "2026-12-17T15:54:27Z",
-  "due": "2026-12-24T15:54:27Z",
-  "cap": false,
-  "factors": {
-   "mom": -26.5,
-   "ma": 0.0,
-   "vol": -4.6,
-   "oi": -45.7,
-   "news": 0.0,
-   "btc": 60.2,
-   "fund": -4.0,
-   "macro": -8.1
-  }
- },
  "CRVUSDT|1M": {
   "sym": "CRVUSDT",
   "tf": "1M",
@@ -5416,26 +5396,6 @@
    "news": 0.0,
    "btc": 60.2,
    "fund": -4.0,
-   "macro": -8.1
-  }
- },
- "HBARUSDT|1w": {
-  "sym": "HBARUSDT",
-  "tf": "1w",
-  "dir": "震荡",
-  "conf": 27,
-  "px": 0.04692,
-  "ts": "2026-12-17T15:55:38Z",
-  "due": "2026-12-24T15:55:38Z",
-  "cap": false,
-  "factors": {
-   "mom": -53.0,
-   "ma": 0.0,
-   "vol": -1.2,
-   "oi": 0.6,
-   "news": 0.0,
-   "btc": 60.2,
-   "fund": 0.7,
    "macro": -8.1
   }
  },
@@ -5519,26 +5479,6 @@
    "macro": -8.1
   }
  },
- "ICPUSDT|1w": {
-  "sym": "ICPUSDT",
-  "tf": "1w",
-  "dir": "震荡",
-  "conf": 29,
-  "px": 1.462,
-  "ts": "2026-12-17T15:55:45Z",
-  "due": "2026-12-24T15:55:45Z",
-  "cap": false,
-  "factors": {
-   "mom": -49.7,
-   "ma": 0.0,
-   "vol": -15.2,
-   "oi": 6.8,
-   "news": 0.0,
-   "btc": 60.2,
-   "fund": -1.8,
-   "macro": -8.1
-  }
- },
  "ICPUSDT|1M": {
   "sym": "ICPUSDT",
   "tf": "1M",
@@ -5616,26 +5556,6 @@
    "news": 0.0,
    "btc": 60.2,
    "fund": -1.8,
-   "macro": -8.1
-  }
- },
- "VIRTUALUSDT|1w": {
-  "sym": "VIRTUALUSDT",
-  "tf": "1w",
-  "dir": "看空",
-  "conf": 62,
-  "px": 0.2704,
-  "ts": "2026-12-17T15:57:07Z",
-  "due": "2026-12-24T15:57:07Z",
-  "cap": false,
-  "factors": {
-   "mom": -52.6,
-   "ma": -100.0,
-   "vol": -56.1,
-   "oi": -9.0,
-   "news": 18.0,
-   "btc": 60.2,
-   "fund": -2.0,
    "macro": -8.1
   }
  },
@@ -5719,26 +5639,6 @@
    "macro": -8.1
   }
  },
- "SHIBUSDT|1w": {
-  "sym": "SHIBUSDT",
-  "tf": "1w",
-  "dir": "震荡",
-  "conf": 31,
-  "px": 3.217e-06,
-  "ts": "2026-12-17T15:57:21Z",
-  "due": "2026-12-24T15:57:21Z",
-  "cap": false,
-  "factors": {
-   "mom": -38.7,
-   "ma": 0.0,
-   "vol": 27.5,
-   "oi": -19.2,
-   "news": 0.0,
-   "btc": 60.2,
-   "fund": -3.2,
-   "macro": -8.1
-  }
- },
  "SHIBUSDT|1M": {
   "sym": "SHIBUSDT",
   "tf": "1M",
@@ -5816,26 +5716,6 @@
    "news": 0.0,
    "btc": 60.2,
    "fund": -3.2,
-   "macro": -8.1
-  }
- },
- "CHIPUSDT|1w": {
-  "sym": "CHIPUSDT",
-  "tf": "1w",
-  "dir": "震荡",
-  "conf": 34,
-  "px": 0.01716,
-  "ts": "2026-12-17T15:57:27Z",
-  "due": "2026-12-24T15:57:27Z",
-  "cap": false,
-  "factors": {
-   "mom": -37.9,
-   "ma": 0.0,
-   "vol": 15.5,
-   "oi": -43.2,
-   "news": 18.0,
-   "btc": 60.2,
-   "fund": -2.0,
    "macro": -8.1
   }
  },
@@ -5919,26 +5799,6 @@
    "macro": -8.1
   }
  },
- "NEARUSDT|1w": {
-  "sym": "NEARUSDT",
-  "tf": "1w",
-  "dir": "震荡",
-  "conf": 39,
-  "px": 2.3143,
-  "ts": "2026-12-17T15:58:35Z",
-  "due": "2026-12-24T15:58:35Z",
-  "cap": false,
-  "factors": {
-   "mom": -37.3,
-   "ma": 0.0,
-   "vol": -59.9,
-   "oi": -10.0,
-   "news": 18.0,
-   "btc": 60.2,
-   "fund": 0.8,
-   "macro": -8.1
-  }
- },
  "NEARUSDT|1M": {
   "sym": "NEARUSDT",
   "tf": "1M",
@@ -6016,26 +5876,6 @@
    "news": 18.0,
    "btc": 60.2,
    "fund": 0.8,
-   "macro": -8.1
-  }
- },
- "AAVEUSDT|1w": {
-  "sym": "AAVEUSDT",
-  "tf": "1w",
-  "dir": "看空",
-  "conf": 59,
-  "px": 92.88,
-  "ts": "2026-12-17T15:58:43Z",
-  "due": "2026-12-24T15:58:43Z",
-  "cap": false,
-  "factors": {
-   "mom": -47.9,
-   "ma": -60.0,
-   "vol": -59.9,
-   "oi": -60.2,
-   "news": 0.0,
-   "btc": 60.2,
-   "fund": -2.9,
    "macro": -8.1
   }
  },

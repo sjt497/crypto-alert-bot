@@ -7067,7 +7067,9 @@
   "ts": "2026-12-24T14:18:15Z",
   "h": 8,
   "due": "2026-12-24T16:15:00Z",
-  "ret": null
+  "ret": 0.633,
+  "hit": false,
+  "px_due": 81.08
  },
  "SNXXUSDT|ema_stack_up|1798122600000": {
   "sym": "SNXXUSDT",
