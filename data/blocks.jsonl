@@ -6188,3 +6188,4 @@
 {"k": "SKHYUSDT|2026-12-24T17", "ts": "2026-12-24T17:12:46Z", "sym": "SKHYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
 {"k": "BTWUSDT|2026-12-24T17", "ts": "2026-12-24T17:24:39Z", "sym": "BTWUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.3（基线 0.34，3.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "CHIPUSDT|2026-12-24T17", "ts": "2026-12-24T17:43:08Z", "sym": "CHIPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.51，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "USARUSDT|2026-12-24T17", "ts": "2026-12-24T17:48:48Z", "sym": "USARUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.5（基线 0.53，4.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

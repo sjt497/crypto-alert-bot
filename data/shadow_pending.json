@@ -7093,7 +7093,9 @@
   "ts": "2026-12-24T14:45:29Z",
   "h": 12,
   "due": "2026-12-24T17:45:00Z",
-  "ret": null
+  "ret": -5.377,
+  "hit": false,
+  "px_due": 15.115
  },
  "NBISUSDT|ema_stack_up|1798122600000": {
   "sym": "NBISUSDT",
@@ -7143,7 +7145,9 @@
   "ts": "2026-12-24T14:46:30Z",
   "h": 12,
   "due": "2026-12-24T17:45:00Z",
-  "ret": null
+  "ret": -0.443,
+  "hit": false,
+  "px_due": 141.64
  },
  "MUUSDT|ema_stack_up|1798122600000": {
   "sym": "MUUSDT",
@@ -7167,7 +7171,9 @@
   "ts": "2026-12-24T14:46:34Z",
   "h": 12,
   "due": "2026-12-24T17:45:00Z",
-  "ret": null
+  "ret": -1.535,
+  "hit": false,
+  "px_due": 766.48
  },
  "TQQQUSDT|ema_stack_up|1798122600000": {
   "sym": "TQQQUSDT",
@@ -7191,7 +7197,9 @@
   "ts": "2026-12-24T14:46:42Z",
   "h": 12,
   "due": "2026-12-24T17:45:00Z",
-  "ret": null
+  "ret": -0.565,
+  "hit": false,
+  "px_due": 54.51
  },
  "DRAMUSDT|ema_stack_up|1798122600000": {
   "sym": "DRAMUSDT",
@@ -7215,7 +7223,9 @@
   "ts": "2026-12-24T14:46:57Z",
   "h": 12,
   "due": "2026-12-24T17:45:00Z",
-  "ret": null
+  "ret": -1.071,
+  "hit": false,
+  "px_due": 40.63
  },
  "CLUSDT|ema_stack_dn|1798122600000": {
   "sym": "CLUSDT",
