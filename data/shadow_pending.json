@@ -6781,7 +6781,9 @@
   "ts": "2026-12-24T04:22:33Z",
   "h": 8,
   "due": "2026-12-24T06:15:00Z",
-  "ret": null
+  "ret": -0.432,
+  "hit": true,
+  "px_due": 80.7
  },
  "CLUSDT|ema_stack_dn|1798086600000": {
   "sym": "CLUSDT",
@@ -6825,6 +6827,28 @@
   "ts": "2026-12-24T06:08:14Z",
   "h": 8,
   "due": "2026-12-24T08:00:00Z",
+  "ret": null
+ },
+ "CLUSDT|ema_stack_dn|1798092000000": {
+  "sym": "CLUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 80.67,
+  "ts": "2026-12-24T06:22:53Z",
+  "h": 8,
+  "due": "2026-12-24T08:15:00Z",
+  "ret": null
+ },
+ "MPUSDT|oversold_bounce|1798092000000": {
+  "sym": "MPUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 38.103,
+  "ts": "2026-12-24T06:22:57Z",
+  "h": 8,
+  "due": "2026-12-24T08:15:00Z",
   "ret": null
  }
 }
