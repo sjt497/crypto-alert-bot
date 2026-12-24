@@ -6898,7 +6898,9 @@
   "ts": "2026-12-24T08:23:03Z",
   "h": 8,
   "due": "2026-12-24T10:15:00Z",
-  "ret": null
+  "ret": 0.429,
+  "hit": false,
+  "px_due": 38.179
  },
  "MPUSDT|ema_stack_dn|1798101900000": {
   "sym": "MPUSDT",
@@ -6931,6 +6933,17 @@
   "ts": "2026-12-24T10:10:13Z",
   "h": 8,
   "due": "2026-12-24T12:00:00Z",
+  "ret": null
+ },
+ "CRMLUSDT|oversold_bounce|1798106400000": {
+  "sym": "CRMLUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 2.7516,
+  "ts": "2026-12-24T10:26:01Z",
+  "h": 8,
+  "due": "2026-12-24T12:15:00Z",
   "ret": null
  }
 }
