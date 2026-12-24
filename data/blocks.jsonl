@@ -6081,3 +6081,6 @@
 {"k": "LDOUSDT|2026-12-24T15", "ts": "2026-12-24T15:42:00Z", "sym": "LDOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
 {"k": "APRUSDT|2026-12-24T15", "ts": "2026-12-24T15:42:00Z", "sym": "APRUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
 {"k": "LINKUSDT|2026-12-24T15", "ts": "2026-12-24T15:42:00Z", "sym": "LINKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.82，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "UPUSDT|2026-12-24T15", "ts": "2026-12-24T15:51:34Z", "sym": "UPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4（基线 0.27，5.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ETCUSDT|2026-12-24T15", "ts": "2026-12-24T15:51:34Z", "sym": "ETCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "ICPUSDT|2026-12-24T15", "ts": "2026-12-24T15:51:34Z", "sym": "ICPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
