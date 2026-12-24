@@ -11259,66 +11259,6 @@
    "macro": -20.4
   }
  },
- "CRMLUSDT|1h": {
-  "sym": "CRMLUSDT",
-  "tf": "1h",
-  "dir": "震荡",
-  "conf": 47,
-  "px": 2.8004,
-  "ts": "2026-12-24T02:30:44Z",
-  "due": "2026-12-24T03:30:47Z",
-  "cap": false,
-  "factors": {
-   "mom": -39.2,
-   "ma": 0.0,
-   "vol": -15.9,
-   "oi": 3.0,
-   "news": 0.0,
-   "btc": 28.2,
-   "fund": -0.0,
-   "macro": -20.2
-  }
- },
- "CLUSDT|1h": {
-  "sym": "CLUSDT",
-  "tf": "1h",
-  "dir": "震荡",
-  "conf": 46,
-  "px": 81.4,
-  "ts": "2026-12-24T02:32:13Z",
-  "due": "2026-12-24T03:32:16Z",
-  "cap": false,
-  "factors": {
-   "mom": 10.1,
-   "ma": 0.0,
-   "vol": -17.6,
-   "oi": -38.4,
-   "news": 0.0,
-   "btc": 28.2,
-   "fund": -0.0,
-   "macro": -20.2
-  }
- },
- "INITUSDT|15m": {
-  "sym": "INITUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 57,
-  "px": 0.20733,
-  "ts": "2026-12-24T03:07:55Z",
-  "due": "2026-12-24T03:22:54Z",
-  "cap": false,
-  "factors": {
-   "mom": -60.4,
-   "ma": -0.5,
-   "vol": -5.2,
-   "oi": 11.7,
-   "news": -70.0,
-   "btc": 26.5,
-   "fund": 70.0,
-   "macro": -20.1
-  }
- },
  "INITUSDT|1h": {
   "sym": "INITUSDT",
   "tf": "1h",
@@ -11437,6 +11377,66 @@
    "btc": 26.5,
    "fund": -0.0,
    "macro": -20.1
+  }
+ },
+ "INITUSDT|15m": {
+  "sym": "INITUSDT",
+  "tf": "15m",
+  "dir": "看空",
+  "conf": 63,
+  "px": 0.20512,
+  "ts": "2026-12-24T03:37:17Z",
+  "due": "2026-12-24T03:52:15Z",
+  "cap": false,
+  "factors": {
+   "mom": -52.7,
+   "ma": -9.2,
+   "vol": -39.6,
+   "oi": 12.4,
+   "news": -70.0,
+   "btc": 26.5,
+   "fund": 70.0,
+   "macro": -20.0
+  }
+ },
+ "CRMLUSDT|1h": {
+  "sym": "CRMLUSDT",
+  "tf": "1h",
+  "dir": "震荡",
+  "conf": 47,
+  "px": 2.8116,
+  "ts": "2026-12-24T03:37:39Z",
+  "due": "2026-12-24T04:37:42Z",
+  "cap": false,
+  "factors": {
+   "mom": -39.0,
+   "ma": 0.0,
+   "vol": -17.2,
+   "oi": 9.5,
+   "news": 0.0,
+   "btc": 26.5,
+   "fund": -0.0,
+   "macro": -20.0
+  }
+ },
+ "CLUSDT|1h": {
+  "sym": "CLUSDT",
+  "tf": "1h",
+  "dir": "震荡",
+  "conf": 47,
+  "px": 81.27,
+  "ts": "2026-12-24T03:37:55Z",
+  "due": "2026-12-24T04:37:58Z",
+  "cap": false,
+  "factors": {
+   "mom": -4.6,
+   "ma": 0.0,
+   "vol": -17.3,
+   "oi": -40.4,
+   "news": 0.0,
+   "btc": 26.5,
+   "fund": -0.0,
+   "macro": -20.0
   }
  }
 }
