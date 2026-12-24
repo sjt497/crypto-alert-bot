@@ -9939,26 +9939,6 @@
    "macro": -5.4
   }
  },
- "KATUSDT|1d": {
-  "sym": "KATUSDT",
-  "tf": "1d",
-  "dir": "震荡",
-  "conf": 46,
-  "px": 0.002292,
-  "ts": "2026-12-23T01:00:36Z",
-  "due": "2026-12-24T01:00:36Z",
-  "cap": false,
-  "factors": {
-   "mom": -2.8,
-   "ma": 0.0,
-   "vol": 28.4,
-   "oi": 17.6,
-   "news": 0.0,
-   "btc": 23.6,
-   "fund": -0.5,
-   "macro": -5.4
-  }
- },
  "CHZUSDT|1d": {
   "sym": "CHZUSDT",
   "tf": "1d",
@@ -11317,26 +11297,6 @@
    "btc": -11.4,
    "fund": 70.0,
    "macro": -20.6
-  }
- },
- "CRMLUSDT|1h": {
-  "sym": "CRMLUSDT",
-  "tf": "1h",
-  "dir": "震荡",
-  "conf": 51,
-  "px": 2.7301,
-  "ts": "2026-12-24T00:10:23Z",
-  "due": "2026-12-24T01:10:26Z",
-  "cap": false,
-  "factors": {
-   "mom": -22.4,
-   "ma": 0.0,
-   "vol": -11.3,
-   "oi": 3.2,
-   "news": 0.0,
-   "btc": -20.6,
-   "fund": -0.0,
-   "macro": -20.5
   }
  },
  "CRMLUSDT|4h": {
