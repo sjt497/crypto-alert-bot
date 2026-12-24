@@ -6922,7 +6922,9 @@
   "ts": "2026-12-24T09:01:41Z",
   "h": 8,
   "due": "2026-12-24T11:00:00Z",
-  "ret": null
+  "ret": -1.341,
+  "hit": true,
+  "px_due": 2.7599
  },
  "CRMLUSDT|ema_stack_dn|1798105500000": {
   "sym": "CRMLUSDT",
