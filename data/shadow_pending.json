@@ -7015,7 +7015,9 @@
   "ts": "2026-12-24T12:55:45Z",
   "h": 8,
   "due": "2026-12-24T14:45:00Z",
-  "ret": null
+  "ret": -0.374,
+  "hit": true,
+  "px_due": 37.812
  },
  "CRMLUSDT|oversold_bounce|1798115400000": {
   "sym": "CRMLUSDT",
@@ -7026,7 +7028,9 @@
   "ts": "2026-12-24T12:57:09Z",
   "h": 8,
   "due": "2026-12-24T14:45:00Z",
-  "ret": null
+  "ret": 2.591,
+  "hit": true,
+  "px_due": 2.74
  },
  "CLUSDT|ema_stack_dn|1798119000000": {
   "sym": "CLUSDT",
