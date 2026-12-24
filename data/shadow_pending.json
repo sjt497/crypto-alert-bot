@@ -7408,5 +7408,16 @@
   "ret": 0.025,
   "hit": false,
   "px_due": 80.73
+ },
+ "BMTUSDT|ema_stack_up|1798145100000": {
+  "sym": "BMTUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.01616,
+  "ts": "2026-12-24T21:12:01Z",
+  "h": 8,
+  "due": "2026-12-24T23:00:00Z",
+  "ret": null
  }
 }

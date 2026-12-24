@@ -6233,3 +6233,9 @@
 {"k": "DIAUSDT|2026-12-24T20", "ts": "2026-12-24T20:02:51Z", "sym": "DIAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 92%（自身 30 日中位 100%，0.916× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "CBRSUSDT|2026-12-24T20", "ts": "2026-12-24T20:02:51Z", "sym": "CBRSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 1.82，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "SKYAIUSDT|2026-12-24T20", "ts": "2026-12-24T20:02:51Z", "sym": "SKYAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 83%（自身 30 日中位 92%，0.901× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "CAPUSDT|2026-12-24T21", "ts": "2026-12-24T21:12:09Z", "sym": "CAPUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 74, "block": "观望：放量砸盘但价格仍在 15m 20 均线上方，属多头洗盘"}
+{"k": "BMTUSDT|2026-12-24T21", "ts": "2026-12-24T21:12:09Z", "sym": "BMTUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 44, "block": "胜率 44% < 该币门槛 55%"}
+{"k": "CLUSDT|2026-12-24T21", "ts": "2026-12-24T21:12:09Z", "sym": "CLUSDT", "dir": "做空", "dir_raw": "观望", "fc": null, "wr": 49, "block": "胜率 49% < 该币门槛 55%"}
+{"k": "SKYAIUSDT|2026-12-24T21", "ts": "2026-12-24T21:12:09Z", "sym": "SKYAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 83%（自身 30 日中位 92%，0.906× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "GPROUSDT|2026-12-24T21", "ts": "2026-12-24T21:12:09Z", "sym": "GPROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 90%（自身 30 日中位 100%，0.899× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "DIAUSDT|2026-12-24T21", "ts": "2026-12-24T21:12:09Z", "sym": "DIAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 91%（自身 30 日中位 100%，0.908× < 0.95× —— 控盘相对下降，庄家在撤）"}
