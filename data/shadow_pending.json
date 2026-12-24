@@ -6758,5 +6758,16 @@
   "ret": -1.688,
   "hit": false,
   "px_due": 38.159
+ },
+ "MPUSDT|oversold_bounce|1798083000000": {
+  "sym": "MPUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 38.193,
+  "ts": "2026-12-24T03:52:26Z",
+  "h": 8,
+  "due": "2026-12-24T05:45:00Z",
+  "ret": null
  }
 }
