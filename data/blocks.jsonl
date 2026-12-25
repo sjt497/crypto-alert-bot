@@ -6522,3 +6522,7 @@
 {"k": "LITUSDT|2026-12-25T10", "ts": "2026-12-25T10:08:40Z", "sym": "LITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.15，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "INJUSDT|2026-12-25T10", "ts": "2026-12-25T10:08:40Z", "sym": "INJUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.85，0.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "SUIUSDT|2026-12-25T10", "ts": "2026-12-25T10:08:40Z", "sym": "SUIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 1.19，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ZECUSDT|2026-12-25T10", "ts": "2026-12-25T10:23:40Z", "sym": "ZECUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 74, "block": "冷却期内"}
+{"k": "DOGEUSDT|2026-12-25T10", "ts": "2026-12-25T10:23:40Z", "sym": "DOGEUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 73, "block": "冷却期内"}
+{"k": "ORDIUSDT|2026-12-25T10", "ts": "2026-12-25T10:23:40Z", "sym": "ORDIUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 70, "block": "冷却期内"}
+{"k": "BTWUSDT|2026-12-25T10", "ts": "2026-12-25T10:23:40Z", "sym": "BTWUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 19% < 绝对地板 50%（做市商盘，不是庄盘）"}
