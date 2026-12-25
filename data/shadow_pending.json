@@ -7732,5 +7732,16 @@
   "h": 8,
   "due": "2026-12-25T16:30:00Z",
   "ret": null
+ },
+ "COINUSDT|ema_stack_dn|1798209000000": {
+  "sym": "COINUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 100.4,
+  "ts": "2026-12-25T14:48:31Z",
+  "h": 8,
+  "due": "2026-12-25T16:45:00Z",
+  "ret": null
  }
 }
