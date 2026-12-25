@@ -6840,3 +6840,7 @@
 {"k": "MSTRUSDT|2026-12-25T22", "ts": "2026-12-25T22:26:00Z", "sym": "MSTRUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股盘后（美东 17:23），只管理已有仓位不新开，不新开仓"}
 {"k": "MONUSDT|2026-12-25T22", "ts": "2026-12-25T22:26:00Z", "sym": "MONUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 1.16，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "TAOUSDT|2026-12-25T22", "ts": "2026-12-25T22:26:00Z", "sym": "TAOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "SOLUSDT|2026-12-25T22", "ts": "2026-12-25T22:35:01Z", "sym": "SOLUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 70, "block": "冷却期内"}
+{"k": "ATUSDT|2026-12-25T22", "ts": "2026-12-25T22:35:01Z", "sym": "ATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 6.0（基线 1.70，3.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "DOGEUSDT|2026-12-25T22", "ts": "2026-12-25T22:35:01Z", "sym": "DOGEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "CASHCATUSDT|2026-12-25T22", "ts": "2026-12-25T22:35:01Z", "sym": "CASHCATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
