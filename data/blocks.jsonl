@@ -6320,3 +6320,12 @@
 {"k": "INITUSDT|2026-12-25T00", "ts": "2026-12-25T00:30:14Z", "sym": "INITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 4.3（基线 1.26，3.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "BTWUSDT|2026-12-25T00", "ts": "2026-12-25T00:30:14Z", "sym": "BTWUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 0.34，3.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "GALAUSDT|2026-12-25T00", "ts": "2026-12-25T00:40:17Z", "sym": "GALAUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 54, "block": "胜率 54% < 该币门槛 55%"}
+{"k": "MSTUUSDT|2026-12-25T01", "ts": "2026-12-25T01:02:06Z", "sym": "MSTUUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 84, "block": "冷却期内"}
+{"k": "CAPUSDT|2026-12-25T01", "ts": "2026-12-25T01:02:06Z", "sym": "CAPUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 69, "block": "观望：持仓量 5m +19.2%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "BMTUSDT|2026-12-25T01", "ts": "2026-12-25T01:02:06Z", "sym": "BMTUSDT", "dir": "做空", "dir_raw": "观望", "fc": null, "wr": 45, "block": "胜率 45% < 该币门槛 55%"}
+{"k": "CLUSDT|2026-12-25T01", "ts": "2026-12-25T01:02:06Z", "sym": "CLUSDT", "dir": "做空", "dir_raw": "观望", "fc": null, "wr": 48, "block": "胜率 48% < 该币门槛 55%"}
+{"k": "GPROUSDT|2026-12-25T01", "ts": "2026-12-25T01:02:06Z", "sym": "GPROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 94%（自身 30 日中位 100%，0.937× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "DIAUSDT|2026-12-25T01", "ts": "2026-12-25T01:02:06Z", "sym": "DIAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 88%（自身 30 日中位 100%，0.883× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "SKYAIUSDT|2026-12-25T01", "ts": "2026-12-25T01:02:06Z", "sym": "SKYAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 84%（自身 30 日中位 92%，0.919× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "DOGEUSDT|2026-12-25T01", "ts": "2026-12-25T01:02:06Z", "sym": "DOGEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 1.45，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "GALAUSDT|2026-12-25T01", "ts": "2026-12-25T01:02:06Z", "sym": "GALAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 93%（自身 30 日中位 98%，0.949× < 0.95× —— 控盘相对下降，庄家在撤）"}
