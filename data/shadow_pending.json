@@ -7900,5 +7900,16 @@
   "h": 8,
   "due": "2026-12-25T21:15:00Z",
   "ret": null
+ },
+ "GALAUSDT|oversold_bounce|1798226100000": {
+  "sym": "GALAUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.0008922,
+  "ts": "2026-12-25T19:34:49Z",
+  "h": 8,
+  "due": "2026-12-25T21:30:00Z",
+  "ret": null
  }
 }
