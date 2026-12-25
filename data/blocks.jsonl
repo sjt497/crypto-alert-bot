@@ -6530,3 +6530,12 @@
 {"k": "PEPEUSDT|2026-12-25T10", "ts": "2026-12-25T10:44:00Z", "sym": "PEPEUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 64, "block": "冷却期内"}
 {"k": "MAGICUSDT|2026-12-25T10", "ts": "2026-12-25T10:51:11Z", "sym": "MAGICUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.07，2.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "AEROUSDT|2026-12-25T10", "ts": "2026-12-25T10:51:11Z", "sym": "AEROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.05，2.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BABYUSDT|2026-12-25T11", "ts": "2026-12-25T11:05:09Z", "sym": "BABYUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 74, "block": "冷却期内"}
+{"k": "CAPUSDT|2026-12-25T11", "ts": "2026-12-25T11:05:09Z", "sym": "CAPUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 71, "block": "冷却期内"}
+{"k": "GRASSUSDT|2026-12-25T11", "ts": "2026-12-25T11:05:09Z", "sym": "GRASSUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 71, "block": "冷却期内"}
+{"k": "BTWUSDT|2026-12-25T11", "ts": "2026-12-25T11:05:09Z", "sym": "BTWUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 20% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "SKYAIUSDT|2026-12-25T11", "ts": "2026-12-25T11:05:09Z", "sym": "SKYAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 82%（自身 30 日中位 92%，0.897× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "USARUSDT|2026-12-25T11", "ts": "2026-12-25T11:05:09Z", "sym": "USARUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.2（基线 0.53，4.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "PEPEUSDT|2026-12-25T11", "ts": "2026-12-25T11:05:09Z", "sym": "PEPEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.76，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MAGICUSDT|2026-12-25T11", "ts": "2026-12-25T11:05:09Z", "sym": "MAGICUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.07，2.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "GPROUSDT|2026-12-25T11", "ts": "2026-12-25T11:05:09Z", "sym": "GPROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 94%（自身 30 日中位 100%，0.944× < 0.95× —— 控盘相对下降，庄家在撤）"}
