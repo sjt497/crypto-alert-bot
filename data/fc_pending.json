@@ -8259,26 +8259,6 @@
    "macro": -2.7
   }
  },
- "GRASSUSDT|3d": {
-  "sym": "GRASSUSDT",
-  "tf": "3d",
-  "dir": "震荡",
-  "conf": 38,
-  "px": 0.3098,
-  "ts": "2026-12-22T11:19:04Z",
-  "due": "2026-12-25T11:19:04Z",
-  "cap": false,
-  "factors": {
-   "mom": -13.1,
-   "ma": 0.0,
-   "vol": -17.1,
-   "oi": -28.5,
-   "news": 0.0,
-   "btc": 53.6,
-   "fund": -0.8,
-   "macro": -2.7
-  }
- },
  "ENSOUSDT|3d": {
   "sym": "ENSOUSDT",
   "tf": "3d",
@@ -10679,26 +10659,6 @@
    "macro": -16.2
   }
  },
- "CAPUSDT|15m": {
-  "sym": "CAPUSDT",
-  "tf": "15m",
-  "dir": "看多",
-  "conf": 62,
-  "px": 0.09838,
-  "ts": "2026-12-25T11:04:53Z",
-  "due": "2026-12-25T11:19:52Z",
-  "cap": false,
-  "factors": {
-   "mom": 83.5,
-   "ma": 86.4,
-   "vol": -15.8,
-   "oi": -8.9,
-   "news": 18.0,
-   "btc": 38.3,
-   "fund": -2.0,
-   "macro": -16.2
-  }
- },
  "GALAUSDT|15m": {
   "sym": "GALAUSDT",
   "tf": "15m",
@@ -10717,6 +10677,26 @@
    "btc": 38.3,
    "fund": 35.0,
    "macro": -16.2
+  }
+ },
+ "CAPUSDT|15m": {
+  "sym": "CAPUSDT",
+  "tf": "15m",
+  "dir": "看多",
+  "conf": 59,
+  "px": 0.09895,
+  "ts": "2026-12-25T11:25:36Z",
+  "due": "2026-12-25T11:40:34Z",
+  "cap": false,
+  "factors": {
+   "mom": 64.2,
+   "ma": 86.5,
+   "vol": -25.3,
+   "oi": -9.9,
+   "news": 18.0,
+   "btc": 38.3,
+   "fund": -2.3,
+   "macro": -16.1
   }
  }
 }
