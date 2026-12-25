@@ -6867,3 +6867,4 @@
 {"k": "RECALLUSDT|2026-12-25T23", "ts": "2026-12-25T23:21:58Z", "sym": "RECALLUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 61, "block": "观望：挂单 0.017209–0.017279（反抽 32% 位距 2.07%（摆动 "}
 {"k": "OUSDT|2026-12-25T23", "ts": "2026-12-25T23:21:58Z", "sym": "OUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.0（基线 2.21，1.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "CATIUSDT|2026-12-25T23", "ts": "2026-12-25T23:21:58Z", "sym": "CATIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 84%（自身 30 日中位 100%，0.842× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "AKEUSDT|2026-12-25T23", "ts": "2026-12-25T23:29:26Z", "sym": "AKEUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 59, "block": "冷却期内"}
