@@ -10178,45 +10178,5 @@
    "fund": 13.2,
    "macro": -16.6
   }
- },
- "RECALLUSDT|1h": {
-  "sym": "RECALLUSDT",
-  "tf": "1h",
-  "dir": "震荡",
-  "conf": 44,
-  "px": 0.0171,
-  "ts": "2026-12-25T21:58:16Z",
-  "due": "2026-12-25T22:58:19Z",
-  "cap": false,
-  "factors": {
-   "mom": 30.3,
-   "ma": 0.0,
-   "vol": 21.9,
-   "oi": -51.1,
-   "news": 0.0,
-   "btc": -26.0,
-   "fund": -2.0,
-   "macro": -16.6
-  }
- },
- "RECALLUSDT|15m": {
-  "sym": "RECALLUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 60,
-  "px": 0.01703,
-  "ts": "2026-12-25T22:45:04Z",
-  "due": "2026-12-25T23:00:03Z",
-  "cap": false,
-  "factors": {
-   "mom": -25.7,
-   "ma": -27.4,
-   "vol": -17.7,
-   "oi": -47.6,
-   "news": 0.0,
-   "btc": 51.6,
-   "fund": -2.0,
-   "macro": -16.5
-  }
  }
 }
