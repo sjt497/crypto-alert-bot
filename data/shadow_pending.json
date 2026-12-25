@@ -7577,5 +7577,27 @@
   "ret": 0.257,
   "hit": true,
   "px_due": 0.0976
+ },
+ "MSTRUSDT|ema_stack_up|1798191000000": {
+  "sym": "MSTRUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 67.3,
+  "ts": "2026-12-25T09:51:57Z",
+  "h": 8,
+  "due": "2026-12-25T11:45:00Z",
+  "ret": null
+ },
+ "MSTRUSDT|break_20h|1798191000000": {
+  "sym": "MSTRUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 67.3,
+  "ts": "2026-12-25T09:51:57Z",
+  "h": 12,
+  "due": "2026-12-25T12:45:00Z",
+  "ret": null
  }
 }
