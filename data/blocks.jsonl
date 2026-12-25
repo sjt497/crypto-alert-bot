@@ -6544,3 +6544,4 @@
 {"k": "ONDOUSDT|2026-12-25T11", "ts": "2026-12-25T11:19:27Z", "sym": "ONDOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9（基线 1.58，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ARBUSDT|2026-12-25T11", "ts": "2026-12-25T11:25:57Z", "sym": "ARBUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 78, "block": "冷却期内"}
 {"k": "MINIMAXUSDT|2026-12-25T11", "ts": "2026-12-25T11:25:57Z", "sym": "MINIMAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.3（基线 2.50，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "COREUSDT|2026-12-25T11", "ts": "2026-12-25T11:34:01Z", "sym": "COREUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 60, "block": "观望：长上影线，上影占 54%、收盘只在区间 46% 位置，疑似插针出货"}
