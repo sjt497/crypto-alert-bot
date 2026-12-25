@@ -6351,3 +6351,7 @@
 {"k": "GPROUSDT|2026-12-25T02", "ts": "2026-12-25T02:05:08Z", "sym": "GPROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 94%（自身 30 日中位 100%，0.942× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "USARUSDT|2026-12-25T02", "ts": "2026-12-25T02:19:19Z", "sym": "USARUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.2（基线 0.53，4.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "BTWUSDT|2026-12-25T02", "ts": "2026-12-25T02:19:19Z", "sym": "BTWUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 0.34，3.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BABYUSDT|2026-12-25T02", "ts": "2026-12-25T02:33:00Z", "sym": "BABYUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 64, "block": "观望：持仓量 5m +29.8%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "ZILUSDT|2026-12-25T02", "ts": "2026-12-25T02:33:00Z", "sym": "ZILUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "VVVUSDT|2026-12-25T02", "ts": "2026-12-25T02:33:00Z", "sym": "VVVUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.18，2.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CHZUSDT|2026-12-25T02", "ts": "2026-12-25T02:33:00Z", "sym": "CHZUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.20，2.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
