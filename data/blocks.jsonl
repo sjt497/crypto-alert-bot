@@ -6539,3 +6539,6 @@
 {"k": "PEPEUSDT|2026-12-25T11", "ts": "2026-12-25T11:05:09Z", "sym": "PEPEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.76，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "MAGICUSDT|2026-12-25T11", "ts": "2026-12-25T11:05:09Z", "sym": "MAGICUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.07，2.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "GPROUSDT|2026-12-25T11", "ts": "2026-12-25T11:05:09Z", "sym": "GPROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 94%（自身 30 日中位 100%，0.944× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "GALAUSDT|2026-12-25T11", "ts": "2026-12-25T11:19:27Z", "sym": "GALAUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 50, "block": "观望：多空证据打平，等方向明朗"}
+{"k": "DGAIUSDT|2026-12-25T11", "ts": "2026-12-25T11:19:27Z", "sym": "DGAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.24，1.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ONDOUSDT|2026-12-25T11", "ts": "2026-12-25T11:19:27Z", "sym": "ONDOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9（基线 1.58，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
