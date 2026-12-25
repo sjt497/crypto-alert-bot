@@ -7447,5 +7447,16 @@
   "ret": 5.875,
   "hit": true,
   "px_due": 0.01676
+ },
+ "GALAUSDT|oversold_bounce|1798165800000": {
+  "sym": "GALAUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.000924,
+  "ts": "2026-12-25T02:46:51Z",
+  "h": 8,
+  "due": "2026-12-25T04:45:00Z",
+  "ret": null
  }
 }
