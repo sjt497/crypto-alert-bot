@@ -10139,26 +10139,6 @@
    "macro": -16.9
   }
  },
- "CAPUSDT|4h": {
-  "sym": "CAPUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 66,
-  "px": 0.10495,
-  "ts": "2026-12-25T19:33:37Z",
-  "due": "2026-12-25T23:33:40Z",
-  "cap": false,
-  "factors": {
-   "mom": 76.5,
-   "ma": 30.3,
-   "vol": 58.2,
-   "oi": 30.1,
-   "news": 18.0,
-   "btc": -15.2,
-   "fund": 35.0,
-   "macro": -16.8
-  }
- },
  "GALAUSDT|4h": {
   "sym": "GALAUSDT",
   "tf": "4h",
@@ -10177,26 +10157,6 @@
    "btc": -26.0,
    "fund": 13.2,
    "macro": -16.6
-  }
- },
- "RECALLUSDT|15m": {
-  "sym": "RECALLUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 55,
-  "px": 0.01686,
-  "ts": "2026-12-25T23:20:19Z",
-  "due": "2026-12-25T23:35:17Z",
-  "cap": false,
-  "factors": {
-   "mom": -3.4,
-   "ma": -31.7,
-   "vol": -21.0,
-   "oi": -48.7,
-   "news": 0.0,
-   "btc": 36.6,
-   "fund": -2.0,
-   "macro": -16.4
   }
  },
  "RECALLUSDT|1h": {
