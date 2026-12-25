@@ -7730,7 +7730,9 @@
   "ts": "2026-12-25T14:24:31Z",
   "h": 8,
   "due": "2026-12-25T16:15:00Z",
-  "ret": null
+  "ret": -0.014,
+  "hit": false,
+  "px_due": 0.7122
  },
  "CAPUSDT|ema_stack_up|1798208100000": {
   "sym": "CAPUSDT",

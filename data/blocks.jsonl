@@ -6742,3 +6742,6 @@
 {"k": "STRNUSDT|2026-12-25T16", "ts": "2026-12-25T16:03:40Z", "sym": "STRNUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.92，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "AAVEUSDT|2026-12-25T16", "ts": "2026-12-25T16:03:40Z", "sym": "AAVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4（基线 1.39，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "HOMEUSDT|2026-12-25T16", "ts": "2026-12-25T16:16:29Z", "sym": "HOMEUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 88, "block": "冷却期内"}
+{"k": "CATIUSDT|2026-12-25T16", "ts": "2026-12-25T16:30:38Z", "sym": "CATIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 62%（自身 30 日中位 100%，0.621× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "MAGICUSDT|2026-12-25T16", "ts": "2026-12-25T16:30:38Z", "sym": "MAGICUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.07，2.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "PIEVERSEUSDT|2026-12-25T16", "ts": "2026-12-25T16:30:38Z", "sym": "PIEVERSEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.64，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
