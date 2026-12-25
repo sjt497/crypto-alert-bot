@@ -6726,3 +6726,5 @@
 {"k": "CAPUSDT|2026-12-25T15", "ts": "2026-12-25T15:21:27Z", "sym": "CAPUSDT", "dir": "观望", "dir_raw": "做多", "fc": null, "wr": 70, "block": "共振：1周看空、1日看空，都跟本次方向相反 → 不做逆大周期的单"}
 {"k": "ASTERUSDT|2026-12-25T15", "ts": "2026-12-25T15:21:27Z", "sym": "ASTERUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 36, "block": "排队：本轮已满 3 个"}
 {"k": "DOGEUSDT|2026-12-25T15", "ts": "2026-12-25T15:21:27Z", "sym": "DOGEUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 81, "block": "冷却期内"}
+{"k": "ETCUSDT|2026-12-25T15", "ts": "2026-12-25T15:35:23Z", "sym": "ETCUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 72, "block": "冷却期内"}
+{"k": "SOLUSDT|2026-12-25T15", "ts": "2026-12-25T15:35:23Z", "sym": "SOLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
