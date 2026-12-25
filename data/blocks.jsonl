@@ -6559,3 +6559,13 @@
 {"k": "ONDOUSDT|2026-12-25T12", "ts": "2026-12-25T12:00:46Z", "sym": "ONDOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 1.58，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "OPGUSDT|2026-12-25T12", "ts": "2026-12-25T12:00:46Z", "sym": "OPGUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.53，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "CAPUSDT|2026-12-25T12", "ts": "2026-12-25T12:14:42Z", "sym": "CAPUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 69, "block": "冷却期内"}
+{"k": "ARBUSDT|2026-12-25T13", "ts": "2026-12-25T13:09:46Z", "sym": "ARBUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 77, "block": "冷却期内"}
+{"k": "CAPUSDT|2026-12-25T13", "ts": "2026-12-25T13:09:46Z", "sym": "CAPUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 65, "block": "观望：多空证据打平，等方向明朗"}
+{"k": "GALAUSDT|2026-12-25T13", "ts": "2026-12-25T13:09:46Z", "sym": "GALAUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 60, "block": "观望：挂单 0.00091579–0.00091773（反抽 36% 位距 0.63%"}
+{"k": "BABYUSDT|2026-12-25T13", "ts": "2026-12-25T13:09:46Z", "sym": "BABYUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 64, "block": "观望：多空证据打平，等方向明朗"}
+{"k": "GPROUSDT|2026-12-25T13", "ts": "2026-12-25T13:09:46Z", "sym": "GPROUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 60, "block": "观望：持仓量 5m +91.7%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "SKYAIUSDT|2026-12-25T13", "ts": "2026-12-25T13:09:46Z", "sym": "SKYAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 82%（自身 30 日中位 92%，0.892× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "ONDOUSDT|2026-12-25T13", "ts": "2026-12-25T13:09:46Z", "sym": "ONDOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 1.58，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BTWUSDT|2026-12-25T13", "ts": "2026-12-25T13:09:46Z", "sym": "BTWUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 20% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "EDGEUSDT|2026-12-25T13", "ts": "2026-12-25T13:09:46Z", "sym": "EDGEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "MAGICUSDT|2026-12-25T13", "ts": "2026-12-25T13:09:46Z", "sym": "MAGICUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.07，2.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
