@@ -8099,26 +8099,6 @@
    "macro": -2.9
   }
  },
- "OUSDT|3d": {
-  "sym": "OUSDT",
-  "tf": "3d",
-  "dir": "震荡",
-  "conf": 47,
-  "px": 0.2999,
-  "ts": "2026-12-22T05:20:30Z",
-  "due": "2026-12-25T05:20:30Z",
-  "cap": false,
-  "factors": {
-   "mom": -28.8,
-   "ma": -24.5,
-   "vol": -56.5,
-   "oi": -25.2,
-   "news": 0.0,
-   "btc": 23.1,
-   "fund": 70.0,
-   "macro": -2.8
-  }
- },
  "HYUNDAIUSDT|3d": {
   "sym": "HYUNDAIUSDT",
   "tf": "3d",
@@ -10219,26 +10199,6 @@
    "macro": -17.4
   }
  },
- "SKYAIUSDT|4h": {
-  "sym": "SKYAIUSDT",
-  "tf": "4h",
-  "dir": "震荡",
-  "conf": 46,
-  "px": 0.07631,
-  "ts": "2026-12-25T01:15:03Z",
-  "due": "2026-12-25T05:15:06Z",
-  "cap": false,
-  "factors": {
-   "mom": -37.8,
-   "ma": -40.0,
-   "vol": 8.8,
-   "oi": 13.3,
-   "news": 0.0,
-   "btc": 45.2,
-   "fund": 1.9,
-   "macro": -17.3
-  }
- },
  "SKYAIUSDT|1d": {
   "sym": "SKYAIUSDT",
   "tf": "1d",
@@ -10539,26 +10499,6 @@
    "macro": -17.0
   }
  },
- "BABYUSDT|1h": {
-  "sym": "BABYUSDT",
-  "tf": "1h",
-  "dir": "震荡",
-  "conf": 45,
-  "px": 0.005004,
-  "ts": "2026-12-25T04:24:52Z",
-  "due": "2026-12-25T05:24:55Z",
-  "cap": false,
-  "factors": {
-   "mom": -14.7,
-   "ma": 0.0,
-   "vol": 17.3,
-   "oi": 18.3,
-   "news": 0.0,
-   "btc": 23.9,
-   "fund": 70.0,
-   "macro": -16.9
-  }
- },
  "GALAUSDT|4h": {
   "sym": "GALAUSDT",
   "tf": "4h",
@@ -10596,66 +10536,6 @@
    "news": 0.0,
    "btc": 23.9,
    "fund": 70.0,
-   "macro": -16.9
-  }
- },
- "BABYUSDT|15m": {
-  "sym": "BABYUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 49,
-  "px": 0.005006,
-  "ts": "2026-12-25T04:59:10Z",
-  "due": "2026-12-25T05:14:08Z",
-  "cap": false,
-  "factors": {
-   "mom": -31.5,
-   "ma": -84.1,
-   "vol": 14.7,
-   "oi": 18.2,
-   "news": 0.0,
-   "btc": 23.9,
-   "fund": 70.0,
-   "macro": -16.9
-  }
- },
- "GPROUSDT|15m": {
-  "sym": "GPROUSDT",
-  "tf": "15m",
-  "dir": "震荡",
-  "conf": 51,
-  "px": 0.709,
-  "ts": "2026-12-25T04:59:22Z",
-  "due": "2026-12-25T05:14:20Z",
-  "cap": false,
-  "factors": {
-   "mom": -14.5,
-   "ma": -41.8,
-   "vol": -11.7,
-   "oi": 17.7,
-   "news": 0.0,
-   "btc": 23.9,
-   "fund": -0.0,
-   "macro": -16.9
-  }
- },
- "CLUSDT|15m": {
-  "sym": "CLUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 65,
-  "px": 80.66,
-  "ts": "2026-12-25T04:59:32Z",
-  "due": "2026-12-25T05:14:30Z",
-  "cap": false,
-  "factors": {
-   "mom": -34.6,
-   "ma": -80.2,
-   "vol": -22.4,
-   "oi": -33.9,
-   "news": 0.0,
-   "btc": 23.9,
-   "fund": -0.0,
    "macro": -16.9
   }
  },
@@ -10753,6 +10633,46 @@
    "ma": -100.0,
    "vol": 26.0,
    "oi": -41.7,
+   "news": 0.0,
+   "btc": 19.0,
+   "fund": 70.0,
+   "macro": -16.8
+  }
+ },
+ "BABYUSDT|15m": {
+  "sym": "BABYUSDT",
+  "tf": "15m",
+  "dir": "看空",
+  "conf": 48,
+  "px": 0.00499,
+  "ts": "2026-12-25T05:28:32Z",
+  "due": "2026-12-25T05:43:30Z",
+  "cap": false,
+  "factors": {
+   "mom": -23.4,
+   "ma": -84.0,
+   "vol": 15.7,
+   "oi": 16.7,
+   "news": 0.0,
+   "btc": 19.0,
+   "fund": 70.0,
+   "macro": -16.8
+  }
+ },
+ "BABYUSDT|1h": {
+  "sym": "BABYUSDT",
+  "tf": "1h",
+  "dir": "震荡",
+  "conf": 44,
+  "px": 0.00499,
+  "ts": "2026-12-25T05:28:32Z",
+  "due": "2026-12-25T06:28:34Z",
+  "cap": false,
+  "factors": {
+   "mom": -23.9,
+   "ma": 0.0,
+   "vol": 19.1,
+   "oi": 16.7,
    "news": 0.0,
    "btc": 19.0,
    "fund": 70.0,

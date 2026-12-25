@@ -7470,7 +7470,9 @@
   "ts": "2026-12-25T03:20:49Z",
   "h": 8,
   "due": "2026-12-25T05:15:00Z",
-  "ret": null
+  "ret": -0.758,
+  "hit": false,
+  "px_due": 0.000917
  },
  "GALAUSDT|oversold_bounce|1798168500000": {
   "sym": "GALAUSDT",
