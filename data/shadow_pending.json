@@ -7834,7 +7834,9 @@
   "ts": "2026-12-25T16:02:09Z",
   "h": 8,
   "due": "2026-12-25T18:00:00Z",
-  "ret": null
+  "ret": -1.063,
+  "hit": true,
+  "px_due": 0.0008937
  },
  "SPYUSDT|ema_stack_dn|1798213500000": {
   "sym": "SPYUSDT",
@@ -7845,7 +7847,9 @@
   "ts": "2026-12-25T16:03:38Z",
   "h": 8,
   "due": "2026-12-25T18:00:00Z",
-  "ret": null
+  "ret": 0.026,
+  "hit": false,
+  "px_due": 738.24
  },
  "GALAUSDT|ema_stack_dn|1798214400000": {
   "sym": "GALAUSDT",

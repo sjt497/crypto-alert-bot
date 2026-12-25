@@ -10259,26 +10259,6 @@
    "macro": -17.0
   }
  },
- "GPROUSDT|15m": {
-  "sym": "GPROUSDT",
-  "tf": "15m",
-  "dir": "看多",
-  "conf": 56,
-  "px": 0.7122,
-  "ts": "2026-12-25T17:43:44Z",
-  "due": "2026-12-25T17:58:43Z",
-  "cap": false,
-  "factors": {
-   "mom": 27.2,
-   "ma": 81.2,
-   "vol": 15.6,
-   "oi": 8.4,
-   "news": 0.0,
-   "btc": -33.6,
-   "fund": -0.0,
-   "macro": -17.0
-  }
- },
  "GALAUSDT|15m": {
   "sym": "GALAUSDT",
   "tf": "15m",
@@ -10296,6 +10276,26 @@
    "news": 0.0,
    "btc": -33.6,
    "fund": 3.4,
+   "macro": -17.0
+  }
+ },
+ "GPROUSDT|15m": {
+  "sym": "GPROUSDT",
+  "tf": "15m",
+  "dir": "看多",
+  "conf": 54,
+  "px": 0.7133,
+  "ts": "2026-12-25T18:04:49Z",
+  "due": "2026-12-25T18:19:47Z",
+  "cap": false,
+  "factors": {
+   "mom": 6.0,
+   "ma": 81.3,
+   "vol": 15.7,
+   "oi": 8.1,
+   "news": 0.0,
+   "btc": -35.9,
+   "fund": -0.0,
    "macro": -17.0
   }
  }

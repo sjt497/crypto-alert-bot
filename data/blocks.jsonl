@@ -6763,3 +6763,11 @@
 {"k": "SKYAIUSDT|2026-12-25T17", "ts": "2026-12-25T17:32:07Z", "sym": "SKYAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 82%（自身 30 日中位 92%，0.893× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "BASEDUSDT|2026-12-25T17", "ts": "2026-12-25T17:32:07Z", "sym": "BASEDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 2.58，0.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "RECALLUSDT|2026-12-25T17", "ts": "2026-12-25T17:58:26Z", "sym": "RECALLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 95%（自身 30 日中位 100%，0.946× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "GALAUSDT|2026-12-25T18", "ts": "2026-12-25T18:04:52Z", "sym": "GALAUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 54, "block": "胜率 54% < 该币门槛 55%"}
+{"k": "GPROUSDT|2026-12-25T18", "ts": "2026-12-25T18:04:52Z", "sym": "GPROUSDT", "dir": "做空", "dir_raw": "观望", "fc": null, "wr": 48, "block": "胜率 48% < 该币门槛 55%"}
+{"k": "HUSDT|2026-12-25T18", "ts": "2026-12-25T18:04:52Z", "sym": "HUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 1.79，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ZILUSDT|2026-12-25T18", "ts": "2026-12-25T18:04:52Z", "sym": "ZILUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "NESUSDT|2026-12-25T18", "ts": "2026-12-25T18:04:52Z", "sym": "NESUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.90，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "PIEVERSEUSDT|2026-12-25T18", "ts": "2026-12-25T18:04:52Z", "sym": "PIEVERSEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.64，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BASEDUSDT|2026-12-25T18", "ts": "2026-12-25T18:04:52Z", "sym": "BASEDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 2.58，0.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CATIUSDT|2026-12-25T18", "ts": "2026-12-25T18:04:52Z", "sym": "CATIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 72%（自身 30 日中位 100%，0.719× < 0.95× —— 控盘相对下降，庄家在撤）"}
