@@ -6802,3 +6802,11 @@
 {"k": "CNPYUSDT|2026-12-25T20", "ts": "2026-12-25T20:34:24Z", "sym": "CNPYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9（基线 1.59，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "JTOUSDT|2026-12-25T20", "ts": "2026-12-25T20:59:08Z", "sym": "JTOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.12，3.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ZROUSDT|2026-12-25T20", "ts": "2026-12-25T20:59:08Z", "sym": "ZROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.15，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "RECALLUSDT|2026-12-25T21", "ts": "2026-12-25T21:06:42Z", "sym": "RECALLUSDT", "dir": "观望", "dir_raw": "做空", "fc": null, "wr": 58, "block": "共振：1周看空、1日看空，都跟本次方向相反 → 不做逆大周期的单"}
+{"k": "GALAUSDT|2026-12-25T21", "ts": "2026-12-25T21:06:42Z", "sym": "GALAUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 42, "block": "胜率 42% < 该币门槛 55%"}
+{"k": "SKYAIUSDT|2026-12-25T21", "ts": "2026-12-25T21:06:42Z", "sym": "SKYAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 13.4（基线 2.15，6.2×） —— 对倒不够凶（要≥基线 6.5 倍且 Vol/OI≥2.2）"}
+{"k": "LITUSDT|2026-12-25T21", "ts": "2026-12-25T21:06:42Z", "sym": "LITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.16，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "JTOUSDT|2026-12-25T21", "ts": "2026-12-25T21:06:42Z", "sym": "JTOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.12，3.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BASEDUSDT|2026-12-25T21", "ts": "2026-12-25T21:06:42Z", "sym": "BASEDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 2.58，0.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CASHCATUSDT|2026-12-25T21", "ts": "2026-12-25T21:06:42Z", "sym": "CASHCATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.12，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ZROUSDT|2026-12-25T21", "ts": "2026-12-25T21:06:42Z", "sym": "ZROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.15，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
