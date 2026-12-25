@@ -10319,26 +10319,6 @@
    "macro": -16.8
   }
  },
- "GALAUSDT|15m": {
-  "sym": "GALAUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 65,
-  "px": 0.0008897,
-  "ts": "2026-12-25T20:16:50Z",
-  "due": "2026-12-25T20:31:49Z",
-  "cap": false,
-  "factors": {
-   "mom": -54.0,
-   "ma": -89.0,
-   "vol": 13.4,
-   "oi": -29.2,
-   "news": 0.0,
-   "btc": -21.8,
-   "fund": 7.1,
-   "macro": -16.7
-  }
- },
  "GALAUSDT|1h": {
   "sym": "GALAUSDT",
   "tf": "1h",
@@ -10357,6 +10337,66 @@
    "btc": -21.8,
    "fund": 10.2,
    "macro": -16.8
+  }
+ },
+ "RECALLUSDT|15m": {
+  "sym": "RECALLUSDT",
+  "tf": "15m",
+  "dir": "看空",
+  "conf": 57,
+  "px": 0.0174,
+  "ts": "2026-12-25T20:33:01Z",
+  "due": "2026-12-25T20:47:59Z",
+  "cap": false,
+  "factors": {
+   "mom": -51.8,
+   "ma": 0.0,
+   "vol": 18.7,
+   "oi": -52.0,
+   "news": 0.0,
+   "btc": -21.8,
+   "fund": -2.0,
+   "macro": -16.7
+  }
+ },
+ "RECALLUSDT|1h": {
+  "sym": "RECALLUSDT",
+  "tf": "1h",
+  "dir": "震荡",
+  "conf": 42,
+  "px": 0.0174,
+  "ts": "2026-12-25T20:33:01Z",
+  "due": "2026-12-25T21:33:04Z",
+  "cap": false,
+  "factors": {
+   "mom": 43.6,
+   "ma": 0.0,
+   "vol": 54.1,
+   "oi": -52.0,
+   "news": 0.0,
+   "btc": -21.8,
+   "fund": -2.0,
+   "macro": -16.7
+  }
+ },
+ "GALAUSDT|15m": {
+  "sym": "GALAUSDT",
+  "tf": "15m",
+  "dir": "看空",
+  "conf": 66,
+  "px": 0.0008882,
+  "ts": "2026-12-25T20:34:24Z",
+  "due": "2026-12-25T20:49:23Z",
+  "cap": false,
+  "factors": {
+   "mom": -60.8,
+   "ma": -89.8,
+   "vol": 12.1,
+   "oi": -24.6,
+   "news": 0.0,
+   "btc": -21.8,
+   "fund": 6.0,
+   "macro": -16.7
   }
  }
 }
