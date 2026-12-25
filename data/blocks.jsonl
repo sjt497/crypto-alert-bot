@@ -6368,3 +6368,4 @@
 {"k": "BMTUSDT|2026-12-25T03", "ts": "2026-12-25T03:07:07Z", "sym": "BMTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 98%，0.886× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "VVVUSDT|2026-12-25T03", "ts": "2026-12-25T03:07:07Z", "sym": "VVVUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.18，2.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ZILUSDT|2026-12-25T03", "ts": "2026-12-25T03:07:07Z", "sym": "ZILUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "BABYUSDT|2026-12-25T03", "ts": "2026-12-25T03:21:17Z", "sym": "BABYUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 66, "block": "观望：费率 -0.154% 空头极度拥挤，做空易被轧空"}
