@@ -6439,3 +6439,4 @@
 {"k": "SENTUSDT|2026-12-25T07", "ts": "2026-12-25T07:36:40Z", "sym": "SENTUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 68, "block": "冷却期内"}
 {"k": "TRBUSDT|2026-12-25T07", "ts": "2026-12-25T07:50:46Z", "sym": "TRBUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 87, "block": "冷却期内"}
 {"k": "LITUSDT|2026-12-25T07", "ts": "2026-12-25T07:50:46Z", "sym": "LITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.15，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MONUSDT|2026-12-25T07", "ts": "2026-12-25T07:59:39Z", "sym": "MONUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 70, "block": "冷却期内"}
