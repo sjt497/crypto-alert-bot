@@ -6329,3 +6329,4 @@
 {"k": "SKYAIUSDT|2026-12-25T01", "ts": "2026-12-25T01:02:06Z", "sym": "SKYAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 84%（自身 30 日中位 92%，0.919× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "DOGEUSDT|2026-12-25T01", "ts": "2026-12-25T01:02:06Z", "sym": "DOGEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 1.45，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "GALAUSDT|2026-12-25T01", "ts": "2026-12-25T01:02:06Z", "sym": "GALAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 93%（自身 30 日中位 98%，0.949× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "QUSDT|2026-12-25T01", "ts": "2026-12-25T01:16:21Z", "sym": "QUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 22% < 绝对地板 50%（做市商盘，不是庄盘）"}

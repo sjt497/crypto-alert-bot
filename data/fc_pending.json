@@ -10199,26 +10199,6 @@
    "macro": -17.5
   }
  },
- "CAPUSDT|4h": {
-  "sym": "CAPUSDT",
-  "tf": "4h",
-  "dir": "看空",
-  "conf": 62,
-  "px": 0.09175,
-  "ts": "2026-12-24T21:11:49Z",
-  "due": "2026-12-25T01:11:52Z",
-  "cap": false,
-  "factors": {
-   "mom": -41.6,
-   "ma": -76.2,
-   "vol": -59.8,
-   "oi": 11.6,
-   "news": 18.0,
-   "btc": 3.2,
-   "fund": -15.6,
-   "macro": -17.8
-  }
- },
  "CAPUSDT|1d": {
   "sym": "CAPUSDT",
   "tf": "1d",
@@ -10476,6 +10456,106 @@
    "news": 0.0,
    "btc": 45.2,
    "fund": -0.0,
+   "macro": -17.3
+  }
+ },
+ "SKYAIUSDT|15m": {
+  "sym": "SKYAIUSDT",
+  "tf": "15m",
+  "dir": "震荡",
+  "conf": 44,
+  "px": 0.07631,
+  "ts": "2026-12-25T01:15:03Z",
+  "due": "2026-12-25T01:30:02Z",
+  "cap": false,
+  "factors": {
+   "mom": 35.6,
+   "ma": -60.0,
+   "vol": -22.1,
+   "oi": 13.3,
+   "news": 0.0,
+   "btc": 45.2,
+   "fund": 1.9,
+   "macro": -17.3
+  }
+ },
+ "SKYAIUSDT|1h": {
+  "sym": "SKYAIUSDT",
+  "tf": "1h",
+  "dir": "震荡",
+  "conf": 46,
+  "px": 0.07631,
+  "ts": "2026-12-25T01:15:03Z",
+  "due": "2026-12-25T02:15:06Z",
+  "cap": false,
+  "factors": {
+   "mom": -42.2,
+   "ma": 0.0,
+   "vol": -18.1,
+   "oi": 13.3,
+   "news": 0.0,
+   "btc": 45.2,
+   "fund": 1.9,
+   "macro": -17.3
+  }
+ },
+ "SKYAIUSDT|4h": {
+  "sym": "SKYAIUSDT",
+  "tf": "4h",
+  "dir": "震荡",
+  "conf": 46,
+  "px": 0.07631,
+  "ts": "2026-12-25T01:15:03Z",
+  "due": "2026-12-25T05:15:06Z",
+  "cap": false,
+  "factors": {
+   "mom": -37.8,
+   "ma": -40.0,
+   "vol": 8.8,
+   "oi": 13.3,
+   "news": 0.0,
+   "btc": 45.2,
+   "fund": 1.9,
+   "macro": -17.3
+  }
+ },
+ "SKYAIUSDT|1d": {
+  "sym": "SKYAIUSDT",
+  "tf": "1d",
+  "dir": "看多",
+  "conf": 57,
+  "px": 0.07631,
+  "ts": "2026-12-25T01:15:03Z",
+  "due": "2026-12-26T01:15:03Z",
+  "cap": false,
+  "factors": {
+   "mom": 36.6,
+   "ma": 100.0,
+   "vol": -60.0,
+   "oi": 13.3,
+   "news": 0.0,
+   "btc": 45.2,
+   "fund": 1.9,
+   "macro": -17.3
+  }
+ },
+ "SKYAIUSDT|3d": {
+  "sym": "SKYAIUSDT",
+  "tf": "3d",
+  "dir": "看多",
+  "conf": 58,
+  "px": 0.07631,
+  "ts": "2026-12-25T01:15:03Z",
+  "due": "2026-12-28T01:15:03Z",
+  "cap": false,
+  "factors": {
+   "mom": 36.6,
+   "ma": 100.0,
+   "vol": -60.0,
+   "oi": 13.3,
+   "news": 0.0,
+   "btc": 45.2,
+   "fund": 1.9,
    "macro": -17.3
   }
  }
