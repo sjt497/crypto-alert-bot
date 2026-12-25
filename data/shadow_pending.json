@@ -7665,7 +7665,9 @@
   "ts": "2026-12-25T12:21:01Z",
   "h": 12,
   "due": "2026-12-25T15:15:00Z",
-  "ret": null
+  "ret": -0.199,
+  "hit": false,
+  "px_due": 0.10051
  },
  "CAPUSDT|ema_stack_up|1798201800000": {
   "sym": "CAPUSDT",
@@ -7702,7 +7704,9 @@
   "ts": "2026-12-25T13:24:28Z",
   "h": 8,
   "due": "2026-12-25T15:15:00Z",
-  "ret": null
+  "ret": 1.24,
+  "hit": false,
+  "px_due": 0.0009142
  },
  "GPROUSDT|ema_stack_up|1798204500000": {
   "sym": "GPROUSDT",
