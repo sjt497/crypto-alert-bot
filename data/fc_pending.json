@@ -10039,26 +10039,6 @@
    "macro": -17.3
   }
  },
- "GPROUSDT|4h": {
-  "sym": "GPROUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 51,
-  "px": 0.7104,
-  "ts": "2026-12-25T15:43:08Z",
-  "due": "2026-12-25T19:43:11Z",
-  "cap": false,
-  "factors": {
-   "mom": -9.3,
-   "ma": 100.0,
-   "vol": 19.1,
-   "oi": 13.0,
-   "news": 0.0,
-   "btc": -56.9,
-   "fund": -0.0,
-   "macro": -17.2
-  }
- },
  "SPYUSDT|4h": {
   "sym": "SPYUSDT",
   "tf": "4h",
