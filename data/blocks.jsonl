@@ -6379,3 +6379,4 @@
 {"k": "BABYUSDT|2026-12-25T04", "ts": "2026-12-25T04:26:06Z", "sym": "BABYUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 64, "block": "观望：费率 -0.143% 空头极度拥挤，做空易被轧空"}
 {"k": "EDGEUSDT|2026-12-25T04", "ts": "2026-12-25T04:26:06Z", "sym": "EDGEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
 {"k": "GPROUSDT|2026-12-25T04", "ts": "2026-12-25T04:26:06Z", "sym": "GPROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 95%（自身 30 日中位 100%，0.947× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "SKYAIUSDT|2026-12-25T04", "ts": "2026-12-25T04:40:19Z", "sym": "SKYAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 79%（自身 30 日中位 92%，0.859× < 0.95× —— 控盘相对下降，庄家在撤）"}
