@@ -7899,7 +7899,9 @@
   "ts": "2026-12-25T19:19:05Z",
   "h": 8,
   "due": "2026-12-25T21:15:00Z",
-  "ret": null
+  "ret": -0.919,
+  "hit": false,
+  "px_due": 0.0008837
  },
  "GALAUSDT|oversold_bounce|1798226100000": {
   "sym": "GALAUSDT",
@@ -7921,6 +7923,17 @@
   "ts": "2026-12-25T20:58:57Z",
   "h": 8,
   "due": "2026-12-25T22:45:00Z",
+  "ret": null
+ },
+ "GALAUSDT|oversold_bounce|1798232400000": {
+  "sym": "GALAUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.000884,
+  "ts": "2026-12-25T21:24:46Z",
+  "h": 8,
+  "due": "2026-12-25T23:15:00Z",
   "ret": null
  }
 }
