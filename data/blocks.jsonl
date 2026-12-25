@@ -6758,3 +6758,5 @@
 {"k": "GALAUSDT|2026-12-25T17", "ts": "2026-12-25T17:03:20Z", "sym": "GALAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 93%（自身 30 日中位 98%，0.948× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "ETHFIUSDT|2026-12-25T17", "ts": "2026-12-25T17:03:20Z", "sym": "ETHFIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.24，2.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "AAVEUSDT|2026-12-25T17", "ts": "2026-12-25T17:03:20Z", "sym": "AAVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4（基线 1.39，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "HUSDT|2026-12-25T17", "ts": "2026-12-25T17:16:23Z", "sym": "HUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 1.79，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "GPROUSDT|2026-12-25T17", "ts": "2026-12-25T17:16:23Z", "sym": "GPROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 95%（自身 30 日中位 100%，0.948× < 0.95× —— 控盘相对下降，庄家在撤）"}
