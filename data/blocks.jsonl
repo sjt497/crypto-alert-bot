@@ -6528,3 +6528,5 @@
 {"k": "BTWUSDT|2026-12-25T10", "ts": "2026-12-25T10:23:40Z", "sym": "BTWUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 19% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "BABYUSDT|2026-12-25T10", "ts": "2026-12-25T10:36:59Z", "sym": "BABYUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 68, "block": "观望：持仓量 5m +26.0%（Gate）但现货没放量，疑似空头挤压/诱多"}
 {"k": "PEPEUSDT|2026-12-25T10", "ts": "2026-12-25T10:44:00Z", "sym": "PEPEUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 64, "block": "冷却期内"}
+{"k": "MAGICUSDT|2026-12-25T10", "ts": "2026-12-25T10:51:11Z", "sym": "MAGICUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.07，2.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "AEROUSDT|2026-12-25T10", "ts": "2026-12-25T10:51:11Z", "sym": "AEROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.05，2.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
