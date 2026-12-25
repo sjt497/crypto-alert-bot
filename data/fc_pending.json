@@ -6619,26 +6619,6 @@
    "macro": -18.5
   }
  },
- "BLESSUSDT|1w": {
-  "sym": "BLESSUSDT",
-  "tf": "1w",
-  "dir": "看多",
-  "conf": 55,
-  "px": 0.00929,
-  "ts": "2026-12-18T17:16:44Z",
-  "due": "2026-12-25T17:16:44Z",
-  "cap": false,
-  "factors": {
-   "mom": 7.0,
-   "ma": 60.0,
-   "vol": -59.7,
-   "oi": -14.5,
-   "news": 0.0,
-   "btc": 56.9,
-   "fund": 7.7,
-   "macro": -6.3
-  }
- },
  "BLESSUSDT|1M": {
   "sym": "BLESSUSDT",
   "tf": "1M",
@@ -10039,46 +10019,6 @@
    "macro": -16.3
   }
  },
- "COINUSDT|4h": {
-  "sym": "COINUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 65,
-  "px": 101.76,
-  "ts": "2026-12-25T13:17:20Z",
-  "due": "2026-12-25T17:17:23Z",
-  "cap": false,
-  "factors": {
-   "mom": 53.0,
-   "ma": 100.0,
-   "vol": -17.4,
-   "oi": -31.8,
-   "news": 70.0,
-   "btc": 21.0,
-   "fund": -0.0,
-   "macro": -16.0
-  }
- },
- "CRCLUSDT|4h": {
-  "sym": "CRCLUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 58,
-  "px": 48.17,
-  "ts": "2026-12-25T13:20:13Z",
-  "due": "2026-12-25T17:20:16Z",
-  "cap": false,
-  "factors": {
-   "mom": 47.3,
-   "ma": 92.0,
-   "vol": -17.4,
-   "oi": -11.2,
-   "news": 0.0,
-   "btc": 21.0,
-   "fund": -0.0,
-   "macro": -16.0
-  }
- },
  "CRCLUSDT|1d": {
   "sym": "CRCLUSDT",
   "tf": "1d",
@@ -10359,44 +10299,44 @@
    "macro": -17.1
   }
  },
- "COREUSDT|15m": {
-  "sym": "COREUSDT",
+ "GPROUSDT|15m": {
+  "sym": "GPROUSDT",
   "tf": "15m",
   "dir": "看多",
-  "conf": 64,
-  "px": 0.007084,
-  "ts": "2026-12-25T17:01:44Z",
-  "due": "2026-12-25T17:16:42Z",
+  "conf": 58,
+  "px": 0.7124,
+  "ts": "2026-12-25T17:23:24Z",
+  "due": "2026-12-25T17:38:23Z",
   "cap": false,
   "factors": {
-   "mom": 79.6,
-   "ma": 90.0,
-   "vol": 59.8,
-   "oi": -44.8,
-   "news": 18.0,
-   "btc": -33.6,
-   "fund": -4.0,
-   "macro": -17.1
-  }
- },
- "UPUSDT|15m": {
-  "sym": "UPUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 59,
-  "px": 0.03877,
-  "ts": "2026-12-25T17:01:51Z",
-  "due": "2026-12-25T17:16:50Z",
-  "cap": false,
-  "factors": {
-   "mom": -57.1,
-   "ma": -100.0,
-   "vol": 26.0,
-   "oi": -0.9,
+   "mom": 35.9,
+   "ma": 81.3,
+   "vol": 16.6,
+   "oi": 8.1,
    "news": 0.0,
    "btc": -33.6,
-   "fund": -2.0,
-   "macro": -17.1
+   "fund": -0.0,
+   "macro": -17.0
+  }
+ },
+ "GPROUSDT|1h": {
+  "sym": "GPROUSDT",
+  "tf": "1h",
+  "dir": "震荡",
+  "conf": 44,
+  "px": 0.7124,
+  "ts": "2026-12-25T17:23:24Z",
+  "due": "2026-12-25T18:23:27Z",
+  "cap": false,
+  "factors": {
+   "mom": 9.7,
+   "ma": 0.0,
+   "vol": -18.2,
+   "oi": 8.1,
+   "news": 0.0,
+   "btc": -33.6,
+   "fund": -0.0,
+   "macro": -17.0
   }
  }
 }
