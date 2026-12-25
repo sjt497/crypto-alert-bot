@@ -9999,26 +9999,6 @@
    "macro": -17.2
   }
  },
- "RECALLUSDT|4h": {
-  "sym": "RECALLUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 56,
-  "px": 0.01832,
-  "ts": "2026-12-25T18:55:15Z",
-  "due": "2026-12-25T22:55:18Z",
-  "cap": false,
-  "factors": {
-   "mom": 72.6,
-   "ma": 100.0,
-   "vol": 60.0,
-   "oi": -51.8,
-   "news": 0.0,
-   "btc": -35.9,
-   "fund": -2.0,
-   "macro": -16.9
-  }
- },
  "RECALLUSDT|1d": {
   "sym": "RECALLUSDT",
   "tf": "1d",
