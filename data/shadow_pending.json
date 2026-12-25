@@ -7434,5 +7434,16 @@
   "ret": -0.558,
   "hit": false,
   "px_due": 0.01603
+ },
+ "BMTUSDT|oversold_bounce|1798157700000": {
+  "sym": "BMTUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.01583,
+  "ts": "2026-12-25T00:37:12Z",
+  "h": 8,
+  "due": "2026-12-25T02:30:00Z",
+  "ret": null
  }
 }
