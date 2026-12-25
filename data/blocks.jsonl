@@ -6413,3 +6413,5 @@
 {"k": "INITUSDT|2026-12-25T06", "ts": "2026-12-25T06:28:04Z", "sym": "INITUSDT", "dir": "做空", "dir_raw": "观望", "fc": null, "wr": 37, "block": "胜率 37% < 门槛 55%"}
 {"k": "STRKUSDT|2026-12-25T06", "ts": "2026-12-25T06:28:04Z", "sym": "STRKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.2（基线 1.62，2.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ZILUSDT|2026-12-25T06", "ts": "2026-12-25T06:28:04Z", "sym": "ZILUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "MAGICUSDT|2026-12-25T06", "ts": "2026-12-25T06:41:15Z", "sym": "MAGICUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 80, "block": "冷却期内"}
+{"k": "MORPHOUSDT|2026-12-25T06", "ts": "2026-12-25T06:41:15Z", "sym": "MORPHOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.24，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

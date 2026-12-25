@@ -6439,26 +6439,6 @@
    "macro": -7.2
   }
  },
- "NMRUSDT|1w": {
-  "sym": "NMRUSDT",
-  "tf": "1w",
-  "dir": "震荡",
-  "conf": 34,
-  "px": 8.776,
-  "ts": "2026-12-18T06:30:44Z",
-  "due": "2026-12-25T06:30:44Z",
-  "cap": false,
-  "factors": {
-   "mom": -16.2,
-   "ma": 0.0,
-   "vol": 8.6,
-   "oi": -3.3,
-   "news": 0.0,
-   "btc": -20.7,
-   "fund": 3.4,
-   "macro": -7.0
-  }
- },
  "NMRUSDT|1M": {
   "sym": "NMRUSDT",
   "tf": "1M",
@@ -10379,26 +10359,6 @@
    "macro": -17.2
   }
  },
- "GPROUSDT|4h": {
-  "sym": "GPROUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 76,
-  "px": 0.7101,
-  "ts": "2026-12-25T02:32:32Z",
-  "due": "2026-12-25T06:32:35Z",
-  "cap": false,
-  "factors": {
-   "mom": 73.5,
-   "ma": 100.0,
-   "vol": 59.8,
-   "oi": 17.0,
-   "news": 0.0,
-   "btc": 53.9,
-   "fund": 8.4,
-   "macro": -17.1
-  }
- },
  "GPROUSDT|1d": {
   "sym": "GPROUSDT",
   "tf": "1d",
@@ -10477,26 +10437,6 @@
    "btc": 23.9,
    "fund": 70.0,
    "macro": -16.9
-  }
- },
- "BABYUSDT|1h": {
-  "sym": "BABYUSDT",
-  "tf": "1h",
-  "dir": "震荡",
-  "conf": 44,
-  "px": 0.00499,
-  "ts": "2026-12-25T05:28:32Z",
-  "due": "2026-12-25T06:28:34Z",
-  "cap": false,
-  "factors": {
-   "mom": -23.9,
-   "ma": 0.0,
-   "vol": 19.1,
-   "oi": 16.7,
-   "news": 0.0,
-   "btc": 19.0,
-   "fund": 70.0,
-   "macro": -16.8
   }
  },
  "CAPUSDT|4h": {
@@ -10714,6 +10654,66 @@
    "vol": -60.0,
    "oi": -34.7,
    "news": -70.0,
+   "btc": 40.6,
+   "fund": 70.0,
+   "macro": -16.7
+  }
+ },
+ "BMTUSDT|15m": {
+  "sym": "BMTUSDT",
+  "tf": "15m",
+  "dir": "看空",
+  "conf": 45,
+  "px": 0.0167,
+  "ts": "2026-12-25T06:39:37Z",
+  "due": "2026-12-25T06:54:35Z",
+  "cap": false,
+  "factors": {
+   "mom": -60.1,
+   "ma": 0.0,
+   "vol": 19.4,
+   "oi": -0.8,
+   "news": 0.0,
+   "btc": 40.6,
+   "fund": 70.0,
+   "macro": -16.7
+  }
+ },
+ "BMTUSDT|1h": {
+  "sym": "BMTUSDT",
+  "tf": "1h",
+  "dir": "看多",
+  "conf": 50,
+  "px": 0.0167,
+  "ts": "2026-12-25T06:39:37Z",
+  "due": "2026-12-25T07:39:40Z",
+  "cap": false,
+  "factors": {
+   "mom": 47.2,
+   "ma": 0.0,
+   "vol": 10.5,
+   "oi": -0.8,
+   "news": 0.0,
+   "btc": 40.6,
+   "fund": 70.0,
+   "macro": -16.7
+  }
+ },
+ "BABYUSDT|1h": {
+  "sym": "BABYUSDT",
+  "tf": "1h",
+  "dir": "震荡",
+  "conf": 45,
+  "px": 0.004963,
+  "ts": "2026-12-25T06:39:45Z",
+  "due": "2026-12-25T07:39:47Z",
+  "cap": false,
+  "factors": {
+   "mom": -16.2,
+   "ma": 0.0,
+   "vol": 17.9,
+   "oi": 12.4,
+   "news": 0.0,
    "btc": 40.6,
    "fund": 70.0,
    "macro": -16.7

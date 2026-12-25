@@ -7538,5 +7538,27 @@
   "ret": 0.136,
   "hit": false,
   "px_due": 80.77
+ },
+ "CAPUSDT|ema_stack_up|1798179300000": {
+  "sym": "CAPUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.09746,
+  "ts": "2026-12-25T06:39:25Z",
+  "h": 8,
+  "due": "2026-12-25T08:30:00Z",
+  "ret": null
+ },
+ "CAPUSDT|break_20h|1798179300000": {
+  "sym": "CAPUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 0.09746,
+  "ts": "2026-12-25T06:39:25Z",
+  "h": 12,
+  "due": "2026-12-25T09:30:00Z",
+  "ret": null
  }
 }
