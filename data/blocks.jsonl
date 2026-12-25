@@ -6620,3 +6620,6 @@
 {"k": "TAOUSDT|2026-12-25T13", "ts": "2026-12-25T13:42:20Z", "sym": "TAOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
 {"k": "GRAMUSDT|2026-12-25T13", "ts": "2026-12-25T13:42:20Z", "sym": "GRAMUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
 {"k": "UNIUSDT|2026-12-25T13", "ts": "2026-12-25T13:42:20Z", "sym": "UNIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "ALGOUSDT|2026-12-25T13", "ts": "2026-12-25T13:57:11Z", "sym": "ALGOUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 55, "block": "排队：本轮已满 3 个"}
+{"k": "TRBUSDT|2026-12-25T13", "ts": "2026-12-25T13:57:11Z", "sym": "TRBUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 89, "block": "冷却期内"}
+{"k": "STRKUSDT|2026-12-25T13", "ts": "2026-12-25T13:57:11Z", "sym": "STRKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.5（基线 1.62，2.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
