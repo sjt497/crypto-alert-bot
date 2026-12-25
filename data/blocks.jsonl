@@ -6741,3 +6741,4 @@
 {"k": "ETHFIUSDT|2026-12-25T16", "ts": "2026-12-25T16:03:40Z", "sym": "ETHFIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.24，2.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "STRNUSDT|2026-12-25T16", "ts": "2026-12-25T16:03:40Z", "sym": "STRNUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.92，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "AAVEUSDT|2026-12-25T16", "ts": "2026-12-25T16:03:40Z", "sym": "AAVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4（基线 1.39，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "HOMEUSDT|2026-12-25T16", "ts": "2026-12-25T16:16:29Z", "sym": "HOMEUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 88, "block": "冷却期内"}
