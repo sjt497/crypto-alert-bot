@@ -6864,3 +6864,6 @@
 {"k": "TIAUSDT|2026-12-25T23", "ts": "2026-12-25T23:13:48Z", "sym": "TIAUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 56, "block": "冷却期内"}
 {"k": "TAOUSDT|2026-12-25T23", "ts": "2026-12-25T23:13:48Z", "sym": "TAOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.62，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "INJUSDT|2026-12-25T23", "ts": "2026-12-25T23:13:48Z", "sym": "INJUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.92，0.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "RECALLUSDT|2026-12-25T23", "ts": "2026-12-25T23:21:58Z", "sym": "RECALLUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 61, "block": "观望：挂单 0.017209–0.017279（反抽 32% 位距 2.07%（摆动 "}
+{"k": "OUSDT|2026-12-25T23", "ts": "2026-12-25T23:21:58Z", "sym": "OUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.0（基线 2.21，1.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CATIUSDT|2026-12-25T23", "ts": "2026-12-25T23:21:58Z", "sym": "CATIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 84%（自身 30 日中位 100%，0.842× < 0.95× —— 控盘相对下降，庄家在撤）"}

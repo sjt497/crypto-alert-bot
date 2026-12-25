@@ -7938,7 +7938,9 @@
   "ts": "2026-12-25T21:24:46Z",
   "h": 8,
   "due": "2026-12-25T23:15:00Z",
-  "ret": null
+  "ret": 1.256,
+  "hit": true,
+  "px_due": 0.0008951
  },
  "RECALLUSDT|oversold_bounce|1798234200000": {
   "sym": "RECALLUSDT",
