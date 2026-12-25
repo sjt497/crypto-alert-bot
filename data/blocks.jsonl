@@ -6410,3 +6410,6 @@
 {"k": "CHIPUSDT|2026-12-25T06", "ts": "2026-12-25T06:10:30Z", "sym": "CHIPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.51，1.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "DIAUSDT|2026-12-25T06", "ts": "2026-12-25T06:10:30Z", "sym": "DIAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 91%（自身 30 日中位 100%，0.909× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "GPROUSDT|2026-12-25T06", "ts": "2026-12-25T06:10:30Z", "sym": "GPROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 95%（自身 30 日中位 100%，0.949× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "INITUSDT|2026-12-25T06", "ts": "2026-12-25T06:28:04Z", "sym": "INITUSDT", "dir": "做空", "dir_raw": "观望", "fc": null, "wr": 37, "block": "胜率 37% < 门槛 55%"}
+{"k": "STRKUSDT|2026-12-25T06", "ts": "2026-12-25T06:28:04Z", "sym": "STRKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.2（基线 1.62，2.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ZILUSDT|2026-12-25T06", "ts": "2026-12-25T06:28:04Z", "sym": "ZILUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
