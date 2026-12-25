@@ -6789,3 +6789,4 @@
 {"k": "CAPUSDT|2026-12-25T19", "ts": "2026-12-25T19:03:47Z", "sym": "CAPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 93%（自身 30 日中位 100%，0.930× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "BASEDUSDT|2026-12-25T19", "ts": "2026-12-25T19:03:47Z", "sym": "BASEDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 2.58，0.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ATUSDT|2026-12-25T19", "ts": "2026-12-25T19:20:18Z", "sym": "ATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 5.5（基线 1.70，3.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "PIEVERSEUSDT|2026-12-25T19", "ts": "2026-12-25T19:43:19Z", "sym": "PIEVERSEUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 59, "block": "冷却期内"}
