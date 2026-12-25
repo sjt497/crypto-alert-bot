@@ -6614,3 +6614,9 @@
 {"k": "HOODUSDT|2026-12-25T13", "ts": "2026-12-25T13:26:04Z", "sym": "HOODUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $2.29M < $5.00M（流动性不够，滑点大）"}
 {"k": "ETHFIUSDT|2026-12-25T13", "ts": "2026-12-25T13:26:04Z", "sym": "ETHFIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.24，2.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "AKEUSDT|2026-12-25T13", "ts": "2026-12-25T13:26:04Z", "sym": "AKEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "FETUSDT|2026-12-25T13", "ts": "2026-12-25T13:42:20Z", "sym": "FETUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 65, "block": "左侧做空挂单已有 4 笔（上限 4），等回踩消化完再挂"}
+{"k": "ORDIUSDT|2026-12-25T13", "ts": "2026-12-25T13:42:20Z", "sym": "ORDIUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 71, "block": "排队：本轮已满 3 个"}
+{"k": "DOGEUSDT|2026-12-25T13", "ts": "2026-12-25T13:42:20Z", "sym": "DOGEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "TAOUSDT|2026-12-25T13", "ts": "2026-12-25T13:42:20Z", "sym": "TAOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "GRAMUSDT|2026-12-25T13", "ts": "2026-12-25T13:42:20Z", "sym": "GRAMUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "UNIUSDT|2026-12-25T13", "ts": "2026-12-25T13:42:20Z", "sym": "UNIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
