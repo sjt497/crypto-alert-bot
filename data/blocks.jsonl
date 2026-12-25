@@ -6315,3 +6315,5 @@
 {"k": "TAOUSDT|2026-12-25T00", "ts": "2026-12-25T00:03:47Z", "sym": "TAOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
 {"k": "GPROUSDT|2026-12-25T00", "ts": "2026-12-25T00:03:47Z", "sym": "GPROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 94%（自身 30 日中位 100%，0.941× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "FILUSDT|2026-12-25T00", "ts": "2026-12-25T00:03:47Z", "sym": "FILUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.15，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "AEROUSDT|2026-12-25T00", "ts": "2026-12-25T00:16:05Z", "sym": "AEROUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 76, "block": "冷却期内"}
+{"k": "SKYAIUSDT|2026-12-25T00", "ts": "2026-12-25T00:16:05Z", "sym": "SKYAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 85%（自身 30 日中位 92%，0.923× < 0.95× —— 控盘相对下降，庄家在撤）"}
