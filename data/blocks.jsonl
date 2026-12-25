@@ -6526,3 +6526,4 @@
 {"k": "DOGEUSDT|2026-12-25T10", "ts": "2026-12-25T10:23:40Z", "sym": "DOGEUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 73, "block": "冷却期内"}
 {"k": "ORDIUSDT|2026-12-25T10", "ts": "2026-12-25T10:23:40Z", "sym": "ORDIUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 70, "block": "冷却期内"}
 {"k": "BTWUSDT|2026-12-25T10", "ts": "2026-12-25T10:23:40Z", "sym": "BTWUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 19% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "BABYUSDT|2026-12-25T10", "ts": "2026-12-25T10:36:59Z", "sym": "BABYUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 68, "block": "观望：持仓量 5m +26.0%（Gate）但现货没放量，疑似空头挤压/诱多"}
