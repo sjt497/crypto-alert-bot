@@ -7587,7 +7587,9 @@
   "ts": "2026-12-25T09:51:57Z",
   "h": 8,
   "due": "2026-12-25T11:45:00Z",
-  "ret": null
+  "ret": 0.015,
+  "hit": false,
+  "px_due": 67.31
  },
  "MSTRUSDT|break_20h|1798191000000": {
   "sym": "MSTRUSDT",
