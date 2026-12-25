@@ -7912,7 +7912,9 @@
   "ts": "2026-12-25T19:34:49Z",
   "h": 8,
   "due": "2026-12-25T21:30:00Z",
-  "ret": null
+  "ret": -0.807,
+  "hit": false,
+  "px_due": 0.000885
  },
  "GALAUSDT|ema_stack_dn|1798230600000": {
   "sym": "GALAUSDT",
