@@ -6728,3 +6728,6 @@
 {"k": "DOGEUSDT|2026-12-25T15", "ts": "2026-12-25T15:21:27Z", "sym": "DOGEUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 81, "block": "冷却期内"}
 {"k": "ETCUSDT|2026-12-25T15", "ts": "2026-12-25T15:35:23Z", "sym": "ETCUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 72, "block": "冷却期内"}
 {"k": "SOLUSDT|2026-12-25T15", "ts": "2026-12-25T15:35:23Z", "sym": "SOLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "PEPEUSDT|2026-12-25T15", "ts": "2026-12-25T15:48:34Z", "sym": "PEPEUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 62, "block": "排队：本轮已满 3 个"}
+{"k": "RECALLUSDT|2026-12-25T15", "ts": "2026-12-25T15:48:34Z", "sym": "RECALLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 90%（自身 30 日中位 100%，0.899× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "CATIUSDT|2026-12-25T15", "ts": "2026-12-25T15:48:34Z", "sym": "CATIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 70%（自身 30 日中位 100%，0.706× < 0.95× —— 控盘相对下降，庄家在撤）"}

@@ -7717,7 +7717,9 @@
   "ts": "2026-12-25T13:41:59Z",
   "h": 8,
   "due": "2026-12-25T15:30:00Z",
-  "ret": null
+  "ret": 0.0,
+  "hit": false,
+  "px_due": 0.7097
  },
  "GPROUSDT|ema_stack_up|1798207200000": {
   "sym": "GPROUSDT",
