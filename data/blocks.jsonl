@@ -6394,3 +6394,6 @@
 {"k": "SKYAIUSDT|2026-12-25T05", "ts": "2026-12-25T05:28:44Z", "sym": "SKYAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 79%（自身 30 日中位 92%，0.858× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "STRNUSDT|2026-12-25T05", "ts": "2026-12-25T05:28:44Z", "sym": "STRNUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.92，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "MAGICUSDT|2026-12-25T05", "ts": "2026-12-25T05:28:44Z", "sym": "MAGICUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.07，2.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CXMTUSDT|2026-12-25T05", "ts": "2026-12-25T05:44:12Z", "sym": "CXMTUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 73, "block": "冷却期内"}
+{"k": "CLUSDT|2026-12-25T05", "ts": "2026-12-25T05:44:12Z", "sym": "CLUSDT", "dir": "做空", "dir_raw": "观望", "fc": null, "wr": 49, "block": "胜率 49% < 该币门槛 55%"}
+{"k": "HOMEUSDT|2026-12-25T05", "ts": "2026-12-25T05:44:12Z", "sym": "HOMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 10.9（基线 4.64，2.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

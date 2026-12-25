@@ -7483,7 +7483,9 @@
   "ts": "2026-12-25T03:35:34Z",
   "h": 8,
   "due": "2026-12-25T05:30:00Z",
-  "ret": null
+  "ret": -0.226,
+  "hit": false,
+  "px_due": 0.000926
  },
  "CLUSDT|ema_stack_dn|1798169400000": {
   "sym": "CLUSDT",
