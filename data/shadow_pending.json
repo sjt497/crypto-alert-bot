@@ -7860,7 +7860,9 @@
   "ts": "2026-12-25T16:15:04Z",
   "h": 8,
   "due": "2026-12-25T18:15:00Z",
-  "ret": null
+  "ret": 0.168,
+  "hit": false,
+  "px_due": 0.000894
  },
  "COREUSDT|ema_stack_up|1798216200000": {
   "sym": "COREUSDT",
