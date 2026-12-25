@@ -9999,26 +9999,6 @@
    "macro": -16.0
   }
  },
- "UPUSDT|4h": {
-  "sym": "UPUSDT",
-  "tf": "4h",
-  "dir": "震荡",
-  "conf": 44,
-  "px": 0.04073,
-  "ts": "2026-12-25T15:00:53Z",
-  "due": "2026-12-25T19:00:56Z",
-  "cap": false,
-  "factors": {
-   "mom": 34.8,
-   "ma": 0.0,
-   "vol": -43.1,
-   "oi": 1.7,
-   "news": 0.0,
-   "btc": -56.9,
-   "fund": -2.0,
-   "macro": -17.3
-  }
- },
  "UPUSDT|1d": {
   "sym": "UPUSDT",
   "tf": "1d",
