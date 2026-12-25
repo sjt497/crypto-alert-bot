@@ -6332,3 +6332,6 @@
 {"k": "QUSDT|2026-12-25T01", "ts": "2026-12-25T01:16:21Z", "sym": "QUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 22% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "BATUSDT|2026-12-25T01", "ts": "2026-12-25T01:28:51Z", "sym": "BATUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 76, "block": "冷却期内"}
 {"k": "MMTUSDT|2026-12-25T01", "ts": "2026-12-25T01:28:51Z", "sym": "MMTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 1.23，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "UNIUSDT|2026-12-25T01", "ts": "2026-12-25T01:44:18Z", "sym": "UNIUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 78, "block": "冷却期内"}
+{"k": "UNITREEUSDT|2026-12-25T01", "ts": "2026-12-25T01:44:18Z", "sym": "UNITREEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.1（基线 0.75，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "USARUSDT|2026-12-25T01", "ts": "2026-12-25T01:44:18Z", "sym": "USARUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.2（基线 0.53，4.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
