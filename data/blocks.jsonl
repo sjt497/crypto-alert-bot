@@ -7018,3 +7018,4 @@
 {"k": "NOTUSDT|2026-12-26T07", "ts": "2026-12-26T07:02:54Z", "sym": "NOTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.67，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "CATIUSDT|2026-12-26T07", "ts": "2026-12-26T07:10:19Z", "sym": "CATIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 100%，0.872× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "UPUSDT|2026-12-26T07", "ts": "2026-12-26T07:24:21Z", "sym": "UPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 91%（自身 30 日中位 98%，0.936× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "ATUSDT|2026-12-26T07", "ts": "2026-12-26T07:39:23Z", "sym": "ATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 96%，0.909× < 0.95× —— 控盘相对下降，庄家在撤）"}
