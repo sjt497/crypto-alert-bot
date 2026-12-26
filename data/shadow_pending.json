@@ -8084,5 +8084,16 @@
   "ret": 3.698,
   "hit": false,
   "px_due": 0.05188
+ },
+ "WETUSDT|oversold_bounce|1798301700000": {
+  "sym": "WETUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.03863,
+  "ts": "2026-12-26T16:38:04Z",
+  "h": 8,
+  "due": "2026-12-26T18:30:00Z",
+  "ret": null
  }
 }
