@@ -8094,7 +8094,9 @@
   "ts": "2026-12-26T16:38:04Z",
   "h": 8,
   "due": "2026-12-26T18:30:00Z",
-  "ret": null
+  "ret": 0.802,
+  "hit": true,
+  "px_due": 0.03894
  },
  "MEUSDT|oversold_bounce|1798305300000": {
   "sym": "MEUSDT",
