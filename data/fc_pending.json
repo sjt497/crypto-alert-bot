@@ -9459,26 +9459,6 @@
    "macro": -17.3
   }
  },
- "BABYUSDT|1d": {
-  "sym": "BABYUSDT",
-  "tf": "1d",
-  "dir": "看多",
-  "conf": 53,
-  "px": 0.005003,
-  "ts": "2026-12-25T01:48:57Z",
-  "due": "2026-12-26T01:48:57Z",
-  "cap": false,
-  "factors": {
-   "mom": 44.9,
-   "ma": -60.0,
-   "vol": 36.7,
-   "oi": 19.8,
-   "news": 0.0,
-   "btc": 45.2,
-   "fund": 70.0,
-   "macro": -17.2
-  }
- },
  "BABYUSDT|3d": {
   "sym": "BABYUSDT",
   "tf": "3d",
