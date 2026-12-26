@@ -7027,3 +7027,4 @@
 {"k": "WETUSDT|2026-12-26T08", "ts": "2026-12-26T08:03:33Z", "sym": "WETUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 78%（自身 30 日中位 100%，0.778× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "ATUSDT|2026-12-26T08", "ts": "2026-12-26T08:14:23Z", "sym": "ATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 88%（自身 30 日中位 96%，0.918× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "MMTUSDT|2026-12-26T08", "ts": "2026-12-26T08:41:44Z", "sym": "MMTUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 64, "block": "冷却期内"}
+{"k": "DGAIUSDT|2026-12-26T08", "ts": "2026-12-26T08:48:42Z", "sym": "DGAIUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 58, "block": "冷却期内"}
