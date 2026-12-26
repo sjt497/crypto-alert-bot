@@ -10339,26 +10339,6 @@
    "macro": -15.2
   }
  },
- "COREUSDT|15m": {
-  "sym": "COREUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 56,
-  "px": 0.007028,
-  "ts": "2026-12-26T12:50:10Z",
-  "due": "2026-12-26T13:05:08Z",
-  "cap": false,
-  "factors": {
-   "mom": -21.5,
-   "ma": -20.4,
-   "vol": 16.8,
-   "oi": -37.1,
-   "news": 18.0,
-   "btc": -23.7,
-   "fund": -4.0,
-   "macro": -15.2
-  }
- },
  "COREUSDT|1h": {
   "sym": "COREUSDT",
   "tf": "1h",
