@@ -6939,26 +6939,6 @@
    "macro": -4.9
   }
  },
- "MMTUSDT|1w": {
-  "sym": "MMTUSDT",
-  "tf": "1w",
-  "dir": "看多",
-  "conf": 42,
-  "px": 0.1802,
-  "ts": "2026-12-19T20:41:26Z",
-  "due": "2026-12-26T20:41:26Z",
-  "cap": false,
-  "factors": {
-   "mom": 29.9,
-   "ma": 0.0,
-   "vol": 60.0,
-   "oi": 11.4,
-   "news": 0.0,
-   "btc": -24.8,
-   "fund": 70.0,
-   "macro": -4.9
-  }
- },
  "MMTUSDT|1M": {
   "sym": "MMTUSDT",
   "tf": "1M",
