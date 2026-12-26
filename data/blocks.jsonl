@@ -6977,3 +6977,8 @@
 {"k": "AVAXUSDT|2026-12-26T05", "ts": "2026-12-26T05:06:25Z", "sym": "AVAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.0（基线 1.98，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "HBARUSDT|2026-12-26T05", "ts": "2026-12-26T05:06:25Z", "sym": "HBARUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.27，1.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "AXISUSDT|2026-12-26T05", "ts": "2026-12-26T05:06:25Z", "sym": "AXISUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.0（基线 0.42，0.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "FILUSDT|2026-12-26T05", "ts": "2026-12-26T05:22:58Z", "sym": "FILUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 64, "block": "冷却期内"}
+{"k": "UPUSDT|2026-12-26T05", "ts": "2026-12-26T05:22:58Z", "sym": "UPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 90%（自身 30 日中位 98%，0.925× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "ONDOUSDT|2026-12-26T05", "ts": "2026-12-26T05:22:58Z", "sym": "ONDOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 1.71，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ETCUSDT|2026-12-26T05", "ts": "2026-12-26T05:22:58Z", "sym": "ETCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.16，2.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "DOTUSDT|2026-12-26T05", "ts": "2026-12-26T05:22:58Z", "sym": "DOTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.16，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
