@@ -10079,26 +10079,6 @@
    "macro": -16.9
   }
  },
- "GALAUSDT|4h": {
-  "sym": "GALAUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 51,
-  "px": 0.0008846,
-  "ts": "2026-12-25T21:42:14Z",
-  "due": "2026-12-26T01:42:16Z",
-  "cap": false,
-  "factors": {
-   "mom": 52.2,
-   "ma": 37.7,
-   "vol": 7.6,
-   "oi": -26.3,
-   "news": 0.0,
-   "btc": -26.0,
-   "fund": 13.2,
-   "macro": -16.6
-  }
- },
  "RECALLUSDT|4h": {
   "sym": "RECALLUSDT",
   "tf": "4h",
