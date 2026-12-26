@@ -7123,3 +7123,4 @@
 {"k": "RECALLUSDT|2026-12-26T14", "ts": "2026-12-26T14:07:26Z", "sym": "RECALLUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 65, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
 {"k": "VVVUSDT|2026-12-26T14", "ts": "2026-12-26T14:07:26Z", "sym": "VVVUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 47, "block": "冷却期内"}
 {"k": "INITUSDT|2026-12-26T14", "ts": "2026-12-26T14:17:16Z", "sym": "INITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 4.5（基线 1.26，3.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "HOMEUSDT|2026-12-26T14", "ts": "2026-12-26T14:33:52Z", "sym": "HOMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 8.0（基线 4.81，1.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
