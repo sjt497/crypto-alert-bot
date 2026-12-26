@@ -8899,26 +8899,6 @@
    "macro": -3.0
   }
  },
- "LAYERUSDT|3d": {
-  "sym": "LAYERUSDT",
-  "tf": "3d",
-  "dir": "看空",
-  "conf": 60,
-  "px": 0.03363,
-  "ts": "2026-12-23T14:37:51Z",
-  "due": "2026-12-26T14:37:51Z",
-  "cap": false,
-  "factors": {
-   "mom": -16.9,
-   "ma": -40.0,
-   "vol": -60.0,
-   "oi": -10.8,
-   "news": 18.0,
-   "btc": -46.3,
-   "fund": -2.0,
-   "macro": -3.0
-  }
- },
  "LAYERUSDT|1w": {
   "sym": "LAYERUSDT",
   "tf": "1w",
@@ -10459,26 +10439,6 @@
    "macro": -15.2
   }
  },
- "FOGOUSDT|1h": {
-  "sym": "FOGOUSDT",
-  "tf": "1h",
-  "dir": "看空",
-  "conf": 55,
-  "px": 0.001321,
-  "ts": "2026-12-26T13:34:50Z",
-  "due": "2026-12-26T14:34:53Z",
-  "cap": false,
-  "factors": {
-   "mom": -29.2,
-   "ma": 0.0,
-   "vol": -56.6,
-   "oi": 1.2,
-   "news": 0.0,
-   "btc": -18.7,
-   "fund": -2.0,
-   "macro": -15.1
-  }
- },
  "FOGOUSDT|4h": {
   "sym": "FOGOUSDT",
   "tf": "4h",
@@ -10536,26 +10496,6 @@
    "news": 0.0,
    "btc": -18.7,
    "fund": -2.0,
-   "macro": -15.1
-  }
- },
- "CATIUSDT|1h": {
-  "sym": "CATIUSDT",
-  "tf": "1h",
-  "dir": "看空",
-  "conf": 49,
-  "px": 0.04852,
-  "ts": "2026-12-26T13:35:06Z",
-  "due": "2026-12-26T14:35:09Z",
-  "cap": false,
-  "factors": {
-   "mom": -68.4,
-   "ma": 0.0,
-   "vol": 18.5,
-   "oi": 14.8,
-   "news": 0.0,
-   "btc": -18.7,
-   "fund": 35.0,
    "macro": -15.1
   }
  },
@@ -10717,6 +10657,26 @@
    "btc": 45.3,
    "fund": -2.0,
    "macro": -15.1
+  }
+ },
+ "FOGOUSDT|1h": {
+  "sym": "FOGOUSDT",
+  "tf": "1h",
+  "dir": "看空",
+  "conf": 48,
+  "px": 0.001314,
+  "ts": "2026-12-26T14:42:06Z",
+  "due": "2026-12-26T15:42:09Z",
+  "cap": false,
+  "factors": {
+   "mom": -33.5,
+   "ma": 0.0,
+   "vol": -52.8,
+   "oi": 2.4,
+   "news": 0.0,
+   "btc": 45.3,
+   "fund": -2.0,
+   "macro": -15.0
   }
  }
 }
