@@ -7089,3 +7089,13 @@
 {"k": "CAPUSDT|2026-12-26T12", "ts": "2026-12-26T12:24:29Z", "sym": "CAPUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 84, "block": "冷却期内"}
 {"k": "COREUSDT|2026-12-26T12", "ts": "2026-12-26T12:50:45Z", "sym": "COREUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 64, "block": "观望：价格仍在 15m 20 均线下方，右侧没成立"}
 {"k": "OUSDT|2026-12-26T12", "ts": "2026-12-26T12:50:45Z", "sym": "OUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 56, "block": "排队：本轮已满 3 个"}
+{"k": "MEUSDT|2026-12-26T13", "ts": "2026-12-26T13:07:10Z", "sym": "MEUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 62, "block": "观望：费率 -1.042% 空头极度拥挤，做空易被轧空"}
+{"k": "ATUSDT|2026-12-26T13", "ts": "2026-12-26T13:07:10Z", "sym": "ATUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 52, "block": "胜率 52% < 该币门槛 55%"}
+{"k": "WETUSDT|2026-12-26T13", "ts": "2026-12-26T13:07:10Z", "sym": "WETUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 62, "block": "冷却期内"}
+{"k": "MOVEUSDT|2026-12-26T13", "ts": "2026-12-26T13:07:10Z", "sym": "MOVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 74%（自身 30 日中位 98%，0.755× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "PIEVERSEUSDT|2026-12-26T13", "ts": "2026-12-26T13:07:10Z", "sym": "PIEVERSEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.64，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "LITUSDT|2026-12-26T13", "ts": "2026-12-26T13:07:10Z", "sym": "LITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.16，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "AUCTIONUSDT|2026-12-26T13", "ts": "2026-12-26T13:07:10Z", "sym": "AUCTIONUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9（基线 0.24，3.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "UPUSDT|2026-12-26T13", "ts": "2026-12-26T13:07:10Z", "sym": "UPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 90%（自身 30 日中位 98%，0.920× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "ENAUSDT|2026-12-26T13", "ts": "2026-12-26T13:07:10Z", "sym": "ENAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.28，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CATIUSDT|2026-12-26T13", "ts": "2026-12-26T13:07:10Z", "sym": "CATIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 91%（自身 30 日中位 100%，0.915× < 0.95× —— 控盘相对下降，庄家在撤）"}
