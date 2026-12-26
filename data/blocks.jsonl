@@ -6913,3 +6913,5 @@
 {"k": "CAPUSDT|2026-12-26T02", "ts": "2026-12-26T02:00:58Z", "sym": "CAPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.3（基线 0.77，4.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "AEROUSDT|2026-12-26T02", "ts": "2026-12-26T02:07:02Z", "sym": "AEROUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 76, "block": "冷却期内"}
 {"k": "SLXUSDT|2026-12-26T02", "ts": "2026-12-26T02:07:02Z", "sym": "SLXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.83，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "WETUSDT|2026-12-26T02", "ts": "2026-12-26T02:52:21Z", "sym": "WETUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 59, "block": "观望：费率 -1.993% 空头极度拥挤，做空易被轧空"}
+{"k": "AXISUSDT|2026-12-26T02", "ts": "2026-12-26T02:52:21Z", "sym": "AXISUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.0（基线 0.42，0.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
