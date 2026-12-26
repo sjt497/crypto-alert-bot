@@ -8043,5 +8043,27 @@
   "h": 8,
   "due": "2026-12-26T15:00:00Z",
   "ret": null
+ },
+ "ATUSDT|ema_stack_dn|1798291800000": {
+  "sym": "ATUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.05069,
+  "ts": "2026-12-26T13:47:36Z",
+  "h": 8,
+  "due": "2026-12-26T15:45:00Z",
+  "ret": null
+ },
+ "FOGOUSDT|oversold_bounce|1798291800000": {
+  "sym": "FOGOUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.001324,
+  "ts": "2026-12-26T13:48:08Z",
+  "h": 8,
+  "due": "2026-12-26T15:45:00Z",
+  "ret": null
  }
 }
