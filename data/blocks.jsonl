@@ -7228,3 +7228,6 @@
 {"k": "TIAUSDT|2026-12-26T21", "ts": "2026-12-26T21:46:17Z", "sym": "TIAUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 34, "block": "冷却期内"}
 {"k": "FILUSDT|2026-12-26T21", "ts": "2026-12-26T21:46:17Z", "sym": "FILUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.16，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "PEPEUSDT|2026-12-26T21", "ts": "2026-12-26T21:46:17Z", "sym": "PEPEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.76，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "XPLUSDT|2026-12-26T21", "ts": "2026-12-26T21:55:23Z", "sym": "XPLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.13，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SUIUSDT|2026-12-26T21", "ts": "2026-12-26T21:55:23Z", "sym": "SUIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 1.27，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "HBARUSDT|2026-12-26T21", "ts": "2026-12-26T21:55:23Z", "sym": "HBARUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 0.45，2.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

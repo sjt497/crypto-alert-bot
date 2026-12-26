@@ -8133,7 +8133,9 @@
   "ts": "2026-12-26T19:54:33Z",
   "h": 8,
   "due": "2026-12-26T21:45:00Z",
-  "ret": null
+  "ret": -0.127,
+  "hit": false,
+  "px_due": 0.03148
  },
  "CATIUSDT|ema_stack_dn|1798318800000": {
   "sym": "CATIUSDT",
