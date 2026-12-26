@@ -8095,5 +8095,16 @@
   "h": 8,
   "due": "2026-12-26T18:30:00Z",
   "ret": null
+ },
+ "MEUSDT|oversold_bounce|1798305300000": {
+  "sym": "MEUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.03126,
+  "ts": "2026-12-26T17:37:08Z",
+  "h": 8,
+  "due": "2026-12-26T19:30:00Z",
+  "ret": null
  }
 }
