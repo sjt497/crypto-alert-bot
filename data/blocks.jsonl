@@ -7110,3 +7110,13 @@
 {"k": "FOGOUSDT|2026-12-26T13", "ts": "2026-12-26T13:48:23Z", "sym": "FOGOUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 58, "block": "观望：多空证据打平，等方向明朗"}
 {"k": "ZHONGJIUSDT|2026-12-26T13", "ts": "2026-12-26T13:48:23Z", "sym": "ZHONGJIUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 58, "block": "冷却期内"}
 {"k": "MMTUSDT|2026-12-26T13", "ts": "2026-12-26T13:48:23Z", "sym": "MMTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 1.13，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MEUSDT|2026-12-26T14", "ts": "2026-12-26T14:01:10Z", "sym": "MEUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 59, "block": "观望：持仓量 5m +100.9%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "FOGOUSDT|2026-12-26T14", "ts": "2026-12-26T14:01:10Z", "sym": "FOGOUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 53, "block": "观望：多空证据打平，等方向明朗"}
+{"k": "ATUSDT|2026-12-26T14", "ts": "2026-12-26T14:01:10Z", "sym": "ATUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 53, "block": "观望：挂单 0.05183–0.052021（反抽 59% 位距 2.53%（摆动 5"}
+{"k": "OUSDT|2026-12-26T14", "ts": "2026-12-26T14:01:10Z", "sym": "OUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 64, "block": "冷却期内"}
+{"k": "WETUSDT|2026-12-26T14", "ts": "2026-12-26T14:01:10Z", "sym": "WETUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 58, "block": "观望：持仓量 5m +150.4%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "ZHONGJIUSDT|2026-12-26T14", "ts": "2026-12-26T14:01:10Z", "sym": "ZHONGJIUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 57, "block": "冷却期内"}
+{"k": "UPUSDT|2026-12-26T14", "ts": "2026-12-26T14:01:10Z", "sym": "UPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 91%（自身 30 日中位 98%，0.928× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "CATIUSDT|2026-12-26T14", "ts": "2026-12-26T14:01:10Z", "sym": "CATIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 94%（自身 30 日中位 100%，0.938× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "MOVEUSDT|2026-12-26T14", "ts": "2026-12-26T14:01:10Z", "sym": "MOVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 78%（自身 30 日中位 98%，0.797× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "AEROUSDT|2026-12-26T14", "ts": "2026-12-26T14:01:10Z", "sym": "AEROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.05，1.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
