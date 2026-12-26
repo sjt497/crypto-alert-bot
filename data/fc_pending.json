@@ -9559,26 +9559,6 @@
    "macro": -17.2
   }
  },
- "INITUSDT|1d": {
-  "sym": "INITUSDT",
-  "tf": "1d",
-  "dir": "看多",
-  "conf": 53,
-  "px": 0.24259,
-  "ts": "2026-12-25T06:27:58Z",
-  "due": "2026-12-26T06:27:58Z",
-  "cap": false,
-  "factors": {
-   "mom": 59.7,
-   "ma": 100.0,
-   "vol": -60.0,
-   "oi": -34.7,
-   "news": -70.0,
-   "btc": 40.6,
-   "fund": 70.0,
-   "macro": -16.7
-  }
- },
  "COREUSDT|1d": {
   "sym": "COREUSDT",
   "tf": "1d",
@@ -10237,26 +10217,6 @@
    "btc": -81.8,
    "fund": 70.0,
    "macro": -16.0
-  }
- },
- "COREUSDT|1h": {
-  "sym": "COREUSDT",
-  "tf": "1h",
-  "dir": "看空",
-  "conf": 55,
-  "px": 0.006952,
-  "ts": "2026-12-26T05:19:49Z",
-  "due": "2026-12-26T06:19:52Z",
-  "cap": false,
-  "factors": {
-   "mom": -42.6,
-   "ma": 0.0,
-   "vol": 14.8,
-   "oi": -44.4,
-   "news": 18.0,
-   "btc": -36.3,
-   "fund": -4.0,
-   "macro": -15.9
   }
  },
  "COREUSDT|4h": {
