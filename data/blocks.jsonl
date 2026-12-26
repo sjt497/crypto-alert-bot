@@ -7190,3 +7190,4 @@
 {"k": "JTOUSDT|2026-12-26T19", "ts": "2026-12-26T19:03:54Z", "sym": "JTOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.12，1.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "XPLUSDT|2026-12-26T19", "ts": "2026-12-26T19:03:54Z", "sym": "XPLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.13，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "EDENUSDT|2026-12-26T19", "ts": "2026-12-26T19:12:57Z", "sym": "EDENUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 44, "block": "冷却期内"}
+{"k": "LITUSDT|2026-12-26T19", "ts": "2026-12-26T19:27:22Z", "sym": "LITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.15，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
