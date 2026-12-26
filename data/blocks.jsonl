@@ -7085,3 +7085,5 @@
 {"k": "PONSUSDT|2026-12-26T12", "ts": "2026-12-26T12:07:57Z", "sym": "PONSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.12，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "LITUSDT|2026-12-26T12", "ts": "2026-12-26T12:07:57Z", "sym": "LITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.16，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "MEUSDT|2026-12-26T12", "ts": "2026-12-26T12:17:24Z", "sym": "MEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 93%（自身 30 日中位 99%，0.939× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "CHIPUSDT|2026-12-26T12", "ts": "2026-12-26T12:24:29Z", "sym": "CHIPUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 81, "block": "冷却期内"}
+{"k": "CAPUSDT|2026-12-26T12", "ts": "2026-12-26T12:24:29Z", "sym": "CAPUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 84, "block": "冷却期内"}
