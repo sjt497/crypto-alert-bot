@@ -6884,3 +6884,4 @@
 {"k": "PUMPUSDT|2026-12-26T00", "ts": "2026-12-26T00:04:42Z", "sym": "PUMPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 8.2（基线 9.23，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "MONUSDT|2026-12-26T00", "ts": "2026-12-26T00:04:42Z", "sym": "MONUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 1.16，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "CASHCATUSDT|2026-12-26T00", "ts": "2026-12-26T00:04:42Z", "sym": "CASHCATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.12，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "RECALLUSDT|2026-12-26T00", "ts": "2026-12-26T00:14:32Z", "sym": "RECALLUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 58, "block": "观望：多空证据打平，等方向明朗"}
