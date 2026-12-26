@@ -8055,7 +8055,9 @@
   "ts": "2026-12-26T13:47:36Z",
   "h": 8,
   "due": "2026-12-26T15:45:00Z",
-  "ret": null
+  "ret": 2.091,
+  "hit": false,
+  "px_due": 0.05175
  },
  "FOGOUSDT|oversold_bounce|1798291800000": {
   "sym": "FOGOUSDT",
@@ -8066,7 +8068,9 @@
   "ts": "2026-12-26T13:48:08Z",
   "h": 8,
   "due": "2026-12-26T15:45:00Z",
-  "ret": null
+  "ret": 1.888,
+  "hit": true,
+  "px_due": 0.001349
  },
  "ATUSDT|ema_stack_dn|1798292700000": {
   "sym": "ATUSDT",
