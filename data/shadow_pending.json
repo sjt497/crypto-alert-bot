@@ -8003,7 +8003,9 @@
   "ts": "2026-12-26T10:09:17Z",
   "h": 8,
   "due": "2026-12-26T12:00:00Z",
-  "ret": null
+  "ret": -0.486,
+  "hit": false,
+  "px_due": 0.03889
  },
  "WETUSDT|oversold_bounce|1798279200000": {
   "sym": "WETUSDT",
