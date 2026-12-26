@@ -7064,3 +7064,6 @@
 {"k": "AXISUSDT|2026-12-26T11", "ts": "2026-12-26T11:10:35Z", "sym": "AXISUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.42，0.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ATUSDT|2026-12-26T11", "ts": "2026-12-26T11:10:35Z", "sym": "ATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 90%（自身 30 日中位 96%，0.939× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "CATIUSDT|2026-12-26T11", "ts": "2026-12-26T11:10:35Z", "sym": "CATIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 92%（自身 30 日中位 100%，0.921× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "USELESSUSDT|2026-12-26T11", "ts": "2026-12-26T11:22:36Z", "sym": "USELESSUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 71, "block": "冷却期内"}
+{"k": "MOVEUSDT|2026-12-26T11", "ts": "2026-12-26T11:22:36Z", "sym": "MOVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 77%（自身 30 日中位 98%，0.779× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "LITUSDT|2026-12-26T11", "ts": "2026-12-26T11:22:36Z", "sym": "LITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.16，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
