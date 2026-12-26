@@ -7257,3 +7257,22 @@
 {"k": "XDPUSDT|2026-12-26T22", "ts": "2026-12-26T22:49:39Z", "sym": "XDPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.61，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ATUSDT|2026-12-26T22", "ts": "2026-12-26T22:49:39Z", "sym": "ATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 6.5（基线 1.70，3.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "STRNUSDT|2026-12-26T22", "ts": "2026-12-26T22:58:57Z", "sym": "STRNUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.2（基线 0.68，3.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CATIUSDT|2026-12-26T23", "ts": "2026-12-26T23:11:20Z", "sym": "CATIUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 52, "block": "冷却期内"}
+{"k": "LITUSDT|2026-12-26T23", "ts": "2026-12-26T23:11:20Z", "sym": "LITUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 58, "block": "冷却期内"}
+{"k": "TIAUSDT|2026-12-26T23", "ts": "2026-12-26T23:11:20Z", "sym": "TIAUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 34, "block": "冷却期内"}
+{"k": "OPUSDT|2026-12-26T23", "ts": "2026-12-26T23:11:20Z", "sym": "OPUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 31, "block": "冷却期内"}
+{"k": "TRUMPUSDT|2026-12-26T23", "ts": "2026-12-26T23:11:20Z", "sym": "TRUMPUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 62, "block": "冷却期内"}
+{"k": "FILUSDT|2026-12-26T23", "ts": "2026-12-26T23:11:20Z", "sym": "FILUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 62, "block": "冷却期内"}
+{"k": "MEUSDT|2026-12-26T23", "ts": "2026-12-26T23:11:20Z", "sym": "MEUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 61, "block": "观望：持仓量 5m +73.8%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "WETUSDT|2026-12-26T23", "ts": "2026-12-26T23:11:20Z", "sym": "WETUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 62, "block": "观望：持仓量 5m +106.4%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "FOGOUSDT|2026-12-26T23", "ts": "2026-12-26T23:11:20Z", "sym": "FOGOUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 68, "block": "观望：持仓量 5m +53.4%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "XDPUSDT|2026-12-26T23", "ts": "2026-12-26T23:11:20Z", "sym": "XDPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.61，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "INITUSDT|2026-12-26T23", "ts": "2026-12-26T23:11:20Z", "sym": "INITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 88%（自身 30 日中位 97%，0.907× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "SUIUSDT|2026-12-26T23", "ts": "2026-12-26T23:11:20Z", "sym": "SUIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 1.27，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ZECUSDT|2026-12-26T23", "ts": "2026-12-26T23:11:20Z", "sym": "ZECUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4（基线 2.52，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ATUSDT|2026-12-26T23", "ts": "2026-12-26T23:11:20Z", "sym": "ATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 6.1（基线 1.70，3.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "PEPEUSDT|2026-12-26T23", "ts": "2026-12-26T23:11:20Z", "sym": "PEPEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "HBARUSDT|2026-12-26T23", "ts": "2026-12-26T23:11:20Z", "sym": "HBARUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 0.45，2.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MOVEUSDT|2026-12-26T23", "ts": "2026-12-26T23:11:20Z", "sym": "MOVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 82%（自身 30 日中位 98%，0.835× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "STRNUSDT|2026-12-26T23", "ts": "2026-12-26T23:11:20Z", "sym": "STRNUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.2（基线 0.68，3.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CTUSDT|2026-12-26T23", "ts": "2026-12-26T23:11:20Z", "sym": "CTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.42，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
