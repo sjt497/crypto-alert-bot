@@ -8042,7 +8042,9 @@
   "ts": "2026-12-26T13:05:39Z",
   "h": 8,
   "due": "2026-12-26T15:00:00Z",
-  "ret": null
+  "ret": -1.154,
+  "hit": false,
+  "px_due": 0.0317
  },
  "ATUSDT|ema_stack_dn|1798291800000": {
   "sym": "ATUSDT",
