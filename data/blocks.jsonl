@@ -6961,3 +6961,5 @@
 {"k": "BTWUSDT|2026-12-26T04", "ts": "2026-12-26T04:36:39Z", "sym": "BTWUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.5（基线 0.42，3.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "TRBUSDT|2026-12-26T04", "ts": "2026-12-26T04:36:39Z", "sym": "TRBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.31，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "AKEUSDT|2026-12-26T04", "ts": "2026-12-26T04:36:39Z", "sym": "AKEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.48，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ORDIUSDT|2026-12-26T04", "ts": "2026-12-26T04:54:29Z", "sym": "ORDIUSDT", "dir": "做空", "dir_raw": "观望", "fc": null, "wr": 47, "block": "观望：BTC 1h -1.0% 急跌，左侧挂多也扛不住"}
+{"k": "EDENUSDT|2026-12-26T04", "ts": "2026-12-26T04:54:29Z", "sym": "EDENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 1.73，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
