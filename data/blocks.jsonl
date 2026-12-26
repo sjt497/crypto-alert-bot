@@ -7225,3 +7225,6 @@
 {"k": "DOTUSDT|2026-12-26T21", "ts": "2026-12-26T21:35:05Z", "sym": "DOTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.16，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ARBUSDT|2026-12-26T21", "ts": "2026-12-26T21:35:05Z", "sym": "ARBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.41，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "TRUMPUSDT|2026-12-26T21", "ts": "2026-12-26T21:35:05Z", "sym": "TRUMPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 1.03，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "TIAUSDT|2026-12-26T21", "ts": "2026-12-26T21:46:17Z", "sym": "TIAUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 34, "block": "冷却期内"}
+{"k": "FILUSDT|2026-12-26T21", "ts": "2026-12-26T21:46:17Z", "sym": "FILUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.16，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "PEPEUSDT|2026-12-26T21", "ts": "2026-12-26T21:46:17Z", "sym": "PEPEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.76，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
