@@ -10399,26 +10399,6 @@
    "macro": -15.0
   }
  },
- "MEUSDT|1h": {
-  "sym": "MEUSDT",
-  "tf": "1h",
-  "dir": "震荡",
-  "conf": 44,
-  "px": 0.03181,
-  "ts": "2026-12-26T16:10:08Z",
-  "due": "2026-12-26T17:10:11Z",
-  "cap": false,
-  "factors": {
-   "mom": -22.7,
-   "ma": 0.0,
-   "vol": 24.2,
-   "oi": 7.9,
-   "news": 0.0,
-   "btc": -15.3,
-   "fund": 70.0,
-   "macro": -14.9
-  }
- },
  "WETUSDT|1h": {
   "sym": "WETUSDT",
   "tf": "1h",
