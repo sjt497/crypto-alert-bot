@@ -10099,26 +10099,6 @@
    "macro": -16.1
   }
  },
- "MOVEUSDT|15m": {
-  "sym": "MOVEUSDT",
-  "tf": "15m",
-  "dir": "看多",
-  "conf": 63,
-  "px": 0.00457,
-  "ts": "2026-12-26T04:05:29Z",
-  "due": "2026-12-26T04:20:28Z",
-  "cap": false,
-  "factors": {
-   "mom": 51.4,
-   "ma": 100.0,
-   "vol": 56.9,
-   "oi": -7.7,
-   "news": 18.0,
-   "btc": -81.8,
-   "fund": 70.0,
-   "macro": -16.0
-  }
- },
  "MOVEUSDT|1h": {
   "sym": "MOVEUSDT",
   "tf": "1h",
