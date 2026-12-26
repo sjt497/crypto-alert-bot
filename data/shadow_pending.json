@@ -7967,5 +7967,16 @@
   "ret": 1.877,
   "hit": true,
   "px_due": 0.01737
+ },
+ "MOVEUSDT|ema_stack_up|1798256700000": {
+  "sym": "MOVEUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.004592,
+  "ts": "2026-12-26T04:05:29Z",
+  "h": 8,
+  "due": "2026-12-26T06:00:00Z",
+  "ret": null
  }
 }
