@@ -6901,3 +6901,5 @@
 {"k": "ATUSDT|2026-12-26T01", "ts": "2026-12-26T01:08:09Z", "sym": "ATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 5.9（基线 1.70，3.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "TAOUSDT|2026-12-26T01", "ts": "2026-12-26T01:08:09Z", "sym": "TAOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.62，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "OUSDT|2026-12-26T01", "ts": "2026-12-26T01:08:09Z", "sym": "OUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.7（基线 2.21，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "VIRTUALUSDT|2026-12-26T01", "ts": "2026-12-26T01:17:34Z", "sym": "VIRTUALUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 61, "block": "冷却期内"}
+{"k": "HOMEUSDT|2026-12-26T01", "ts": "2026-12-26T01:17:34Z", "sym": "HOMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 8.4（基线 4.81，1.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

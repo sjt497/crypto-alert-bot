@@ -8579,26 +8579,6 @@
    "macro": -5.4
   }
  },
- "CHZUSDT|3d": {
-  "sym": "CHZUSDT",
-  "tf": "3d",
-  "dir": "看空",
-  "conf": 57,
-  "px": 0.006589,
-  "ts": "2026-12-23T01:14:51Z",
-  "due": "2026-12-26T01:14:51Z",
-  "cap": false,
-  "factors": {
-   "mom": -28.3,
-   "ma": -100.0,
-   "vol": -30.6,
-   "oi": -49.4,
-   "news": 18.0,
-   "btc": 3.0,
-   "fund": 70.0,
-   "macro": -5.3
-  }
- },
  "CHZUSDT|1w": {
   "sym": "CHZUSDT",
   "tf": "1w",
@@ -9457,26 +9437,6 @@
    "btc": 3.2,
    "fund": -15.6,
    "macro": -17.8
-  }
- },
- "SKYAIUSDT|1d": {
-  "sym": "SKYAIUSDT",
-  "tf": "1d",
-  "dir": "看多",
-  "conf": 57,
-  "px": 0.07631,
-  "ts": "2026-12-25T01:15:03Z",
-  "due": "2026-12-26T01:15:03Z",
-  "cap": false,
-  "factors": {
-   "mom": 36.6,
-   "ma": 100.0,
-   "vol": -60.0,
-   "oi": 13.3,
-   "news": 0.0,
-   "btc": 45.2,
-   "fund": 1.9,
-   "macro": -17.3
   }
  },
  "SKYAIUSDT|3d": {
