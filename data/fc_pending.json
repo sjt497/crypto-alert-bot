@@ -10299,26 +10299,6 @@
    "macro": -15.1
   }
  },
- "ATUSDT|4h": {
-  "sym": "ATUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 54,
-  "px": 0.05076,
-  "ts": "2026-12-26T13:47:36Z",
-  "due": "2026-12-26T17:47:39Z",
-  "cap": false,
-  "factors": {
-   "mom": 69.3,
-   "ma": 40.0,
-   "vol": -60.0,
-   "oi": 7.7,
-   "news": 0.0,
-   "btc": -18.7,
-   "fund": 35.0,
-   "macro": -15.1
-  }
- },
  "RECALLUSDT|4h": {
   "sym": "RECALLUSDT",
   "tf": "4h",
@@ -10357,26 +10337,6 @@
    "btc": -27.4,
    "fund": 70.0,
    "macro": -15.0
-  }
- },
- "CATIUSDT|1h": {
-  "sym": "CATIUSDT",
-  "tf": "1h",
-  "dir": "震荡",
-  "conf": 47,
-  "px": 0.04818,
-  "ts": "2026-12-26T16:37:50Z",
-  "due": "2026-12-26T17:37:53Z",
-  "cap": false,
-  "factors": {
-   "mom": -52.0,
-   "ma": 0.0,
-   "vol": 18.1,
-   "oi": 12.2,
-   "news": 0.0,
-   "btc": -15.3,
-   "fund": -2.0,
-   "macro": -14.9
   }
  },
  "FOGOUSDT|1h": {
@@ -10676,6 +10636,26 @@
    "news": 0.0,
    "btc": -18.5,
    "fund": 70.0,
+   "macro": -14.8
+  }
+ },
+ "CATIUSDT|1h": {
+  "sym": "CATIUSDT",
+  "tf": "1h",
+  "dir": "震荡",
+  "conf": 47,
+  "px": 0.0469,
+  "ts": "2026-12-26T17:49:58Z",
+  "due": "2026-12-26T18:50:00Z",
+  "cap": false,
+  "factors": {
+   "mom": -52.7,
+   "ma": 0.0,
+   "vol": 18.1,
+   "oi": 15.5,
+   "news": 0.0,
+   "btc": -18.5,
+   "fund": -2.0,
    "macro": -14.8
   }
  }
