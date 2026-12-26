@@ -10139,26 +10139,6 @@
    "macro": -16.0
   }
  },
- "COREUSDT|4h": {
-  "sym": "COREUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 61,
-  "px": 0.006952,
-  "ts": "2026-12-26T05:19:49Z",
-  "due": "2026-12-26T09:19:52Z",
-  "cap": false,
-  "factors": {
-   "mom": 72.2,
-   "ma": 100.0,
-   "vol": 60.0,
-   "oi": -44.4,
-   "news": 18.0,
-   "btc": -36.3,
-   "fund": -4.0,
-   "macro": -15.9
-  }
- },
  "RECALLUSDT|4h": {
   "sym": "RECALLUSDT",
   "tf": "4h",
