@@ -8221,5 +8221,27 @@
   "h": 8,
   "due": "2026-12-27T01:30:00Z",
   "ret": null
+ },
+ "CATIUSDT|ema_stack_dn|1798327800000": {
+  "sym": "CATIUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.04349,
+  "ts": "2026-12-26T23:53:26Z",
+  "h": 8,
+  "due": "2026-12-27T01:45:00Z",
+  "ret": null
+ },
+ "CATIUSDT|oversold_bounce|1798327800000": {
+  "sym": "CATIUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.04349,
+  "ts": "2026-12-26T23:53:26Z",
+  "h": 8,
+  "due": "2026-12-27T01:45:00Z",
+  "ret": null
  }
 }
