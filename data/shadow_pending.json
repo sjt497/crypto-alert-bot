@@ -8159,7 +8159,9 @@
   "ts": "2026-12-26T21:33:07Z",
   "h": 8,
   "due": "2026-12-26T23:30:00Z",
-  "ret": null
+  "ret": 0.153,
+  "hit": false,
+  "px_due": 0.001306
  },
  "MEUSDT|ema_stack_dn|1798319700000": {
   "sym": "MEUSDT",
@@ -8170,7 +8172,9 @@
   "ts": "2026-12-26T21:34:43Z",
   "h": 8,
   "due": "2026-12-26T23:30:00Z",
-  "ret": null
+  "ret": 2.432,
+  "hit": false,
+  "px_due": 0.03201
  },
  "WETUSDT|oversold_bounce|1798319700000": {
   "sym": "WETUSDT",
@@ -8181,7 +8185,9 @@
   "ts": "2026-12-26T21:35:03Z",
   "h": 8,
   "due": "2026-12-26T23:30:00Z",
-  "ret": null
+  "ret": 0.052,
+  "hit": false,
+  "px_due": 0.03866
  },
  "CATIUSDT|oversold_bounce|1798325100000": {
   "sym": "CATIUSDT",
@@ -8203,6 +8209,17 @@
   "ts": "2026-12-26T23:19:41Z",
   "h": 8,
   "due": "2026-12-27T01:15:00Z",
+  "ret": null
+ },
+ "CATIUSDT|ema_stack_dn|1798326900000": {
+  "sym": "CATIUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.04327,
+  "ts": "2026-12-26T23:31:25Z",
+  "h": 8,
+  "due": "2026-12-27T01:30:00Z",
   "ret": null
  }
 }
