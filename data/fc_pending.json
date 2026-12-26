@@ -9579,26 +9579,6 @@
    "macro": -17.2
   }
  },
- "GPROUSDT|1d": {
-  "sym": "GPROUSDT",
-  "tf": "1d",
-  "dir": "看多",
-  "conf": 66,
-  "px": 0.7101,
-  "ts": "2026-12-25T02:32:32Z",
-  "due": "2026-12-26T02:32:32Z",
-  "cap": false,
-  "factors": {
-   "mom": 97.7,
-   "ma": 6.8,
-   "vol": 60.0,
-   "oi": 17.0,
-   "news": 0.0,
-   "btc": 53.9,
-   "fund": 8.4,
-   "macro": -17.1
-  }
- },
  "INITUSDT|1d": {
   "sym": "INITUSDT",
   "tf": "1d",
