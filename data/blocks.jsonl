@@ -6985,3 +6985,4 @@
 {"k": "COREUSDT|2026-12-26T05", "ts": "2026-12-26T05:32:52Z", "sym": "COREUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 66, "block": "冷却期内"}
 {"k": "RECALLUSDT|2026-12-26T05", "ts": "2026-12-26T05:32:52Z", "sym": "RECALLUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 56, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
 {"k": "HYPEUSDT|2026-12-26T05", "ts": "2026-12-26T05:32:52Z", "sym": "HYPEUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 41, "block": "冷却期内"}
+{"k": "MOVEUSDT|2026-12-26T05", "ts": "2026-12-26T05:42:14Z", "sym": "MOVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 75%（自身 30 日中位 98%，0.757× < 0.95× —— 控盘相对下降，庄家在撤）"}
