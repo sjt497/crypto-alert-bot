@@ -7120,3 +7120,5 @@
 {"k": "CATIUSDT|2026-12-26T14", "ts": "2026-12-26T14:01:10Z", "sym": "CATIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 94%（自身 30 日中位 100%，0.938× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "MOVEUSDT|2026-12-26T14", "ts": "2026-12-26T14:01:10Z", "sym": "MOVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 78%（自身 30 日中位 98%，0.797× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "AEROUSDT|2026-12-26T14", "ts": "2026-12-26T14:01:10Z", "sym": "AEROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.05，1.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "RECALLUSDT|2026-12-26T14", "ts": "2026-12-26T14:07:26Z", "sym": "RECALLUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 65, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
+{"k": "VVVUSDT|2026-12-26T14", "ts": "2026-12-26T14:07:26Z", "sym": "VVVUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 47, "block": "冷却期内"}
