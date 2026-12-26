@@ -10239,26 +10239,6 @@
    "macro": -15.7
   }
  },
- "CATIUSDT|1h": {
-  "sym": "CATIUSDT",
-  "tf": "1h",
-  "dir": "看空",
-  "conf": 50,
-  "px": 0.05145,
-  "ts": "2026-12-26T07:02:42Z",
-  "due": "2026-12-26T08:02:45Z",
-  "cap": false,
-  "factors": {
-   "mom": -73.3,
-   "ma": 0.0,
-   "vol": 13.4,
-   "oi": 17.5,
-   "news": 0.0,
-   "btc": -34.7,
-   "fund": -0.4,
-   "macro": -15.7
-  }
- },
  "CATIUSDT|4h": {
   "sym": "CATIUSDT",
   "tf": "4h",
