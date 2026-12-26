@@ -7191,3 +7191,13 @@
 {"k": "XPLUSDT|2026-12-26T19", "ts": "2026-12-26T19:03:54Z", "sym": "XPLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.13，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "EDENUSDT|2026-12-26T19", "ts": "2026-12-26T19:12:57Z", "sym": "EDENUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 44, "block": "冷却期内"}
 {"k": "LITUSDT|2026-12-26T19", "ts": "2026-12-26T19:27:22Z", "sym": "LITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.15，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "FILUSDT|2026-12-26T20", "ts": "2026-12-26T20:08:34Z", "sym": "FILUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 62, "block": "冷却期内"}
+{"k": "MEUSDT|2026-12-26T20", "ts": "2026-12-26T20:08:34Z", "sym": "MEUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 66, "block": "观望：持仓量 5m +62.4%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "WETUSDT|2026-12-26T20", "ts": "2026-12-26T20:08:34Z", "sym": "WETUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 64, "block": "观望：费率 -0.354% 空头极度拥挤，做空易被轧空"}
+{"k": "FOGOUSDT|2026-12-26T20", "ts": "2026-12-26T20:08:34Z", "sym": "FOGOUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 69, "block": "观望：现价进（量价无异常 → 等不到反抽（回归概率 44%），不挂第二腿，现价 100"}
+{"k": "CATIUSDT|2026-12-26T20", "ts": "2026-12-26T20:08:34Z", "sym": "CATIUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 56, "block": "冷却期内"}
+{"k": "LITUSDT|2026-12-26T20", "ts": "2026-12-26T20:08:34Z", "sym": "LITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.15，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "PUMPUSDT|2026-12-26T20", "ts": "2026-12-26T20:08:34Z", "sym": "PUMPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 4.3（基线 9.23，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "XPLUSDT|2026-12-26T20", "ts": "2026-12-26T20:08:34Z", "sym": "XPLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.13，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "JTOUSDT|2026-12-26T20", "ts": "2026-12-26T20:08:34Z", "sym": "JTOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.12，1.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MOVEUSDT|2026-12-26T20", "ts": "2026-12-26T20:08:34Z", "sym": "MOVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 79%（自身 30 日中位 98%，0.807× < 0.95× —— 控盘相对下降，庄家在撤）"}
