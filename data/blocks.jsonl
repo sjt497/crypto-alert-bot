@@ -6986,3 +6986,5 @@
 {"k": "RECALLUSDT|2026-12-26T05", "ts": "2026-12-26T05:32:52Z", "sym": "RECALLUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 56, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
 {"k": "HYPEUSDT|2026-12-26T05", "ts": "2026-12-26T05:32:52Z", "sym": "HYPEUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 41, "block": "冷却期内"}
 {"k": "MOVEUSDT|2026-12-26T05", "ts": "2026-12-26T05:42:14Z", "sym": "MOVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 75%（自身 30 日中位 98%，0.757× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "MAGICUSDT|2026-12-26T05", "ts": "2026-12-26T05:51:47Z", "sym": "MAGICUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 92, "block": "冷却期内"}
+{"k": "ZILUSDT|2026-12-26T05", "ts": "2026-12-26T05:51:47Z", "sym": "ZILUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
