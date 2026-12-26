@@ -8145,5 +8145,38 @@
   "h": 8,
   "due": "2026-12-26T23:15:00Z",
   "ret": null
+ },
+ "FOGOUSDT|ema_stack_dn|1798319700000": {
+  "sym": "FOGOUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.001304,
+  "ts": "2026-12-26T21:33:07Z",
+  "h": 8,
+  "due": "2026-12-26T23:30:00Z",
+  "ret": null
+ },
+ "MEUSDT|ema_stack_dn|1798319700000": {
+  "sym": "MEUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.03125,
+  "ts": "2026-12-26T21:34:43Z",
+  "h": 8,
+  "due": "2026-12-26T23:30:00Z",
+  "ret": null
+ },
+ "WETUSDT|oversold_bounce|1798319700000": {
+  "sym": "WETUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.03864,
+  "ts": "2026-12-26T21:35:03Z",
+  "h": 8,
+  "due": "2026-12-26T23:30:00Z",
+  "ret": null
  }
 }
