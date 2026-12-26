@@ -7040,3 +7040,5 @@
 {"k": "PIEVERSEUSDT|2026-12-26T09", "ts": "2026-12-26T09:26:17Z", "sym": "PIEVERSEUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 56, "block": "冷却期内"}
 {"k": "INJUSDT|2026-12-26T09", "ts": "2026-12-26T09:26:17Z", "sym": "INJUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 56, "block": "冷却期内"}
 {"k": "CRVUSDT|2026-12-26T09", "ts": "2026-12-26T09:26:17Z", "sym": "CRVUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 79, "block": "冷却期内"}
+{"k": "AIUSDT|2026-12-26T09", "ts": "2026-12-26T09:57:55Z", "sym": "AIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "LABUSDT|2026-12-26T09", "ts": "2026-12-26T09:57:55Z", "sym": "LABUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.71，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
