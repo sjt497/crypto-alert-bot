@@ -7547,3 +7547,8 @@
 {"k": "MOVEUSDT|2026-12-27T14", "ts": "2026-12-27T14:00:11Z", "sym": "MOVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 89%（自身 30 日中位 98%，0.900× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "ONDOUSDT|2026-12-27T14", "ts": "2026-12-27T14:00:11Z", "sym": "ONDOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
 {"k": "WETUSDT|2026-12-27T14", "ts": "2026-12-27T14:00:11Z", "sym": "WETUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "TRUTHUSDT|2026-12-27T14", "ts": "2026-12-27T14:15:20Z", "sym": "TRUTHUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 58, "block": "观望：持仓量 5m +70.7%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "TIAUSDT|2026-12-27T14", "ts": "2026-12-27T14:15:20Z", "sym": "TIAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "ZROUSDT|2026-12-27T14", "ts": "2026-12-27T14:15:20Z", "sym": "ZROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "INJUSDT|2026-12-27T14", "ts": "2026-12-27T14:15:20Z", "sym": "INJUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "OLUSDT|2026-12-27T14", "ts": "2026-12-27T14:15:20Z", "sym": "OLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}

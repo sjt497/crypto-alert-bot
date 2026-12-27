@@ -10579,26 +10579,6 @@
    "macro": -13.3
   }
  },
- "TRUTHUSDT|15m": {
-  "sym": "TRUTHUSDT",
-  "tf": "15m",
-  "dir": "震荡",
-  "conf": 47,
-  "px": 0.004644,
-  "ts": "2026-12-27T13:38:44Z",
-  "due": "2026-12-27T13:53:42Z",
-  "cap": false,
-  "factors": {
-   "mom": 59.5,
-   "ma": 17.2,
-   "vol": -59.4,
-   "oi": -1.5,
-   "news": 0.0,
-   "btc": 10.3,
-   "fund": -2.0,
-   "macro": -13.3
-  }
- },
  "TRUTHUSDT|1h": {
   "sym": "TRUTHUSDT",
   "tf": "1h",
@@ -10635,6 +10615,26 @@
    "oi": 14.5,
    "news": 0.0,
    "btc": 10.3,
+   "fund": -2.0,
+   "macro": -13.3
+  }
+ },
+ "TRUTHUSDT|15m": {
+  "sym": "TRUTHUSDT",
+  "tf": "15m",
+  "dir": "震荡",
+  "conf": 44,
+  "px": 0.004632,
+  "ts": "2026-12-27T14:09:31Z",
+  "due": "2026-12-27T14:24:30Z",
+  "cap": false,
+  "factors": {
+   "mom": -8.2,
+   "ma": 20.8,
+   "vol": 7.8,
+   "oi": -1.7,
+   "news": 0.0,
+   "btc": 7.5,
    "fund": -2.0,
    "macro": -13.3
   }
