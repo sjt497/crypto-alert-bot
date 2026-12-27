@@ -7723,3 +7723,8 @@
 {"k": "RAVEUSDT|2026-12-27T21", "ts": "2026-12-27T21:03:37Z", "sym": "RAVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.39，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "BIGTIMEUSDT|2026-12-27T21", "ts": "2026-12-27T21:03:37Z", "sym": "BIGTIMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 86%（自身 30 日中位 100%，0.865× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "USELESSUSDT|2026-12-27T21", "ts": "2026-12-27T21:24:22Z", "sym": "USELESSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.42，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "COREUSDT|2026-12-27T21", "ts": "2026-12-27T21:38:44Z", "sym": "COREUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "NVDAUSDT|2026-12-27T21", "ts": "2026-12-27T21:38:44Z", "sym": "NVDAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：Vol/OI 0.1 过低（几乎没换手，死水）"}
+{"k": "SOXLUSDT|2026-12-27T21", "ts": "2026-12-27T21:38:44Z", "sym": "SOXLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：Vol/OI 0.1 过低（几乎没换手，死水）"}
+{"k": "SNXXUSDT|2026-12-27T21", "ts": "2026-12-27T21:38:44Z", "sym": "SNXXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $2.44M < $5.00M（流动性不够，滑点大）"}
+{"k": "OUSDT|2026-12-27T21", "ts": "2026-12-27T21:38:44Z", "sym": "OUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 2.44，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
