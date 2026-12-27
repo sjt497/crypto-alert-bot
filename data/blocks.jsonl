@@ -7630,3 +7630,7 @@
 {"k": "AAVEUSDT|2026-12-27T16", "ts": "2026-12-27T16:01:04Z", "sym": "AAVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
 {"k": "XAUUSDT|2026-12-27T16", "ts": "2026-12-27T16:01:04Z", "sym": "XAUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：Vol/OI 0.0 过低（几乎没换手，死水）"}
 {"k": "XLMUSDT|2026-12-27T16", "ts": "2026-12-27T16:01:04Z", "sym": "XLMUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 1.40，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CAPUSDT|2026-12-27T16", "ts": "2026-12-27T16:16:46Z", "sym": "CAPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.6（基线 0.85，1.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "OPUSDT|2026-12-27T16", "ts": "2026-12-27T16:16:46Z", "sym": "OPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "WLDUSDT|2026-12-27T16", "ts": "2026-12-27T16:16:46Z", "sym": "WLDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "APTUSDT|2026-12-27T16", "ts": "2026-12-27T16:16:46Z", "sym": "APTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
