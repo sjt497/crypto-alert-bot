@@ -7728,3 +7728,6 @@
 {"k": "SOXLUSDT|2026-12-27T21", "ts": "2026-12-27T21:38:44Z", "sym": "SOXLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：Vol/OI 0.1 过低（几乎没换手，死水）"}
 {"k": "SNXXUSDT|2026-12-27T21", "ts": "2026-12-27T21:38:44Z", "sym": "SNXXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $2.44M < $5.00M（流动性不够，滑点大）"}
 {"k": "OUSDT|2026-12-27T21", "ts": "2026-12-27T21:38:44Z", "sym": "OUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 2.44，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "KORUUSDT|2026-12-27T21", "ts": "2026-12-27T21:48:10Z", "sym": "KORUUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 54, "block": "冷却期内"}
+{"k": "COINUSDT|2026-12-27T21", "ts": "2026-12-27T21:48:10Z", "sym": "COINUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $3.13M < $5.00M（流动性不够，滑点大）"}
+{"k": "SNDKUSDT|2026-12-27T21", "ts": "2026-12-27T21:48:10Z", "sym": "SNDKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 1.19，0.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
