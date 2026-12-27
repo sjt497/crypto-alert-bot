@@ -8999,66 +8999,6 @@
    "macro": -3.0
   }
  },
- "SNXXUSDT|3d": {
-  "sym": "SNXXUSDT",
-  "tf": "3d",
-  "dir": "看多",
-  "conf": 55,
-  "px": 16.127,
-  "ts": "2026-12-24T14:53:00Z",
-  "due": "2026-12-27T14:53:00Z",
-  "cap": false,
-  "factors": {
-   "mom": -1.8,
-   "ma": 100.0,
-   "vol": 19.6,
-   "oi": -8.8,
-   "news": 0.0,
-   "btc": 32.1,
-   "fund": -0.0,
-   "macro": -18.5
-  }
- },
- "NVDAUSDT|3d": {
-  "sym": "NVDAUSDT",
-  "tf": "3d",
-  "dir": "震荡",
-  "conf": 47,
-  "px": 142.91,
-  "ts": "2026-12-24T14:53:45Z",
-  "due": "2026-12-27T14:53:45Z",
-  "cap": false,
-  "factors": {
-   "mom": 76.3,
-   "ma": 0.0,
-   "vol": -25.9,
-   "oi": -40.6,
-   "news": 18.0,
-   "btc": 32.1,
-   "fund": -0.0,
-   "macro": -18.5
-  }
- },
- "NBISUSDT|3d": {
-  "sym": "NBISUSDT",
-  "tf": "3d",
-  "dir": "看多",
-  "conf": 60,
-  "px": 96.52,
-  "ts": "2026-12-24T14:54:16Z",
-  "due": "2026-12-27T14:54:16Z",
-  "cap": false,
-  "factors": {
-   "mom": 60.7,
-   "ma": 30.1,
-   "vol": 12.0,
-   "oi": 14.1,
-   "news": 0.0,
-   "btc": 32.1,
-   "fund": -0.0,
-   "macro": -18.5
-  }
- },
  "AMDUSDT|1w": {
   "sym": "AMDUSDT",
   "tf": "1w",
@@ -10477,26 +10417,6 @@
    "btc": -13.3,
    "fund": -35.0,
    "macro": -13.7
-  }
- },
- "SAHARAUSDT|4h": {
-  "sym": "SAHARAUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 75,
-  "px": 0.004426,
-  "ts": "2026-12-27T10:40:56Z",
-  "due": "2026-12-27T14:40:59Z",
-  "cap": false,
-  "factors": {
-   "mom": 65.3,
-   "ma": 100.0,
-   "vol": 60.0,
-   "oi": 20.2,
-   "news": 0.0,
-   "btc": 25.7,
-   "fund": 70.0,
-   "macro": -13.5
   }
  },
  "TRUTHUSDT|4h": {
