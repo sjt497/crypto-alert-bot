@@ -8999,26 +8999,6 @@
    "macro": -18.5
   }
  },
- "MUUSDT|3d": {
-  "sym": "MUUSDT",
-  "tf": "3d",
-  "dir": "看多",
-  "conf": 49,
-  "px": 760.18,
-  "ts": "2026-12-24T18:12:59Z",
-  "due": "2026-12-27T18:12:59Z",
-  "cap": false,
-  "factors": {
-   "mom": -3.8,
-   "ma": 60.0,
-   "vol": 11.9,
-   "oi": -52.9,
-   "news": 0.0,
-   "btc": 34.6,
-   "fund": -0.0,
-   "macro": -18.1
-  }
- },
  "INTCUSDT|1w": {
   "sym": "INTCUSDT",
   "tf": "1w",
@@ -10397,26 +10377,6 @@
    "btc": 23.3,
    "fund": -2.0,
    "macro": -13.1
-  }
- },
- "TRUTHUSDT|1h": {
-  "sym": "TRUTHUSDT",
-  "tf": "1h",
-  "dir": "震荡",
-  "conf": 41,
-  "px": 0.004758,
-  "ts": "2026-12-27T17:17:16Z",
-  "due": "2026-12-27T18:17:19Z",
-  "cap": false,
-  "factors": {
-   "mom": 18.6,
-   "ma": 0.0,
-   "vol": -20.8,
-   "oi": -0.3,
-   "news": 0.0,
-   "btc": 19.7,
-   "fund": -2.0,
-   "macro": -13.0
   }
  }
 }
