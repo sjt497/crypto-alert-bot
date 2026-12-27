@@ -7706,3 +7706,6 @@
 {"k": "MOVEUSDT|2026-12-27T20", "ts": "2026-12-27T20:48:05Z", "sym": "MOVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.2（基线 0.52，4.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "XDPUSDT|2026-12-27T20", "ts": "2026-12-27T20:48:05Z", "sym": "XDPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.63，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "RAVEUSDT|2026-12-27T20", "ts": "2026-12-27T20:48:05Z", "sym": "RAVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.39，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "STRKUSDT|2026-12-27T20", "ts": "2026-12-27T20:55:37Z", "sym": "STRKUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 57, "block": "冷却期内"}
+{"k": "0GUSDT|2026-12-27T20", "ts": "2026-12-27T20:55:37Z", "sym": "0GUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 78, "block": "冷却期内"}
+{"k": "MUBARAKUSDT|2026-12-27T20", "ts": "2026-12-27T20:55:37Z", "sym": "MUBARAKUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 49, "block": "冷却期内"}
