@@ -8367,7 +8367,9 @@
   "ts": "2026-12-27T02:32:01Z",
   "h": 8,
   "due": "2026-12-27T04:30:00Z",
-  "ret": null
+  "ret": -4.985,
+  "hit": false,
+  "px_due": 0.004193
  },
  "SAHARAUSDT|break_20h|1798337700000": {
   "sym": "SAHARAUSDT",
