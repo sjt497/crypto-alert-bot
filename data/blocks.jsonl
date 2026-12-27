@@ -7469,3 +7469,5 @@
 {"k": "MOVEUSDT|2026-12-27T11", "ts": "2026-12-27T11:10:04Z", "sym": "MOVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 89%（自身 30 日中位 98%，0.908× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "BIGTIMEUSDT|2026-12-27T11", "ts": "2026-12-27T11:10:04Z", "sym": "BIGTIMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 84%（自身 30 日中位 100%，0.840× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "FOGOUSDT|2026-12-27T11", "ts": "2026-12-27T11:22:56Z", "sym": "FOGOUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 69, "block": "冷却期内"}
+{"k": "LITUSDT|2026-12-27T11", "ts": "2026-12-27T11:43:38Z", "sym": "LITUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 66, "block": "冷却期内"}
+{"k": "HOMEUSDT|2026-12-27T11", "ts": "2026-12-27T11:43:38Z", "sym": "HOMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 8.4（基线 4.81，1.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
