@@ -7407,3 +7407,4 @@
 {"k": "VVVUSDT|2026-12-27T07", "ts": "2026-12-27T07:38:01Z", "sym": "VVVUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 38, "block": "冷却期内"}
 {"k": "ALLOUSDT|2026-12-27T07", "ts": "2026-12-27T07:38:01Z", "sym": "ALLOUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 71, "block": "冷却期内"}
 {"k": "STRKUSDT|2026-12-27T07", "ts": "2026-12-27T07:38:01Z", "sym": "STRKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 1.87，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "TRUTHUSDT|2026-12-27T07", "ts": "2026-12-27T07:44:45Z", "sym": "TRUTHUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 62, "block": "观望：放量砸盘但价格仍在 15m 20 均线上方，属多头洗盘"}
