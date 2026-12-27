@@ -7340,3 +7340,4 @@
 {"k": "PEPEUSDT|2026-12-27T03", "ts": "2026-12-27T03:06:01Z", "sym": "PEPEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.76，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "BATUSDT|2026-12-27T03", "ts": "2026-12-27T03:06:01Z", "sym": "BATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.44，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ALLOUSDT|2026-12-27T03", "ts": "2026-12-27T03:06:01Z", "sym": "ALLOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.32，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BIGTIMEUSDT|2026-12-27T03", "ts": "2026-12-27T03:22:48Z", "sym": "BIGTIMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 64%（自身 30 日中位 100%，0.639× < 0.95× —— 控盘相对下降，庄家在撤）"}
