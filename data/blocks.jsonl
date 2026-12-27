@@ -7443,3 +7443,5 @@
 {"k": "RAVEUSDT|2026-12-27T09", "ts": "2026-12-27T09:04:22Z", "sym": "RAVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.39，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "UNIUSDT|2026-12-27T09", "ts": "2026-12-27T09:04:22Z", "sym": "UNIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.87，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "NVDUSDT|2026-12-27T09", "ts": "2026-12-27T09:04:22Z", "sym": "NVDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4（基线 0.44，3.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ENAUSDT|2026-12-27T09", "ts": "2026-12-27T09:29:26Z", "sym": "ENAUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 38, "block": "冷却期内"}
+{"k": "JELLYJELLYUSDT|2026-12-27T09", "ts": "2026-12-27T09:29:26Z", "sym": "JELLYJELLYUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 65, "block": "冷却期内"}

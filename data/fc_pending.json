@@ -10759,26 +10759,6 @@
    "macro": -13.6
   }
  },
- "WETUSDT|15m": {
-  "sym": "WETUSDT",
-  "tf": "15m",
-  "dir": "看多",
-  "conf": 63,
-  "px": 0.03655,
-  "ts": "2026-12-27T09:04:13Z",
-  "due": "2026-12-27T09:19:12Z",
-  "cap": false,
-  "factors": {
-   "mom": 64.8,
-   "ma": 22.2,
-   "vol": 59.6,
-   "oi": -2.1,
-   "news": 0.0,
-   "btc": 41.7,
-   "fund": -4.0,
-   "macro": -13.6
-  }
- },
  "MEUSDT|15m": {
   "sym": "MEUSDT",
   "tf": "15m",
