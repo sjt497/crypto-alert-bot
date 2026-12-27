@@ -8254,5 +8254,27 @@
   "h": 8,
   "due": "2026-12-27T02:00:00Z",
   "ret": null
+ },
+ "WETUSDT|ema_stack_dn|1798329600000": {
+  "sym": "WETUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.03727,
+  "ts": "2026-12-27T00:21:35Z",
+  "h": 8,
+  "due": "2026-12-27T02:15:00Z",
+  "ret": null
+ },
+ "FOGOUSDT|ema_stack_dn|1798329600000": {
+  "sym": "FOGOUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.001283,
+  "ts": "2026-12-27T00:21:43Z",
+  "h": 8,
+  "due": "2026-12-27T02:15:00Z",
+  "ret": null
  }
 }
