@@ -7292,3 +7292,5 @@
 {"k": "CATIUSDT|2026-12-27T00", "ts": "2026-12-27T00:09:06Z", "sym": "CATIUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 60, "block": "观望：持仓量 5m +359.8%（Gate）但现货没放量，疑似空头挤压/诱多"}
 {"k": "ORDERUSDT|2026-12-27T00", "ts": "2026-12-27T00:22:02Z", "sym": "ORDERUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.21，2.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "EDENUSDT|2026-12-27T00", "ts": "2026-12-27T00:22:02Z", "sym": "EDENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 1.73，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "JELLYJELLYUSDT|2026-12-27T00", "ts": "2026-12-27T00:57:38Z", "sym": "JELLYJELLYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.08，1.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "PONSUSDT|2026-12-27T00", "ts": "2026-12-27T00:57:38Z", "sym": "PONSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.12，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

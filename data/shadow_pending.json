@@ -8276,5 +8276,16 @@
   "h": 8,
   "due": "2026-12-27T02:15:00Z",
   "ret": null
+ },
+ "FOGOUSDT|oversold_bounce|1798331400000": {
+  "sym": "FOGOUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.00128,
+  "ts": "2026-12-27T00:57:23Z",
+  "h": 8,
+  "due": "2026-12-27T02:45:00Z",
+  "ret": null
  }
 }
