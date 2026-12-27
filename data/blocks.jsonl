@@ -7638,3 +7638,10 @@
 {"k": "GALAUSDT|2026-12-27T16", "ts": "2026-12-27T16:44:18Z", "sym": "GALAUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 62, "block": "冷却期内"}
 {"k": "COREUSDT|2026-12-27T16", "ts": "2026-12-27T16:44:18Z", "sym": "COREUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
 {"k": "OLUSDT|2026-12-27T16", "ts": "2026-12-27T16:58:37Z", "sym": "OLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "ENAUSDT|2026-12-27T17", "ts": "2026-12-27T17:07:41Z", "sym": "ENAUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 41, "block": "冷却期内"}
+{"k": "GALAUSDT|2026-12-27T17", "ts": "2026-12-27T17:07:41Z", "sym": "GALAUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 62, "block": "冷却期内"}
+{"k": "OLUSDT|2026-12-27T17", "ts": "2026-12-27T17:07:41Z", "sym": "OLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "SAHARAUSDT|2026-12-27T17", "ts": "2026-12-27T17:07:41Z", "sym": "SAHARAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 90%（自身 30 日中位 100%，0.899× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "BIGTIMEUSDT|2026-12-27T17", "ts": "2026-12-27T17:07:41Z", "sym": "BIGTIMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 90%（自身 30 日中位 100%，0.905× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "PUMPUSDT|2026-12-27T17", "ts": "2026-12-27T17:07:41Z", "sym": "PUMPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 5.1（基线 9.23，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MOVEUSDT|2026-12-27T17", "ts": "2026-12-27T17:07:41Z", "sym": "MOVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 90%（自身 30 日中位 98%，0.918× < 0.95× —— 控盘相对下降，庄家在撤）"}
