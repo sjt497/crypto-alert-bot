@@ -10539,26 +10539,6 @@
    "macro": -13.7
   }
  },
- "RECALLUSDT|4h": {
-  "sym": "RECALLUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 48,
-  "px": 0.0166,
-  "ts": "2026-12-27T08:14:50Z",
-  "due": "2026-12-27T12:14:53Z",
-  "cap": false,
-  "factors": {
-   "mom": -16.0,
-   "ma": 40.0,
-   "vol": -11.2,
-   "oi": 13.9,
-   "news": 0.0,
-   "btc": 41.9,
-   "fund": -2.0,
-   "macro": -13.7
-  }
- },
  "MEUSDT|4h": {
   "sym": "MEUSDT",
   "tf": "4h",
@@ -10619,46 +10599,6 @@
    "macro": -13.4
   }
  },
- "RECALLUSDT|15m": {
-  "sym": "RECALLUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 56,
-  "px": 0.01689,
-  "ts": "2026-12-27T12:01:18Z",
-  "due": "2026-12-27T12:16:17Z",
-  "cap": false,
-  "factors": {
-   "mom": -60.8,
-   "ma": -21.3,
-   "vol": -17.0,
-   "oi": 12.6,
-   "news": 0.0,
-   "btc": 40.9,
-   "fund": -2.0,
-   "macro": -13.4
-  }
- },
- "TRUTHUSDT|15m": {
-  "sym": "TRUTHUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 48,
-  "px": 0.004433,
-  "ts": "2026-12-27T12:01:40Z",
-  "due": "2026-12-27T12:16:39Z",
-  "cap": false,
-  "factors": {
-   "mom": -38.0,
-   "ma": -92.8,
-   "vol": 57.0,
-   "oi": 1.9,
-   "news": 0.0,
-   "btc": 40.9,
-   "fund": -15.4,
-   "macro": -13.4
-  }
- },
  "TRUTHUSDT|1h": {
   "sym": "TRUTHUSDT",
   "tf": "1h",
@@ -10696,6 +10636,66 @@
    "news": 0.0,
    "btc": 40.9,
    "fund": -15.4,
+   "macro": -13.4
+  }
+ },
+ "TRUTHUSDT|15m": {
+  "sym": "TRUTHUSDT",
+  "tf": "15m",
+  "dir": "看多",
+  "conf": 53,
+  "px": 0.004626,
+  "ts": "2026-12-27T12:20:23Z",
+  "due": "2026-12-27T12:35:21Z",
+  "cap": false,
+  "factors": {
+   "mom": 54.7,
+   "ma": -50.2,
+   "vol": 59.3,
+   "oi": 0.0,
+   "news": 0.0,
+   "btc": 40.9,
+   "fund": -2.0,
+   "macro": -13.4
+  }
+ },
+ "RECALLUSDT|15m": {
+  "sym": "RECALLUSDT",
+  "tf": "15m",
+  "dir": "看空",
+  "conf": 55,
+  "px": 0.0164,
+  "ts": "2026-12-27T12:20:31Z",
+  "due": "2026-12-27T12:35:29Z",
+  "cap": false,
+  "factors": {
+   "mom": -48.4,
+   "ma": -21.3,
+   "vol": -33.0,
+   "oi": 14.6,
+   "news": 0.0,
+   "btc": 40.9,
+   "fund": -2.0,
+   "macro": -13.4
+  }
+ },
+ "RECALLUSDT|4h": {
+  "sym": "RECALLUSDT",
+  "tf": "4h",
+  "dir": "看多",
+  "conf": 48,
+  "px": 0.0164,
+  "ts": "2026-12-27T12:20:31Z",
+  "due": "2026-12-27T16:20:33Z",
+  "cap": false,
+  "factors": {
+   "mom": -10.1,
+   "ma": 40.0,
+   "vol": -12.7,
+   "oi": 14.6,
+   "news": 0.0,
+   "btc": 40.9,
+   "fund": -2.0,
    "macro": -13.4
   }
  }
