@@ -8354,7 +8354,9 @@
   "ts": "2026-12-27T02:07:44Z",
   "h": 8,
   "due": "2026-12-27T04:00:00Z",
-  "ret": null
+  "ret": 0.789,
+  "hit": true,
+  "px_due": 0.001278
  },
  "SAHARAUSDT|ema_stack_up|1798337700000": {
   "sym": "SAHARAUSDT",
