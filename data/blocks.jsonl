@@ -7745,3 +7745,10 @@
 {"k": "OUSDT|2026-12-27T22", "ts": "2026-12-27T22:09:42Z", "sym": "OUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.1（基线 2.44，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "BIGTIMEUSDT|2026-12-27T22", "ts": "2026-12-27T22:09:42Z", "sym": "BIGTIMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 92%（自身 30 日中位 100%，0.926× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "AKEUSDT|2026-12-27T22", "ts": "2026-12-27T22:43:59Z", "sym": "AKEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.48，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CHIPUSDT|2026-12-27T22", "ts": "2026-12-27T22:57:59Z", "sym": "CHIPUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 52, "block": "排队：本轮已满 3 个"}
+{"k": "ARUSDT|2026-12-27T22", "ts": "2026-12-27T22:57:59Z", "sym": "ARUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.18，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "LABUSDT|2026-12-27T22", "ts": "2026-12-27T22:57:59Z", "sym": "LABUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.71，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "JELLYJELLYUSDT|2026-12-27T22", "ts": "2026-12-27T22:57:59Z", "sym": "JELLYJELLYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.14，1.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "TRUMPUSDT|2026-12-27T22", "ts": "2026-12-27T22:57:59Z", "sym": "TRUMPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 1.03，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ZAMAUSDT|2026-12-27T22", "ts": "2026-12-27T22:57:59Z", "sym": "ZAMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.14，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BARDUSDT|2026-12-27T22", "ts": "2026-12-27T22:57:59Z", "sym": "BARDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.95，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
