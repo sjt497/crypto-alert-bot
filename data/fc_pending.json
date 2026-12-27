@@ -10419,26 +10419,6 @@
    "macro": -13.1
   }
  },
- "TRUTHUSDT|15m": {
-  "sym": "TRUTHUSDT",
-  "tf": "15m",
-  "dir": "震荡",
-  "conf": 45,
-  "px": 0.004579,
-  "ts": "2026-12-27T16:11:08Z",
-  "due": "2026-12-27T16:26:06Z",
-  "cap": false,
-  "factors": {
-   "mom": 6.2,
-   "ma": 24.8,
-   "vol": -14.4,
-   "oi": -1.2,
-   "news": 0.0,
-   "btc": 23.3,
-   "fund": -2.0,
-   "macro": -13.1
-  }
- },
  "TRUTHUSDT|4h": {
   "sym": "TRUTHUSDT",
   "tf": "4h",
