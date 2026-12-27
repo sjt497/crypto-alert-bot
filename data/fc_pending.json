@@ -10659,26 +10659,6 @@
    "macro": -13.5
   }
  },
- "RECALLUSDT|15m": {
-  "sym": "RECALLUSDT",
-  "tf": "15m",
-  "dir": "震荡",
-  "conf": 50,
-  "px": 0.01658,
-  "ts": "2026-12-27T11:10:03Z",
-  "due": "2026-12-27T11:25:01Z",
-  "cap": false,
-  "factors": {
-   "mom": -21.9,
-   "ma": 40.5,
-   "vol": 18.2,
-   "oi": 13.4,
-   "news": 0.0,
-   "btc": 36.8,
-   "fund": -2.0,
-   "macro": -13.5
-  }
- },
  "SAHARAUSDT|15m": {
   "sym": "SAHARAUSDT",
   "tf": "15m",
@@ -10696,6 +10676,26 @@
    "news": 0.0,
    "btc": 36.8,
    "fund": 70.0,
+   "macro": -13.4
+  }
+ },
+ "RECALLUSDT|15m": {
+  "sym": "RECALLUSDT",
+  "tf": "15m",
+  "dir": "看多",
+  "conf": 56,
+  "px": 0.01666,
+  "ts": "2026-12-27T11:30:55Z",
+  "due": "2026-12-27T11:45:54Z",
+  "cap": false,
+  "factors": {
+   "mom": 27.1,
+   "ma": 79.4,
+   "vol": -19.0,
+   "oi": 13.4,
+   "news": 0.0,
+   "btc": 36.8,
+   "fund": -2.0,
    "macro": -13.4
   }
  }
