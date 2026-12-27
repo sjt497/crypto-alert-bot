@@ -7781,3 +7781,5 @@
 {"k": "CCUSDT|2026-12-27T23", "ts": "2026-12-27T23:38:27Z", "sym": "CCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.60，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ALGOUSDT|2026-12-27T23", "ts": "2026-12-27T23:38:27Z", "sym": "ALGOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.79，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "DASHUSDT|2026-12-27T23", "ts": "2026-12-27T23:38:27Z", "sym": "DASHUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.16，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "DOSUSDT|2026-12-27T23", "ts": "2026-12-27T23:47:16Z", "sym": "DOSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.57，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MUBARAKUSDT|2026-12-27T23", "ts": "2026-12-27T23:47:16Z", "sym": "MUBARAKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.0（基线 0.07，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
