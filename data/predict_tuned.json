@@ -2,11 +2,11 @@
  "weights": {
   "msg": 0.023,
   "vol": 0.023,
-  "pattern": 0.909,
+  "pattern": 0.91,
   "btc": 0.023,
   "macro": 0.023
  },
- "updated_at": "2026-12-28T02:59:24+08:00",
- "last_avg_sim": 0.947,
- "audited_n": 2869
+ "updated_at": "2026-12-28T03:10:12+08:00",
+ "last_avg_sim": 0.948,
+ "audited_n": 2872
 }
