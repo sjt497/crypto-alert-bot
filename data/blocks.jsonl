@@ -7324,3 +7324,5 @@
 {"k": "OUSDT|2026-12-27T02", "ts": "2026-12-27T02:33:35Z", "sym": "OUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 9.6（基线 2.44，3.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "PEPEUSDT|2026-12-27T02", "ts": "2026-12-27T02:33:35Z", "sym": "PEPEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.76，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "SAHARAUSDT|2026-12-27T02", "ts": "2026-12-27T02:44:45Z", "sym": "SAHARAUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 57, "block": "冷却期内"}
+{"k": "RECALLUSDT|2026-12-27T02", "ts": "2026-12-27T02:55:31Z", "sym": "RECALLUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 69, "block": "观望：持仓量 5m +55.7%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "MOVEUSDT|2026-12-27T02", "ts": "2026-12-27T02:55:31Z", "sym": "MOVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 98%，0.883× < 0.95× —— 控盘相对下降，庄家在撤）"}
