@@ -7634,3 +7634,4 @@
 {"k": "OPUSDT|2026-12-27T16", "ts": "2026-12-27T16:16:46Z", "sym": "OPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
 {"k": "WLDUSDT|2026-12-27T16", "ts": "2026-12-27T16:16:46Z", "sym": "WLDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
 {"k": "APTUSDT|2026-12-27T16", "ts": "2026-12-27T16:16:46Z", "sym": "APTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "COINUSDT|2026-12-27T16", "ts": "2026-12-27T16:26:58Z", "sym": "COINUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $2.35M < $5.00M（流动性不够，滑点大）"}
