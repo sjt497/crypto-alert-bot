@@ -8669,5 +8669,16 @@
   "ret": 0.368,
   "hit": true,
   "px_due": 0.01637
+ },
+ "SAHARAUSDT|oversold_bounce|1798396200000": {
+  "sym": "SAHARAUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.004389,
+  "ts": "2026-12-27T18:50:03Z",
+  "h": 8,
+  "due": "2026-12-27T20:45:00Z",
+  "ret": null
  }
 }
