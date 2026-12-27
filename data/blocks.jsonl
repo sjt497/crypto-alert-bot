@@ -7645,3 +7645,7 @@
 {"k": "BIGTIMEUSDT|2026-12-27T17", "ts": "2026-12-27T17:07:41Z", "sym": "BIGTIMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 90%（自身 30 日中位 100%，0.905× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "PUMPUSDT|2026-12-27T17", "ts": "2026-12-27T17:07:41Z", "sym": "PUMPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 5.1（基线 9.23，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "MOVEUSDT|2026-12-27T17", "ts": "2026-12-27T17:07:41Z", "sym": "MOVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 90%（自身 30 日中位 98%，0.918× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "TRUTHUSDT|2026-12-27T17", "ts": "2026-12-27T17:17:42Z", "sym": "TRUTHUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 36, "block": "胜率 36% < 门槛 55%"}
+{"k": "COREUSDT|2026-12-27T17", "ts": "2026-12-27T17:17:42Z", "sym": "COREUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "BTWUSDT|2026-12-27T17", "ts": "2026-12-27T17:17:42Z", "sym": "BTWUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9（基线 0.46，1.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "JELLYJELLYUSDT|2026-12-27T17", "ts": "2026-12-27T17:17:42Z", "sym": "JELLYJELLYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.14，1.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
