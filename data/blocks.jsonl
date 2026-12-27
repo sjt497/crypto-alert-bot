@@ -7294,3 +7294,10 @@
 {"k": "EDENUSDT|2026-12-27T00", "ts": "2026-12-27T00:22:02Z", "sym": "EDENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 1.73，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "JELLYJELLYUSDT|2026-12-27T00", "ts": "2026-12-27T00:57:38Z", "sym": "JELLYJELLYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.08，1.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "PONSUSDT|2026-12-27T00", "ts": "2026-12-27T00:57:38Z", "sym": "PONSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.12，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "FOGOUSDT|2026-12-27T01", "ts": "2026-12-27T01:05:27Z", "sym": "FOGOUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 76, "block": "观望：观望（反抽概率只有 53%，等不到反抽；且价格已走完一段，追空容易卖在坑底，宁可"}
+{"k": "NOTUSDT|2026-12-27T01", "ts": "2026-12-27T01:05:27Z", "sym": "NOTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 0.67，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "EDENUSDT|2026-12-27T01", "ts": "2026-12-27T01:05:27Z", "sym": "EDENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 1.73，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "PONSUSDT|2026-12-27T01", "ts": "2026-12-27T01:05:27Z", "sym": "PONSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.12，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "WLFIUSDT|2026-12-27T01", "ts": "2026-12-27T01:05:27Z", "sym": "WLFIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.84，0.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MEUSDT|2026-12-27T01", "ts": "2026-12-27T01:05:27Z", "sym": "MEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 93%（自身 30 日中位 99%，0.934× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "CATIUSDT|2026-12-27T01", "ts": "2026-12-27T01:05:27Z", "sym": "CATIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 94%（自身 30 日中位 100%，0.941× < 0.95× —— 控盘相对下降，庄家在撤）"}
