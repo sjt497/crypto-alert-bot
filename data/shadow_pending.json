@@ -8224,7 +8224,9 @@
   "ts": "2026-12-26T23:31:25Z",
   "h": 8,
   "due": "2026-12-27T01:30:00Z",
-  "ret": null
+  "ret": 0.647,
+  "hit": false,
+  "px_due": 0.04355
  },
  "CATIUSDT|ema_stack_dn|1798327800000": {
   "sym": "CATIUSDT",
@@ -8301,6 +8303,17 @@
   "ts": "2026-12-27T01:29:09Z",
   "h": 8,
   "due": "2026-12-27T03:15:00Z",
+  "ret": null
+ },
+ "CATIUSDT|ema_stack_dn|1798334100000": {
+  "sym": "CATIUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.04316,
+  "ts": "2026-12-27T01:43:40Z",
+  "h": 8,
+  "due": "2026-12-27T03:30:00Z",
   "ret": null
  }
 }
