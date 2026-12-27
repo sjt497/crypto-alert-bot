@@ -8510,7 +8510,9 @@
   "ts": "2026-12-27T07:37:16Z",
   "h": 8,
   "due": "2026-12-27T09:30:00Z",
-  "ret": null
+  "ret": 1.354,
+  "hit": false,
+  "px_due": 0.001273
  },
  "MEUSDT|ema_stack_dn|1798355700000": {
   "sym": "MEUSDT",
@@ -8521,7 +8523,9 @@
   "ts": "2026-12-27T07:37:47Z",
   "h": 8,
   "due": "2026-12-27T09:30:00Z",
-  "ret": null
+  "ret": -0.033,
+  "hit": false,
+  "px_due": 0.02996
  },
  "FOGOUSDT|break_20h|1798356600000": {
   "sym": "FOGOUSDT",
