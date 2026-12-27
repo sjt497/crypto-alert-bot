@@ -7687,3 +7687,4 @@
 {"k": "AAVEUSDT|2026-12-27T19", "ts": "2026-12-27T19:01:51Z", "sym": "AAVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
 {"k": "API3USDT|2026-12-27T19", "ts": "2026-12-27T19:01:51Z", "sym": "API3USDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
 {"k": "AIUSDT|2026-12-27T19", "ts": "2026-12-27T19:12:22Z", "sym": "AIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "CNPYUSDT|2026-12-27T19", "ts": "2026-12-27T19:58:17Z", "sym": "CNPYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 1.59，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
