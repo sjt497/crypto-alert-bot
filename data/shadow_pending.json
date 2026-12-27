@@ -8237,7 +8237,9 @@
   "ts": "2026-12-26T23:53:26Z",
   "h": 8,
   "due": "2026-12-27T01:45:00Z",
-  "ret": null
+  "ret": -0.138,
+  "hit": false,
+  "px_due": 0.04343
  },
  "CATIUSDT|oversold_bounce|1798327800000": {
   "sym": "CATIUSDT",
@@ -8248,7 +8250,9 @@
   "ts": "2026-12-26T23:53:26Z",
   "h": 8,
   "due": "2026-12-27T01:45:00Z",
-  "ret": null
+  "ret": -0.138,
+  "hit": false,
+  "px_due": 0.04343
  },
  "CATIUSDT|oversold_bounce|1798328700000": {
   "sym": "CATIUSDT",
@@ -8314,6 +8318,17 @@
   "ts": "2026-12-27T01:43:40Z",
   "h": 8,
   "due": "2026-12-27T03:30:00Z",
+  "ret": null
+ },
+ "CATIUSDT|ema_stack_dn|1798335000000": {
+  "sym": "CATIUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.04367,
+  "ts": "2026-12-27T01:58:11Z",
+  "h": 8,
+  "due": "2026-12-27T03:45:00Z",
   "ret": null
  }
 }
