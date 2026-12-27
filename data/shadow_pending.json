@@ -8706,5 +8706,16 @@
   "h": 8,
   "due": "2026-12-28T00:15:00Z",
   "ret": null
+ },
+ "TRUTHUSDT|ema_stack_dn|1798412400000": {
+  "sym": "TRUTHUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.004622,
+  "ts": "2026-12-27T23:16:24Z",
+  "h": 8,
+  "due": "2026-12-28T01:15:00Z",
+  "ret": null
  }
 }
