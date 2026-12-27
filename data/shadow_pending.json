@@ -8695,5 +8695,16 @@
   "ret": 0.296,
   "hit": true,
   "px_due": 0.004411
+ },
+ "TRUTHUSDT|oversold_bounce|1798408800000": {
+  "sym": "TRUTHUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.004616,
+  "ts": "2026-12-27T22:20:00Z",
+  "h": 8,
+  "due": "2026-12-28T00:15:00Z",
+  "ret": null
  }
 }
