@@ -8484,7 +8484,9 @@
   "ts": "2026-12-27T07:27:50Z",
   "h": 8,
   "due": "2026-12-27T09:15:00Z",
-  "ret": null
+  "ret": 0.267,
+  "hit": false,
+  "px_due": 0.03004
  },
  "FOGOUSDT|ema_stack_dn|1798354800000": {
   "sym": "FOGOUSDT",
@@ -8495,7 +8497,9 @@
   "ts": "2026-12-27T07:27:57Z",
   "h": 8,
   "due": "2026-12-27T09:15:00Z",
-  "ret": null
+  "ret": 0.791,
+  "hit": false,
+  "px_due": 0.001275
  },
  "FOGOUSDT|ema_stack_dn|1798355700000": {
   "sym": "FOGOUSDT",
