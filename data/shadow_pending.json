@@ -8382,5 +8382,27 @@
   "h": 8,
   "due": "2026-12-27T04:45:00Z",
   "ret": null
+ },
+ "FOGOUSDT|oversold_bounce|1798339500000": {
+  "sym": "FOGOUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.001268,
+  "ts": "2026-12-27T03:04:12Z",
+  "h": 8,
+  "due": "2026-12-27T05:00:00Z",
+  "ret": null
+ },
+ "CATIUSDT|ema_stack_dn|1798339500000": {
+  "sym": "CATIUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.04341,
+  "ts": "2026-12-27T03:04:35Z",
+  "h": 8,
+  "due": "2026-12-27T05:00:00Z",
+  "ret": null
  }
 }
