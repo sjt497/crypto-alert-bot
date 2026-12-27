@@ -8276,7 +8276,9 @@
   "ts": "2026-12-27T00:21:35Z",
   "h": 8,
   "due": "2026-12-27T02:15:00Z",
-  "ret": null
+  "ret": -3.381,
+  "hit": true,
+  "px_due": 0.03601
  },
  "FOGOUSDT|ema_stack_dn|1798329600000": {
   "sym": "FOGOUSDT",
@@ -8287,7 +8289,9 @@
   "ts": "2026-12-27T00:21:43Z",
   "h": 8,
   "due": "2026-12-27T02:15:00Z",
-  "ret": null
+  "ret": -1.637,
+  "hit": true,
+  "px_due": 0.001262
  },
  "FOGOUSDT|oversold_bounce|1798331400000": {
   "sym": "FOGOUSDT",
@@ -8342,6 +8346,28 @@
   "ts": "2026-12-27T02:07:44Z",
   "h": 8,
   "due": "2026-12-27T04:00:00Z",
+  "ret": null
+ },
+ "SAHARAUSDT|ema_stack_up|1798337700000": {
+  "sym": "SAHARAUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.004413,
+  "ts": "2026-12-27T02:32:01Z",
+  "h": 8,
+  "due": "2026-12-27T04:30:00Z",
+  "ret": null
+ },
+ "SAHARAUSDT|break_20h|1798337700000": {
+  "sym": "SAHARAUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 0.004413,
+  "ts": "2026-12-27T02:32:01Z",
+  "h": 12,
+  "due": "2026-12-27T05:30:00Z",
   "ret": null
  }
 }
