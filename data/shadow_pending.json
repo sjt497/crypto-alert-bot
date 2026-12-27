@@ -8652,5 +8652,16 @@
   "h": 12,
   "due": "2026-12-27T15:15:00Z",
   "ret": null
+ },
+ "RECALLUSDT|oversold_bounce|1798377300000": {
+  "sym": "RECALLUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.01631,
+  "ts": "2026-12-27T13:39:06Z",
+  "h": 8,
+  "due": "2026-12-27T15:30:00Z",
+  "ret": null
  }
 }
