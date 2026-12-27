@@ -7301,3 +7301,4 @@
 {"k": "WLFIUSDT|2026-12-27T01", "ts": "2026-12-27T01:05:27Z", "sym": "WLFIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.84，0.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "MEUSDT|2026-12-27T01", "ts": "2026-12-27T01:05:27Z", "sym": "MEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 93%（自身 30 日中位 99%，0.934× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "CATIUSDT|2026-12-27T01", "ts": "2026-12-27T01:05:27Z", "sym": "CATIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 94%（自身 30 日中位 100%，0.941× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "RECALLUSDT|2026-12-27T01", "ts": "2026-12-27T01:13:22Z", "sym": "RECALLUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 69, "block": "观望：挂单 0.015711–0.01576（回踩 42% 位距 1.13%（摆动 3"}
