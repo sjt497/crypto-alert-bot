@@ -7688,3 +7688,14 @@
 {"k": "API3USDT|2026-12-27T19", "ts": "2026-12-27T19:01:51Z", "sym": "API3USDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
 {"k": "AIUSDT|2026-12-27T19", "ts": "2026-12-27T19:12:22Z", "sym": "AIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
 {"k": "CNPYUSDT|2026-12-27T19", "ts": "2026-12-27T19:58:17Z", "sym": "CNPYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 1.59，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SAHARAUSDT|2026-12-27T20", "ts": "2026-12-27T20:09:55Z", "sym": "SAHARAUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 57, "block": "观望：持仓量 5m +94.7%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "TRUTHUSDT|2026-12-27T20", "ts": "2026-12-27T20:09:55Z", "sym": "TRUTHUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 60, "block": "观望：现价进（连跌 3 根 → 等不到反抽（回归概率 39%），不挂第二腿，现价 10"}
+{"k": "AAVEUSDT|2026-12-27T20", "ts": "2026-12-27T20:09:55Z", "sym": "AAVEUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 38, "block": "冷却期内"}
+{"k": "HYPEUSDT|2026-12-27T20", "ts": "2026-12-27T20:09:55Z", "sym": "HYPEUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 37, "block": "冷却期内"}
+{"k": "ZECUSDT|2026-12-27T20", "ts": "2026-12-27T20:09:55Z", "sym": "ZECUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 64, "block": "冷却期内"}
+{"k": "VVVUSDT|2026-12-27T20", "ts": "2026-12-27T20:09:55Z", "sym": "VVVUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 36, "block": "冷却期内"}
+{"k": "ZILUSDT|2026-12-27T20", "ts": "2026-12-27T20:09:55Z", "sym": "ZILUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "CNPYUSDT|2026-12-27T20", "ts": "2026-12-27T20:09:55Z", "sym": "CNPYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 1.59，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "AIUSDT|2026-12-27T20", "ts": "2026-12-27T20:09:55Z", "sym": "AIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "PEPEUSDT|2026-12-27T20", "ts": "2026-12-27T20:09:55Z", "sym": "PEPEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.76，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BIGTIMEUSDT|2026-12-27T20", "ts": "2026-12-27T20:09:55Z", "sym": "BIGTIMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 93%（自身 30 日中位 100%，0.938× < 0.95× —— 控盘相对下降，庄家在撤）"}
