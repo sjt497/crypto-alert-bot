@@ -8679,7 +8679,9 @@
   "ts": "2026-12-27T18:50:03Z",
   "h": 8,
   "due": "2026-12-27T20:45:00Z",
-  "ret": null
+  "ret": 0.365,
+  "hit": true,
+  "px_due": 0.004405
  },
  "SAHARAUSDT|oversold_bounce|1798397100000": {
   "sym": "SAHARAUSDT",
