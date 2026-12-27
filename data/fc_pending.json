@@ -10639,26 +10639,6 @@
    "macro": -13.7
   }
  },
- "RECALLUSDT|15m": {
-  "sym": "RECALLUSDT",
-  "tf": "15m",
-  "dir": "震荡",
-  "conf": 50,
-  "px": 0.01658,
-  "ts": "2026-12-27T09:38:51Z",
-  "due": "2026-12-27T09:53:50Z",
-  "cap": false,
-  "factors": {
-   "mom": -17.4,
-   "ma": -14.8,
-   "vol": -18.3,
-   "oi": 11.8,
-   "news": 0.0,
-   "btc": 41.7,
-   "fund": -2.0,
-   "macro": -13.6
-  }
- },
  "RECALLUSDT|1h": {
   "sym": "RECALLUSDT",
   "tf": "1h",
@@ -10676,26 +10656,6 @@
    "news": 0.0,
    "btc": 41.7,
    "fund": -2.0,
-   "macro": -13.6
-  }
- },
- "MEUSDT|15m": {
-  "sym": "MEUSDT",
-  "tf": "15m",
-  "dir": "震荡",
-  "conf": 47,
-  "px": 0.03003,
-  "ts": "2026-12-27T09:40:14Z",
-  "due": "2026-12-27T09:55:13Z",
-  "cap": false,
-  "factors": {
-   "mom": -27.7,
-   "ma": -81.4,
-   "vol": 23.8,
-   "oi": 22.3,
-   "news": 0.0,
-   "btc": 41.7,
-   "fund": 70.0,
    "macro": -13.6
   }
  },
@@ -10719,26 +10679,6 @@
    "macro": -13.6
   }
  },
- "TRUTHUSDT|15m": {
-  "sym": "TRUTHUSDT",
-  "tf": "15m",
-  "dir": "看多",
-  "conf": 51,
-  "px": 0.004646,
-  "ts": "2026-12-27T09:40:21Z",
-  "due": "2026-12-27T09:55:20Z",
-  "cap": false,
-  "factors": {
-   "mom": 25.8,
-   "ma": 80.7,
-   "vol": -23.8,
-   "oi": 2.4,
-   "news": 0.0,
-   "btc": 41.7,
-   "fund": -70.0,
-   "macro": -13.6
-  }
- },
  "TRUTHUSDT|1h": {
   "sym": "TRUTHUSDT",
   "tf": "1h",
@@ -10757,6 +10697,66 @@
    "btc": 41.7,
    "fund": -70.0,
    "macro": -13.6
+  }
+ },
+ "RECALLUSDT|15m": {
+  "sym": "RECALLUSDT",
+  "tf": "15m",
+  "dir": "震荡",
+  "conf": 51,
+  "px": 0.01666,
+  "ts": "2026-12-27T09:57:02Z",
+  "due": "2026-12-27T10:12:01Z",
+  "cap": false,
+  "factors": {
+   "mom": 19.0,
+   "ma": 24.1,
+   "vol": -19.1,
+   "oi": 10.4,
+   "news": 0.0,
+   "btc": 41.7,
+   "fund": -2.0,
+   "macro": -13.5
+  }
+ },
+ "TRUTHUSDT|15m": {
+  "sym": "TRUTHUSDT",
+  "tf": "15m",
+  "dir": "震荡",
+  "conf": 40,
+  "px": 0.004618,
+  "ts": "2026-12-27T09:57:09Z",
+  "due": "2026-12-27T10:12:07Z",
+  "cap": false,
+  "factors": {
+   "mom": -8.6,
+   "ma": 39.3,
+   "vol": -23.5,
+   "oi": 2.6,
+   "news": 0.0,
+   "btc": 41.7,
+   "fund": -70.0,
+   "macro": -13.5
+  }
+ },
+ "MEUSDT|15m": {
+  "sym": "MEUSDT",
+  "tf": "15m",
+  "dir": "看空",
+  "conf": 62,
+  "px": 0.02989,
+  "ts": "2026-12-27T09:57:13Z",
+  "due": "2026-12-27T10:12:11Z",
+  "cap": false,
+  "factors": {
+   "mom": -70.5,
+   "ma": -81.8,
+   "vol": -34.9,
+   "oi": 22.4,
+   "news": 0.0,
+   "btc": 41.7,
+   "fund": 70.0,
+   "macro": -13.5
   }
  }
 }

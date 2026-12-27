@@ -7447,3 +7447,4 @@
 {"k": "JELLYJELLYUSDT|2026-12-27T09", "ts": "2026-12-27T09:29:26Z", "sym": "JELLYJELLYUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 65, "block": "冷却期内"}
 {"k": "CASHCATUSDT|2026-12-27T09", "ts": "2026-12-27T09:40:21Z", "sym": "CASHCATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.0（基线 0.12，0.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ATUSDT|2026-12-27T09", "ts": "2026-12-27T09:40:21Z", "sym": "ATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.3（基线 1.70，1.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "AIUSDT|2026-12-27T09", "ts": "2026-12-27T09:57:29Z", "sym": "AIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
