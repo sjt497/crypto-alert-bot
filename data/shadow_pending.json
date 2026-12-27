@@ -8404,7 +8404,9 @@
   "ts": "2026-12-27T03:04:12Z",
   "h": 8,
   "due": "2026-12-27T05:00:00Z",
-  "ret": null
+  "ret": 0.237,
+  "hit": true,
+  "px_due": 0.001271
  },
  "CATIUSDT|ema_stack_dn|1798339500000": {
   "sym": "CATIUSDT",
@@ -8415,7 +8417,9 @@
   "ts": "2026-12-27T03:04:35Z",
   "h": 8,
   "due": "2026-12-27T05:00:00Z",
-  "ret": null
+  "ret": 0.576,
+  "hit": false,
+  "px_due": 0.04366
  },
  "MEUSDT|oversold_bounce|1798340400000": {
   "sym": "MEUSDT",
