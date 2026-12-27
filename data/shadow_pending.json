@@ -8575,7 +8575,9 @@
   "ts": "2026-12-27T09:49:36Z",
   "h": 8,
   "due": "2026-12-27T11:45:00Z",
-  "ret": null
+  "ret": -0.601,
+  "hit": true,
+  "px_due": 0.02975
  },
  "MEUSDT|ema_stack_dn|1798364700000": {
   "sym": "MEUSDT",
@@ -8586,7 +8588,9 @@
   "ts": "2026-12-27T10:06:31Z",
   "h": 8,
   "due": "2026-12-27T12:00:00Z",
-  "ret": null
+  "ret": -0.535,
+  "hit": true,
+  "px_due": 0.02975
  },
  "TRUTHUSDT|ema_stack_dn|1798365600000": {
   "sym": "TRUTHUSDT",
@@ -8619,6 +8623,17 @@
   "ts": "2026-12-27T10:40:56Z",
   "h": 8,
   "due": "2026-12-27T12:30:00Z",
+  "ret": null
+ },
+ "TRUTHUSDT|ema_stack_dn|1798371900000": {
+  "sym": "TRUTHUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.00451,
+  "ts": "2026-12-27T12:01:40Z",
+  "h": 8,
+  "due": "2026-12-27T14:00:00Z",
   "ret": null
  }
 }
