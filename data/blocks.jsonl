@@ -7289,3 +7289,4 @@
 {"k": "ATUSDT|2026-12-27T00", "ts": "2026-12-27T00:01:14Z", "sym": "ATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 6.2（基线 1.70，3.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "STRNUSDT|2026-12-27T00", "ts": "2026-12-27T00:01:14Z", "sym": "STRNUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.2（基线 0.68，3.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "MOVEUSDT|2026-12-27T00", "ts": "2026-12-27T00:01:14Z", "sym": "MOVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 84%（自身 30 日中位 98%，0.857× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "CATIUSDT|2026-12-27T00", "ts": "2026-12-27T00:09:06Z", "sym": "CATIUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 60, "block": "观望：持仓量 5m +359.8%（Gate）但现货没放量，疑似空头挤压/诱多"}
