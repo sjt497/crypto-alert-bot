@@ -7593,3 +7593,6 @@
 {"k": "PIUSDT|2026-12-27T15", "ts": "2026-12-27T15:19:44Z", "sym": "PIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
 {"k": "FILUSDT|2026-12-27T15", "ts": "2026-12-27T15:19:44Z", "sym": "FILUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
 {"k": "LITUSDT|2026-12-27T15", "ts": "2026-12-27T15:19:44Z", "sym": "LITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "PONSUSDT|2026-12-27T15", "ts": "2026-12-27T15:33:38Z", "sym": "PONSUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 40, "block": "排队：本轮已满 3 个"}
+{"k": "BIGTIMEUSDT|2026-12-27T15", "ts": "2026-12-27T15:33:38Z", "sym": "BIGTIMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 100%，0.875× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "ARBUSDT|2026-12-27T15", "ts": "2026-12-27T15:33:38Z", "sym": "ARBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
