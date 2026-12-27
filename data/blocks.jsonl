@@ -7637,3 +7637,4 @@
 {"k": "COINUSDT|2026-12-27T16", "ts": "2026-12-27T16:26:58Z", "sym": "COINUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $2.35M < $5.00M（流动性不够，滑点大）"}
 {"k": "GALAUSDT|2026-12-27T16", "ts": "2026-12-27T16:44:18Z", "sym": "GALAUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 62, "block": "冷却期内"}
 {"k": "COREUSDT|2026-12-27T16", "ts": "2026-12-27T16:44:18Z", "sym": "COREUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "OLUSDT|2026-12-27T16", "ts": "2026-12-27T16:58:37Z", "sym": "OLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
