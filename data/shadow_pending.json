@@ -8471,7 +8471,9 @@
   "ts": "2026-12-27T07:13:32Z",
   "h": 8,
   "due": "2026-12-27T09:00:00Z",
-  "ret": null
+  "ret": 0.632,
+  "hit": false,
+  "px_due": 0.001273
  },
  "MEUSDT|ema_stack_dn|1798354800000": {
   "sym": "MEUSDT",
