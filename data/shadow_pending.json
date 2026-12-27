@@ -8525,5 +8525,27 @@
   "h": 12,
   "due": "2026-12-27T10:45:00Z",
   "ret": null
+ },
+ "TRUTHUSDT|ema_stack_dn|1798358400000": {
+  "sym": "TRUTHUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.004624,
+  "ts": "2026-12-27T08:22:39Z",
+  "h": 8,
+  "due": "2026-12-27T10:15:00Z",
+  "ret": null
+ },
+ "RECALLUSDT|ema_stack_up|1798358400000": {
+  "sym": "RECALLUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.01658,
+  "ts": "2026-12-27T08:22:46Z",
+  "h": 8,
+  "due": "2026-12-27T10:15:00Z",
+  "ret": null
  }
 }

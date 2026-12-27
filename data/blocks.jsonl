@@ -7424,3 +7424,4 @@
 {"k": "ATUSDT|2026-12-27T08", "ts": "2026-12-27T08:00:48Z", "sym": "ATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.6（基线 1.70，2.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "MOVEUSDT|2026-12-27T08", "ts": "2026-12-27T08:00:48Z", "sym": "MOVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 89%（自身 30 日中位 98%，0.902× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "ZAMAUSDT|2026-12-27T08", "ts": "2026-12-27T08:15:27Z", "sym": "ZAMAUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 56, "block": "冷却期内"}
+{"k": "RAVEUSDT|2026-12-27T08", "ts": "2026-12-27T08:22:48Z", "sym": "RAVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.39，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
