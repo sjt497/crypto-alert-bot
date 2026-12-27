@@ -8459,5 +8459,16 @@
   "h": 8,
   "due": "2026-12-27T08:45:00Z",
   "ret": null
+ },
+ "FOGOUSDT|ema_stack_dn|1798353900000": {
+  "sym": "FOGOUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.001265,
+  "ts": "2026-12-27T07:13:32Z",
+  "h": 8,
+  "due": "2026-12-27T09:00:00Z",
+  "ret": null
  }
 }
