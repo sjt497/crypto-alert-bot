@@ -9069,7 +9069,9 @@
   "ts": "2026-12-28T18:45:40Z",
   "h": 8,
   "due": "2026-12-28T20:45:00Z",
-  "ret": null
+  "ret": -0.205,
+  "hit": false,
+  "px_due": 0.09735
  },
  "TRUSTUSDT|oversold_bounce|1798486200000": {
   "sym": "TRUSTUSDT",

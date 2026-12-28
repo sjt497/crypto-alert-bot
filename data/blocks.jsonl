@@ -8356,3 +8356,5 @@
 {"k": "OLUSDT|2026-12-28T20", "ts": "2026-12-28T20:34:04Z", "sym": "OLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
 {"k": "INITUSDT|2026-12-28T20", "ts": "2026-12-28T20:44:20Z", "sym": "INITUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 64, "block": "冷却期内"}
 {"k": "SKYAIUSDT|2026-12-28T20", "ts": "2026-12-28T20:44:20Z", "sym": "SKYAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 15.7（基线 3.91，4.0×） —— 对倒不够凶（要≥基线 6.5 倍且 Vol/OI≥2.2）"}
+{"k": "PUMPUSDT|2026-12-28T20", "ts": "2026-12-28T20:57:31Z", "sym": "PUMPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 9.8（基线 9.23，1.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "RAYUSDT|2026-12-28T20", "ts": "2026-12-28T20:57:31Z", "sym": "RAYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.42，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
