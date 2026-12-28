@@ -15,17 +15,17 @@
    "short_n": 0
   },
   "break_20h": {
-   "n": 126,
+   "n": 127,
    "hits": 52,
-   "ret_sum": 1.5217,
-   "long_n": 126,
+   "ret_sum": -0.4304,
+   "long_n": 127,
    "short_n": 0
   },
   "oversold_bounce": {
-   "n": 157,
+   "n": 158,
    "hits": 60,
-   "ret_sum": 35.1056,
-   "long_n": 157,
+   "ret_sum": 35.2933,
+   "long_n": 158,
    "short_n": 0
   },
   "range_high_vol": {
@@ -37,7 +37,7 @@
   }
  },
  "all": {
-  "n": 691,
-  "ret_sum": 93.5532
+  "n": 693,
+  "ret_sum": 91.7888
  }
 }
