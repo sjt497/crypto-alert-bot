@@ -9051,5 +9051,16 @@
   "h": 8,
   "due": "2026-12-28T20:15:00Z",
   "ret": null
+ },
+ "TRUSTUSDT|oversold_bounce|1798482600000": {
+  "sym": "TRUSTUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.09755,
+  "ts": "2026-12-28T18:45:40Z",
+  "h": 8,
+  "due": "2026-12-28T20:45:00Z",
+  "ret": null
  }
 }
