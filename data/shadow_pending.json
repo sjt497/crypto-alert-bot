@@ -9043,7 +9043,9 @@
   "ts": "2026-12-28T17:56:47Z",
   "h": 8,
   "due": "2026-12-28T19:45:00Z",
-  "ret": null
+  "ret": 0.426,
+  "hit": true,
+  "px_due": 80.08
  },
  "GPROUSDT|ema_stack_up|1798480800000": {
   "sym": "GPROUSDT",
@@ -9065,6 +9067,17 @@
   "ts": "2026-12-28T18:45:40Z",
   "h": 8,
   "due": "2026-12-28T20:45:00Z",
+  "ret": null
+ },
+ "TRUSTUSDT|oversold_bounce|1798486200000": {
+  "sym": "TRUSTUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.09706,
+  "ts": "2026-12-28T19:52:50Z",
+  "h": 8,
+  "due": "2026-12-28T21:45:00Z",
   "ret": null
  }
 }
