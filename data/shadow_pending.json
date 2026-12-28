@@ -8809,7 +8809,9 @@
   "ts": "2026-12-28T07:52:55Z",
   "h": 8,
   "due": "2026-12-28T09:45:00Z",
-  "ret": null
+  "ret": -1.775,
+  "hit": false,
+  "px_due": 0.004649
  },
  "PIPPINUSDT|ema_stack_dn|1798445700000": {
   "sym": "PIPPINUSDT",
