@@ -8757,7 +8757,9 @@
   "ts": "2026-12-28T00:15:35Z",
   "h": 8,
   "due": "2026-12-28T02:15:00Z",
-  "ret": null
+  "ret": 4.178,
+  "hit": false,
+  "px_due": 0.004413
  },
  "TRUTHUSDT|break_20h|1798420500000": {
   "sym": "TRUTHUSDT",
