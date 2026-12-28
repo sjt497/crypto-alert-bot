@@ -8847,5 +8847,16 @@
   "h": 8,
   "due": "2026-12-28T16:00:00Z",
   "ret": null
+ },
+ "CRMLUSDT|ema_stack_up|1798467300000": {
+  "sym": "CRMLUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 3.3402,
+  "ts": "2026-12-28T14:44:22Z",
+  "h": 8,
+  "due": "2026-12-28T16:30:00Z",
+  "ret": null
  }
 }
