@@ -9082,7 +9082,9 @@
   "ts": "2026-12-28T19:52:50Z",
   "h": 8,
   "due": "2026-12-28T21:45:00Z",
-  "ret": null
+  "ret": -0.258,
+  "hit": false,
+  "px_due": 0.09681
  },
  "CRMLUSDT|oversold_bounce|1798490700000": {
   "sym": "CRMLUSDT",
