@@ -7905,3 +7905,6 @@
 {"k": "COREUSDT|2026-12-28T05", "ts": "2026-12-28T05:13:50Z", "sym": "COREUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
 {"k": "NBISUSDT|2026-12-28T05", "ts": "2026-12-28T05:13:50Z", "sym": "NBISUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $2.57M < $5.00M（流动性不够，滑点大）"}
 {"k": "SNXXUSDT|2026-12-28T05", "ts": "2026-12-28T05:30:13Z", "sym": "SNXXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股休市（美东 00:29），不新开仓"}
+{"k": "ZHIPUUSDT|2026-12-28T05", "ts": "2026-12-28T05:52:11Z", "sym": "ZHIPUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 1.02，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "PIPPINUSDT|2026-12-28T05", "ts": "2026-12-28T05:52:11Z", "sym": "PIPPINUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4（基线 0.06，21.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ATUSDT|2026-12-28T05", "ts": "2026-12-28T05:52:11Z", "sym": "ATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.7（基线 1.62，1.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

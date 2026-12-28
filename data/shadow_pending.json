@@ -8786,5 +8786,16 @@
   "ret": -1.426,
   "hit": false,
   "px_due": 0.004494
+ },
+ "BIGTIMEUSDT|oversold_bounce|1798435800000": {
+  "sym": "BIGTIMEUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.004419,
+  "ts": "2026-12-28T05:51:58Z",
+  "h": 8,
+  "due": "2026-12-28T07:45:00Z",
+  "ret": null
  }
 }
