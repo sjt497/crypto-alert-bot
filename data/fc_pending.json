@@ -11079,26 +11079,6 @@
    "macro": -11.6
   }
  },
- "GPROUSDT|15m": {
-  "sym": "GPROUSDT",
-  "tf": "15m",
-  "dir": "看多",
-  "conf": 59,
-  "px": 0.8998,
-  "ts": "2026-12-28T18:07:03Z",
-  "due": "2026-12-28T18:22:02Z",
-  "cap": false,
-  "factors": {
-   "mom": 43.0,
-   "ma": 100.0,
-   "vol": 25.3,
-   "oi": -56.6,
-   "news": 0.0,
-   "btc": 17.6,
-   "fund": -0.0,
-   "macro": -11.6
-  }
- },
  "TRUSTUSDT|15m": {
   "sym": "TRUSTUSDT",
   "tf": "15m",
@@ -11137,6 +11117,26 @@
    "btc": 17.6,
    "fund": -0.0,
    "macro": -11.6
+  }
+ },
+ "GPROUSDT|15m": {
+  "sym": "GPROUSDT",
+  "tf": "15m",
+  "dir": "看多",
+  "conf": 56,
+  "px": 0.9347,
+  "ts": "2026-12-28T18:32:55Z",
+  "due": "2026-12-28T18:47:54Z",
+  "cap": false,
+  "factors": {
+   "mom": 25.2,
+   "ma": 100.0,
+   "vol": 9.1,
+   "oi": -56.4,
+   "news": 0.0,
+   "btc": 17.6,
+   "fund": -0.0,
+   "macro": -11.5
   }
  }
 }
