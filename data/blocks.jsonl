@@ -7783,3 +7783,18 @@
 {"k": "DASHUSDT|2026-12-27T23", "ts": "2026-12-27T23:38:27Z", "sym": "DASHUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.16，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "DOSUSDT|2026-12-27T23", "ts": "2026-12-27T23:47:16Z", "sym": "DOSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.57，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "MUBARAKUSDT|2026-12-27T23", "ts": "2026-12-27T23:47:16Z", "sym": "MUBARAKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.0（基线 0.07，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ARUSDT|2026-12-28T00", "ts": "2026-12-28T00:08:46Z", "sym": "ARUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 61, "block": "冷却期内"}
+{"k": "TRUTHUSDT|2026-12-28T00", "ts": "2026-12-28T00:08:46Z", "sym": "TRUTHUSDT", "dir": "观望", "dir_raw": "做多", "fc": null, "wr": 55, "block": "共振：1周看空、1日看空，都跟本次方向相反 → 不做逆大周期的单"}
+{"k": "ORDERUSDT|2026-12-28T00", "ts": "2026-12-28T00:08:46Z", "sym": "ORDERUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 71, "block": "冷却期内"}
+{"k": "DASHUSDT|2026-12-28T00", "ts": "2026-12-28T00:08:46Z", "sym": "DASHUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 41, "block": "排队：本轮已满 3 个"}
+{"k": "SAHARAUSDT|2026-12-28T00", "ts": "2026-12-28T00:08:46Z", "sym": "SAHARAUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 56, "block": "观望：费率 -0.185% 空头极度拥挤，做空易被轧空"}
+{"k": "BIOUSDT|2026-12-28T00", "ts": "2026-12-28T00:08:46Z", "sym": "BIOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4（基线 1.17，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SAMSUNGUSDT|2026-12-28T00", "ts": "2026-12-28T00:08:46Z", "sym": "SAMSUNGUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 2.23，0.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SKHYNIXUSDT|2026-12-28T00", "ts": "2026-12-28T00:08:46Z", "sym": "SKHYNIXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 1.24，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SKHYUSDT|2026-12-28T00", "ts": "2026-12-28T00:08:46Z", "sym": "SKHYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 3.15，0.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "FILUSDT|2026-12-28T00", "ts": "2026-12-28T00:08:46Z", "sym": "FILUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.15，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ALGOUSDT|2026-12-28T00", "ts": "2026-12-28T00:08:46Z", "sym": "ALGOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.79，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BARDUSDT|2026-12-28T00", "ts": "2026-12-28T00:08:46Z", "sym": "BARDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.95，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SNDKUSDT|2026-12-28T00", "ts": "2026-12-28T00:08:46Z", "sym": "SNDKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 1.19，0.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CCUSDT|2026-12-28T00", "ts": "2026-12-28T00:08:46Z", "sym": "CCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.60，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "STRKUSDT|2026-12-28T00", "ts": "2026-12-28T00:08:46Z", "sym": "STRKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.3（基线 1.87，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
