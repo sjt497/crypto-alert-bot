@@ -8825,5 +8825,27 @@
   "ret": -2.053,
   "hit": true,
   "px_due": 0.010304
+ },
+ "SNXXUSDT|ema_stack_dn|1798465500000": {
+  "sym": "SNXXUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 13.468,
+  "ts": "2026-12-28T14:02:57Z",
+  "h": 8,
+  "due": "2026-12-28T16:00:00Z",
+  "ret": null
+ },
+ "MUUSDT|ema_stack_dn|1798465500000": {
+  "sym": "MUUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 725.13,
+  "ts": "2026-12-28T14:03:09Z",
+  "h": 8,
+  "due": "2026-12-28T16:00:00Z",
+  "ret": null
  }
 }
