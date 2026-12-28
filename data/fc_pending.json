@@ -10499,26 +10499,6 @@
    "macro": -12.0
   }
  },
- "SAHARAUSDT|15m": {
-  "sym": "SAHARAUSDT",
-  "tf": "15m",
-  "dir": "震荡",
-  "conf": 52,
-  "px": 0.004466,
-  "ts": "2026-12-28T10:56:27Z",
-  "due": "2026-12-28T11:11:26Z",
-  "cap": false,
-  "factors": {
-   "mom": -12.9,
-   "ma": -17.0,
-   "vol": -14.7,
-   "oi": 24.6,
-   "news": 0.0,
-   "btc": -16.3,
-   "fund": 70.0,
-   "macro": -12.0
-  }
- },
  "PIPPINUSDT|15m": {
   "sym": "PIPPINUSDT",
   "tf": "15m",
