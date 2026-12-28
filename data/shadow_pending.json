@@ -8887,7 +8887,9 @@
   "ts": "2026-12-28T14:58:40Z",
   "h": 12,
   "due": "2026-12-28T17:45:00Z",
-  "ret": null
+  "ret": 7.055,
+  "hit": true,
+  "px_due": 0.8953
  },
  "TSLAUSDT|ema_stack_dn|1798468200000": {
   "sym": "TSLAUSDT",
@@ -8985,7 +8987,9 @@
   "ts": "2026-12-28T15:56:26Z",
   "h": 8,
   "due": "2026-12-28T17:45:00Z",
-  "ret": null
+  "ret": -0.276,
+  "hit": false,
+  "px_due": 79.61
  },
  "CLUSDT|oversold_bounce|1798473600000": {
   "sym": "CLUSDT",
@@ -9018,6 +9022,17 @@
   "ts": "2026-12-28T17:41:44Z",
   "h": 8,
   "due": "2026-12-28T19:30:00Z",
+  "ret": null
+ },
+ "CLUSDT|oversold_bounce|1798479000000": {
+  "sym": "CLUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 79.74,
+  "ts": "2026-12-28T17:56:47Z",
+  "h": 8,
+  "due": "2026-12-28T19:45:00Z",
   "ret": null
  }
 }
