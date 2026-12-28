@@ -7830,3 +7830,8 @@
 {"k": "SKHYUSDT|2026-12-28T01", "ts": "2026-12-28T01:23:33Z", "sym": "SKHYUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 50, "block": "冷却期内"}
 {"k": "NVDAUSDT|2026-12-28T01", "ts": "2026-12-28T01:23:33Z", "sym": "NVDAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：Vol/OI 0.1 过低（几乎没换手，死水）"}
 {"k": "OUSDT|2026-12-28T01", "ts": "2026-12-28T01:23:33Z", "sym": "OUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.3（基线 2.44，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CHIPUSDT|2026-12-28T01", "ts": "2026-12-28T01:37:39Z", "sym": "CHIPUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 46, "block": "排队：本轮已满 3 个"}
+{"k": "JELLYJELLYUSDT|2026-12-28T01", "ts": "2026-12-28T01:37:39Z", "sym": "JELLYJELLYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.14，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MUUSDT|2026-12-28T01", "ts": "2026-12-28T01:37:39Z", "sym": "MUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股周末休市（美东 Sun 20:36），不新开仓"}
+{"k": "XAGUSDT|2026-12-28T01", "ts": "2026-12-28T01:37:39Z", "sym": "XAGUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股周末休市（美东 Sun 20:37），不新开仓"}
+{"k": "USARUSDT|2026-12-28T01", "ts": "2026-12-28T01:37:39Z", "sym": "USARUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.52，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
