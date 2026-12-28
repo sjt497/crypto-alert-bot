@@ -8924,7 +8924,9 @@
   "ts": "2026-12-28T15:01:18Z",
   "h": 8,
   "due": "2026-12-28T17:00:00Z",
-  "ret": null
+  "ret": -0.301,
+  "hit": true,
+  "px_due": 62.96
  },
  "GPROUSDT|ema_stack_up|1798469100000": {
   "sym": "GPROUSDT",
@@ -8935,7 +8937,9 @@
   "ts": "2026-12-28T15:10:54Z",
   "h": 8,
   "due": "2026-12-28T17:00:00Z",
-  "ret": null
+  "ret": 4.884,
+  "hit": true,
+  "px_due": 0.9041
  },
  "GPROUSDT|break_20h|1798469100000": {
   "sym": "GPROUSDT",
