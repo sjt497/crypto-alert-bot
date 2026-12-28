@@ -8411,3 +8411,5 @@
 {"k": "SKHYUSDT|2026-12-28T22", "ts": "2026-12-28T22:13:38Z", "sym": "SKHYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.9（基线 3.15，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "CBRSUSDT|2026-12-28T22", "ts": "2026-12-28T22:13:38Z", "sym": "CBRSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.1（基线 1.82，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "PONSUSDT|2026-12-28T22", "ts": "2026-12-28T22:38:11Z", "sym": "PONSUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 54, "block": "冷却期内"}
+{"k": "CRMLUSDT|2026-12-28T22", "ts": "2026-12-28T22:51:32Z", "sym": "CRMLUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 62, "block": "观望：持仓量 5m +122.4%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "INITUSDT|2026-12-28T22", "ts": "2026-12-28T22:51:32Z", "sym": "INITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.0（基线 1.26，1.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
