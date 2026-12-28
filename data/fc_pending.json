@@ -10339,26 +10339,6 @@
    "macro": -12.5
   }
  },
- "BIGTIMEUSDT|15m": {
-  "sym": "BIGTIMEUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 67,
-  "px": 0.00455,
-  "ts": "2026-12-28T01:54:59Z",
-  "due": "2026-12-28T02:09:57Z",
-  "cap": false,
-  "factors": {
-   "mom": -63.8,
-   "ma": -100.0,
-   "vol": -4.7,
-   "oi": -6.4,
-   "news": 0.0,
-   "btc": -36.5,
-   "fund": 70.0,
-   "macro": -12.5
-  }
- },
  "BIGTIMEUSDT|1h": {
   "sym": "BIGTIMEUSDT",
   "tf": "1h",
@@ -10396,6 +10376,46 @@
    "news": 0.0,
    "btc": -36.5,
    "fund": 70.0,
+   "macro": -12.5
+  }
+ },
+ "BIGTIMEUSDT|15m": {
+  "sym": "BIGTIMEUSDT",
+  "tf": "15m",
+  "dir": "震荡",
+  "conf": 44,
+  "px": 0.004598,
+  "ts": "2026-12-28T02:14:01Z",
+  "due": "2026-12-28T02:29:00Z",
+  "cap": false,
+  "factors": {
+   "mom": 24.8,
+   "ma": -100.0,
+   "vol": 4.5,
+   "oi": 18.8,
+   "news": 0.0,
+   "btc": -75.9,
+   "fund": 35.0,
+   "macro": -12.5
+  }
+ },
+ "TRUTHUSDT|15m": {
+  "sym": "TRUTHUSDT",
+  "tf": "15m",
+  "dir": "看多",
+  "conf": 58,
+  "px": 0.004719,
+  "ts": "2026-12-28T02:14:31Z",
+  "due": "2026-12-28T02:29:29Z",
+  "cap": false,
+  "factors": {
+   "mom": 38.8,
+   "ma": 81.3,
+   "vol": 49.9,
+   "oi": -2.2,
+   "news": 0.0,
+   "btc": -75.9,
+   "fund": -2.0,
    "macro": -12.5
   }
  }
