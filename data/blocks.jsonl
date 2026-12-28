@@ -7809,3 +7809,4 @@
 {"k": "ZAMAUSDT|2026-12-28T00", "ts": "2026-12-28T00:18:00Z", "sym": "ZAMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.14，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "XAUUSDT|2026-12-28T00", "ts": "2026-12-28T00:18:00Z", "sym": "XAUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：Vol/OI 0.2 过低（几乎没换手，死水）"}
 {"k": "SOXSUSDT|2026-12-28T00", "ts": "2026-12-28T00:18:00Z", "sym": "SOXSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "PROMUSDT|2026-12-28T00", "ts": "2026-12-28T00:29:37Z", "sym": "PROMUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
