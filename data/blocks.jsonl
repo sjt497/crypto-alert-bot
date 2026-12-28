@@ -7908,3 +7908,11 @@
 {"k": "ZHIPUUSDT|2026-12-28T05", "ts": "2026-12-28T05:52:11Z", "sym": "ZHIPUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 1.02，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "PIPPINUSDT|2026-12-28T05", "ts": "2026-12-28T05:52:11Z", "sym": "PIPPINUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4（基线 0.06，21.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ATUSDT|2026-12-28T05", "ts": "2026-12-28T05:52:11Z", "sym": "ATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.7（基线 1.62，1.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MAGMAUSDT|2026-12-28T06", "ts": "2026-12-28T06:03:11Z", "sym": "MAGMAUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 67, "block": "观望：不摸顶（24h 涨 34%，压力位会被直接顶破）"}
+{"k": "SAHARAUSDT|2026-12-28T06", "ts": "2026-12-28T06:03:11Z", "sym": "SAHARAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 93%（自身 30 日中位 100%，0.930× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "COREUSDT|2026-12-28T06", "ts": "2026-12-28T06:03:11Z", "sym": "COREUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "BIGTIMEUSDT|2026-12-28T06", "ts": "2026-12-28T06:03:11Z", "sym": "BIGTIMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 93%（自身 30 日中位 99%，0.936× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "ZHIPUUSDT|2026-12-28T06", "ts": "2026-12-28T06:03:11Z", "sym": "ZHIPUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 1.02，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "PIUSDT|2026-12-28T06", "ts": "2026-12-28T06:03:11Z", "sym": "PIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.74，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ALLOUSDT|2026-12-28T06", "ts": "2026-12-28T06:03:11Z", "sym": "ALLOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.32，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "NBISUSDT|2026-12-28T06", "ts": "2026-12-28T06:03:11Z", "sym": "NBISUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $2.83M < $5.00M（流动性不够，滑点大）"}
