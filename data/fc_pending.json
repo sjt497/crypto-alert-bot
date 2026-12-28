@@ -10339,26 +10339,6 @@
    "macro": -12.3
   }
  },
- "BIGTIMEUSDT|15m": {
-  "sym": "BIGTIMEUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 65,
-  "px": 0.004414,
-  "ts": "2026-12-28T05:51:58Z",
-  "due": "2026-12-28T06:06:57Z",
-  "cap": false,
-  "factors": {
-   "mom": -54.6,
-   "ma": -100.0,
-   "vol": -15.2,
-   "oi": 8.1,
-   "news": 0.0,
-   "btc": -54.4,
-   "fund": 14.2,
-   "macro": -12.2
-  }
- },
  "BIGTIMEUSDT|1h": {
   "sym": "BIGTIMEUSDT",
   "tf": "1h",
