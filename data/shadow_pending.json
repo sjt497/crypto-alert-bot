@@ -8835,7 +8835,9 @@
   "ts": "2026-12-28T14:02:57Z",
   "h": 8,
   "due": "2026-12-28T16:00:00Z",
-  "ret": null
+  "ret": 7.002,
+  "hit": false,
+  "px_due": 14.411
  },
  "MUUSDT|ema_stack_dn|1798465500000": {
   "sym": "MUUSDT",
@@ -8846,7 +8848,9 @@
   "ts": "2026-12-28T14:03:09Z",
   "h": 8,
   "due": "2026-12-28T16:00:00Z",
-  "ret": null
+  "ret": 1.844,
+  "hit": false,
+  "px_due": 738.5
  },
  "CRMLUSDT|ema_stack_up|1798467300000": {
   "sym": "CRMLUSDT",
