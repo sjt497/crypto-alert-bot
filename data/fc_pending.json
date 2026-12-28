@@ -7379,26 +7379,6 @@
    "macro": -3.2
   }
  },
- "HUMAUSDT|1w": {
-  "sym": "HUMAUSDT",
-  "tf": "1w",
-  "dir": "震荡",
-  "conf": 29,
-  "px": 0.005222,
-  "ts": "2026-12-21T16:47:04Z",
-  "due": "2026-12-28T16:47:04Z",
-  "cap": false,
-  "factors": {
-   "mom": -25.4,
-   "ma": 0.0,
-   "vol": -54.6,
-   "oi": 16.2,
-   "news": 0.0,
-   "btc": -12.6,
-   "fund": 70.0,
-   "macro": -3.2
-  }
- },
  "HUMAUSDT|1M": {
   "sym": "HUMAUSDT",
   "tf": "1M",

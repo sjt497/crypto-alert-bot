@@ -8266,3 +8266,5 @@
 {"k": "COREUSDT|2026-12-28T16", "ts": "2026-12-28T16:17:29Z", "sym": "COREUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
 {"k": "ALLOUSDT|2026-12-28T16", "ts": "2026-12-28T16:44:10Z", "sym": "ALLOUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 57, "block": "排队：本轮已满 3 个"}
 {"k": "CASHCATUSDT|2026-12-28T16", "ts": "2026-12-28T16:44:10Z", "sym": "CASHCATUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 51, "block": "排队：本轮已满 3 个"}
+{"k": "HUSDT|2026-12-28T16", "ts": "2026-12-28T16:56:48Z", "sym": "HUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 1.26，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "LTCUSDT|2026-12-28T16", "ts": "2026-12-28T16:56:48Z", "sym": "LTCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 1.10，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
