@@ -7873,3 +7873,5 @@
 {"k": "XAUUSDT|2026-12-28T03", "ts": "2026-12-28T03:07:42Z", "sym": "XAUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股周末休市（美东 Sun 22:07），不新开仓"}
 {"k": "PIUSDT|2026-12-28T03", "ts": "2026-12-28T03:15:35Z", "sym": "PIUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 50, "block": "冷却期内"}
 {"k": "HOMEUSDT|2026-12-28T03", "ts": "2026-12-28T03:30:29Z", "sym": "HOMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 7.6（基线 4.88，1.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ZILUSDT|2026-12-28T03", "ts": "2026-12-28T03:40:00Z", "sym": "ZILUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "MAGMAUSDT|2026-12-28T03", "ts": "2026-12-28T03:40:00Z", "sym": "MAGMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 69%（自身 30 日中位 98%，0.697× < 0.95× —— 控盘相对下降，庄家在撤）"}
