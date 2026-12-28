@@ -8705,7 +8705,9 @@
   "ts": "2026-12-27T22:20:00Z",
   "h": 8,
   "due": "2026-12-28T00:15:00Z",
-  "ret": null
+  "ret": 1.105,
+  "hit": true,
+  "px_due": 0.004667
  },
  "TRUTHUSDT|ema_stack_dn|1798412400000": {
   "sym": "TRUTHUSDT",
@@ -8738,6 +8740,17 @@
   "ts": "2026-12-28T00:08:44Z",
   "h": 8,
   "due": "2026-12-28T02:00:00Z",
+  "ret": null
+ },
+ "SAHARAUSDT|ema_stack_dn|1798416000000": {
+  "sym": "SAHARAUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.004236,
+  "ts": "2026-12-28T00:15:35Z",
+  "h": 8,
+  "due": "2026-12-28T02:15:00Z",
   "ret": null
  }
 }
