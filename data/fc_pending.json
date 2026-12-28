@@ -10859,66 +10859,6 @@
    "macro": -13.0
   }
  },
- "GPROUSDT|15m": {
-  "sym": "GPROUSDT",
-  "tf": "15m",
-  "dir": "看多",
-  "conf": 52,
-  "px": 0.9825,
-  "ts": "2026-12-28T20:10:26Z",
-  "due": "2026-12-28T20:25:24Z",
-  "cap": false,
-  "factors": {
-   "mom": 46.6,
-   "ma": 100.0,
-   "vol": -18.2,
-   "oi": -53.7,
-   "news": 0.0,
-   "btc": 27.6,
-   "fund": -0.0,
-   "macro": -13.0
-  }
- },
- "CLUSDT|15m": {
-  "sym": "CLUSDT",
-  "tf": "15m",
-  "dir": "看多",
-  "conf": 50,
-  "px": 80.24,
-  "ts": "2026-12-28T20:10:46Z",
-  "due": "2026-12-28T20:25:45Z",
-  "cap": false,
-  "factors": {
-   "mom": 50.4,
-   "ma": 16.1,
-   "vol": -17.3,
-   "oi": -19.1,
-   "news": 0.0,
-   "btc": 27.6,
-   "fund": -0.0,
-   "macro": -13.0
-  }
- },
- "TRUSTUSDT|15m": {
-  "sym": "TRUSTUSDT",
-  "tf": "15m",
-  "dir": "震荡",
-  "conf": 44,
-  "px": 0.09688,
-  "ts": "2026-12-28T20:10:50Z",
-  "due": "2026-12-28T20:25:49Z",
-  "cap": false,
-  "factors": {
-   "mom": -4.5,
-   "ma": -36.1,
-   "vol": -16.3,
-   "oi": -4.7,
-   "news": 18.0,
-   "btc": 27.6,
-   "fund": -4.0,
-   "macro": -13.0
-  }
- },
  "TRUSTUSDT|4h": {
   "sym": "TRUSTUSDT",
   "tf": "4h",
@@ -10996,6 +10936,66 @@
    "news": 0.0,
    "btc": 27.6,
    "fund": 10.2,
+   "macro": -12.9
+  }
+ },
+ "GPROUSDT|15m": {
+  "sym": "GPROUSDT",
+  "tf": "15m",
+  "dir": "看多",
+  "conf": 50,
+  "px": 0.9339,
+  "ts": "2026-12-28T20:33:25Z",
+  "due": "2026-12-28T20:48:24Z",
+  "cap": false,
+  "factors": {
+   "mom": 3.1,
+   "ma": 100.0,
+   "vol": 21.9,
+   "oi": -53.1,
+   "news": 0.0,
+   "btc": 27.6,
+   "fund": -0.0,
+   "macro": -12.9
+  }
+ },
+ "TRUSTUSDT|15m": {
+  "sym": "TRUSTUSDT",
+  "tf": "15m",
+  "dir": "震荡",
+  "conf": 48,
+  "px": 0.09673,
+  "ts": "2026-12-28T20:33:40Z",
+  "due": "2026-12-28T20:48:39Z",
+  "cap": false,
+  "factors": {
+   "mom": 4.3,
+   "ma": -40.0,
+   "vol": -15.4,
+   "oi": -7.3,
+   "news": 18.0,
+   "btc": 27.6,
+   "fund": -4.0,
+   "macro": -12.9
+  }
+ },
+ "CLUSDT|15m": {
+  "sym": "CLUSDT",
+  "tf": "15m",
+  "dir": "震荡",
+  "conf": 47,
+  "px": 80.46,
+  "ts": "2026-12-28T20:33:59Z",
+  "due": "2026-12-28T20:48:57Z",
+  "cap": false,
+  "factors": {
+   "mom": 26.9,
+   "ma": 17.9,
+   "vol": -17.9,
+   "oi": -21.8,
+   "news": 0.0,
+   "btc": 27.6,
+   "fund": -0.0,
    "macro": -12.9
   }
  }
