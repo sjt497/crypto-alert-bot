@@ -8913,5 +8913,27 @@
   "h": 8,
   "due": "2026-12-28T17:00:00Z",
   "ret": null
+ },
+ "GPROUSDT|ema_stack_up|1798469100000": {
+  "sym": "GPROUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.862,
+  "ts": "2026-12-28T15:10:54Z",
+  "h": 8,
+  "due": "2026-12-28T17:00:00Z",
+  "ret": null
+ },
+ "GPROUSDT|break_20h|1798469100000": {
+  "sym": "GPROUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 0.862,
+  "ts": "2026-12-28T15:10:54Z",
+  "h": 12,
+  "due": "2026-12-28T18:00:00Z",
+  "ret": null
  }
 }

@@ -8220,3 +8220,9 @@
 {"k": "ZECUSDT|2026-12-28T15", "ts": "2026-12-28T15:02:39Z", "sym": "ZECUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.1（基线 2.52，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "LINKUSDT|2026-12-28T15", "ts": "2026-12-28T15:02:39Z", "sym": "LINKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.92，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "DASHUSDT|2026-12-28T15", "ts": "2026-12-28T15:02:39Z", "sym": "DASHUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.16，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ZROUSDT|2026-12-28T15", "ts": "2026-12-28T15:15:55Z", "sym": "ZROUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 58, "block": "排队：本轮已满 3 个"}
+{"k": "BTWUSDT|2026-12-28T15", "ts": "2026-12-28T15:15:55Z", "sym": "BTWUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.46，1.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CAPUSDT|2026-12-28T15", "ts": "2026-12-28T15:15:55Z", "sym": "CAPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.8（基线 0.92，2.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "USELESSUSDT|2026-12-28T15", "ts": "2026-12-28T15:15:55Z", "sym": "USELESSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.42，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "METAUSDT|2026-12-28T15", "ts": "2026-12-28T15:15:55Z", "sym": "METAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $4.66M < $5.00M（流动性不够，滑点大）"}
+{"k": "BMNRUSDT|2026-12-28T15", "ts": "2026-12-28T15:15:55Z", "sym": "BMNRUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.48，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
