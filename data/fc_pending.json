@@ -10159,26 +10159,6 @@
    "macro": -14.0
   }
  },
- "WETUSDT|1d": {
-  "sym": "WETUSDT",
-  "tf": "1d",
-  "dir": "看多",
-  "conf": 48,
-  "px": 0.03615,
-  "ts": "2026-12-27T06:29:17Z",
-  "due": "2026-12-28T06:29:17Z",
-  "cap": false,
-  "factors": {
-   "mom": 58.4,
-   "ma": 26.7,
-   "vol": 58.5,
-   "oi": 2.8,
-   "news": 0.0,
-   "btc": -17.9,
-   "fund": -4.0,
-   "macro": -13.8
-  }
- },
  "TRUTHUSDT|1d": {
   "sym": "TRUTHUSDT",
   "tf": "1d",
