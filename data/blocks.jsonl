@@ -7894,3 +7894,13 @@
 {"k": "OUSDT|2026-12-28T04", "ts": "2026-12-28T04:35:23Z", "sym": "OUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 2.44，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "COREUSDT|2026-12-28T04", "ts": "2026-12-28T04:45:58Z", "sym": "COREUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
 {"k": "ETHFIUSDT|2026-12-28T04", "ts": "2026-12-28T04:53:15Z", "sym": "ETHFIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.24，1.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "PIUSDT|2026-12-28T05", "ts": "2026-12-28T05:13:50Z", "sym": "PIUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 55, "block": "冷却期内"}
+{"k": "NIGHTUSDT|2026-12-28T05", "ts": "2026-12-28T05:13:50Z", "sym": "NIGHTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.48，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ZILUSDT|2026-12-28T05", "ts": "2026-12-28T05:13:50Z", "sym": "ZILUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "BIGTIMEUSDT|2026-12-28T05", "ts": "2026-12-28T05:13:50Z", "sym": "BIGTIMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 94%（自身 30 日中位 99%，0.944× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "SAHARAUSDT|2026-12-28T05", "ts": "2026-12-28T05:13:50Z", "sym": "SAHARAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 92%（自身 30 日中位 100%，0.925× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "MSTRUSDT|2026-12-28T05", "ts": "2026-12-28T05:13:50Z", "sym": "MSTRUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股休市（美东 00:12），不新开仓"}
+{"k": "ALLOUSDT|2026-12-28T05", "ts": "2026-12-28T05:13:50Z", "sym": "ALLOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.32，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MAGMAUSDT|2026-12-28T05", "ts": "2026-12-28T05:13:50Z", "sym": "MAGMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 69%（自身 30 日中位 98%，0.701× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "COREUSDT|2026-12-28T05", "ts": "2026-12-28T05:13:50Z", "sym": "COREUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "NBISUSDT|2026-12-28T05", "ts": "2026-12-28T05:13:50Z", "sym": "NBISUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $2.57M < $5.00M（流动性不够，滑点大）"}
