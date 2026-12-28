@@ -9030,7 +9030,9 @@
   "ts": "2026-12-28T17:41:44Z",
   "h": 8,
   "due": "2026-12-28T19:30:00Z",
-  "ret": null
+  "ret": 0.377,
+  "hit": true,
+  "px_due": 79.97
  },
  "CLUSDT|oversold_bounce|1798479000000": {
   "sym": "CLUSDT",
