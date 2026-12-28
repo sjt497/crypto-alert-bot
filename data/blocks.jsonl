@@ -7877,3 +7877,11 @@
 {"k": "MAGMAUSDT|2026-12-28T03", "ts": "2026-12-28T03:40:00Z", "sym": "MAGMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 69%（自身 30 日中位 98%，0.697× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "NIGHTUSDT|2026-12-28T03", "ts": "2026-12-28T03:50:08Z", "sym": "NIGHTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.48，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "XDPUSDT|2026-12-28T03", "ts": "2026-12-28T03:50:08Z", "sym": "XDPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.63，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "STRNUSDT|2026-12-28T04", "ts": "2026-12-28T04:06:22Z", "sym": "STRNUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 67, "block": "冷却期内"}
+{"k": "PIUSDT|2026-12-28T04", "ts": "2026-12-28T04:06:22Z", "sym": "PIUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 55, "block": "冷却期内"}
+{"k": "MAGMAUSDT|2026-12-28T04", "ts": "2026-12-28T04:06:22Z", "sym": "MAGMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 69%（自身 30 日中位 98%，0.699× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "ATUSDT|2026-12-28T04", "ts": "2026-12-28T04:06:22Z", "sym": "ATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.4（基线 1.62，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BIGTIMEUSDT|2026-12-28T04", "ts": "2026-12-28T04:06:22Z", "sym": "BIGTIMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 93%（自身 30 日中位 99%，0.935× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "SAHARAUSDT|2026-12-28T04", "ts": "2026-12-28T04:06:22Z", "sym": "SAHARAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 92%（自身 30 日中位 100%，0.924× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "XAUUSDT|2026-12-28T04", "ts": "2026-12-28T04:06:22Z", "sym": "XAUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股周末休市（美东 Sun 23:06），不新开仓"}
+{"k": "TRUTHUSDT|2026-12-28T04", "ts": "2026-12-28T04:06:22Z", "sym": "TRUTHUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 95%（自身 30 日中位 100%，0.948× < 0.95× —— 控盘相对下降，庄家在撤）"}
