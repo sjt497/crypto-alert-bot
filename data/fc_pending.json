@@ -10319,26 +10319,6 @@
    "macro": -12.4
   }
  },
- "SAHARAUSDT|15m": {
-  "sym": "SAHARAUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 65,
-  "px": 0.004261,
-  "ts": "2026-12-28T02:55:52Z",
-  "due": "2026-12-28T03:10:50Z",
-  "cap": false,
-  "factors": {
-   "mom": -67.6,
-   "ma": -81.1,
-   "vol": -22.8,
-   "oi": 27.2,
-   "news": 0.0,
-   "btc": -75.9,
-   "fund": 70.0,
-   "macro": -12.4
-  }
- },
  "SAHARAUSDT|1h": {
   "sym": "SAHARAUSDT",
   "tf": "1h",
@@ -10379,26 +10359,6 @@
    "macro": -12.4
   }
  },
- "BIGTIMEUSDT|15m": {
-  "sym": "BIGTIMEUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 60,
-  "px": 0.004541,
-  "ts": "2026-12-28T02:56:09Z",
-  "due": "2026-12-28T03:11:07Z",
-  "cap": false,
-  "factors": {
-   "mom": -64.6,
-   "ma": -100.0,
-   "vol": 12.8,
-   "oi": 11.6,
-   "news": 0.0,
-   "btc": -75.9,
-   "fund": 70.0,
-   "macro": -12.4
-  }
- },
  "BIGTIMEUSDT|1h": {
   "sym": "BIGTIMEUSDT",
   "tf": "1h",
@@ -10419,26 +10379,6 @@
    "macro": -12.4
   }
  },
- "TRUTHUSDT|15m": {
-  "sym": "TRUTHUSDT",
-  "tf": "15m",
-  "dir": "看多",
-  "conf": 47,
-  "px": 0.004713,
-  "ts": "2026-12-28T02:56:20Z",
-  "due": "2026-12-28T03:11:18Z",
-  "cap": false,
-  "factors": {
-   "mom": 22.6,
-   "ma": 85.7,
-   "vol": -2.5,
-   "oi": -4.4,
-   "news": 0.0,
-   "btc": -75.9,
-   "fund": -2.0,
-   "macro": -12.4
-  }
- },
  "SAHARAUSDT|4h": {
   "sym": "SAHARAUSDT",
   "tf": "4h",
@@ -10456,6 +10396,46 @@
    "news": 0.0,
    "btc": -60.3,
    "fund": 70.0,
+   "macro": -12.4
+  }
+ },
+ "SAHARAUSDT|15m": {
+  "sym": "SAHARAUSDT",
+  "tf": "15m",
+  "dir": "看空",
+  "conf": 60,
+  "px": 0.00427,
+  "ts": "2026-12-28T03:15:12Z",
+  "due": "2026-12-28T03:30:11Z",
+  "cap": false,
+  "factors": {
+   "mom": -42.2,
+   "ma": -82.7,
+   "vol": -5.9,
+   "oi": 26.4,
+   "news": 0.0,
+   "btc": -60.3,
+   "fund": 70.0,
+   "macro": -12.4
+  }
+ },
+ "TRUTHUSDT|15m": {
+  "sym": "TRUTHUSDT",
+  "tf": "15m",
+  "dir": "看多",
+  "conf": 46,
+  "px": 0.004719,
+  "ts": "2026-12-28T03:15:32Z",
+  "due": "2026-12-28T03:30:30Z",
+  "cap": false,
+  "factors": {
+   "mom": 17.7,
+   "ma": 87.7,
+   "vol": -15.0,
+   "oi": -4.4,
+   "news": 0.0,
+   "btc": -60.3,
+   "fund": -2.0,
    "macro": -12.4
   }
  }
