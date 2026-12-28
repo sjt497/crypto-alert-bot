@@ -9094,5 +9094,16 @@
   "h": 8,
   "due": "2026-12-28T23:00:00Z",
   "ret": null
+ },
+ "CLUSDT|range_high_vol|1798491600000": {
+  "sym": "CLUSDT",
+  "f": "range_high_vol",
+  "dir": "空",
+  "score": -1.0,
+  "px": 80.34,
+  "ts": "2026-12-28T21:16:48Z",
+  "h": 8,
+  "due": "2026-12-28T23:15:00Z",
+  "ret": null
  }
 }
