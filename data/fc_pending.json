@@ -10299,26 +10299,6 @@
    "macro": -12.3
   }
  },
- "SAHARAUSDT|1h": {
-  "sym": "SAHARAUSDT",
-  "tf": "1h",
-  "dir": "震荡",
-  "conf": 47,
-  "px": 0.004474,
-  "ts": "2026-12-28T05:40:28Z",
-  "due": "2026-12-28T06:40:31Z",
-  "cap": false,
-  "factors": {
-   "mom": 10.1,
-   "ma": 0.0,
-   "vol": 11.8,
-   "oi": 29.6,
-   "news": 0.0,
-   "btc": -54.4,
-   "fund": 70.0,
-   "macro": -12.3
-  }
- },
  "BIGTIMEUSDT|1h": {
   "sym": "BIGTIMEUSDT",
   "tf": "1h",
