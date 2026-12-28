@@ -8021,3 +8021,5 @@
 {"k": "PIPPINUSDT|2026-12-28T08", "ts": "2026-12-28T08:24:42Z", "sym": "PIPPINUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 67, "block": "观望：现价进（离 15m 20MA +2.0%、前低 0.010226 → 等不到反抽"}
 {"k": "OKBUSDT|2026-12-28T08", "ts": "2026-12-28T08:24:42Z", "sym": "OKBUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 80, "block": "冷却期内"}
 {"k": "BATUSDT|2026-12-28T08", "ts": "2026-12-28T08:24:42Z", "sym": "BATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.44，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CAPUSDT|2026-12-28T08", "ts": "2026-12-28T08:42:37Z", "sym": "CAPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.8（基线 0.92，1.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MAGMAUSDT|2026-12-28T08", "ts": "2026-12-28T08:42:37Z", "sym": "MAGMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 68%（自身 30 日中位 98%，0.687× < 0.95× —— 控盘相对下降，庄家在撤）"}

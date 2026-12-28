@@ -10279,26 +10279,6 @@
    "macro": -12.1
   }
  },
- "TRUTHUSDT|15m": {
-  "sym": "TRUTHUSDT",
-  "tf": "15m",
-  "dir": "看多",
-  "conf": 60,
-  "px": 0.004725,
-  "ts": "2026-12-28T08:08:55Z",
-  "due": "2026-12-28T08:23:54Z",
-  "cap": false,
-  "factors": {
-   "mom": 61.9,
-   "ma": 80.4,
-   "vol": 37.6,
-   "oi": -4.6,
-   "news": 0.0,
-   "btc": -69.9,
-   "fund": -4.8,
-   "macro": -12.1
-  }
- },
  "BIGTIMEUSDT|1h": {
   "sym": "BIGTIMEUSDT",
   "tf": "1h",
@@ -10356,46 +10336,6 @@
    "news": 0.0,
    "btc": -24.6,
    "fund": -5.2,
-   "macro": -12.1
-  }
- },
- "BIGTIMEUSDT|15m": {
-  "sym": "BIGTIMEUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 56,
-  "px": 0.004465,
-  "ts": "2026-12-28T08:17:46Z",
-  "due": "2026-12-28T08:32:45Z",
-  "cap": false,
-  "factors": {
-   "mom": -45.2,
-   "ma": -90.4,
-   "vol": 23.3,
-   "oi": 8.8,
-   "news": 0.0,
-   "btc": -69.9,
-   "fund": 35.0,
-   "macro": -12.1
-  }
- },
- "PIPPINUSDT|15m": {
-  "sym": "PIPPINUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 57,
-  "px": 0.010403,
-  "ts": "2026-12-28T08:17:58Z",
-  "due": "2026-12-28T08:32:56Z",
-  "cap": false,
-  "factors": {
-   "mom": -41.1,
-   "ma": -85.2,
-   "vol": 9.2,
-   "oi": 4.5,
-   "news": 0.0,
-   "btc": -69.9,
-   "fund": -2.0,
    "macro": -12.1
   }
  },
@@ -10576,6 +10516,46 @@
    "news": 0.0,
    "btc": -69.9,
    "fund": -2.0,
+   "macro": -12.1
+  }
+ },
+ "PIPPINUSDT|15m": {
+  "sym": "PIPPINUSDT",
+  "tf": "15m",
+  "dir": "看空",
+  "conf": 46,
+  "px": 0.010487,
+  "ts": "2026-12-28T08:35:35Z",
+  "due": "2026-12-28T08:50:34Z",
+  "cap": false,
+  "factors": {
+   "mom": 4.4,
+   "ma": -83.3,
+   "vol": 11.3,
+   "oi": 2.4,
+   "news": 0.0,
+   "btc": -69.9,
+   "fund": -2.0,
+   "macro": -12.1
+  }
+ },
+ "BIGTIMEUSDT|15m": {
+  "sym": "BIGTIMEUSDT",
+  "tf": "15m",
+  "dir": "看空",
+  "conf": 65,
+  "px": 0.004409,
+  "ts": "2026-12-28T08:35:43Z",
+  "due": "2026-12-28T08:50:42Z",
+  "cap": false,
+  "factors": {
+   "mom": -49.7,
+   "ma": -90.2,
+   "vol": -27.1,
+   "oi": 16.0,
+   "news": 0.0,
+   "btc": -69.9,
+   "fund": 70.0,
    "macro": -12.1
   }
  }
