@@ -7835,3 +7835,8 @@
 {"k": "MUUSDT|2026-12-28T01", "ts": "2026-12-28T01:37:39Z", "sym": "MUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股周末休市（美东 Sun 20:36），不新开仓"}
 {"k": "XAGUSDT|2026-12-28T01", "ts": "2026-12-28T01:37:39Z", "sym": "XAGUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股周末休市（美东 Sun 20:37），不新开仓"}
 {"k": "USARUSDT|2026-12-28T01", "ts": "2026-12-28T01:37:39Z", "sym": "USARUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.52，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MINIMAXUSDT|2026-12-28T01", "ts": "2026-12-28T01:55:28Z", "sym": "MINIMAXUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 60, "block": "冷却期内"}
+{"k": "BIGTIMEUSDT|2026-12-28T01", "ts": "2026-12-28T01:55:28Z", "sym": "BIGTIMEUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 46, "block": "胜率 46% < 该币门槛 55%"}
+{"k": "SNXXUSDT|2026-12-28T01", "ts": "2026-12-28T01:55:28Z", "sym": "SNXXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股周末休市（美东 Sun 20:54），不新开仓"}
+{"k": "SOXSUSDT|2026-12-28T01", "ts": "2026-12-28T01:55:28Z", "sym": "SOXSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 2.86，0.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "DASHUSDT|2026-12-28T01", "ts": "2026-12-28T01:55:28Z", "sym": "DASHUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.16，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
