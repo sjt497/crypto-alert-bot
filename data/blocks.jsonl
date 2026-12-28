@@ -8337,3 +8337,12 @@
 {"k": "MAGMAUSDT|2026-12-28T19", "ts": "2026-12-28T19:42:24Z", "sym": "MAGMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 74%（自身 30 日中位 98%，0.750× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "MONUSDT|2026-12-28T19", "ts": "2026-12-28T19:42:24Z", "sym": "MONUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.3（基线 1.07，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "FILUSDT|2026-12-28T19", "ts": "2026-12-28T19:53:28Z", "sym": "FILUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.15，1.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "GPROUSDT|2026-12-28T20", "ts": "2026-12-28T20:02:09Z", "sym": "GPROUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 56, "block": "观望：15m 涨 1.9% 但现货量仅 0.7 倍，疑似画门"}
+{"k": "TRUSTUSDT|2026-12-28T20", "ts": "2026-12-28T20:02:09Z", "sym": "TRUSTUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 66, "block": "观望：现价进（离 15m 20MA +3.4%、前低 0.09541 → 等不到反抽（"}
+{"k": "CLUSDT|2026-12-28T20", "ts": "2026-12-28T20:02:09Z", "sym": "CLUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 41, "block": "胜率 41% < 该币门槛 55%"}
+{"k": "FRAXUSDT|2026-12-28T20", "ts": "2026-12-28T20:02:09Z", "sym": "FRAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 100%，0.872× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "COREUSDT|2026-12-28T20", "ts": "2026-12-28T20:02:09Z", "sym": "COREUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "HUMAUSDT|2026-12-28T20", "ts": "2026-12-28T20:02:09Z", "sym": "HUMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4（基线 0.84，1.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MONUSDT|2026-12-28T20", "ts": "2026-12-28T20:02:09Z", "sym": "MONUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.3（基线 1.07，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "STRNUSDT|2026-12-28T20", "ts": "2026-12-28T20:02:09Z", "sym": "STRNUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.73，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BARDUSDT|2026-12-28T20", "ts": "2026-12-28T20:02:09Z", "sym": "BARDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4（基线 0.95，1.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
