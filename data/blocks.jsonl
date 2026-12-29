@@ -8919,3 +8919,7 @@
 {"k": "ENAUSDT|2026-12-29T18", "ts": "2026-12-29T18:07:12Z", "sym": "ENAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.28，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "BANKUSDT|2026-12-29T18", "ts": "2026-12-29T18:07:12Z", "sym": "BANKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 91%（自身 30 日中位 96%，0.947× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "ZECUSDT|2026-12-29T18", "ts": "2026-12-29T18:07:12Z", "sym": "ZECUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.2（基线 2.52，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "INJUSDT|2026-12-29T18", "ts": "2026-12-29T18:18:16Z", "sym": "INJUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 40, "block": "排队：本轮已满 3 个"}
+{"k": "ETHFIUSDT|2026-12-29T18", "ts": "2026-12-29T18:18:16Z", "sym": "ETHFIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.24，2.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SPACEUSDT|2026-12-29T18", "ts": "2026-12-29T18:18:16Z", "sym": "SPACEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.30，1.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "COINUSDT|2026-12-29T18", "ts": "2026-12-29T18:18:16Z", "sym": "COINUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $4.31M < $5.00M（流动性不够，滑点大）"}

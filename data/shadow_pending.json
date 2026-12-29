@@ -9654,7 +9654,9 @@
   "ts": "2026-12-29T16:27:01Z",
   "h": 8,
   "due": "2026-12-29T18:15:00Z",
-  "ret": null
+  "ret": -0.764,
+  "hit": true,
+  "px_due": 38.95
  },
  "TRUSTUSDT|ema_stack_dn|1798560900000": {
   "sym": "TRUSTUSDT",
@@ -9720,6 +9722,28 @@
   "ts": "2026-12-29T18:07:09Z",
   "h": 8,
   "due": "2026-12-29T20:00:00Z",
+  "ret": null
+ },
+ "FOGOUSDT|oversold_bounce|1798567200000": {
+  "sym": "FOGOUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.0013,
+  "ts": "2026-12-29T18:16:15Z",
+  "h": 8,
+  "due": "2026-12-29T20:15:00Z",
+  "ret": null
+ },
+ "AEVOUSDT|ema_stack_dn|1798567200000": {
+  "sym": "AEVOUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.01455,
+  "ts": "2026-12-29T18:16:44Z",
+  "h": 8,
+  "due": "2026-12-29T20:15:00Z",
   "ret": null
  }
 }
