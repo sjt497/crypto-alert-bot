@@ -9771,7 +9771,9 @@
   "ts": "2026-12-29T18:32:34Z",
   "h": 8,
   "due": "2026-12-29T20:30:00Z",
-  "ret": null
+  "ret": -0.822,
+  "hit": true,
+  "px_due": 0.01447
  },
  "FOGOUSDT|oversold_bounce|1798569000000": {
   "sym": "FOGOUSDT",
