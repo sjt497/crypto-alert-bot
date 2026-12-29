@@ -9368,7 +9368,9 @@
   "ts": "2026-12-29T11:17:39Z",
   "h": 8,
   "due": "2026-12-29T13:15:00Z",
-  "ret": null
+  "ret": 0.648,
+  "hit": true,
+  "px_due": 0.004041
  },
  "SAHARAUSDT|oversold_bounce|1798542900000": {
   "sym": "SAHARAUSDT",
@@ -9434,6 +9436,17 @@
   "ts": "2026-12-29T13:05:02Z",
   "h": 8,
   "due": "2026-12-29T15:00:00Z",
+  "ret": null
+ },
+ "KMNOUSDT|oversold_bounce|1798549200000": {
+  "sym": "KMNOUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.01808,
+  "ts": "2026-12-29T13:18:10Z",
+  "h": 8,
+  "due": "2026-12-29T15:15:00Z",
   "ret": null
  }
 }
