@@ -9511,7 +9511,9 @@
   "ts": "2026-12-29T14:55:45Z",
   "h": 8,
   "due": "2026-12-29T16:45:00Z",
-  "ret": null
+  "ret": -3.277,
+  "hit": false,
+  "px_due": 92.67
  },
  "NBISUSDT|break_20h|1798554600000": {
   "sym": "NBISUSDT",

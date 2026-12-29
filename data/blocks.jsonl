@@ -8875,3 +8875,4 @@
 {"k": "CRMLUSDT|2026-12-29T16", "ts": "2026-12-29T16:41:09Z", "sym": "CRMLUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 68, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
 {"k": "BTWUSDT|2026-12-29T16", "ts": "2026-12-29T16:41:09Z", "sym": "BTWUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.2（基线 0.53，4.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "CHIPUSDT|2026-12-29T16", "ts": "2026-12-29T16:41:09Z", "sym": "CHIPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.50，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ZAMAUSDT|2026-12-29T16", "ts": "2026-12-29T16:56:09Z", "sym": "ZAMAUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 54, "block": "排队：本轮已满 3 个"}
