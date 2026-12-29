@@ -9121,7 +9121,9 @@
   "ts": "2026-12-28T23:38:13Z",
   "h": 8,
   "due": "2026-12-29T01:30:00Z",
-  "ret": null
+  "ret": 0.262,
+  "hit": true,
+  "px_due": 5.348
  },
  "MSTUUSDT|break_20h|1798499700000": {
   "sym": "MSTUUSDT",
@@ -9143,7 +9145,9 @@
   "ts": "2026-12-28T23:54:55Z",
   "h": 8,
   "due": "2026-12-29T01:45:00Z",
-  "ret": null
+  "ret": -0.149,
+  "hit": false,
+  "px_due": 5.358
  },
  "MSTUUSDT|break_20h|1798500600000": {
   "sym": "MSTUUSDT",
