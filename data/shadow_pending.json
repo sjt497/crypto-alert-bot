@@ -9719,7 +9719,9 @@
   "ts": "2026-12-29T18:05:31Z",
   "h": 8,
   "due": "2026-12-29T20:00:00Z",
-  "ret": null
+  "ret": -0.311,
+  "hit": false,
+  "px_due": 0.001284
  },
  "AEVOUSDT|oversold_bounce|1798566300000": {
   "sym": "AEVOUSDT",
@@ -9730,7 +9732,9 @@
   "ts": "2026-12-29T18:07:09Z",
   "h": 8,
   "due": "2026-12-29T20:00:00Z",
-  "ret": null
+  "ret": -0.138,
+  "hit": false,
+  "px_due": 0.01445
  },
  "FOGOUSDT|oversold_bounce|1798567200000": {
   "sym": "FOGOUSDT",
@@ -9741,7 +9745,9 @@
   "ts": "2026-12-29T18:16:15Z",
   "h": 8,
   "due": "2026-12-29T20:15:00Z",
-  "ret": null
+  "ret": -1.231,
+  "hit": false,
+  "px_due": 0.001284
  },
  "AEVOUSDT|ema_stack_dn|1798567200000": {
   "sym": "AEVOUSDT",
@@ -9752,7 +9758,9 @@
   "ts": "2026-12-29T18:16:44Z",
   "h": 8,
   "due": "2026-12-29T20:15:00Z",
-  "ret": null
+  "ret": -0.55,
+  "hit": true,
+  "px_due": 0.01447
  },
  "AEVOUSDT|ema_stack_dn|1798568100000": {
   "sym": "AEVOUSDT",
@@ -9796,6 +9804,17 @@
   "ts": "2026-12-29T19:46:04Z",
   "h": 8,
   "due": "2026-12-29T21:45:00Z",
+  "ret": null
+ },
+ "NVDUSDT|ema_stack_up|1798574400000": {
+  "sym": "NVDUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 4.2227,
+  "ts": "2026-12-29T20:18:19Z",
+  "h": 8,
+  "due": "2026-12-29T22:15:00Z",
   "ret": null
  }
 }
