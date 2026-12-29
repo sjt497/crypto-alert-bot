@@ -8994,3 +8994,20 @@
 {"k": "TAOUSDT|2026-12-29T21", "ts": "2026-12-29T21:31:24Z", "sym": "TAOUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 37, "block": "排队：本轮已满 3 个"}
 {"k": "PONSUSDT|2026-12-29T21", "ts": "2026-12-29T21:31:24Z", "sym": "PONSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.12，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ZAMAUSDT|2026-12-29T21", "ts": "2026-12-29T21:58:33Z", "sym": "ZAMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.14，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "FRAXUSDT|2026-12-29T22", "ts": "2026-12-29T22:13:57Z", "sym": "FRAXUSDT", "dir": "做空", "dir_raw": "观望", "fc": null, "wr": 44, "block": "观望：不接刀（24h 跌 41%，缩量反抽不是右侧）"}
+{"k": "MSTUUSDT|2026-12-29T22", "ts": "2026-12-29T22:13:57Z", "sym": "MSTUUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 60, "block": "观望：持仓量 5m +17.2%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "FOGOUSDT|2026-12-29T22", "ts": "2026-12-29T22:13:57Z", "sym": "FOGOUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 54, "block": "胜率 54% < 该币门槛 55%"}
+{"k": "AEVOUSDT|2026-12-29T22", "ts": "2026-12-29T22:13:57Z", "sym": "AEVOUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 65, "block": "观望：多空证据打平，等方向明朗"}
+{"k": "TAOUSDT|2026-12-29T22", "ts": "2026-12-29T22:13:57Z", "sym": "TAOUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 41, "block": "冷却期内"}
+{"k": "TRUSTUSDT|2026-12-29T22", "ts": "2026-12-29T22:13:57Z", "sym": "TRUSTUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 78, "block": "冷却期内"}
+{"k": "ZRXUSDT|2026-12-29T22", "ts": "2026-12-29T22:13:57Z", "sym": "ZRXUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 67, "block": "观望：持仓量 5m +271.1%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "CYPHUSDT|2026-12-29T22", "ts": "2026-12-29T22:13:57Z", "sym": "CYPHUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 65, "block": "观望：持仓量 5m +36.1%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "KMNOUSDT|2026-12-29T22", "ts": "2026-12-29T22:13:57Z", "sym": "KMNOUSDT", "dir": "做多", "dir_raw": "做空", "fc": null, "wr": 74, "block": "冷却期内"}
+{"k": "CRMLUSDT|2026-12-29T22", "ts": "2026-12-29T22:13:57Z", "sym": "CRMLUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 62, "block": "观望：持仓量 5m +70.8%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "NVDUSDT|2026-12-29T22", "ts": "2026-12-29T22:13:57Z", "sym": "NVDUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 46, "block": "胜率 46% < 该币门槛 55%"}
+{"k": "BTWUSDT|2026-12-29T22", "ts": "2026-12-29T22:13:57Z", "sym": "BTWUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.0（基线 0.53，3.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BANKUSDT|2026-12-29T22", "ts": "2026-12-29T22:13:57Z", "sym": "BANKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 89%（自身 30 日中位 96%，0.918× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "YBUSDT|2026-12-29T22", "ts": "2026-12-29T22:13:57Z", "sym": "YBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 0.21，4.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CLOUSDT|2026-12-29T22", "ts": "2026-12-29T22:13:57Z", "sym": "CLOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 86%（自身 30 日中位 98%，0.881× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "ZAMAUSDT|2026-12-29T22", "ts": "2026-12-29T22:13:57Z", "sym": "ZAMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.14，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "NIGHTUSDT|2026-12-29T22", "ts": "2026-12-29T22:13:57Z", "sym": "NIGHTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.48，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
