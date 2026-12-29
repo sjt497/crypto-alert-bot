@@ -9251,7 +9251,9 @@
   "ts": "2026-12-29T04:23:48Z",
   "h": 8,
   "due": "2026-12-29T06:15:00Z",
-  "ret": null
+  "ret": -0.483,
+  "hit": false,
+  "px_due": 4.0796
  },
  "NVDUSDT|oversold_bounce|1798517700000": {
   "sym": "NVDUSDT",
