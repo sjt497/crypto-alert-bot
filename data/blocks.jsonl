@@ -9011,3 +9011,5 @@
 {"k": "CLOUSDT|2026-12-29T22", "ts": "2026-12-29T22:13:57Z", "sym": "CLOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 86%（自身 30 日中位 98%，0.881× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "ZAMAUSDT|2026-12-29T22", "ts": "2026-12-29T22:13:57Z", "sym": "ZAMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.14，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "NIGHTUSDT|2026-12-29T22", "ts": "2026-12-29T22:13:57Z", "sym": "NIGHTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.48，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "LIGHTUSDT|2026-12-29T22", "ts": "2026-12-29T22:24:01Z", "sym": "LIGHTUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 94, "block": "冷却期内"}
+{"k": "STRNUSDT|2026-12-29T22", "ts": "2026-12-29T22:24:01Z", "sym": "STRNUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.73，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
