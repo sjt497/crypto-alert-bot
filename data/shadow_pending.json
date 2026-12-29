@@ -9329,7 +9329,9 @@
   "ts": "2026-12-29T10:55:45Z",
   "h": 8,
   "due": "2026-12-29T12:45:00Z",
-  "ret": null
+  "ret": -0.986,
+  "hit": false,
+  "px_due": 0.004017
  },
  "KMNOUSDT|oversold_bounce|1798540200000": {
   "sym": "KMNOUSDT",
@@ -9340,7 +9342,9 @@
   "ts": "2026-12-29T10:55:58Z",
   "h": 8,
   "due": "2026-12-29T12:45:00Z",
-  "ret": null
+  "ret": -2.316,
+  "hit": false,
+  "px_due": 0.01814
  },
  "SAHARAUSDT|ema_stack_dn|1798541100000": {
   "sym": "SAHARAUSDT",
@@ -9406,6 +9410,17 @@
   "ts": "2026-12-29T12:39:05Z",
   "h": 12,
   "due": "2026-12-29T15:30:00Z",
+  "ret": null
+ },
+ "GPROUSDT|ema_stack_up|1798547400000": {
+  "sym": "GPROUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.9412,
+  "ts": "2026-12-29T12:53:36Z",
+  "h": 8,
+  "due": "2026-12-29T14:45:00Z",
   "ret": null
  }
 }
