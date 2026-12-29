@@ -10519,26 +10519,6 @@
    "macro": -12.9
   }
  },
- "HOMEUSDT|4h": {
-  "sym": "HOMEUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 68,
-  "px": 0.013207,
-  "ts": "2026-12-29T06:45:17Z",
-  "due": "2026-12-29T10:45:20Z",
-  "cap": false,
-  "factors": {
-   "mom": 73.5,
-   "ma": 100.0,
-   "vol": 56.0,
-   "oi": -8.3,
-   "news": 0.0,
-   "btc": 14.3,
-   "fund": -2.0,
-   "macro": -14.9
-  }
- },
  "HOMEUSDT|1d": {
   "sym": "HOMEUSDT",
   "tf": "1d",
@@ -11099,26 +11079,6 @@
    "macro": -14.8
   }
  },
- "KMNOUSDT|15m": {
-  "sym": "KMNOUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 55,
-  "px": 0.01848,
-  "ts": "2026-12-29T10:29:43Z",
-  "due": "2026-12-29T10:44:41Z",
-  "cap": false,
-  "factors": {
-   "mom": -24.0,
-   "ma": -31.5,
-   "vol": 15.3,
-   "oi": -8.4,
-   "news": 0.0,
-   "btc": -31.0,
-   "fund": 70.0,
-   "macro": -14.8
-  }
- },
  "KMNOUSDT|1h": {
   "sym": "KMNOUSDT",
   "tf": "1h",
@@ -11276,6 +11236,26 @@
    "news": 0.0,
    "btc": -31.0,
    "fund": 35.0,
+   "macro": -14.7
+  }
+ },
+ "KMNOUSDT|15m": {
+  "sym": "KMNOUSDT",
+  "tf": "15m",
+  "dir": "看空",
+  "conf": 54,
+  "px": 0.01851,
+  "ts": "2026-12-29T10:55:57Z",
+  "due": "2026-12-29T11:10:56Z",
+  "cap": false,
+  "factors": {
+   "mom": -13.3,
+   "ma": -36.3,
+   "vol": 12.6,
+   "oi": -8.9,
+   "news": 0.0,
+   "btc": -31.0,
+   "fund": 70.0,
    "macro": -14.7
   }
  }

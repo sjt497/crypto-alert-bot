@@ -8680,3 +8680,7 @@
 {"k": "PUMPUSDT|2026-12-29T10", "ts": "2026-12-29T10:31:41Z", "sym": "PUMPUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 78, "block": "冷却期内"}
 {"k": "RIVERUSDT|2026-12-29T10", "ts": "2026-12-29T10:31:41Z", "sym": "RIVERUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.5（基线 2.47，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "SKYAIUSDT|2026-12-29T10", "ts": "2026-12-29T10:42:49Z", "sym": "SKYAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 75%（自身 30 日中位 92%，0.819× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "WLDUSDT|2026-12-29T10", "ts": "2026-12-29T10:56:11Z", "sym": "WLDUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 42, "block": "排队：本轮已满 3 个"}
+{"k": "OKBUSDT|2026-12-29T10", "ts": "2026-12-29T10:56:11Z", "sym": "OKBUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 90, "block": "冷却期内"}
+{"k": "PONSUSDT|2026-12-29T10", "ts": "2026-12-29T10:56:11Z", "sym": "PONSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.0（基线 0.12，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "DOGEUSDT|2026-12-29T10", "ts": "2026-12-29T10:56:11Z", "sym": "DOGEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 1.45，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
