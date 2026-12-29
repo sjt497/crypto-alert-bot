@@ -9239,5 +9239,16 @@
   "h": 8,
   "due": "2026-12-29T06:00:00Z",
   "ret": null
+ },
+ "NVDUSDT|oversold_bounce|1798516800000": {
+  "sym": "NVDUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 4.0994,
+  "ts": "2026-12-29T04:23:48Z",
+  "h": 8,
+  "due": "2026-12-29T06:15:00Z",
+  "ret": null
  }
 }
