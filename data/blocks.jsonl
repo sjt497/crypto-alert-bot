@@ -9013,3 +9013,4 @@
 {"k": "NIGHTUSDT|2026-12-29T22", "ts": "2026-12-29T22:13:57Z", "sym": "NIGHTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.48，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "LIGHTUSDT|2026-12-29T22", "ts": "2026-12-29T22:24:01Z", "sym": "LIGHTUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 94, "block": "冷却期内"}
 {"k": "STRNUSDT|2026-12-29T22", "ts": "2026-12-29T22:24:01Z", "sym": "STRNUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.73，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "PIPPINUSDT|2026-12-29T22", "ts": "2026-12-29T22:38:33Z", "sym": "PIPPINUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.06，2.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
