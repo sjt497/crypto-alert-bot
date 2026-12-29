@@ -8708,3 +8708,4 @@
 {"k": "TRUMPUSDT|2026-12-29T11", "ts": "2026-12-29T11:19:07Z", "sym": "TRUMPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
 {"k": "USELESSUSDT|2026-12-29T11", "ts": "2026-12-29T11:30:18Z", "sym": "USELESSUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 47, "block": "冷却期内"}
 {"k": "WIFUSDT|2026-12-29T11", "ts": "2026-12-29T11:30:18Z", "sym": "WIFUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 62, "block": "冷却期内"}
+{"k": "INITUSDT|2026-12-29T11", "ts": "2026-12-29T11:41:20Z", "sym": "INITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.6（基线 1.26，2.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
