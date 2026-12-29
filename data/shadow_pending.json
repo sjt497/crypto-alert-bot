@@ -9784,7 +9784,9 @@
   "ts": "2026-12-29T18:47:57Z",
   "h": 8,
   "due": "2026-12-29T20:45:00Z",
-  "ret": null
+  "ret": -0.54,
+  "hit": false,
+  "px_due": 0.001289
  },
  "MSTUUSDT|oversold_bounce|1798569000000": {
   "sym": "MSTUUSDT",
@@ -9795,7 +9797,9 @@
   "ts": "2026-12-29T18:48:16Z",
   "h": 8,
   "due": "2026-12-29T20:45:00Z",
-  "ret": null
+  "ret": 2.058,
+  "hit": true,
+  "px_due": 5.058
  },
  "TRUSTUSDT|oversold_bounce|1798572600000": {
   "sym": "TRUSTUSDT",
