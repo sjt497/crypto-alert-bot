@@ -8608,3 +8608,19 @@
 {"k": "EDENUSDT|2026-12-29T07", "ts": "2026-12-29T07:40:16Z", "sym": "EDENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 1.73，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "BANKUSDT|2026-12-29T07", "ts": "2026-12-29T07:40:16Z", "sym": "BANKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 72%（自身 30 日中位 96%，0.744× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "MAGMAUSDT|2026-12-29T07", "ts": "2026-12-29T07:40:16Z", "sym": "MAGMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 72%（自身 30 日中位 98%，0.732× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "TRUSTUSDT|2026-12-29T08", "ts": "2026-12-29T08:05:26Z", "sym": "TRUSTUSDT", "dir": "做多", "dir_raw": "做空", "fc": null, "wr": 62, "block": "冷却期内"}
+{"k": "GPROUSDT|2026-12-29T08", "ts": "2026-12-29T08:05:26Z", "sym": "GPROUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 56, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
+{"k": "GALAUSDT|2026-12-29T08", "ts": "2026-12-29T08:05:26Z", "sym": "GALAUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 71, "block": "观望：BTC 1h -0.9% 急跌，左侧挂多也扛不住"}
+{"k": "WIFUSDT|2026-12-29T08", "ts": "2026-12-29T08:05:26Z", "sym": "WIFUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 72, "block": "观望：BTC 1h -0.9% 急跌，左侧挂多也扛不住"}
+{"k": "SAHARAUSDT|2026-12-29T08", "ts": "2026-12-29T08:05:26Z", "sym": "SAHARAUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 54, "block": "观望：BTC 1h -0.9% 急跌，山寨做多假突破高发"}
+{"k": "MSTUUSDT|2026-12-29T08", "ts": "2026-12-29T08:05:26Z", "sym": "MSTUUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 52, "block": "胜率 52% < 该币门槛 55%"}
+{"k": "ETHFIUSDT|2026-12-29T08", "ts": "2026-12-29T08:05:26Z", "sym": "ETHFIUSDT", "dir": "做空", "dir_raw": "观望", "fc": null, "wr": 48, "block": "观望：BTC 1h -0.9% 急跌，左侧挂多也扛不住"}
+{"k": "ZROUSDT|2026-12-29T08", "ts": "2026-12-29T08:05:26Z", "sym": "ZROUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 58, "block": "观望：BTC 1h -0.9% 急跌，左侧挂多也扛不住"}
+{"k": "TIAUSDT|2026-12-29T08", "ts": "2026-12-29T08:05:26Z", "sym": "TIAUSDT", "dir": "做空", "dir_raw": "观望", "fc": null, "wr": 48, "block": "观望：BTC 1h -0.9% 急跌，左侧挂多也扛不住"}
+{"k": "NVDUSDT|2026-12-29T08", "ts": "2026-12-29T08:05:26Z", "sym": "NVDUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 44, "block": "胜率 44% < 该币门槛 55%"}
+{"k": "ZECUSDT|2026-12-29T08", "ts": "2026-12-29T08:05:26Z", "sym": "ZECUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 74, "block": "冷却期内"}
+{"k": "BANKUSDT|2026-12-29T08", "ts": "2026-12-29T08:05:26Z", "sym": "BANKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 76%（自身 30 日中位 96%，0.784× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "MAGMAUSDT|2026-12-29T08", "ts": "2026-12-29T08:05:26Z", "sym": "MAGMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 72%（自身 30 日中位 98%，0.731× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "EDENUSDT|2026-12-29T08", "ts": "2026-12-29T08:05:26Z", "sym": "EDENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9（基线 1.73，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "KMNOUSDT|2026-12-29T08", "ts": "2026-12-29T08:05:26Z", "sym": "KMNOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 70%（自身 30 日中位 100%，0.697× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "HOMEUSDT|2026-12-29T08", "ts": "2026-12-29T08:05:26Z", "sym": "HOMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 82%（自身 30 日中位 97%，0.845× < 0.95× —— 控盘相对下降，庄家在撤）"}
