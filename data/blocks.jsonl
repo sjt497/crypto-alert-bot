@@ -8991,3 +8991,5 @@
 {"k": "CLOUSDT|2026-12-29T21", "ts": "2026-12-29T21:02:02Z", "sym": "CLOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 98%，0.887× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "NIGHTUSDT|2026-12-29T21", "ts": "2026-12-29T21:15:33Z", "sym": "NIGHTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.48，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "MONUSDT|2026-12-29T21", "ts": "2026-12-29T21:15:33Z", "sym": "MONUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9（基线 1.07，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "TAOUSDT|2026-12-29T21", "ts": "2026-12-29T21:31:24Z", "sym": "TAOUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 37, "block": "排队：本轮已满 3 个"}
+{"k": "PONSUSDT|2026-12-29T21", "ts": "2026-12-29T21:31:24Z", "sym": "PONSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.12，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
