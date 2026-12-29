@@ -9166,5 +9166,27 @@
   "h": 8,
   "due": "2026-12-29T02:00:00Z",
   "ret": null
+ },
+ "TRUSTUSDT|ema_stack_dn|1798502400000": {
+  "sym": "TRUSTUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.09512,
+  "ts": "2026-12-29T00:19:16Z",
+  "h": 8,
+  "due": "2026-12-29T02:15:00Z",
+  "ret": null
+ },
+ "MSTUUSDT|ema_stack_up|1798502400000": {
+  "sym": "MSTUUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 5.34,
+  "ts": "2026-12-29T00:20:55Z",
+  "h": 8,
+  "due": "2026-12-29T02:15:00Z",
+  "ret": null
  }
 }
