@@ -9029,3 +9029,5 @@
 {"k": "ZAMAUSDT|2026-12-29T23", "ts": "2026-12-29T23:06:58Z", "sym": "ZAMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.14，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "NIGHTUSDT|2026-12-29T23", "ts": "2026-12-29T23:06:58Z", "sym": "NIGHTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.48，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "PIPPINUSDT|2026-12-29T23", "ts": "2026-12-29T23:06:58Z", "sym": "PIPPINUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.06，3.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "TAOUSDT|2026-12-29T23", "ts": "2026-12-29T23:19:23Z", "sym": "TAOUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 39, "block": "冷却期内"}
+{"k": "BTWUSDT|2026-12-29T23", "ts": "2026-12-29T23:19:23Z", "sym": "BTWUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.8（基线 0.53，3.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
