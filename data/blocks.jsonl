@@ -8968,3 +8968,5 @@
 {"k": "INITUSDT|2026-12-29T20", "ts": "2026-12-29T20:18:21Z", "sym": "INITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.3（基线 1.50，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "MAGMAUSDT|2026-12-29T20", "ts": "2026-12-29T20:18:21Z", "sym": "MAGMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 80%（自身 30 日中位 98%，0.816× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "COREUSDT|2026-12-29T20", "ts": "2026-12-29T20:18:21Z", "sym": "COREUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "BTWUSDT|2026-12-29T20", "ts": "2026-12-29T20:29:23Z", "sym": "BTWUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.0（基线 0.53，3.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SKYAIUSDT|2026-12-29T20", "ts": "2026-12-29T20:29:23Z", "sym": "SKYAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 76%（自身 30 日中位 92%，0.830× < 0.95× —— 控盘相对下降，庄家在撤）"}
