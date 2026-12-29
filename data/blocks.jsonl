@@ -8652,3 +8652,7 @@
 {"k": "FRAXUSDT|2026-12-29T09", "ts": "2026-12-29T09:22:44Z", "sym": "FRAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 91%（自身 30 日中位 99%，0.926× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "AAOIUSDT|2026-12-29T09", "ts": "2026-12-29T09:22:44Z", "sym": "AAOIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $4.89M < $5.00M（流动性不够，滑点大）"}
 {"k": "ARUSDT|2026-12-29T09", "ts": "2026-12-29T09:22:44Z", "sym": "ARUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "ZECUSDT|2026-12-29T09", "ts": "2026-12-29T09:36:21Z", "sym": "ZECUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 74, "block": "冷却期内"}
+{"k": "HUSDT|2026-12-29T09", "ts": "2026-12-29T09:36:21Z", "sym": "HUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.7（基线 1.26，2.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MOVEUSDT|2026-12-29T09", "ts": "2026-12-29T09:36:21Z", "sym": "MOVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.52，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "AXTIUSDT|2026-12-29T09", "ts": "2026-12-29T09:36:21Z", "sym": "AXTIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
