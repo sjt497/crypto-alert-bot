@@ -8948,3 +8948,20 @@
 {"k": "ETHFIUSDT|2026-12-29T19", "ts": "2026-12-29T19:03:43Z", "sym": "ETHFIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.24，2.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "TRUSTUSDT|2026-12-29T19", "ts": "2026-12-29T19:19:54Z", "sym": "TRUSTUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 68, "block": "冷却期内"}
 {"k": "UPUSDT|2026-12-29T19", "ts": "2026-12-29T19:19:54Z", "sym": "UPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 0.28，3.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "TRUSTUSDT|2026-12-29T20", "ts": "2026-12-29T20:00:56Z", "sym": "TRUSTUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 73, "block": "观望：15m 涨 2.4% 但现货量仅 0.2 倍，疑似画门"}
+{"k": "BANKUSDT|2026-12-29T20", "ts": "2026-12-29T20:00:56Z", "sym": "BANKUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 61, "block": "冷却期内"}
+{"k": "NVDUSDT|2026-12-29T20", "ts": "2026-12-29T20:00:56Z", "sym": "NVDUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 57, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
+{"k": "KMNOUSDT|2026-12-29T20", "ts": "2026-12-29T20:00:56Z", "sym": "KMNOUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 66, "block": "观望：持仓量 5m +98.2%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "CYPHUSDT|2026-12-29T20", "ts": "2026-12-29T20:00:56Z", "sym": "CYPHUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 51, "block": "胜率 51% < 该币门槛 55%"}
+{"k": "FRAXUSDT|2026-12-29T20", "ts": "2026-12-29T20:00:56Z", "sym": "FRAXUSDT", "dir": "做空", "dir_raw": "观望", "fc": null, "wr": 48, "block": "胜率 48% < 该币门槛 55%"}
+{"k": "MSTUUSDT|2026-12-29T20", "ts": "2026-12-29T20:00:56Z", "sym": "MSTUUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 64, "block": "观望：观望（反抽概率只有 58%，等不到反抽；且价格已走完一段，追空容易卖在坑底，宁可"}
+{"k": "GPROUSDT|2026-12-29T20", "ts": "2026-12-29T20:00:56Z", "sym": "GPROUSDT", "dir": "做多", "dir_raw": "做空", "fc": null, "wr": 57, "block": "冷却期内"}
+{"k": "FOGOUSDT|2026-12-29T20", "ts": "2026-12-29T20:00:56Z", "sym": "FOGOUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 61, "block": "观望：多空证据打平，等方向明朗"}
+{"k": "AEVOUSDT|2026-12-29T20", "ts": "2026-12-29T20:00:56Z", "sym": "AEVOUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 62, "block": "冷却期内"}
+{"k": "PENDLEUSDT|2026-12-29T20", "ts": "2026-12-29T20:00:56Z", "sym": "PENDLEUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 55, "block": "观望：多空证据打平，等方向明朗"}
+{"k": "CRMLUSDT|2026-12-29T20", "ts": "2026-12-29T20:00:56Z", "sym": "CRMLUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 55, "block": "冷却期内"}
+{"k": "ENAUSDT|2026-12-29T20", "ts": "2026-12-29T20:00:56Z", "sym": "ENAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.28，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "UPUSDT|2026-12-29T20", "ts": "2026-12-29T20:00:56Z", "sym": "UPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.1（基线 0.28，3.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ETHFIUSDT|2026-12-29T20", "ts": "2026-12-29T20:00:56Z", "sym": "ETHFIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.24，2.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MONUSDT|2026-12-29T20", "ts": "2026-12-29T20:00:56Z", "sym": "MONUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.1（基线 1.07，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CLOUSDT|2026-12-29T20", "ts": "2026-12-29T20:00:56Z", "sym": "CLOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 88%（自身 30 日中位 98%，0.893× < 0.95× —— 控盘相对下降，庄家在撤）"}
