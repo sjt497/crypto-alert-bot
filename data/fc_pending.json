@@ -7599,26 +7599,6 @@
    "macro": -2.9
   }
  },
- "HYUNDAIUSDT|1w": {
-  "sym": "HYUNDAIUSDT",
-  "tf": "1w",
-  "dir": "看多",
-  "conf": 39,
-  "px": 234.96,
-  "ts": "2026-12-22T09:38:45Z",
-  "due": "2026-12-29T09:38:45Z",
-  "cap": false,
-  "factors": {
-   "mom": 13.0,
-   "ma": 0.0,
-   "vol": 57.3,
-   "oi": -30.6,
-   "news": 0.0,
-   "btc": 51.0,
-   "fund": -0.0,
-   "macro": -2.7
-  }
- },
  "HYUNDAIUSDT|1M": {
   "sym": "HYUNDAIUSDT",
   "tf": "1M",
@@ -10819,26 +10799,6 @@
    "macro": -14.8
   }
  },
- "SOXLUSDT|15m": {
-  "sym": "SOXLUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 65,
-  "px": 39.52,
-  "ts": "2026-12-29T09:20:40Z",
-  "due": "2026-12-29T09:35:38Z",
-  "cap": false,
-  "factors": {
-   "mom": -87.4,
-   "ma": -20.4,
-   "vol": -29.6,
-   "oi": 2.2,
-   "news": 18.0,
-   "btc": -22.9,
-   "fund": -0.0,
-   "macro": -14.8
-  }
- },
  "SOXLUSDT|1h": {
   "sym": "SOXLUSDT",
   "tf": "1h",
@@ -10874,26 +10834,6 @@
    "vol": 44.8,
    "oi": 2.2,
    "news": 18.0,
-   "btc": -22.9,
-   "fund": -0.0,
-   "macro": -14.8
-  }
- },
- "SNXXUSDT|15m": {
-  "sym": "SNXXUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 63,
-  "px": 14.975,
-  "ts": "2026-12-29T09:20:49Z",
-  "due": "2026-12-29T09:35:48Z",
-  "cap": false,
-  "factors": {
-   "mom": -84.9,
-   "ma": -22.3,
-   "vol": -11.6,
-   "oi": 5.1,
-   "news": 0.0,
    "btc": -22.9,
    "fund": -0.0,
    "macro": -14.8
@@ -11036,26 +10976,6 @@
    "news": 0.0,
    "btc": -22.9,
    "fund": -0.0,
-   "macro": -14.8
-  }
- },
- "SAHARAUSDT|15m": {
-  "sym": "SAHARAUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 67,
-  "px": 0.004062,
-  "ts": "2026-12-29T09:21:04Z",
-  "due": "2026-12-29T09:36:03Z",
-  "cap": false,
-  "factors": {
-   "mom": -74.9,
-   "ma": -93.2,
-   "vol": 12.7,
-   "oi": -19.8,
-   "news": 0.0,
-   "btc": -22.9,
-   "fund": 35.0,
    "macro": -14.8
   }
  },
