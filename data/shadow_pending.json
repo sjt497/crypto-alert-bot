@@ -9680,7 +9680,9 @@
   "ts": "2026-12-29T17:33:21Z",
   "h": 8,
   "due": "2026-12-29T19:30:00Z",
-  "ret": null
+  "ret": -4.061,
+  "hit": true,
+  "px_due": 4.867
  },
  "AEVOUSDT|oversold_bounce|1798564500000": {
   "sym": "AEVOUSDT",
@@ -9691,7 +9693,9 @@
   "ts": "2026-12-29T17:33:43Z",
   "h": 8,
   "due": "2026-12-29T19:30:00Z",
-  "ret": null
+  "ret": -0.963,
+  "hit": false,
+  "px_due": 0.0144
  },
  "GPROUSDT|oversold_bounce|1798565400000": {
   "sym": "GPROUSDT",
@@ -9702,7 +9706,9 @@
   "ts": "2026-12-29T17:49:51Z",
   "h": 8,
   "due": "2026-12-29T19:45:00Z",
-  "ret": null
+  "ret": -1.381,
+  "hit": false,
+  "px_due": 0.7929
  },
  "FOGOUSDT|oversold_bounce|1798566300000": {
   "sym": "FOGOUSDT",
@@ -9779,6 +9785,17 @@
   "ts": "2026-12-29T18:48:16Z",
   "h": 8,
   "due": "2026-12-29T20:45:00Z",
+  "ret": null
+ },
+ "TRUSTUSDT|oversold_bounce|1798572600000": {
+  "sym": "TRUSTUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.078,
+  "ts": "2026-12-29T19:46:04Z",
+  "h": 8,
+  "due": "2026-12-29T21:45:00Z",
   "ret": null
  }
 }
