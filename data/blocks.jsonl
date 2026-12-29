@@ -8790,3 +8790,5 @@
 {"k": "BANKUSDT|2026-12-29T14", "ts": "2026-12-29T14:13:13Z", "sym": "BANKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 89%（自身 30 日中位 96%，0.924× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "STRKUSDT|2026-12-29T14", "ts": "2026-12-29T14:13:13Z", "sym": "STRKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 1.87，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "GRASSUSDT|2026-12-29T14", "ts": "2026-12-29T14:13:13Z", "sym": "GRASSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.23，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "COREUSDT|2026-12-29T14", "ts": "2026-12-29T14:27:22Z", "sym": "COREUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "PENDLEUSDT|2026-12-29T14", "ts": "2026-12-29T14:27:22Z", "sym": "PENDLEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4（基线 0.23，5.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
