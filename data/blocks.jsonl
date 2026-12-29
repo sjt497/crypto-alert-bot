@@ -8946,3 +8946,5 @@
 {"k": "FRAXUSDT|2026-12-29T19", "ts": "2026-12-29T19:03:43Z", "sym": "FRAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 92%（自身 30 日中位 99%，0.928× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "ENAUSDT|2026-12-29T19", "ts": "2026-12-29T19:03:43Z", "sym": "ENAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.28，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ETHFIUSDT|2026-12-29T19", "ts": "2026-12-29T19:03:43Z", "sym": "ETHFIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.24，2.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "TRUSTUSDT|2026-12-29T19", "ts": "2026-12-29T19:19:54Z", "sym": "TRUSTUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 68, "block": "冷却期内"}
+{"k": "UPUSDT|2026-12-29T19", "ts": "2026-12-29T19:19:54Z", "sym": "UPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 0.28，3.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
