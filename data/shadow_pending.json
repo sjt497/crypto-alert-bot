@@ -9337,5 +9337,16 @@
   "h": 8,
   "due": "2026-12-29T12:45:00Z",
   "ret": null
+ },
+ "SAHARAUSDT|ema_stack_dn|1798541100000": {
+  "sym": "SAHARAUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.004005,
+  "ts": "2026-12-29T11:04:38Z",
+  "h": 8,
+  "due": "2026-12-29T13:00:00Z",
+  "ret": null
  }
 }
