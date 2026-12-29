@@ -8544,3 +8544,7 @@
 {"k": "XLMUSDT|2026-12-29T02", "ts": "2026-12-29T02:10:44Z", "sym": "XLMUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 1.40，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "AAVEUSDT|2026-12-29T02", "ts": "2026-12-29T02:10:44Z", "sym": "AAVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
 {"k": "SEIUSDT|2026-12-29T02", "ts": "2026-12-29T02:10:44Z", "sym": "SEIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.07，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ZHONGJIUSDT|2026-12-29T02", "ts": "2026-12-29T02:23:57Z", "sym": "ZHONGJIUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 77, "block": "冷却期内"}
+{"k": "SKHYUSDT|2026-12-29T02", "ts": "2026-12-29T02:23:57Z", "sym": "SKHYUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 66, "block": "冷却期内"}
+{"k": "BTWUSDT|2026-12-29T02", "ts": "2026-12-29T02:23:57Z", "sym": "BTWUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.45，1.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "AVGOUSDT|2026-12-29T02", "ts": "2026-12-29T02:23:57Z", "sym": "AVGOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股休市（美东 21:23），不新开仓"}

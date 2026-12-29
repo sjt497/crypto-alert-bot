@@ -9182,7 +9182,9 @@
   "ts": "2026-12-29T00:19:16Z",
   "h": 8,
   "due": "2026-12-29T02:15:00Z",
-  "ret": null
+  "ret": 1.514,
+  "hit": false,
+  "px_due": 0.09656
  },
  "MSTUUSDT|ema_stack_up|1798502400000": {
   "sym": "MSTUUSDT",
@@ -9193,7 +9195,9 @@
   "ts": "2026-12-29T00:20:55Z",
   "h": 8,
   "due": "2026-12-29T02:15:00Z",
-  "ret": null
+  "ret": -1.311,
+  "hit": false,
+  "px_due": 5.27
  },
  "TRUSTUSDT|ema_stack_dn|1798503300000": {
   "sym": "TRUSTUSDT",
