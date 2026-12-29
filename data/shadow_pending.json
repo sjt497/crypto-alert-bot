@@ -9407,7 +9407,9 @@
   "ts": "2026-12-29T12:39:05Z",
   "h": 8,
   "due": "2026-12-29T14:30:00Z",
-  "ret": null
+  "ret": -11.878,
+  "hit": false,
+  "px_due": 0.8354
  },
  "GPROUSDT|break_20h|1798546500000": {
   "sym": "GPROUSDT",
