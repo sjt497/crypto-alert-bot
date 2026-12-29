@@ -8725,3 +8725,5 @@
 {"k": "HOMEUSDT|2026-12-29T12", "ts": "2026-12-29T12:11:21Z", "sym": "HOMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 82%（自身 30 日中位 97%，0.843× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "PENGUUSDT|2026-12-29T12", "ts": "2026-12-29T12:11:21Z", "sym": "PENGUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.65，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "MAGICUSDT|2026-12-29T12", "ts": "2026-12-29T12:11:21Z", "sym": "MAGICUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.07，2.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ARBUSDT|2026-12-29T12", "ts": "2026-12-29T12:26:08Z", "sym": "ARBUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 52, "block": "冷却期内"}
+{"k": "DOGEUSDT|2026-12-29T12", "ts": "2026-12-29T12:26:08Z", "sym": "DOGEUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 46, "block": "冷却期内"}
