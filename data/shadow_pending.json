@@ -9452,5 +9452,27 @@
   "h": 8,
   "due": "2026-12-29T15:15:00Z",
   "ret": null
+ },
+ "AEVOUSDT|oversold_bounce|1798551000000": {
+  "sym": "AEVOUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.01544,
+  "ts": "2026-12-29T13:50:52Z",
+  "h": 8,
+  "due": "2026-12-29T15:45:00Z",
+  "ret": null
+ },
+ "MUUSDT|ema_stack_dn|1798551000000": {
+  "sym": "MUUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 738.68,
+  "ts": "2026-12-29T13:51:39Z",
+  "h": 8,
+  "due": "2026-12-29T15:45:00Z",
+  "ret": null
  }
 }
