@@ -9290,7 +9290,9 @@
   "ts": "2026-12-29T07:51:38Z",
   "h": 8,
   "due": "2026-12-29T09:45:00Z",
-  "ret": null
+  "ret": -7.728,
+  "hit": false,
+  "px_due": 0.09158
  },
  "TRUSTUSDT|ema_stack_dn|1798535700000": {
   "sym": "TRUSTUSDT",
