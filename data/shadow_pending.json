@@ -9546,7 +9546,9 @@
   "ts": "2026-12-29T15:11:25Z",
   "h": 8,
   "due": "2026-12-29T17:00:00Z",
-  "ret": null
+  "ret": -0.711,
+  "hit": true,
+  "px_due": 14.385
  },
  "MUUSDT|ema_stack_dn|1798555500000": {
   "sym": "MUUSDT",
@@ -9557,7 +9559,9 @@
   "ts": "2026-12-29T15:11:39Z",
   "h": 8,
   "due": "2026-12-29T17:00:00Z",
-  "ret": null
+  "ret": -1.021,
+  "hit": true,
+  "px_due": 725.26
  },
  "TRUSTUSDT|ema_stack_dn|1798557300000": {
   "sym": "TRUSTUSDT",
