@@ -9572,7 +9572,9 @@
   "ts": "2026-12-29T15:41:01Z",
   "h": 8,
   "due": "2026-12-29T17:30:00Z",
-  "ret": null
+  "ret": 1.637,
+  "hit": false,
+  "px_due": 0.07883
  },
  "XAUUSDT|ema_stack_dn|1798557300000": {
   "sym": "XAUUSDT",
@@ -9583,7 +9585,9 @@
   "ts": "2026-12-29T15:41:33Z",
   "h": 8,
   "due": "2026-12-29T17:30:00Z",
-  "ret": null
+  "ret": -0.29,
+  "hit": true,
+  "px_due": 3563.13
  },
  "TRUSTUSDT|ema_stack_dn|1798558200000": {
   "sym": "TRUSTUSDT",
@@ -9649,6 +9653,28 @@
   "ts": "2026-12-29T16:40:28Z",
   "h": 8,
   "due": "2026-12-29T18:30:00Z",
+  "ret": null
+ },
+ "MSTUUSDT|ema_stack_dn|1798564500000": {
+  "sym": "MSTUUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 5.073,
+  "ts": "2026-12-29T17:33:21Z",
+  "h": 8,
+  "due": "2026-12-29T19:30:00Z",
+  "ret": null
+ },
+ "AEVOUSDT|oversold_bounce|1798564500000": {
+  "sym": "AEVOUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.01454,
+  "ts": "2026-12-29T17:33:43Z",
+  "h": 8,
+  "due": "2026-12-29T19:30:00Z",
   "ret": null
  }
 }

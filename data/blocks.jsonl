@@ -8894,3 +8894,4 @@
 {"k": "MUUSDT|2026-12-29T17", "ts": "2026-12-29T17:20:02Z", "sym": "MUUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 50, "block": "胜率 50% < 该币门槛 55%"}
 {"k": "ZECUSDT|2026-12-29T17", "ts": "2026-12-29T17:20:02Z", "sym": "ZECUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.1（基线 2.52，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "NVDAUSDT|2026-12-29T17", "ts": "2026-12-29T17:20:02Z", "sym": "NVDAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：Vol/OI 0.3 过低（几乎没换手，死水）"}
+{"k": "MSTUUSDT|2026-12-29T17", "ts": "2026-12-29T17:35:04Z", "sym": "MSTUUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 49, "block": "胜率 49% < 该币门槛 55%"}
