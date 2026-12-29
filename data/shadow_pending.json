@@ -9431,7 +9431,9 @@
   "ts": "2026-12-29T12:53:36Z",
   "h": 8,
   "due": "2026-12-29T14:45:00Z",
-  "ret": null
+  "ret": -16.192,
+  "hit": false,
+  "px_due": 0.7888
  },
  "KMNOUSDT|oversold_bounce|1798548300000": {
   "sym": "KMNOUSDT",
@@ -9486,6 +9488,39 @@
   "ts": "2026-12-29T14:00:51Z",
   "h": 8,
   "due": "2026-12-29T16:00:00Z",
+  "ret": null
+ },
+ "NBISUSDT|ema_stack_up|1798554600000": {
+  "sym": "NBISUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 95.81,
+  "ts": "2026-12-29T14:55:45Z",
+  "h": 8,
+  "due": "2026-12-29T16:45:00Z",
+  "ret": null
+ },
+ "NBISUSDT|break_20h|1798554600000": {
+  "sym": "NBISUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 95.81,
+  "ts": "2026-12-29T14:55:45Z",
+  "h": 12,
+  "due": "2026-12-29T17:45:00Z",
+  "ret": null
+ },
+ "MSTRUSDT|break_20h|1798554600000": {
+  "sym": "MSTRUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 64.33,
+  "ts": "2026-12-29T14:56:27Z",
+  "h": 12,
+  "due": "2026-12-29T17:45:00Z",
   "ret": null
  }
 }
