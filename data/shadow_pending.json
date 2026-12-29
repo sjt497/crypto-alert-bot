@@ -9633,5 +9633,16 @@
   "h": 8,
   "due": "2026-12-29T18:15:00Z",
   "ret": null
+ },
+ "TRUSTUSDT|ema_stack_dn|1798560900000": {
+  "sym": "TRUSTUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.08534,
+  "ts": "2026-12-29T16:40:28Z",
+  "h": 8,
+  "due": "2026-12-29T18:30:00Z",
+  "ret": null
  }
 }
