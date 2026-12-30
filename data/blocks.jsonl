@@ -9389,3 +9389,15 @@
 {"k": "MEMEUSDT|2026-12-30T10", "ts": "2026-12-30T10:49:12Z", "sym": "MEMEUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 58, "block": "观望：价格仍在 15m 20 均线下方，右侧没成立"}
 {"k": "EDENUSDT|2026-12-30T10", "ts": "2026-12-30T10:49:12Z", "sym": "EDENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.1（基线 2.25，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "TAOUSDT|2026-12-30T10", "ts": "2026-12-30T10:49:12Z", "sym": "TAOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.6（基线 0.84，3.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "YBUSDT|2026-12-30T11", "ts": "2026-12-30T11:03:51Z", "sym": "YBUSDT", "dir": "观望", "dir_raw": "做空", "fc": null, "wr": 67, "block": "共振：1周看多、1日看多，都跟本次方向相反 → 不做逆大周期的单"}
+{"k": "CYPHUSDT|2026-12-30T11", "ts": "2026-12-30T11:03:51Z", "sym": "CYPHUSDT", "dir": "做空", "dir_raw": "做多", "fc": null, "wr": 42, "block": "胜率 42% < 该币门槛 55%"}
+{"k": "MEMEUSDT|2026-12-30T11", "ts": "2026-12-30T11:03:51Z", "sym": "MEMEUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 65, "block": "冷却期内"}
+{"k": "ZRXUSDT|2026-12-30T11", "ts": "2026-12-30T11:03:51Z", "sym": "ZRXUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 61, "block": "观望：多空证据打平，等方向明朗"}
+{"k": "CRMLUSDT|2026-12-30T11", "ts": "2026-12-30T11:03:51Z", "sym": "CRMLUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 60, "block": "冷却期内"}
+{"k": "KMNOUSDT|2026-12-30T11", "ts": "2026-12-30T11:03:51Z", "sym": "KMNOUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 65, "block": "观望：持仓量 5m +37.3%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "ROBOUSDT|2026-12-30T11", "ts": "2026-12-30T11:03:51Z", "sym": "ROBOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4（基线 0.88，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BANKUSDT|2026-12-30T11", "ts": "2026-12-30T11:03:51Z", "sym": "BANKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 91%（自身 30 日中位 96%，0.948× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "PENGUUSDT|2026-12-30T11", "ts": "2026-12-30T11:03:51Z", "sym": "PENGUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 24% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "MAGICUSDT|2026-12-30T11", "ts": "2026-12-30T11:03:51Z", "sym": "MAGICUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.07，1.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CLOUSDT|2026-12-30T11", "ts": "2026-12-30T11:03:51Z", "sym": "CLOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 91%（自身 30 日中位 98%，0.931× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "TAOUSDT|2026-12-30T11", "ts": "2026-12-30T11:03:51Z", "sym": "TAOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.7（基线 0.84，3.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
