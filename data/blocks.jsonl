@@ -9386,3 +9386,6 @@
 {"k": "KMNOUSDT|2026-12-30T10", "ts": "2026-12-30T10:34:14Z", "sym": "KMNOUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 58, "block": "冷却期内"}
 {"k": "ACUUSDT|2026-12-30T10", "ts": "2026-12-30T10:34:14Z", "sym": "ACUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
 {"k": "FOGOUSDT|2026-12-30T10", "ts": "2026-12-30T10:34:14Z", "sym": "FOGOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.9（基线 0.87，4.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MEMEUSDT|2026-12-30T10", "ts": "2026-12-30T10:49:12Z", "sym": "MEMEUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 58, "block": "观望：价格仍在 15m 20 均线下方，右侧没成立"}
+{"k": "EDENUSDT|2026-12-30T10", "ts": "2026-12-30T10:49:12Z", "sym": "EDENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.1（基线 2.25，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "TAOUSDT|2026-12-30T10", "ts": "2026-12-30T10:49:12Z", "sym": "TAOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.6（基线 0.84，3.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
