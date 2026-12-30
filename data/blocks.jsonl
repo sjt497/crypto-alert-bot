@@ -9475,3 +9475,4 @@
 {"k": "UNIUSDT|2026-12-30T13", "ts": "2026-12-30T13:11:16Z", "sym": "UNIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.1（基线 1.04，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "VIRTUALUSDT|2026-12-30T13", "ts": "2026-12-30T13:28:19Z", "sym": "VIRTUALUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 44, "block": "冷却期内"}
 {"k": "XAUUSDT|2026-12-30T13", "ts": "2026-12-30T13:28:19Z", "sym": "XAUUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 72, "block": "观望：现价进（连跌 3 根 → 等不到反抽（回归概率 53%），不挂第二腿，现价 10"}
+{"k": "CHIPUSDT|2026-12-30T13", "ts": "2026-12-30T13:44:54Z", "sym": "CHIPUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 100, "block": "冷却期内"}
