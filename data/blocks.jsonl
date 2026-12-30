@@ -9443,3 +9443,7 @@
 {"k": "BANKUSDT|2026-12-30T12", "ts": "2026-12-30T12:21:12Z", "sym": "BANKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 90%（自身 30 日中位 96%，0.937× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "FRAXUSDT|2026-12-30T12", "ts": "2026-12-30T12:21:12Z", "sym": "FRAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 88%（自身 30 日中位 99%，0.889× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "ROBOUSDT|2026-12-30T12", "ts": "2026-12-30T12:21:12Z", "sym": "ROBOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 0.88，1.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "WLFIUSDT|2026-12-30T12", "ts": "2026-12-30T12:39:37Z", "sym": "WLFIUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 46, "block": "排队：本轮已满 3 个"}
+{"k": "REDUSDT|2026-12-30T12", "ts": "2026-12-30T12:39:37Z", "sym": "REDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 88%（自身 30 日中位 100%，0.883× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "INITUSDT|2026-12-30T12", "ts": "2026-12-30T12:39:37Z", "sym": "INITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.0（基线 1.50，1.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "TAOUSDT|2026-12-30T12", "ts": "2026-12-30T12:39:37Z", "sym": "TAOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.8（基线 0.84，3.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

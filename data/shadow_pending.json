@@ -10610,5 +10610,38 @@
   "h": 8,
   "due": "2026-12-30T14:15:00Z",
   "ret": null
+ },
+ "SAGAUSDT|oversold_bounce|1798632900000": {
+  "sym": "SAGAUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.01089,
+  "ts": "2026-12-30T12:37:36Z",
+  "h": 8,
+  "due": "2026-12-30T14:30:00Z",
+  "ret": null
+ },
+ "APRUSDT|ema_stack_up|1798632900000": {
+  "sym": "APRUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.02469,
+  "ts": "2026-12-30T12:37:44Z",
+  "h": 8,
+  "due": "2026-12-30T14:30:00Z",
+  "ret": null
+ },
+ "APRUSDT|break_20h|1798632900000": {
+  "sym": "APRUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 0.02469,
+  "ts": "2026-12-30T12:37:44Z",
+  "h": 12,
+  "due": "2026-12-30T15:30:00Z",
+  "ret": null
  }
 }
