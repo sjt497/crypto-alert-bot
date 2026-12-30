@@ -10200,7 +10200,9 @@
   "ts": "2026-12-30T04:51:33Z",
   "h": 8,
   "due": "2026-12-30T06:45:00Z",
-  "ret": null
+  "ret": -1.694,
+  "hit": false,
+  "px_due": 0.01799
  },
  "ZRXUSDT|oversold_bounce|1798605000000": {
   "sym": "ZRXUSDT",
@@ -10211,7 +10213,9 @@
   "ts": "2026-12-30T04:51:47Z",
   "h": 8,
   "due": "2026-12-30T06:45:00Z",
-  "ret": null
+  "ret": 0.949,
+  "hit": true,
+  "px_due": 0.06597
  },
  "CRMLUSDT|ema_stack_up|1798605000000": {
   "sym": "CRMLUSDT",
@@ -10222,7 +10226,9 @@
   "ts": "2026-12-30T04:51:51Z",
   "h": 8,
   "due": "2026-12-30T06:45:00Z",
-  "ret": null
+  "ret": 1.269,
+  "hit": true,
+  "px_due": 4.3985
  },
  "APRUSDT|oversold_bounce|1798605000000": {
   "sym": "APRUSDT",
@@ -10233,7 +10239,9 @@
   "ts": "2026-12-30T04:53:21Z",
   "h": 8,
   "due": "2026-12-30T06:45:00Z",
-  "ret": null
+  "ret": 1.415,
+  "hit": true,
+  "px_due": 0.02365
  },
  "CYPHUSDT|ema_stack_up|1798605000000": {
   "sym": "CYPHUSDT",
@@ -10244,7 +10252,9 @@
   "ts": "2026-12-30T04:53:30Z",
   "h": 8,
   "due": "2026-12-30T06:45:00Z",
-  "ret": null
+  "ret": 3.89,
+  "hit": true,
+  "px_due": 17.4461
  },
  "CYPHUSDT|break_20h|1798605000000": {
   "sym": "CYPHUSDT",
