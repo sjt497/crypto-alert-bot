@@ -11172,5 +11172,16 @@
   "h": 8,
   "due": "2026-12-30T22:30:00Z",
   "ret": null
+ },
+ "CLOUSDT|oversold_bounce|1798662600000": {
+  "sym": "CLOUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.06117,
+  "ts": "2026-12-30T20:58:01Z",
+  "h": 8,
+  "due": "2026-12-30T22:45:00Z",
+  "ret": null
  }
 }
