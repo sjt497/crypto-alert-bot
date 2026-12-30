@@ -10876,7 +10876,9 @@
   "ts": "2026-12-30T14:48:51Z",
   "h": 12,
   "due": "2026-12-30T17:45:00Z",
-  "ret": null
+  "ret": 11.282,
+  "hit": true,
+  "px_due": 20.4704
  },
  "GPROUSDT|ema_stack_dn|1798641000000": {
   "sym": "GPROUSDT",
