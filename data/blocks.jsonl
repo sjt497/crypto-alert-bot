@@ -9341,3 +9341,4 @@
 {"k": "CLOUSDT|2026-12-30T08", "ts": "2026-12-30T08:19:04Z", "sym": "CLOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 92%（自身 30 日中位 98%，0.932× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "BANANAUSDT|2026-12-30T08", "ts": "2026-12-30T08:19:04Z", "sym": "BANANAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 72%（自身 30 日中位 100%，0.724× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "ZAMAUSDT|2026-12-30T08", "ts": "2026-12-30T08:32:02Z", "sym": "ZAMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.09，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "YBUSDT|2026-12-30T08", "ts": "2026-12-30T08:44:24Z", "sym": "YBUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 56, "block": "观望：不摸顶（24h 涨 32%，没有 4h 破位不做空）"}
