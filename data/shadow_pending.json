@@ -10265,7 +10265,9 @@
   "ts": "2026-12-30T04:53:30Z",
   "h": 12,
   "due": "2026-12-30T07:45:00Z",
-  "ret": null
+  "ret": 4.344,
+  "hit": true,
+  "px_due": 17.5223
  },
  "CYPHUSDT|ema_stack_up|1798606800000": {
   "sym": "CYPHUSDT",
