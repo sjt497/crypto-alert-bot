@@ -10161,7 +10161,9 @@
   "ts": "2026-12-30T04:37:36Z",
   "h": 8,
   "due": "2026-12-30T06:30:00Z",
-  "ret": null
+  "ret": 16.984,
+  "hit": true,
+  "px_due": 0.07136
  },
  "CRMLUSDT|ema_stack_up|1798604100000": {
   "sym": "CRMLUSDT",
@@ -10172,7 +10174,9 @@
   "ts": "2026-12-30T04:37:48Z",
   "h": 8,
   "due": "2026-12-30T06:30:00Z",
-  "ret": null
+  "ret": 1.041,
+  "hit": true,
+  "px_due": 4.4073
  },
  "APRUSDT|oversold_bounce|1798604100000": {
   "sym": "APRUSDT",
@@ -10183,7 +10187,9 @@
   "ts": "2026-12-30T04:37:53Z",
   "h": 8,
   "due": "2026-12-30T06:30:00Z",
-  "ret": null
+  "ret": 0.56,
+  "hit": true,
+  "px_due": 0.02334
  },
  "KMNOUSDT|ema_stack_up|1798605000000": {
   "sym": "KMNOUSDT",
