@@ -10455,5 +10455,16 @@
   "h": 8,
   "due": "2026-12-30T11:45:00Z",
   "ret": null
+ },
+ "BANKUSDT|ema_stack_dn|1798623900000": {
+  "sym": "BANKUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.01612,
+  "ts": "2026-12-30T10:04:33Z",
+  "h": 8,
+  "due": "2026-12-30T12:00:00Z",
+  "ret": null
  }
 }
