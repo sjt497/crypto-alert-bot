@@ -10131,5 +10131,38 @@
   "h": 8,
   "due": "2026-12-30T06:15:00Z",
   "ret": null
+ },
+ "YBUSDT|ema_stack_up|1798604100000": {
+  "sym": "YBUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.061,
+  "ts": "2026-12-30T04:37:36Z",
+  "h": 8,
+  "due": "2026-12-30T06:30:00Z",
+  "ret": null
+ },
+ "CRMLUSDT|ema_stack_up|1798604100000": {
+  "sym": "CRMLUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 4.3619,
+  "ts": "2026-12-30T04:37:48Z",
+  "h": 8,
+  "due": "2026-12-30T06:30:00Z",
+  "ret": null
+ },
+ "APRUSDT|oversold_bounce|1798604100000": {
+  "sym": "APRUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.02321,
+  "ts": "2026-12-30T04:37:53Z",
+  "h": 8,
+  "due": "2026-12-30T06:30:00Z",
+  "ret": null
  }
 }
