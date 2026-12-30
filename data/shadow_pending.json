@@ -10798,7 +10798,9 @@
   "ts": "2026-12-30T14:33:49Z",
   "h": 8,
   "due": "2026-12-30T16:30:00Z",
-  "ret": null
+  "ret": -4.846,
+  "hit": false,
+  "px_due": 0.02435
  },
  "APRUSDT|break_20h|1798640100000": {
   "sym": "APRUSDT",
@@ -10820,7 +10822,9 @@
   "ts": "2026-12-30T14:34:04Z",
   "h": 8,
   "due": "2026-12-30T16:30:00Z",
-  "ret": null
+  "ret": -4.066,
+  "hit": false,
+  "px_due": 5.12
  },
  "MSTUUSDT|break_20h|1798640100000": {
   "sym": "MSTUUSDT",
@@ -10842,7 +10846,9 @@
   "ts": "2026-12-30T14:37:30Z",
   "h": 8,
   "due": "2026-12-30T16:30:00Z",
-  "ret": null
+  "ret": 0.093,
+  "hit": false,
+  "px_due": 0.01071
  },
  "CYPHUSDT|ema_stack_up|1798641000000": {
   "sym": "CYPHUSDT",
