@@ -9052,3 +9052,4 @@
 {"k": "SKHYNIXUSDT|2026-12-30T00", "ts": "2026-12-30T00:28:22Z", "sym": "SKHYNIXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.8（基线 1.36，1.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "SKDDUSDT|2026-12-30T00", "ts": "2026-12-30T00:28:22Z", "sym": "SKDDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.63，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "DRAMUSDT|2026-12-30T00", "ts": "2026-12-30T00:28:22Z", "sym": "DRAMUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股盘后（美东 19:27），只管理已有仓位不新开，不新开仓"}
+{"k": "INITUSDT|2026-12-30T00", "ts": "2026-12-30T00:42:32Z", "sym": "INITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.2（基线 1.50，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
