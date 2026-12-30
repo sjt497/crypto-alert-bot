@@ -9665,3 +9665,5 @@
 {"k": "ARBUSDT|2026-12-30T18", "ts": "2026-12-30T18:27:13Z", "sym": "ARBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.41，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ICPUSDT|2026-12-30T18", "ts": "2026-12-30T18:27:13Z", "sym": "ICPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 1.16，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "HYPEUSDT|2026-12-30T18", "ts": "2026-12-30T18:45:15Z", "sym": "HYPEUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 48, "block": "冷却期内"}
+{"k": "MAGMAUSDT|2026-12-30T18", "ts": "2026-12-30T18:58:48Z", "sym": "MAGMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 81%（自身 30 日中位 98%，0.825× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "FRAXUSDT|2026-12-30T18", "ts": "2026-12-30T18:58:48Z", "sym": "FRAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 90%（自身 30 日中位 99%，0.908× < 0.95× —— 控盘相对下降，庄家在撤）"}
