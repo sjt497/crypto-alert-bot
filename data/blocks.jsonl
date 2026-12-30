@@ -9476,3 +9476,22 @@
 {"k": "VIRTUALUSDT|2026-12-30T13", "ts": "2026-12-30T13:28:19Z", "sym": "VIRTUALUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 44, "block": "冷却期内"}
 {"k": "XAUUSDT|2026-12-30T13", "ts": "2026-12-30T13:28:19Z", "sym": "XAUUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 72, "block": "观望：现价进（连跌 3 根 → 等不到反抽（回归概率 53%），不挂第二腿，现价 10"}
 {"k": "CHIPUSDT|2026-12-30T13", "ts": "2026-12-30T13:44:54Z", "sym": "CHIPUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 100, "block": "冷却期内"}
+{"k": "TRUSTUSDT|2026-12-30T14", "ts": "2026-12-30T14:01:51Z", "sym": "TRUSTUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 69, "block": "观望：不追杀（24h 已跌 33%，低位做空赔率差），等反抽 0.07137"}
+{"k": "APRUSDT|2026-12-30T14", "ts": "2026-12-30T14:01:51Z", "sym": "APRUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 74, "block": "观望：持仓量 5m +20.8%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "ZRXUSDT|2026-12-30T14", "ts": "2026-12-30T14:01:51Z", "sym": "ZRXUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 60, "block": "观望：费率 -0.201% 空头极度拥挤，做空易被轧空"}
+{"k": "BANKUSDT|2026-12-30T14", "ts": "2026-12-30T14:01:51Z", "sym": "BANKUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 70, "block": "排队：本轮已满 3 个"}
+{"k": "PUMPUSDT|2026-12-30T14", "ts": "2026-12-30T14:01:51Z", "sym": "PUMPUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 81, "block": "冷却期内"}
+{"k": "SAGAUSDT|2026-12-30T14", "ts": "2026-12-30T14:01:51Z", "sym": "SAGAUSDT", "dir": "观望", "dir_raw": "做空", "fc": null, "wr": 76, "block": "共振：1周看空、1日看空，都跟本次方向相反 → 不做逆大周期的单"}
+{"k": "MSTUUSDT|2026-12-30T14", "ts": "2026-12-30T14:01:51Z", "sym": "MSTUUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 59, "block": "排队：本轮已满 3 个"}
+{"k": "CYPHUSDT|2026-12-30T14", "ts": "2026-12-30T14:01:51Z", "sym": "CYPHUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 64, "block": "排队：本轮已满 3 个"}
+{"k": "VIRTUALUSDT|2026-12-30T14", "ts": "2026-12-30T14:01:51Z", "sym": "VIRTUALUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 48, "block": "冷却期内"}
+{"k": "KMNOUSDT|2026-12-30T14", "ts": "2026-12-30T14:01:51Z", "sym": "KMNOUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 58, "block": "观望：持仓量 5m +15.8%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "STRKUSDT|2026-12-30T14", "ts": "2026-12-30T14:01:51Z", "sym": "STRKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.6（基线 1.87，1.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CLOUSDT|2026-12-30T14", "ts": "2026-12-30T14:01:51Z", "sym": "CLOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 89%（自身 30 日中位 97%，0.916× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "REDUSDT|2026-12-30T14", "ts": "2026-12-30T14:01:51Z", "sym": "REDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 84%（自身 30 日中位 100%，0.837× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "UNIUSDT|2026-12-30T14", "ts": "2026-12-30T14:01:51Z", "sym": "UNIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 1.04，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "IRENUSDT|2026-12-30T14", "ts": "2026-12-30T14:01:51Z", "sym": "IRENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 2.19，0.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "YBUSDT|2026-12-30T14", "ts": "2026-12-30T14:01:51Z", "sym": "YBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 95%（自身 30 日中位 100%，0.947× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "PIEVERSEUSDT|2026-12-30T14", "ts": "2026-12-30T14:01:51Z", "sym": "PIEVERSEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.64，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "HUSDT|2026-12-30T14", "ts": "2026-12-30T14:01:51Z", "sym": "HUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.5（基线 1.31，1.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ARUSDT|2026-12-30T14", "ts": "2026-12-30T14:01:51Z", "sym": "ARUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.18，2.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

@@ -10551,7 +10551,9 @@
   "ts": "2026-12-30T11:48:32Z",
   "h": 8,
   "due": "2026-12-30T13:45:00Z",
-  "ret": null
+  "ret": 2.355,
+  "hit": true,
+  "px_due": 0.02477
  },
  "YBUSDT|oversold_bounce|1798630200000": {
   "sym": "YBUSDT",
@@ -10562,7 +10564,9 @@
   "ts": "2026-12-30T11:48:37Z",
   "h": 8,
   "due": "2026-12-30T13:45:00Z",
-  "ret": null
+  "ret": 0.67,
+  "hit": true,
+  "px_due": 0.06157
  },
  "YBUSDT|oversold_bounce|1798631100000": {
   "sym": "YBUSDT",
@@ -10738,6 +10742,17 @@
   "ts": "2026-12-30T13:43:08Z",
   "h": 8,
   "due": "2026-12-30T15:30:00Z",
+  "ret": null
+ },
+ "TRUSTUSDT|ema_stack_dn|1798637400000": {
+  "sym": "TRUSTUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.06291,
+  "ts": "2026-12-30T13:59:37Z",
+  "h": 8,
+  "due": "2026-12-30T15:45:00Z",
   "ret": null
  }
 }
