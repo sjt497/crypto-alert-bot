@@ -9514,3 +9514,21 @@
 {"k": "USARUSDT|2026-12-30T14", "ts": "2026-12-30T14:37:31Z", "sym": "USARUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.1（基线 0.56，2.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "CRWVUSDT|2026-12-30T14", "ts": "2026-12-30T14:37:31Z", "sym": "CRWVUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 1.24，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "SOXSUSDT|2026-12-30T14", "ts": "2026-12-30T14:37:31Z", "sym": "SOXSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 2.86，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SNXXUSDT|2026-12-30T14", "ts": "2026-12-30T14:53:41Z", "sym": "SNXXUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 76, "block": "观望：现价进（离 15m 20MA +1.9% → 等不到反抽（回归概率 56%），不"}
+{"k": "SKUUUSDT|2026-12-30T14", "ts": "2026-12-30T14:53:41Z", "sym": "SKUUUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 66, "block": "排队：本轮已满 3 个"}
+{"k": "NBISUSDT|2026-12-30T14", "ts": "2026-12-30T14:53:41Z", "sym": "NBISUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 78, "block": "观望：现价进（离 15m 20MA +1.7%、前低 91.71 → 等不到反抽（回归"}
+{"k": "BMNRUSDT|2026-12-30T14", "ts": "2026-12-30T14:53:41Z", "sym": "BMNRUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 60, "block": "排队：本轮已满 3 个"}
+{"k": "BATUSDT|2026-12-30T14", "ts": "2026-12-30T14:53:41Z", "sym": "BATUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 69, "block": "排队：本轮已满 3 个"}
+{"k": "MRNAUSDT|2026-12-30T14", "ts": "2026-12-30T14:53:41Z", "sym": "MRNAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.13，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BBUSDT|2026-12-30T14", "ts": "2026-12-30T14:53:41Z", "sym": "BBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.54，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "NVDAUSDT|2026-12-30T14", "ts": "2026-12-30T14:53:41Z", "sym": "NVDAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：Vol/OI 0.2 过低（几乎没换手，死水）"}
+{"k": "AAOIUSDT|2026-12-30T14", "ts": "2026-12-30T14:53:41Z", "sym": "AAOIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $3.41M < $5.00M（流动性不够，滑点大）"}
+{"k": "COREUSDT|2026-12-30T14", "ts": "2026-12-30T14:53:41Z", "sym": "COREUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "VVVUSDT|2026-12-30T14", "ts": "2026-12-30T14:53:41Z", "sym": "VVVUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.21，1.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "COINUSDT|2026-12-30T14", "ts": "2026-12-30T14:53:41Z", "sym": "COINUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $4.55M < $5.00M（流动性不够，滑点大）"}
+{"k": "PLTRUSDT|2026-12-30T14", "ts": "2026-12-30T14:53:41Z", "sym": "PLTRUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $2.95M < $5.00M（流动性不够，滑点大）"}
+{"k": "CXMTUSDT|2026-12-30T14", "ts": "2026-12-30T14:53:41Z", "sym": "CXMTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 1.17，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "FRAXUSDT|2026-12-30T14", "ts": "2026-12-30T14:53:41Z", "sym": "FRAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 91%（自身 30 日中位 99%，0.923× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "BANANAUSDT|2026-12-30T14", "ts": "2026-12-30T14:53:41Z", "sym": "BANANAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 91%（自身 30 日中位 100%，0.908× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "AXTIUSDT|2026-12-30T14", "ts": "2026-12-30T14:53:41Z", "sym": "AXTIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "KGENUSDT|2026-12-30T14", "ts": "2026-12-30T14:53:41Z", "sym": "KGENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 0.28，4.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
