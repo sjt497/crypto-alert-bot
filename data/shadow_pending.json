@@ -10731,7 +10731,9 @@
   "ts": "2026-12-30T13:26:14Z",
   "h": 8,
   "due": "2026-12-30T15:15:00Z",
-  "ret": null
+  "ret": -2.16,
+  "hit": true,
+  "px_due": 0.06296
  },
  "XAUUSDT|ema_stack_dn|1798635600000": {
   "sym": "XAUUSDT",
@@ -10742,7 +10744,9 @@
   "ts": "2026-12-30T13:28:03Z",
   "h": 8,
   "due": "2026-12-30T15:15:00Z",
-  "ret": null
+  "ret": 0.62,
+  "hit": false,
+  "px_due": 3554.0
  },
  "CYPHUSDT|ema_stack_up|1798635600000": {
   "sym": "CYPHUSDT",
@@ -10753,7 +10757,9 @@
   "ts": "2026-12-30T13:28:17Z",
   "h": 8,
   "due": "2026-12-30T15:15:00Z",
-  "ret": null
+  "ret": 8.256,
+  "hit": true,
+  "px_due": 19.3031
  },
  "TRUSTUSDT|oversold_bounce|1798636500000": {
   "sym": "TRUSTUSDT",

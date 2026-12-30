@@ -9577,3 +9577,7 @@
 {"k": "AAVEUSDT|2026-12-30T15", "ts": "2026-12-30T15:09:48Z", "sym": "AAVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.6（基线 1.39，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ZROUSDT|2026-12-30T15", "ts": "2026-12-30T15:09:48Z", "sym": "ZROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.38，2.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "BMNRUSDT|2026-12-30T15", "ts": "2026-12-30T15:09:48Z", "sym": "BMNRUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "KORUUSDT|2026-12-30T15", "ts": "2026-12-30T15:24:14Z", "sym": "KORUUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 44, "block": "排队：本轮已满 3 个"}
+{"k": "SKUUUSDT|2026-12-30T15", "ts": "2026-12-30T15:24:14Z", "sym": "SKUUUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 66, "block": "观望：现价进（量价无异常 → 等不到反抽（回归概率 39%），不挂第二腿，现价 100"}
+{"k": "MAGMAUSDT|2026-12-30T15", "ts": "2026-12-30T15:24:14Z", "sym": "MAGMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 78%（自身 30 日中位 98%，0.795× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "ALLOUSDT|2026-12-30T15", "ts": "2026-12-30T15:24:14Z", "sym": "ALLOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
