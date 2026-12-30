@@ -11116,5 +11116,16 @@
   "h": 8,
   "due": "2026-12-30T20:15:00Z",
   "ret": null
+ },
+ "APRUSDT|oversold_bounce|1798654500000": {
+  "sym": "APRUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.02393,
+  "ts": "2026-12-30T18:43:50Z",
+  "h": 8,
+  "due": "2026-12-30T20:30:00Z",
+  "ret": null
  }
 }
