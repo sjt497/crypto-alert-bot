@@ -9730,3 +9730,5 @@
 {"k": "HOMEUSDT|2026-12-30T21", "ts": "2026-12-30T21:00:00Z", "sym": "HOMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 86%（自身 30 日中位 96%，0.887× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "PIEVERSEUSDT|2026-12-30T21", "ts": "2026-12-30T21:00:00Z", "sym": "PIEVERSEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.60，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "BANANAUSDT|2026-12-30T21", "ts": "2026-12-30T21:13:00Z", "sym": "BANANAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 93%（自身 30 日中位 100%，0.931× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "ARKMUSDT|2026-12-30T21", "ts": "2026-12-30T21:25:41Z", "sym": "ARKMUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 0.28，3.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CHIPUSDT|2026-12-30T21", "ts": "2026-12-30T21:25:41Z", "sym": "CHIPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.50，1.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
