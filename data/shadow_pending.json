@@ -10046,5 +10046,27 @@
   "h": 8,
   "due": "2026-12-30T04:45:00Z",
   "ret": null
+ },
+ "CYPHUSDT|ema_stack_up|1798598700000": {
+  "sym": "CYPHUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 16.5722,
+  "ts": "2026-12-30T03:06:08Z",
+  "h": 8,
+  "due": "2026-12-30T05:00:00Z",
+  "ret": null
+ },
+ "CYPHUSDT|break_20h|1798598700000": {
+  "sym": "CYPHUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 16.5722,
+  "ts": "2026-12-30T03:06:08Z",
+  "h": 12,
+  "due": "2026-12-30T06:00:00Z",
+  "ret": null
  }
 }
