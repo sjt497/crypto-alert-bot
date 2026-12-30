@@ -9712,3 +9712,5 @@
 {"k": "ICPUSDT|2026-12-30T20", "ts": "2026-12-30T20:26:09Z", "sym": "ICPUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 67, "block": "冷却期内"}
 {"k": "BANKUSDT|2026-12-30T20", "ts": "2026-12-30T20:26:09Z", "sym": "BANKUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 56, "block": "观望：多空证据打平，等方向明朗"}
 {"k": "NEARUSDT|2026-12-30T20", "ts": "2026-12-30T20:26:09Z", "sym": "NEARUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.7（基线 2.04，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "INITUSDT|2026-12-30T20", "ts": "2026-12-30T20:43:22Z", "sym": "INITUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 50, "block": "胜率 50% < 该币门槛 55%"}
+{"k": "YBUSDT|2026-12-30T20", "ts": "2026-12-30T20:43:22Z", "sym": "YBUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 65, "block": "冷却期内"}
