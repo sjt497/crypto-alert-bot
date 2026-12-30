@@ -10486,7 +10486,9 @@
   "ts": "2026-12-30T10:16:42Z",
   "h": 8,
   "due": "2026-12-30T12:15:00Z",
-  "ret": null
+  "ret": 4.58,
+  "hit": true,
+  "px_due": 0.01804
  },
  "TRUSTUSDT|ema_stack_dn|1798626600000": {
   "sym": "TRUSTUSDT",
@@ -10585,6 +10587,28 @@
   "ts": "2026-12-30T12:02:56Z",
   "h": 8,
   "due": "2026-12-30T14:00:00Z",
+  "ret": null
+ },
+ "SAGAUSDT|oversold_bounce|1798632000000": {
+  "sym": "SAGAUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.01086,
+  "ts": "2026-12-30T12:20:27Z",
+  "h": 8,
+  "due": "2026-12-30T14:15:00Z",
+  "ret": null
+ },
+ "TRUSTUSDT|ema_stack_dn|1798632000000": {
+  "sym": "TRUSTUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.06874,
+  "ts": "2026-12-30T12:20:34Z",
+  "h": 8,
+  "due": "2026-12-30T14:15:00Z",
   "ret": null
  }
 }
