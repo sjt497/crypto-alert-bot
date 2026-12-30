@@ -10384,5 +10384,16 @@
   "h": 8,
   "due": "2026-12-30T08:30:00Z",
   "ret": null
+ },
+ "KMNOUSDT|oversold_bounce|1798615800000": {
+  "sym": "KMNOUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.0175,
+  "ts": "2026-12-30T07:48:41Z",
+  "h": 8,
+  "due": "2026-12-30T09:45:00Z",
+  "ret": null
  }
 }
