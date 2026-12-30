@@ -9581,3 +9581,8 @@
 {"k": "SKUUUSDT|2026-12-30T15", "ts": "2026-12-30T15:24:14Z", "sym": "SKUUUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 66, "block": "观望：现价进（量价无异常 → 等不到反抽（回归概率 39%），不挂第二腿，现价 100"}
 {"k": "MAGMAUSDT|2026-12-30T15", "ts": "2026-12-30T15:24:14Z", "sym": "MAGMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 78%（自身 30 日中位 98%，0.795× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "ALLOUSDT|2026-12-30T15", "ts": "2026-12-30T15:24:14Z", "sym": "ALLOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "TRUSTUSDT|2026-12-30T15", "ts": "2026-12-30T15:42:57Z", "sym": "TRUSTUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 68, "block": "观望：不追杀（24h 已跌 25%，低位做空赔率差），等反抽 0.06536"}
+{"k": "MSTRUSDT|2026-12-30T15", "ts": "2026-12-30T15:42:57Z", "sym": "MSTRUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 83, "block": "观望：多空证据打平，等方向明朗"}
+{"k": "RKLBUSDT|2026-12-30T15", "ts": "2026-12-30T15:42:57Z", "sym": "RKLBUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 73, "block": "冷却期内"}
+{"k": "SHIBUSDT|2026-12-30T15", "ts": "2026-12-30T15:42:57Z", "sym": "SHIBUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 68, "block": "冷却期内"}
+{"k": "LITEUSDT|2026-12-30T15", "ts": "2026-12-30T15:42:57Z", "sym": "LITEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
