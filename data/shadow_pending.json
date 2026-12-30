@@ -11097,7 +11097,9 @@
   "ts": "2026-12-30T17:30:18Z",
   "h": 8,
   "due": "2026-12-30T19:30:00Z",
-  "ret": null
+  "ret": 1.763,
+  "hit": true,
+  "px_due": 4.0292
  },
  "AVGOUSDT|ema_stack_dn|1798652700000": {
   "sym": "AVGOUSDT",
