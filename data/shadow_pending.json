@@ -10013,5 +10013,38 @@
   "h": 8,
   "due": "2026-12-30T03:45:00Z",
   "ret": null
+ },
+ "KMNOUSDT|break_20h|1798597800000": {
+  "sym": "KMNOUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 0.01826,
+  "ts": "2026-12-30T02:55:12Z",
+  "h": 12,
+  "due": "2026-12-30T05:45:00Z",
+  "ret": null
+ },
+ "CYPHUSDT|ema_stack_up|1798597800000": {
+  "sym": "CYPHUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 16.3134,
+  "ts": "2026-12-30T02:55:36Z",
+  "h": 8,
+  "due": "2026-12-30T04:45:00Z",
+  "ret": null
+ },
+ "FOGOUSDT|ema_stack_dn|1798597800000": {
+  "sym": "FOGOUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.001267,
+  "ts": "2026-12-30T02:56:07Z",
+  "h": 8,
+  "due": "2026-12-30T04:45:00Z",
+  "ret": null
  }
 }
