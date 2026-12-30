@@ -11110,7 +11110,9 @@
   "ts": "2026-12-30T18:13:12Z",
   "h": 8,
   "due": "2026-12-30T20:00:00Z",
-  "ret": null
+  "ret": -0.511,
+  "hit": true,
+  "px_due": 393.12
  },
  "SAGAUSDT|ema_stack_dn|1798653600000": {
   "sym": "SAGAUSDT",
