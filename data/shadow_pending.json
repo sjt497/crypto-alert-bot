@@ -11218,5 +11218,38 @@
   "h": 8,
   "due": "2026-12-30T23:15:00Z",
   "ret": null
+ },
+ "CLOUSDT|oversold_bounce|1798665300000": {
+  "sym": "CLOUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.06102,
+  "ts": "2026-12-30T21:37:53Z",
+  "h": 8,
+  "due": "2026-12-30T23:30:00Z",
+  "ret": null
+ },
+ "APRUSDT|oversold_bounce|1798665300000": {
+  "sym": "APRUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.02268,
+  "ts": "2026-12-30T21:38:12Z",
+  "h": 8,
+  "due": "2026-12-30T23:30:00Z",
+  "ret": null
+ },
+ "KMNOUSDT|oversold_bounce|1798665300000": {
+  "sym": "KMNOUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.01768,
+  "ts": "2026-12-30T21:38:16Z",
+  "h": 8,
+  "due": "2026-12-30T23:30:00Z",
+  "ret": null
  }
 }
