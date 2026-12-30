@@ -9687,3 +9687,5 @@
 {"k": "BANANAUSDT|2026-12-30T19", "ts": "2026-12-30T19:18:32Z", "sym": "BANANAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 89%（自身 30 日中位 100%，0.890× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "MOVEUSDT|2026-12-30T19", "ts": "2026-12-30T19:18:32Z", "sym": "MOVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.52，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ARBUSDT|2026-12-30T19", "ts": "2026-12-30T19:18:32Z", "sym": "ARBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.41，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SKUUUSDT|2026-12-30T19", "ts": "2026-12-30T19:31:18Z", "sym": "SKUUUSDT", "dir": "做多", "dir_raw": "做空", "fc": null, "wr": 62, "block": "冷却期内"}
+{"k": "CNPYUSDT|2026-12-30T19", "ts": "2026-12-30T19:31:18Z", "sym": "CNPYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.6（基线 1.59，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
