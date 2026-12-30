@@ -9992,7 +9992,9 @@
   "ts": "2026-12-30T01:30:33Z",
   "h": 8,
   "due": "2026-12-30T03:30:00Z",
-  "ret": null
+  "ret": -1.205,
+  "hit": true,
+  "px_due": 0.01804
  },
  "BANKUSDT|oversold_bounce|1798593300000": {
   "sym": "BANKUSDT",
@@ -10003,7 +10005,9 @@
   "ts": "2026-12-30T01:30:33Z",
   "h": 8,
   "due": "2026-12-30T03:30:00Z",
-  "ret": null
+  "ret": -1.205,
+  "hit": false,
+  "px_due": 0.01804
  },
  "BANKUSDT|ema_stack_dn|1798594200000": {
   "sym": "BANKUSDT",
@@ -10091,6 +10095,17 @@
   "ts": "2026-12-30T03:20:33Z",
   "h": 12,
   "due": "2026-12-30T06:15:00Z",
+  "ret": null
+ },
+ "YBUSDT|ema_stack_up|1798600500000": {
+  "sym": "YBUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.06154,
+  "ts": "2026-12-30T03:36:20Z",
+  "h": 8,
+  "due": "2026-12-30T05:30:00Z",
   "ret": null
  }
 }
