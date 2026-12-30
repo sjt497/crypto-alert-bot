@@ -9307,3 +9307,11 @@
 {"k": "BMNRUSDT|2026-12-30T07", "ts": "2026-12-30T07:13:02Z", "sym": "BMNRUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.48，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "IRENUSDT|2026-12-30T07", "ts": "2026-12-30T07:13:02Z", "sym": "IRENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 2.19，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "AXTIUSDT|2026-12-30T07", "ts": "2026-12-30T07:13:02Z", "sym": "AXTIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "ICPUSDT|2026-12-30T07", "ts": "2026-12-30T07:29:17Z", "sym": "ICPUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 62, "block": "冷却期内"}
+{"k": "FILUSDT|2026-12-30T07", "ts": "2026-12-30T07:29:17Z", "sym": "FILUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 54, "block": "排队：本轮已满 3 个"}
+{"k": "COREUSDT|2026-12-30T07", "ts": "2026-12-30T07:29:17Z", "sym": "COREUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "CHIPUSDT|2026-12-30T07", "ts": "2026-12-30T07:29:17Z", "sym": "CHIPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.50，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "PIPPINUSDT|2026-12-30T07", "ts": "2026-12-30T07:29:17Z", "sym": "PIPPINUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.06，2.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MONUSDT|2026-12-30T07", "ts": "2026-12-30T07:29:17Z", "sym": "MONUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 1.07，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "OPUSDT|2026-12-30T07", "ts": "2026-12-30T07:29:17Z", "sym": "OPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "ZHONGJIUSDT|2026-12-30T07", "ts": "2026-12-30T07:29:17Z", "sym": "ZHONGJIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}

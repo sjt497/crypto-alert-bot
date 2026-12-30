@@ -10276,7 +10276,9 @@
   "ts": "2026-12-30T05:24:17Z",
   "h": 8,
   "due": "2026-12-30T07:15:00Z",
-  "ret": null
+  "ret": 2.61,
+  "hit": true,
+  "px_due": 17.6416
  },
  "CYPHUSDT|break_20h|1798606800000": {
   "sym": "CYPHUSDT",
@@ -10298,7 +10300,9 @@
   "ts": "2026-12-30T05:24:24Z",
   "h": 8,
   "due": "2026-12-30T07:15:00Z",
-  "ret": null
+  "ret": 14.988,
+  "hit": true,
+  "px_due": 0.07112
  },
  "CRMLUSDT|ema_stack_up|1798606800000": {
   "sym": "CRMLUSDT",
@@ -10309,7 +10313,9 @@
   "ts": "2026-12-30T05:24:41Z",
   "h": 8,
   "due": "2026-12-30T07:15:00Z",
-  "ret": null
+  "ret": -1.852,
+  "hit": false,
+  "px_due": 4.3763
  },
  "CRMLUSDT|break_20h|1798606800000": {
   "sym": "CRMLUSDT",
@@ -10331,7 +10337,9 @@
   "ts": "2026-12-30T05:25:53Z",
   "h": 8,
   "due": "2026-12-30T07:15:00Z",
-  "ret": null
+  "ret": -1.036,
+  "hit": true,
+  "px_due": 0.01719
  },
  "YBUSDT|ema_stack_up|1798609500000": {
   "sym": "YBUSDT",
