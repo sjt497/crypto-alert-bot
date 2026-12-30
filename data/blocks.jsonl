@@ -9046,3 +9046,4 @@
 {"k": "APRUSDT|2026-12-30T00", "ts": "2026-12-30T00:01:57Z", "sym": "APRUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.2（基线 0.23，5.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "PIPPINUSDT|2026-12-30T00", "ts": "2026-12-30T00:01:57Z", "sym": "PIPPINUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.06，2.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "STRNUSDT|2026-12-30T00", "ts": "2026-12-30T00:01:57Z", "sym": "STRNUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.73，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "FOGOUSDT|2026-12-30T00", "ts": "2026-12-30T00:14:58Z", "sym": "FOGOUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 61, "block": "观望：现价进（前高 0.001272 → 等不到回踩（回归概率 47%），不挂第二腿，"}
