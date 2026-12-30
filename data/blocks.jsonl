@@ -9053,3 +9053,15 @@
 {"k": "SKDDUSDT|2026-12-30T00", "ts": "2026-12-30T00:28:22Z", "sym": "SKDDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.63，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "DRAMUSDT|2026-12-30T00", "ts": "2026-12-30T00:28:22Z", "sym": "DRAMUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股盘后（美东 19:27），只管理已有仓位不新开，不新开仓"}
 {"k": "INITUSDT|2026-12-30T00", "ts": "2026-12-30T00:42:32Z", "sym": "INITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.2（基线 1.50，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "KORUUSDT|2026-12-30T01", "ts": "2026-12-30T01:01:51Z", "sym": "KORUUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 49, "block": "冷却期内"}
+{"k": "SKHYNIXUSDT|2026-12-30T01", "ts": "2026-12-30T01:01:51Z", "sym": "SKHYNIXUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 60, "block": "冷却期内"}
+{"k": "CYPHUSDT|2026-12-30T01", "ts": "2026-12-30T01:01:51Z", "sym": "CYPHUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 62, "block": "观望：持仓量 5m +35.5%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "FOGOUSDT|2026-12-30T01", "ts": "2026-12-30T01:01:51Z", "sym": "FOGOUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 62, "block": "观望：现价进（连涨 3 根、前高 0.001272 → 等不到回踩（回归概率 35%）"}
+{"k": "FRAXUSDT|2026-12-30T01", "ts": "2026-12-30T01:01:51Z", "sym": "FRAXUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 52, "block": "观望：不接刀（24h 跌 41%，结构位也会被砸穿）"}
+{"k": "KMNOUSDT|2026-12-30T01", "ts": "2026-12-30T01:01:51Z", "sym": "KMNOUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 71, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
+{"k": "CRMLUSDT|2026-12-30T01", "ts": "2026-12-30T01:01:51Z", "sym": "CRMLUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 66, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
+{"k": "BANKUSDT|2026-12-30T01", "ts": "2026-12-30T01:01:51Z", "sym": "BANKUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 65, "block": "观望：多空证据打平，等方向明朗"}
+{"k": "NVDUSDT|2026-12-30T01", "ts": "2026-12-30T01:01:51Z", "sym": "NVDUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 48, "block": "冷却期内"}
+{"k": "MEMEUSDT|2026-12-30T01", "ts": "2026-12-30T01:01:51Z", "sym": "MEMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.6（基线 0.39，4.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SKDDUSDT|2026-12-30T01", "ts": "2026-12-30T01:01:51Z", "sym": "SKDDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.63，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BARDUSDT|2026-12-30T01", "ts": "2026-12-30T01:01:51Z", "sym": "BARDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.0（基线 1.32，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
