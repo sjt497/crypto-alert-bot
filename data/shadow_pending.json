@@ -10693,5 +10693,38 @@
   "h": 8,
   "due": "2026-12-30T15:00:00Z",
   "ret": null
+ },
+ "TRUSTUSDT|ema_stack_dn|1798635600000": {
+  "sym": "TRUSTUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.06435,
+  "ts": "2026-12-30T13:26:14Z",
+  "h": 8,
+  "due": "2026-12-30T15:15:00Z",
+  "ret": null
+ },
+ "XAUUSDT|ema_stack_dn|1798635600000": {
+  "sym": "XAUUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 3532.1,
+  "ts": "2026-12-30T13:28:03Z",
+  "h": 8,
+  "due": "2026-12-30T15:15:00Z",
+  "ret": null
+ },
+ "CYPHUSDT|ema_stack_up|1798635600000": {
+  "sym": "CYPHUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 17.8309,
+  "ts": "2026-12-30T13:28:17Z",
+  "h": 8,
+  "due": "2026-12-30T15:15:00Z",
+  "ret": null
  }
 }
