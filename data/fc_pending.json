@@ -11959,26 +11959,6 @@
    "macro": -18.6
   }
  },
- "MSTUUSDT|15m": {
-  "sym": "MSTUUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 58,
-  "px": 5.114,
-  "ts": "2026-12-30T16:29:08Z",
-  "due": "2026-12-30T16:44:07Z",
-  "cap": false,
-  "factors": {
-   "mom": -60.5,
-   "ma": -21.7,
-   "vol": -49.9,
-   "oi": 17.1,
-   "news": 0.0,
-   "btc": 12.8,
-   "fund": -0.0,
-   "macro": -18.6
-  }
- },
  "SNXXUSDT|1d": {
   "sym": "SNXXUSDT",
   "tf": "1d",
@@ -12039,26 +12019,6 @@
    "macro": -18.6
   }
  },
- "SAGAUSDT|15m": {
-  "sym": "SAGAUSDT",
-  "tf": "15m",
-  "dir": "震荡",
-  "conf": 57,
-  "px": 0.01077,
-  "ts": "2026-12-30T16:31:03Z",
-  "due": "2026-12-30T16:46:02Z",
-  "cap": false,
-  "factors": {
-   "mom": 40.4,
-   "ma": -85.3,
-   "vol": 12.2,
-   "oi": 11.2,
-   "news": 18.0,
-   "btc": 12.8,
-   "fund": -2.0,
-   "macro": -18.6
-  }
- },
  "CRMLUSDT|4h": {
   "sym": "CRMLUSDT",
   "tf": "4h",
@@ -12079,66 +12039,6 @@
    "macro": -18.6
   }
  },
- "ZRXUSDT|15m": {
-  "sym": "ZRXUSDT",
-  "tf": "15m",
-  "dir": "震荡",
-  "conf": 39,
-  "px": 0.06711,
-  "ts": "2026-12-30T16:44:47Z",
-  "due": "2026-12-30T16:59:46Z",
-  "cap": false,
-  "factors": {
-   "mom": -49.7,
-   "ma": 48.0,
-   "vol": 6.6,
-   "oi": 4.5,
-   "news": 0.0,
-   "btc": 12.8,
-   "fund": 70.0,
-   "macro": -18.6
-  }
- },
- "YBUSDT|15m": {
-  "sym": "YBUSDT",
-  "tf": "15m",
-  "dir": "看多",
-  "conf": 66,
-  "px": 0.06675,
-  "ts": "2026-12-30T16:29:22Z",
-  "due": "2026-12-30T16:44:20Z",
-  "cap": false,
-  "factors": {
-   "mom": 78.1,
-   "ma": 34.9,
-   "vol": 46.6,
-   "oi": -7.0,
-   "news": 0.0,
-   "btc": 12.8,
-   "fund": -2.0,
-   "macro": -18.6
-  }
- },
- "AVNTUSDT|15m": {
-  "sym": "AVNTUSDT",
-  "tf": "15m",
-  "dir": "看多",
-  "conf": 56,
-  "px": 0.04856,
-  "ts": "2026-12-30T16:29:40Z",
-  "due": "2026-12-30T16:44:38Z",
-  "cap": false,
-  "factors": {
-   "mom": 4.4,
-   "ma": 45.4,
-   "vol": 14.8,
-   "oi": 4.0,
-   "news": 18.0,
-   "btc": 12.8,
-   "fund": 35.0,
-   "macro": -18.6
-  }
- },
  "TRUSTUSDT|4h": {
   "sym": "TRUSTUSDT",
   "tf": "4h",
@@ -12156,26 +12056,6 @@
    "news": 18.0,
    "btc": 43.3,
    "fund": -4.0,
-   "macro": -18.6
-  }
- },
- "MSTRUSDT|1h": {
-  "sym": "MSTRUSDT",
-  "tf": "1h",
-  "dir": "震荡",
-  "conf": 42,
-  "px": 63.51,
-  "ts": "2026-12-30T15:40:35Z",
-  "due": "2026-12-30T16:40:38Z",
-  "cap": false,
-  "factors": {
-   "mom": 24.2,
-   "ma": 0.0,
-   "vol": -58.3,
-   "oi": 4.4,
-   "news": 0.0,
-   "btc": 43.3,
-   "fund": -0.0,
    "macro": -18.6
   }
  },
@@ -12359,46 +12239,6 @@
    "macro": -18.6
   }
  },
- "BANKUSDT|15m": {
-  "sym": "BANKUSDT",
-  "tf": "15m",
-  "dir": "看多",
-  "conf": 70,
-  "px": 0.01681,
-  "ts": "2026-12-30T16:41:35Z",
-  "due": "2026-12-30T16:56:34Z",
-  "cap": false,
-  "factors": {
-   "mom": 96.7,
-   "ma": 20.1,
-   "vol": -8.0,
-   "oi": 12.3,
-   "news": 18.0,
-   "btc": 12.8,
-   "fund": -2.0,
-   "macro": -18.6
-  }
- },
- "KMNOUSDT|15m": {
-  "sym": "KMNOUSDT",
-  "tf": "15m",
-  "dir": "看多",
-  "conf": 57,
-  "px": 0.01803,
-  "ts": "2026-12-30T16:43:43Z",
-  "due": "2026-12-30T16:58:42Z",
-  "cap": false,
-  "factors": {
-   "mom": 17.4,
-   "ma": 47.6,
-   "vol": 19.7,
-   "oi": 0.9,
-   "news": 0.0,
-   "btc": 12.8,
-   "fund": -2.0,
-   "macro": -18.6
-  }
- },
  "KMNOUSDT|1h": {
   "sym": "KMNOUSDT",
   "tf": "1h",
@@ -12416,6 +12256,166 @@
    "news": 0.0,
    "btc": 12.8,
    "fund": -2.0,
+   "macro": -18.6
+  }
+ },
+ "MSTUUSDT|15m": {
+  "sym": "MSTUUSDT",
+  "tf": "15m",
+  "dir": "看空",
+  "conf": 46,
+  "px": 5.112,
+  "ts": "2026-12-30T17:01:21Z",
+  "due": "2026-12-30T17:16:20Z",
+  "cap": false,
+  "factors": {
+   "mom": -47.6,
+   "ma": -25.9,
+   "vol": 17.3,
+   "oi": 17.0,
+   "news": 0.0,
+   "btc": 10.2,
+   "fund": -0.0,
+   "macro": -18.6
+  }
+ },
+ "SAGAUSDT|15m": {
+  "sym": "SAGAUSDT",
+  "tf": "15m",
+  "dir": "看空",
+  "conf": 61,
+  "px": 0.01069,
+  "ts": "2026-12-30T17:01:25Z",
+  "due": "2026-12-30T17:16:24Z",
+  "cap": false,
+  "factors": {
+   "mom": -62.2,
+   "ma": -83.5,
+   "vol": -44.3,
+   "oi": 14.0,
+   "news": 18.0,
+   "btc": 10.2,
+   "fund": -2.0,
+   "macro": -18.6
+  }
+ },
+ "AVNTUSDT|15m": {
+  "sym": "AVNTUSDT",
+  "tf": "15m",
+  "dir": "震荡",
+  "conf": 44,
+  "px": 0.04849,
+  "ts": "2026-12-30T17:01:29Z",
+  "due": "2026-12-30T17:16:28Z",
+  "cap": false,
+  "factors": {
+   "mom": -38.1,
+   "ma": -19.6,
+   "vol": 16.7,
+   "oi": 5.2,
+   "news": 18.0,
+   "btc": 10.2,
+   "fund": -3.4,
+   "macro": -18.6
+  }
+ },
+ "KMNOUSDT|15m": {
+  "sym": "KMNOUSDT",
+  "tf": "15m",
+  "dir": "看空",
+  "conf": 47,
+  "px": 0.01798,
+  "ts": "2026-12-30T17:01:38Z",
+  "due": "2026-12-30T17:16:37Z",
+  "cap": false,
+  "factors": {
+   "mom": -49.6,
+   "ma": -14.4,
+   "vol": 18.3,
+   "oi": -0.1,
+   "news": 0.0,
+   "btc": 10.2,
+   "fund": -2.0,
+   "macro": -18.6
+  }
+ },
+ "XAUUSDT|15m": {
+  "sym": "XAUUSDT",
+  "tf": "15m",
+  "dir": "看空",
+  "conf": 69,
+  "px": 3534.0,
+  "ts": "2026-12-30T17:01:55Z",
+  "due": "2026-12-30T17:16:54Z",
+  "cap": false,
+  "factors": {
+   "mom": -94.4,
+   "ma": -81.1,
+   "vol": -12.6,
+   "oi": -6.0,
+   "news": 0.0,
+   "btc": 10.2,
+   "fund": -0.8,
+   "macro": -18.6
+  }
+ },
+ "XAUUSDT|1h": {
+  "sym": "XAUUSDT",
+  "tf": "1h",
+  "dir": "看空",
+  "conf": 57,
+  "px": 3534.0,
+  "ts": "2026-12-30T17:01:55Z",
+  "due": "2026-12-30T18:01:58Z",
+  "cap": false,
+  "factors": {
+   "mom": -86.7,
+   "ma": 0.0,
+   "vol": -39.3,
+   "oi": -6.0,
+   "news": 0.0,
+   "btc": 10.2,
+   "fund": -0.8,
+   "macro": -18.6
+  }
+ },
+ "XAUUSDT|1d": {
+  "sym": "XAUUSDT",
+  "tf": "1d",
+  "dir": "看空",
+  "conf": 56,
+  "px": 3534.0,
+  "ts": "2026-12-30T17:01:55Z",
+  "due": "2026-12-31T17:01:55Z",
+  "cap": false,
+  "factors": {
+   "mom": -65.8,
+   "ma": -96.2,
+   "vol": 24.8,
+   "oi": -6.0,
+   "news": 0.0,
+   "btc": 10.2,
+   "fund": -0.8,
+   "macro": -18.6
+  }
+ },
+ "ZRXUSDT|15m": {
+  "sym": "ZRXUSDT",
+  "tf": "15m",
+  "dir": "看空",
+  "conf": 51,
+  "px": 0.06673,
+  "ts": "2026-12-30T17:02:06Z",
+  "due": "2026-12-30T17:17:04Z",
+  "cap": false,
+  "factors": {
+   "mom": -75.9,
+   "ma": -13.6,
+   "vol": 5.8,
+   "oi": 4.7,
+   "news": 0.0,
+   "btc": 10.2,
+   "fund": 70.0,
    "macro": -18.6
   }
  }

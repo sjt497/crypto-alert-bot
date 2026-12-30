@@ -10859,7 +10859,9 @@
   "ts": "2026-12-30T14:48:51Z",
   "h": 8,
   "due": "2026-12-30T16:45:00Z",
-  "ret": null
+  "ret": 9.204,
+  "hit": true,
+  "px_due": 20.088
  },
  "CYPHUSDT|break_20h|1798641000000": {
   "sym": "CYPHUSDT",
@@ -10881,7 +10883,9 @@
   "ts": "2026-12-30T14:48:58Z",
   "h": 8,
   "due": "2026-12-30T16:45:00Z",
-  "ret": null
+  "ret": 4.42,
+  "hit": false,
+  "px_due": 0.7867
  },
  "NBISUSDT|ema_stack_dn|1798641000000": {
   "sym": "NBISUSDT",
@@ -10892,7 +10896,9 @@
   "ts": "2026-12-30T14:49:41Z",
   "h": 8,
   "due": "2026-12-30T16:45:00Z",
-  "ret": null
+  "ret": -0.831,
+  "hit": true,
+  "px_due": 89.49
  },
  "APRUSDT|ema_stack_up|1798641000000": {
   "sym": "APRUSDT",
@@ -10903,7 +10909,9 @@
   "ts": "2026-12-30T14:49:54Z",
   "h": 8,
   "due": "2026-12-30T16:45:00Z",
-  "ret": null
+  "ret": -3.998,
+  "hit": false,
+  "px_due": 0.02425
  },
  "MSTUUSDT|ema_stack_up|1798641000000": {
   "sym": "MSTUUSDT",
@@ -10914,7 +10922,9 @@
   "ts": "2026-12-30T14:50:09Z",
   "h": 8,
   "due": "2026-12-30T16:45:00Z",
-  "ret": null
+  "ret": -3.105,
+  "hit": false,
+  "px_due": 5.117
  },
  "TRUSTUSDT|oversold_bounce|1798641000000": {
   "sym": "TRUSTUSDT",
@@ -10925,7 +10935,9 @@
   "ts": "2026-12-30T14:50:29Z",
   "h": 8,
   "due": "2026-12-30T16:45:00Z",
-  "ret": null
+  "ret": 2.121,
+  "hit": true,
+  "px_due": 0.06452
  },
  "SNXXUSDT|ema_stack_up|1798641900000": {
   "sym": "SNXXUSDT",
@@ -10936,7 +10948,9 @@
   "ts": "2026-12-30T15:05:08Z",
   "h": 8,
   "due": "2026-12-30T17:00:00Z",
-  "ret": null
+  "ret": -6.183,
+  "hit": false,
+  "px_due": 14.46
  },
  "NBISUSDT|ema_stack_up|1798641900000": {
   "sym": "NBISUSDT",
@@ -10947,7 +10961,9 @@
   "ts": "2026-12-30T15:05:18Z",
   "h": 8,
   "due": "2026-12-30T17:00:00Z",
-  "ret": null
+  "ret": -3.399,
+  "hit": false,
+  "px_due": 89.24
  },
  "APRUSDT|ema_stack_up|1798641900000": {
   "sym": "APRUSDT",
@@ -11024,6 +11040,17 @@
   "ts": "2026-12-30T16:29:22Z",
   "h": 8,
   "due": "2026-12-30T18:15:00Z",
+  "ret": null
+ },
+ "XAUUSDT|ema_stack_dn|1798649100000": {
+  "sym": "XAUUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 3527.0,
+  "ts": "2026-12-30T17:01:55Z",
+  "h": 8,
+  "due": "2026-12-30T19:00:00Z",
   "ret": null
  }
 }
