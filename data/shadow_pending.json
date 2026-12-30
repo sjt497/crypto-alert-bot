@@ -10993,7 +10993,9 @@
   "ts": "2026-12-30T15:05:47Z",
   "h": 12,
   "due": "2026-12-30T18:00:00Z",
-  "ret": null
+  "ret": -9.344,
+  "hit": false,
+  "px_due": 0.02377
  },
  "CRMLUSDT|ema_stack_dn|1798641900000": {
   "sym": "CRMLUSDT",
@@ -11017,7 +11019,9 @@
   "ts": "2026-12-30T16:11:21Z",
   "h": 8,
   "due": "2026-12-30T18:00:00Z",
-  "ret": null
+  "ret": -1.904,
+  "hit": false,
+  "px_due": 8.812
  },
  "TRUSTUSDT|oversold_bounce|1798645500000": {
   "sym": "TRUSTUSDT",
@@ -11028,7 +11032,9 @@
   "ts": "2026-12-30T16:11:36Z",
   "h": 8,
   "due": "2026-12-30T18:00:00Z",
-  "ret": null
+  "ret": 0.016,
+  "hit": false,
+  "px_due": 0.06225
  },
  "AAPLUSDT|ema_stack_dn|1798645500000": {
   "sym": "AAPLUSDT",
@@ -11039,7 +11045,9 @@
   "ts": "2026-12-30T16:13:03Z",
   "h": 8,
   "due": "2026-12-30T18:00:00Z",
-  "ret": null
+  "ret": -0.262,
+  "hit": true,
+  "px_due": 339.27
  },
  "YBUSDT|ema_stack_up|1798646400000": {
   "sym": "YBUSDT",
@@ -11083,6 +11091,17 @@
   "ts": "2026-12-30T17:30:18Z",
   "h": 8,
   "due": "2026-12-30T19:30:00Z",
+  "ret": null
+ },
+ "AVGOUSDT|ema_stack_dn|1798652700000": {
+  "sym": "AVGOUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 395.14,
+  "ts": "2026-12-30T18:13:12Z",
+  "h": 8,
+  "due": "2026-12-30T20:00:00Z",
   "ret": null
  }
 }
