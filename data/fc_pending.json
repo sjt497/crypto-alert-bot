@@ -11259,26 +11259,6 @@
    "macro": -11.8
   }
  },
- "NVDUSDT|4h": {
-  "sym": "NVDUSDT",
-  "tf": "4h",
-  "dir": "看空",
-  "conf": 78,
-  "px": 4.2232,
-  "ts": "2026-12-29T23:06:53Z",
-  "due": "2026-12-30T03:06:56Z",
-  "cap": false,
-  "factors": {
-   "mom": -89.0,
-   "ma": -98.7,
-   "vol": -22.6,
-   "oi": -47.5,
-   "news": 0.0,
-   "btc": -14.6,
-   "fund": -0.0,
-   "macro": -11.7
-  }
- },
  "FRAXUSDT|4h": {
   "sym": "FRAXUSDT",
   "tf": "4h",
@@ -11379,46 +11359,6 @@
    "macro": -14.1
   }
  },
- "BANKUSDT|1h": {
-  "sym": "BANKUSDT",
-  "tf": "1h",
-  "dir": "震荡",
-  "conf": 43,
-  "px": 0.01839,
-  "ts": "2026-12-30T02:15:38Z",
-  "due": "2026-12-30T03:15:41Z",
-  "cap": false,
-  "factors": {
-   "mom": -45.3,
-   "ma": 0.0,
-   "vol": 19.0,
-   "oi": 17.0,
-   "news": 18.0,
-   "btc": -19.4,
-   "fund": -0.5,
-   "macro": -14.1
-  }
- },
- "FOGOUSDT|1h": {
-  "sym": "FOGOUSDT",
-  "tf": "1h",
-  "dir": "看空",
-  "conf": 46,
-  "px": 0.001266,
-  "ts": "2026-12-30T02:15:51Z",
-  "due": "2026-12-30T03:15:54Z",
-  "cap": false,
-  "factors": {
-   "mom": -56.6,
-   "ma": 0.0,
-   "vol": 18.7,
-   "oi": 5.1,
-   "news": 0.0,
-   "btc": -19.4,
-   "fund": -2.0,
-   "macro": -14.1
-  }
- },
  "CYPHUSDT|1h": {
   "sym": "CYPHUSDT",
   "tf": "1h",
@@ -11456,26 +11396,6 @@
    "news": 0.0,
    "btc": -19.4,
    "fund": -0.0,
-   "macro": -14.1
-  }
- },
- "APRUSDT|15m": {
-  "sym": "APRUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 48,
-  "px": 0.02344,
-  "ts": "2026-12-30T02:55:43Z",
-  "due": "2026-12-30T03:10:41Z",
-  "cap": false,
-  "factors": {
-   "mom": -68.0,
-   "ma": 0.0,
-   "vol": 12.7,
-   "oi": 7.7,
-   "news": 18.0,
-   "btc": -19.4,
-   "fund": -8.2,
    "macro": -14.1
   }
  },
@@ -11659,26 +11579,6 @@
    "macro": -14.1
   }
  },
- "TRUSTUSDT|15m": {
-  "sym": "TRUSTUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 68,
-  "px": 0.07116,
-  "ts": "2026-12-30T02:55:58Z",
-  "due": "2026-12-30T03:10:56Z",
-  "cap": false,
-  "factors": {
-   "mom": -15.2,
-   "ma": -100.0,
-   "vol": -24.6,
-   "oi": -44.5,
-   "news": 18.0,
-   "btc": -19.4,
-   "fund": -0.8,
-   "macro": -14.1
-  }
- },
  "TRUSTUSDT|1h": {
   "sym": "TRUSTUSDT",
   "tf": "1h",
@@ -11796,6 +11696,46 @@
    "news": 0.0,
    "btc": -15.6,
    "fund": -0.3,
+   "macro": -14.1
+  }
+ },
+ "TRUSTUSDT|15m": {
+  "sym": "TRUSTUSDT",
+  "tf": "15m",
+  "dir": "看空",
+  "conf": 50,
+  "px": 0.0719,
+  "ts": "2026-12-30T03:20:43Z",
+  "due": "2026-12-30T03:35:42Z",
+  "cap": false,
+  "factors": {
+   "mom": 10.0,
+   "ma": -60.0,
+   "vol": 12.9,
+   "oi": -44.5,
+   "news": 18.0,
+   "btc": -15.6,
+   "fund": -4.0,
+   "macro": -14.1
+  }
+ },
+ "FOGOUSDT|1h": {
+  "sym": "FOGOUSDT",
+  "tf": "1h",
+  "dir": "看空",
+  "conf": 51,
+  "px": 0.001275,
+  "ts": "2026-12-30T03:21:04Z",
+  "due": "2026-12-30T04:21:07Z",
+  "cap": false,
+  "factors": {
+   "mom": -46.2,
+   "ma": 0.0,
+   "vol": -18.4,
+   "oi": 9.2,
+   "news": 0.0,
+   "btc": -15.6,
+   "fund": -2.0,
    "macro": -14.1
   }
  }
