@@ -10577,7 +10577,9 @@
   "ts": "2026-12-30T12:02:12Z",
   "h": 8,
   "due": "2026-12-30T14:00:00Z",
-  "ret": null
+  "ret": -0.905,
+  "hit": false,
+  "px_due": 0.06129
  },
  "SAGAUSDT|oversold_bounce|1798631100000": {
   "sym": "SAGAUSDT",
@@ -10588,7 +10590,9 @@
   "ts": "2026-12-30T12:02:49Z",
   "h": 8,
   "due": "2026-12-30T14:00:00Z",
-  "ret": null
+  "ret": -0.926,
+  "hit": false,
+  "px_due": 0.0107
  },
  "XAGUSDT|ema_stack_dn|1798631100000": {
   "sym": "XAGUSDT",
@@ -10599,7 +10603,9 @@
   "ts": "2026-12-30T12:02:56Z",
   "h": 8,
   "due": "2026-12-30T14:00:00Z",
-  "ret": null
+  "ret": 1.175,
+  "hit": false,
+  "px_due": 41.34
  },
  "SAGAUSDT|oversold_bounce|1798632000000": {
   "sym": "SAGAUSDT",
@@ -10610,7 +10616,9 @@
   "ts": "2026-12-30T12:20:27Z",
   "h": 8,
   "due": "2026-12-30T14:15:00Z",
-  "ret": null
+  "ret": -1.013,
+  "hit": false,
+  "px_due": 0.01075
  },
  "TRUSTUSDT|ema_stack_dn|1798632000000": {
   "sym": "TRUSTUSDT",
@@ -10621,7 +10629,9 @@
   "ts": "2026-12-30T12:20:34Z",
   "h": 8,
   "due": "2026-12-30T14:15:00Z",
-  "ret": null
+  "ret": -8.903,
+  "hit": true,
+  "px_due": 0.06262
  },
  "SAGAUSDT|oversold_bounce|1798632900000": {
   "sym": "SAGAUSDT",
