@@ -9120,3 +9120,5 @@
 {"k": "MINIMAXUSDT|2026-12-30T03", "ts": "2026-12-30T03:21:21Z", "sym": "MINIMAXUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.6（基线 2.78，1.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "YBUSDT|2026-12-30T03", "ts": "2026-12-30T03:21:21Z", "sym": "YBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 81%（自身 30 日中位 100%，0.813× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "INITUSDT|2026-12-30T03", "ts": "2026-12-30T03:21:21Z", "sym": "INITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.4（基线 1.50，1.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ROBOUSDT|2026-12-30T03", "ts": "2026-12-30T03:52:12Z", "sym": "ROBOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.6（基线 0.88，1.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "EDENUSDT|2026-12-30T03", "ts": "2026-12-30T03:52:12Z", "sym": "EDENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.0（基线 1.78，1.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
