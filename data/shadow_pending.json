@@ -10421,7 +10421,9 @@
   "ts": "2026-12-30T08:18:32Z",
   "h": 8,
   "due": "2026-12-30T10:15:00Z",
-  "ret": null
+  "ret": -2.116,
+  "hit": false,
+  "px_due": 0.0657
  },
  "ZRXUSDT|break_20h|1798617600000": {
   "sym": "ZRXUSDT",
@@ -10465,6 +10467,17 @@
   "ts": "2026-12-30T10:04:33Z",
   "h": 8,
   "due": "2026-12-30T12:00:00Z",
+  "ret": null
+ },
+ "KMNOUSDT|oversold_bounce|1798624800000": {
+  "sym": "KMNOUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.01725,
+  "ts": "2026-12-30T10:16:42Z",
+  "h": 8,
+  "due": "2026-12-30T12:15:00Z",
   "ret": null
  }
 }
