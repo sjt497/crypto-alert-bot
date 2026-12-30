@@ -9633,3 +9633,7 @@
 {"k": "BASEDUSDT|2026-12-30T17", "ts": "2026-12-30T17:02:15Z", "sym": "BASEDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 6.4（基线 1.92，3.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "REDUSDT|2026-12-30T17", "ts": "2026-12-30T17:02:15Z", "sym": "REDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 86%（自身 30 日中位 100%，0.856× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "LDOUSDT|2026-12-30T17", "ts": "2026-12-30T17:02:15Z", "sym": "LDOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.12，3.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "GPROUSDT|2026-12-30T17", "ts": "2026-12-30T17:19:10Z", "sym": "GPROUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 57, "block": "排队：本轮已满 3 个"}
+{"k": "ZHIPUUSDT|2026-12-30T17", "ts": "2026-12-30T17:19:10Z", "sym": "ZHIPUUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 60, "block": "冷却期内"}
+{"k": "CRMLUSDT|2026-12-30T17", "ts": "2026-12-30T17:19:10Z", "sym": "CRMLUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 48, "block": "胜率 48% < 该币门槛 55%"}
+{"k": "ZROUSDT|2026-12-30T17", "ts": "2026-12-30T17:19:10Z", "sym": "ZROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.38，2.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

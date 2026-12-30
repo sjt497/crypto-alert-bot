@@ -10974,7 +10974,9 @@
   "ts": "2026-12-30T15:05:47Z",
   "h": 8,
   "due": "2026-12-30T17:00:00Z",
-  "ret": null
+  "ret": -7.818,
+  "hit": false,
+  "px_due": 0.02417
  },
  "APRUSDT|break_20h|1798641900000": {
   "sym": "APRUSDT",
@@ -10996,7 +10998,9 @@
   "ts": "2026-12-30T15:06:52Z",
   "h": 8,
   "due": "2026-12-30T17:00:00Z",
-  "ret": null
+  "ret": 0.098,
+  "hit": false,
+  "px_due": 3.8883
  },
  "SKUUUSDT|oversold_bounce|1798645500000": {
   "sym": "SKUUUSDT",
@@ -11051,6 +11055,17 @@
   "ts": "2026-12-30T17:01:55Z",
   "h": 8,
   "due": "2026-12-30T19:00:00Z",
+  "ret": null
+ },
+ "SAGAUSDT|ema_stack_dn|1798650000000": {
+  "sym": "SAGAUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.0106,
+  "ts": "2026-12-30T17:18:56Z",
+  "h": 8,
+  "due": "2026-12-30T19:15:00Z",
   "ret": null
  }
 }
