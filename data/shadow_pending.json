@@ -10811,7 +10811,9 @@
   "ts": "2026-12-30T14:33:49Z",
   "h": 12,
   "due": "2026-12-30T17:30:00Z",
-  "ret": null
+  "ret": -6.448,
+  "hit": false,
+  "px_due": 0.02394
  },
  "MSTUUSDT|ema_stack_up|1798640100000": {
   "sym": "MSTUUSDT",
@@ -10835,7 +10837,9 @@
   "ts": "2026-12-30T14:34:04Z",
   "h": 12,
   "due": "2026-12-30T17:30:00Z",
-  "ret": null
+  "ret": -5.453,
+  "hit": false,
+  "px_due": 5.046
  },
  "SAGAUSDT|ema_stack_dn|1798640100000": {
   "sym": "SAGAUSDT",

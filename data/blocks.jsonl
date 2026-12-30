@@ -9640,3 +9640,4 @@
 {"k": "BANKUSDT|2026-12-30T17", "ts": "2026-12-30T17:31:10Z", "sym": "BANKUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 61, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
 {"k": "BANANAUSDT|2026-12-30T17", "ts": "2026-12-30T17:31:10Z", "sym": "BANANAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 100%，0.873× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "METAUSDT|2026-12-30T17", "ts": "2026-12-30T17:31:10Z", "sym": "METAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $2.27M < $5.00M（流动性不够，滑点大）"}
+{"k": "INITUSDT|2026-12-30T17", "ts": "2026-12-30T17:43:24Z", "sym": "INITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.7（基线 1.50，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
