@@ -9637,3 +9637,6 @@
 {"k": "ZHIPUUSDT|2026-12-30T17", "ts": "2026-12-30T17:19:10Z", "sym": "ZHIPUUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 60, "block": "冷却期内"}
 {"k": "CRMLUSDT|2026-12-30T17", "ts": "2026-12-30T17:19:10Z", "sym": "CRMLUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 48, "block": "胜率 48% < 该币门槛 55%"}
 {"k": "ZROUSDT|2026-12-30T17", "ts": "2026-12-30T17:19:10Z", "sym": "ZROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.38，2.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BANKUSDT|2026-12-30T17", "ts": "2026-12-30T17:31:10Z", "sym": "BANKUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 61, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
+{"k": "BANANAUSDT|2026-12-30T17", "ts": "2026-12-30T17:31:10Z", "sym": "BANANAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 100%，0.873× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "METAUSDT|2026-12-30T17", "ts": "2026-12-30T17:31:10Z", "sym": "METAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $2.27M < $5.00M（流动性不够，滑点大）"}

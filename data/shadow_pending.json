@@ -11067,5 +11067,16 @@
   "h": 8,
   "due": "2026-12-30T19:15:00Z",
   "ret": null
+ },
+ "CRMLUSDT|oversold_bounce|1798650900000": {
+  "sym": "CRMLUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 3.9594,
+  "ts": "2026-12-30T17:30:18Z",
+  "h": 8,
+  "due": "2026-12-30T19:30:00Z",
+  "ret": null
  }
 }
