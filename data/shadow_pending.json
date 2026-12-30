@@ -9966,7 +9966,9 @@
   "ts": "2026-12-30T00:41:50Z",
   "h": 8,
   "due": "2026-12-30T02:30:00Z",
-  "ret": null
+  "ret": 4.167,
+  "hit": false,
+  "px_due": 0.07124
  },
  "BANKUSDT|ema_stack_dn|1798592400000": {
   "sym": "BANKUSDT",
