@@ -12085,7 +12085,9 @@
   "ts": "2026-12-31T18:35:33Z",
   "h": 8,
   "due": "2026-12-31T20:30:00Z",
-  "ret": null
+  "ret": 1.92,
+  "hit": true,
+  "px_due": 5.309
  },
  "KGENUSDT|oversold_bounce|1798741800000": {
   "sym": "KGENUSDT",
