@@ -11641,7 +11641,9 @@
   "ts": "2026-12-31T08:27:58Z",
   "h": 8,
   "due": "2026-12-31T10:15:00Z",
-  "ret": null
+  "ret": 2.963,
+  "hit": true,
+  "px_due": 0.01981
  },
  "POPCATUSDT|oversold_bounce|1798704000000": {
   "sym": "POPCATUSDT",
@@ -11652,7 +11654,9 @@
   "ts": "2026-12-31T08:29:33Z",
   "h": 8,
   "due": "2026-12-31T10:15:00Z",
-  "ret": null
+  "ret": -1.272,
+  "hit": false,
+  "px_due": 0.02638
  },
  "ARKMUSDT|ema_stack_up|1798704900000": {
   "sym": "ARKMUSDT",
@@ -11696,6 +11700,17 @@
   "ts": "2026-12-31T09:19:52Z",
   "h": 8,
   "due": "2026-12-31T11:15:00Z",
+  "ret": null
+ },
+ "POPCATUSDT|oversold_bounce|1798711200000": {
+  "sym": "POPCATUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.02634,
+  "ts": "2026-12-31T10:18:35Z",
+  "h": 8,
+  "due": "2026-12-31T12:15:00Z",
   "ret": null
  }
 }
