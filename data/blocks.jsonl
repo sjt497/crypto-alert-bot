@@ -9905,3 +9905,4 @@
 {"k": "XAGUSDT|2026-12-31T03", "ts": "2026-12-31T03:39:57Z", "sym": "XAGUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股休市（美东 22:38），不新开仓"}
 {"k": "PEOPLEUSDT|2026-12-31T03", "ts": "2026-12-31T03:39:57Z", "sym": "PEOPLEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.21，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "XCUUSDT|2026-12-31T03", "ts": "2026-12-31T03:39:57Z", "sym": "XCUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9（基线 0.05，17.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BEATUSDT|2026-12-31T03", "ts": "2026-12-31T03:58:10Z", "sym": "BEATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.7（基线 1.03，1.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
