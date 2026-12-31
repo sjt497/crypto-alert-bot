@@ -11448,7 +11448,9 @@
   "ts": "2026-12-31T02:40:37Z",
   "h": 12,
   "due": "2026-12-31T05:30:00Z",
-  "ret": null
+  "ret": -1.914,
+  "hit": false,
+  "px_due": 0.02306
  },
  "CRMLUSDT|break_20h|1798686000000": {
   "sym": "CRMLUSDT",
@@ -11470,7 +11472,9 @@
   "ts": "2026-12-31T03:36:51Z",
   "h": 8,
   "due": "2026-12-31T05:30:00Z",
-  "ret": null
+  "ret": -0.611,
+  "hit": true,
+  "px_due": 0.06344
  },
  "REDUSDT|ema_stack_dn|1798688700000": {
   "sym": "REDUSDT",
