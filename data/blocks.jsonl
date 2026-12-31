@@ -10120,3 +10120,7 @@
 {"k": "ASTERUSDT|2026-12-31T11", "ts": "2026-12-31T11:35:12Z", "sym": "ASTERUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.09，1.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "CLOUSDT|2026-12-31T11", "ts": "2026-12-31T11:35:12Z", "sym": "CLOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 31% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "BANUSDT|2026-12-31T11", "ts": "2026-12-31T11:35:12Z", "sym": "BANUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.07，8.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BIGTIMEUSDT|2026-12-31T11", "ts": "2026-12-31T11:54:34Z", "sym": "BIGTIMEUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 54, "block": "排队：本轮已满 3 个"}
+{"k": "KMNOUSDT|2026-12-31T11", "ts": "2026-12-31T11:54:34Z", "sym": "KMNOUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 47, "block": "胜率 47% < 该币门槛 55%"}
+{"k": "PIPPINUSDT|2026-12-31T11", "ts": "2026-12-31T11:54:34Z", "sym": "PIPPINUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 84, "block": "冷却期内"}
+{"k": "TRIAUSDT|2026-12-31T11", "ts": "2026-12-31T11:54:34Z", "sym": "TRIAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.11，6.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
