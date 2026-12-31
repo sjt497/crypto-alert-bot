@@ -11396,7 +11396,9 @@
   "ts": "2026-12-31T01:13:20Z",
   "h": 12,
   "due": "2026-12-31T04:00:00Z",
-  "ret": null
+  "ret": -3.357,
+  "hit": false,
+  "px_due": 0.04808
  },
  "MSTUUSDT|ema_stack_up|1798678800000": {
   "sym": "MSTUUSDT",
@@ -11466,6 +11468,28 @@
   "ts": "2026-12-31T03:36:51Z",
   "h": 8,
   "due": "2026-12-31T05:30:00Z",
+  "ret": null
+ },
+ "REDUSDT|ema_stack_dn|1798688700000": {
+  "sym": "REDUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.1132,
+  "ts": "2026-12-31T04:13:01Z",
+  "h": 8,
+  "due": "2026-12-31T06:00:00Z",
+  "ret": null
+ },
+ "ARKMUSDT|oversold_bounce|1798688700000": {
+  "sym": "ARKMUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.06331,
+  "ts": "2026-12-31T04:13:22Z",
+  "h": 8,
+  "due": "2026-12-31T06:00:00Z",
   "ret": null
  }
 }
