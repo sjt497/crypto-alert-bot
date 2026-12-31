@@ -11853,5 +11853,27 @@
   "h": 8,
   "due": "2026-12-31T16:00:00Z",
   "ret": null
+ },
+ "XAGUSDT|ema_stack_up|1798726500000": {
+  "sym": "XAGUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 43.05,
+  "ts": "2026-12-31T14:36:57Z",
+  "h": 8,
+  "due": "2026-12-31T16:30:00Z",
+  "ret": null
+ },
+ "XAGUSDT|break_20h|1798726500000": {
+  "sym": "XAGUSDT",
+  "f": "break_20h",
+  "dir": "多",
+  "score": 1.5,
+  "px": 43.05,
+  "ts": "2026-12-31T14:36:57Z",
+  "h": 12,
+  "due": "2026-12-31T17:30:00Z",
+  "ret": null
  }
 }
