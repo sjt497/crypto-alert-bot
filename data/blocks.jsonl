@@ -9901,3 +9901,7 @@
 {"k": "BIOUSDT|2026-12-31T03", "ts": "2026-12-31T03:21:10Z", "sym": "BIOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.3（基线 1.17，2.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "JELLYJELLYUSDT|2026-12-31T03", "ts": "2026-12-31T03:21:10Z", "sym": "JELLYJELLYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.14，1.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "STRKUSDT|2026-12-31T03", "ts": "2026-12-31T03:21:10Z", "sym": "STRKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.2（基线 2.17，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BANANAUSDT|2026-12-31T03", "ts": "2026-12-31T03:39:57Z", "sym": "BANANAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 93%（自身 30 日中位 100%，0.929× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "XAGUSDT|2026-12-31T03", "ts": "2026-12-31T03:39:57Z", "sym": "XAGUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股休市（美东 22:38），不新开仓"}
+{"k": "PEOPLEUSDT|2026-12-31T03", "ts": "2026-12-31T03:39:57Z", "sym": "PEOPLEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.21，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "XCUUSDT|2026-12-31T03", "ts": "2026-12-31T03:39:57Z", "sym": "XCUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9（基线 0.05，17.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
