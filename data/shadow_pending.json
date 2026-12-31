@@ -11812,7 +11812,9 @@
   "ts": "2026-12-31T13:58:17Z",
   "h": 8,
   "due": "2026-12-31T15:45:00Z",
-  "ret": null
+  "ret": 0.047,
+  "hit": false,
+  "px_due": 42.44
  },
  "XAGUSDT|break_20h|1798723800000": {
   "sym": "XAGUSDT",
@@ -11834,7 +11836,9 @@
   "ts": "2026-12-31T13:58:21Z",
   "h": 8,
   "due": "2026-12-31T15:45:00Z",
-  "ret": null
+  "ret": -0.958,
+  "hit": true,
+  "px_due": 34.1
  },
  "POPCATUSDT|oversold_bounce|1798724700000": {
   "sym": "POPCATUSDT",
