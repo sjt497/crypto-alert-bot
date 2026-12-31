@@ -9977,3 +9977,7 @@
 {"k": "EDENUSDT|2026-12-31T06", "ts": "2026-12-31T06:12:19Z", "sym": "EDENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 2.25，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "OPUSDT|2026-12-31T06", "ts": "2026-12-31T06:12:19Z", "sym": "OPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 4.4（基线 1.99，2.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ZECUSDT|2026-12-31T06", "ts": "2026-12-31T06:12:19Z", "sym": "ZECUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.3（基线 2.66，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "AVNTUSDT|2026-12-31T06", "ts": "2026-12-31T06:29:49Z", "sym": "AVNTUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 82, "block": "冷却期内"}
+{"k": "ZKUSDT|2026-12-31T06", "ts": "2026-12-31T06:29:49Z", "sym": "ZKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.1（基线 0.55，2.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MAGMAUSDT|2026-12-31T06", "ts": "2026-12-31T06:29:49Z", "sym": "MAGMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 80%（自身 30 日中位 98%，0.814× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "PEOPLEUSDT|2026-12-31T06", "ts": "2026-12-31T06:29:49Z", "sym": "PEOPLEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.21，1.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

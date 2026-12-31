@@ -11461,7 +11461,9 @@
   "ts": "2026-12-31T03:18:05Z",
   "h": 12,
   "due": "2026-12-31T06:15:00Z",
-  "ret": null
+  "ret": -2.382,
+  "hit": false,
+  "px_due": 3.9129
  },
  "YBUSDT|ema_stack_dn|1798686900000": {
   "sym": "YBUSDT",
