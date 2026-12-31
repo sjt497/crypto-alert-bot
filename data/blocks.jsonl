@@ -9953,3 +9953,9 @@
 {"k": "OKBUSDT|2026-12-31T05", "ts": "2026-12-31T05:18:48Z", "sym": "OKBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.25，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "FARTCOINUSDT|2026-12-31T05", "ts": "2026-12-31T05:36:41Z", "sym": "FARTCOINUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 68, "block": "冷却期内"}
 {"k": "CHIPUSDT|2026-12-31T05", "ts": "2026-12-31T05:36:41Z", "sym": "CHIPUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 94, "block": "冷却期内"}
+{"k": "USELESSUSDT|2026-12-31T05", "ts": "2026-12-31T05:54:55Z", "sym": "USELESSUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 53, "block": "冷却期内"}
+{"k": "OPUSDT|2026-12-31T05", "ts": "2026-12-31T05:54:55Z", "sym": "OPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.8（基线 1.99，1.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CCUSDT|2026-12-31T05", "ts": "2026-12-31T05:54:55Z", "sym": "CCUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.1（基线 0.62，1.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "CRMLUSDT|2026-12-31T05", "ts": "2026-12-31T05:54:55Z", "sym": "CRMLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 17% < 绝对地板 50%（做市商盘，不是庄盘）"}
+{"k": "SKYAIUSDT|2026-12-31T05", "ts": "2026-12-31T05:54:55Z", "sym": "SKYAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 14.9（基线 4.43，3.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "GPROUSDT|2026-12-31T05", "ts": "2026-12-31T05:54:55Z", "sym": "GPROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 8% < 绝对地板 50%（做市商盘，不是庄盘）"}

@@ -12679,26 +12679,6 @@
    "macro": -27.0
   }
  },
- "AVNTUSDT|1h": {
-  "sym": "AVNTUSDT",
-  "tf": "1h",
-  "dir": "震荡",
-  "conf": 40,
-  "px": 0.04675,
-  "ts": "2026-12-31T04:43:41Z",
-  "due": "2026-12-31T05:43:44Z",
-  "cap": false,
-  "factors": {
-   "mom": -42.1,
-   "ma": 0.0,
-   "vol": 24.8,
-   "oi": -1.4,
-   "news": 18.0,
-   "btc": 52.6,
-   "fund": -4.0,
-   "macro": -27.1
-  }
- },
  "AVNTUSDT|4h": {
   "sym": "AVNTUSDT",
   "tf": "4h",
@@ -12779,26 +12759,6 @@
    "macro": -27.0
   }
  },
- "PROVEUSDT|15m": {
-  "sym": "PROVEUSDT",
-  "tf": "15m",
-  "dir": "震荡",
-  "conf": 41,
-  "px": 0.12062,
-  "ts": "2026-12-31T05:34:48Z",
-  "due": "2026-12-31T05:49:47Z",
-  "cap": false,
-  "factors": {
-   "mom": 16.8,
-   "ma": 0.0,
-   "vol": -11.9,
-   "oi": 1.9,
-   "news": 0.0,
-   "btc": 37.9,
-   "fund": 70.0,
-   "macro": -27.0
-  }
- },
  "PROVEUSDT|1h": {
   "sym": "PROVEUSDT",
   "tf": "1h",
@@ -12839,66 +12799,6 @@
    "macro": -27.0
   }
  },
- "AVNTUSDT|15m": {
-  "sym": "AVNTUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 57,
-  "px": 0.04615,
-  "ts": "2026-12-31T05:34:53Z",
-  "due": "2026-12-31T05:49:51Z",
-  "cap": false,
-  "factors": {
-   "mom": -82.7,
-   "ma": -90.0,
-   "vol": 23.6,
-   "oi": 3.3,
-   "news": 18.0,
-   "btc": 37.9,
-   "fund": -4.0,
-   "macro": -27.0
-  }
- },
- "YBUSDT|15m": {
-  "sym": "YBUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 53,
-  "px": 0.06351,
-  "ts": "2026-12-31T05:34:58Z",
-  "due": "2026-12-31T05:49:56Z",
-  "cap": false,
-  "factors": {
-   "mom": -40.8,
-   "ma": -89.7,
-   "vol": 14.1,
-   "oi": -4.1,
-   "news": 0.0,
-   "btc": 37.9,
-   "fund": -2.0,
-   "macro": -27.0
-  }
- },
- "ARKMUSDT|15m": {
-  "sym": "ARKMUSDT",
-  "tf": "15m",
-  "dir": "看多",
-  "conf": 59,
-  "px": 0.06388,
-  "ts": "2026-12-31T05:35:10Z",
-  "due": "2026-12-31T05:50:08Z",
-  "cap": false,
-  "factors": {
-   "mom": 55.9,
-   "ma": 76.9,
-   "vol": -18.7,
-   "oi": 21.8,
-   "news": 0.0,
-   "btc": 37.9,
-   "fund": 7.1,
-   "macro": -27.0
-  }
- },
  "ARKMUSDT|1h": {
   "sym": "ARKMUSDT",
   "tf": "1h",
@@ -12916,26 +12816,6 @@
    "news": 0.0,
    "btc": 37.9,
    "fund": 7.1,
-   "macro": -27.0
-  }
- },
- "APRUSDT|15m": {
-  "sym": "APRUSDT",
-  "tf": "15m",
-  "dir": "看空",
-  "conf": 55,
-  "px": 0.02317,
-  "ts": "2026-12-31T05:36:28Z",
-  "due": "2026-12-31T05:51:27Z",
-  "cap": false,
-  "factors": {
-   "mom": -79.6,
-   "ma": -71.5,
-   "vol": 13.7,
-   "oi": 9.9,
-   "news": 18.0,
-   "btc": 37.9,
-   "fund": -2.7,
    "macro": -27.0
   }
  }
