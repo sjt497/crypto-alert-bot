@@ -10437,3 +10437,23 @@
 {"k": "XCUUSDT|2026-12-31T21", "ts": "2026-12-31T21:43:50Z", "sym": "XCUUSDT", "dir": "做多", "dir_raw": "做空", "fc": null, "wr": 60, "block": "冷却期内"}
 {"k": "WLFIUSDT|2026-12-31T21", "ts": "2026-12-31T21:43:50Z", "sym": "WLFIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.84，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "AAVEUSDT|2026-12-31T21", "ts": "2026-12-31T21:43:50Z", "sym": "AAVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.8（基线 1.52，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ZECUSDT|2026-12-31T22", "ts": "2026-12-31T22:04:02Z", "sym": "ZECUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 73, "block": "冷却期内"}
+{"k": "MSTUUSDT|2026-12-31T22", "ts": "2026-12-31T22:04:02Z", "sym": "MSTUUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 62, "block": "观望：持仓量 5m +36.9%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "KMNOUSDT|2026-12-31T22", "ts": "2026-12-31T22:04:02Z", "sym": "KMNOUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 44, "block": "胜率 44% < 该币门槛 55%"}
+{"k": "PROVEUSDT|2026-12-31T22", "ts": "2026-12-31T22:04:02Z", "sym": "PROVEUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 63, "block": "观望：费率 -0.248% 空头极度拥挤，做空易被轧空"}
+{"k": "XCUUSDT|2026-12-31T22", "ts": "2026-12-31T22:04:02Z", "sym": "XCUUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 65, "block": "观望：现价进（前低 6.0333 → 等不到反抽（回归概率 34%），不挂第二腿，现价"}
+{"k": "REDUSDT|2026-12-31T22", "ts": "2026-12-31T22:04:02Z", "sym": "REDUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 62, "block": "观望：持仓量 5m +786.6%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "TURBOUSDT|2026-12-31T22", "ts": "2026-12-31T22:04:02Z", "sym": "TURBOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 89%（自身 30 日中位 95%，0.932× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "MAGMAUSDT|2026-12-31T22", "ts": "2026-12-31T22:04:02Z", "sym": "MAGMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 81%（自身 30 日中位 98%，0.821× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "MINAUSDT|2026-12-31T22", "ts": "2026-12-31T22:04:02Z", "sym": "MINAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 84%（自身 30 日中位 100%，0.845× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "CYPHUSDT|2026-12-31T22", "ts": "2026-12-31T22:04:02Z", "sym": "CYPHUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 92%（自身 30 日中位 100%，0.923× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "LABUSDT|2026-12-31T22", "ts": "2026-12-31T22:04:02Z", "sym": "LABUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.71，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "TRIAUSDT|2026-12-31T22", "ts": "2026-12-31T22:04:02Z", "sym": "TRIAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 92%（自身 30 日中位 99%，0.924× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "AAVEUSDT|2026-12-31T22", "ts": "2026-12-31T22:04:02Z", "sym": "AAVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.8（基线 1.52，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BANANAUSDT|2026-12-31T22", "ts": "2026-12-31T22:04:02Z", "sym": "BANANAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 86%（自身 30 日中位 100%，0.855× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "ENAUSDT|2026-12-31T22", "ts": "2026-12-31T22:04:02Z", "sym": "ENAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.29，1.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ENJUSDT|2026-12-31T22", "ts": "2026-12-31T22:04:02Z", "sym": "ENJUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 92%（自身 30 日中位 99%，0.925× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "STRKUSDT|2026-12-31T22", "ts": "2026-12-31T22:04:02Z", "sym": "STRKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.5（基线 2.40，1.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "UNIUSDT|2026-12-31T22", "ts": "2026-12-31T22:04:02Z", "sym": "UNIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.5（基线 1.26，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ANTHROPICUSDT|2026-12-31T22", "ts": "2026-12-31T22:04:02Z", "sym": "ANTHROPICUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "JELLYJELLYUSDT|2026-12-31T22", "ts": "2026-12-31T22:04:02Z", "sym": "JELLYJELLYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.14，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

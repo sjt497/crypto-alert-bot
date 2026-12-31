@@ -12176,7 +12176,9 @@
   "ts": "2026-12-31T19:55:19Z",
   "h": 8,
   "due": "2026-12-31T21:45:00Z",
-  "ret": null
+  "ret": 2.004,
+  "hit": false,
+  "px_due": 0.1018
  },
  "MSTUUSDT|oversold_bounce|1798745400000": {
   "sym": "MSTUUSDT",
@@ -12187,7 +12189,9 @@
   "ts": "2026-12-31T19:55:33Z",
   "h": 8,
   "due": "2026-12-31T21:45:00Z",
-  "ret": null
+  "ret": 3.597,
+  "hit": true,
+  "px_due": 5.357
  },
  "ARKMUSDT|oversold_bounce|1798749900000": {
   "sym": "ARKMUSDT",
@@ -12209,6 +12213,17 @@
   "ts": "2026-12-31T21:41:24Z",
   "h": 8,
   "due": "2026-12-31T23:30:00Z",
+  "ret": null
+ },
+ "PROVEUSDT|oversold_bounce|1798753500000": {
+  "sym": "PROVEUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.10437,
+  "ts": "2026-12-31T22:02:25Z",
+  "h": 8,
+  "due": "2027-01-01T00:00:00Z",
   "ret": null
  }
 }
