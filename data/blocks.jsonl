@@ -10084,3 +10084,6 @@
 {"k": "ZENUSDT|2026-12-31T10", "ts": "2026-12-31T10:20:13Z", "sym": "ZENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
 {"k": "UNIUSDT|2026-12-31T10", "ts": "2026-12-31T10:20:13Z", "sym": "UNIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
 {"k": "ETHWUSDT|2026-12-31T10", "ts": "2026-12-31T10:20:13Z", "sym": "ETHWUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "左侧通道本轮满额（6）"}
+{"k": "KAITOUSDT|2026-12-31T10", "ts": "2026-12-31T10:36:20Z", "sym": "KAITOUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 76, "block": "冷却期内"}
+{"k": "TURBOUSDT|2026-12-31T10", "ts": "2026-12-31T10:36:20Z", "sym": "TURBOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 89%（自身 30 日中位 95%，0.937× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "PIEVERSEUSDT|2026-12-31T10", "ts": "2026-12-31T10:36:20Z", "sym": "PIEVERSEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.60，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
