@@ -10457,3 +10457,6 @@
 {"k": "UNIUSDT|2026-12-31T22", "ts": "2026-12-31T22:04:02Z", "sym": "UNIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.5（基线 1.26，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ANTHROPICUSDT|2026-12-31T22", "ts": "2026-12-31T22:04:02Z", "sym": "ANTHROPICUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
 {"k": "JELLYJELLYUSDT|2026-12-31T22", "ts": "2026-12-31T22:04:02Z", "sym": "JELLYJELLYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.14，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "AVNTUSDT|2026-12-31T22", "ts": "2026-12-31T22:22:26Z", "sym": "AVNTUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 78, "block": "冷却期内"}
+{"k": "MINIMAXUSDT|2026-12-31T22", "ts": "2026-12-31T22:22:26Z", "sym": "MINIMAXUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 59, "block": "冷却期内"}
+{"k": "WLFIUSDT|2026-12-31T22", "ts": "2026-12-31T22:22:26Z", "sym": "WLFIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.84，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
