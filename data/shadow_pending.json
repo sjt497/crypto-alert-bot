@@ -11968,7 +11968,9 @@
   "ts": "2026-12-31T16:42:35Z",
   "h": 8,
   "due": "2026-12-31T18:30:00Z",
-  "ret": null
+  "ret": -3.661,
+  "hit": true,
+  "px_due": 0.03947
  },
  "AVNTUSDT|oversold_bounce|1798733700000": {
   "sym": "AVNTUSDT",
@@ -11979,7 +11981,9 @@
   "ts": "2026-12-31T16:42:35Z",
   "h": 8,
   "due": "2026-12-31T18:30:00Z",
-  "ret": null
+  "ret": -3.661,
+  "hit": false,
+  "px_due": 0.03947
  },
  "AVNTUSDT|oversold_bounce|1798735500000": {
   "sym": "AVNTUSDT",
@@ -12056,6 +12060,17 @@
   "ts": "2026-12-31T18:17:47Z",
   "h": 8,
   "due": "2026-12-31T20:15:00Z",
+  "ret": null
+ },
+ "MSTUUSDT|oversold_bounce|1798740900000": {
+  "sym": "MSTUUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 5.209,
+  "ts": "2026-12-31T18:35:33Z",
+  "h": 8,
+  "due": "2026-12-31T20:30:00Z",
   "ret": null
  }
 }
