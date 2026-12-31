@@ -11929,7 +11929,9 @@
   "ts": "2026-12-31T16:20:56Z",
   "h": 8,
   "due": "2026-12-31T18:15:00Z",
-  "ret": null
+  "ret": -1.957,
+  "hit": true,
+  "px_due": 19.3519
  },
  "PROVEUSDT|oversold_bounce|1798732800000": {
   "sym": "PROVEUSDT",
@@ -11940,7 +11942,9 @@
   "ts": "2026-12-31T16:21:14Z",
   "h": 8,
   "due": "2026-12-31T18:15:00Z",
-  "ret": null
+  "ret": 0.147,
+  "hit": false,
+  "px_due": 0.10906
  },
  "AVNTUSDT|ema_stack_dn|1798732800000": {
   "sym": "AVNTUSDT",
@@ -11951,7 +11955,9 @@
   "ts": "2026-12-31T16:23:11Z",
   "h": 8,
   "due": "2026-12-31T18:15:00Z",
-  "ret": null
+  "ret": -3.179,
+  "hit": true,
+  "px_due": 0.03959
  },
  "AVNTUSDT|ema_stack_dn|1798733700000": {
   "sym": "AVNTUSDT",
@@ -12039,6 +12045,17 @@
   "ts": "2026-12-31T18:04:24Z",
   "h": 8,
   "due": "2026-12-31T20:00:00Z",
+  "ret": null
+ },
+ "KGENUSDT|oversold_bounce|1798740000000": {
+  "sym": "KGENUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.074,
+  "ts": "2026-12-31T18:17:47Z",
+  "h": 8,
+  "due": "2026-12-31T20:15:00Z",
   "ret": null
  }
 }
