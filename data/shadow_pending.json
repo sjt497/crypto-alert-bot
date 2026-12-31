@@ -11994,7 +11994,9 @@
   "ts": "2026-12-31T17:03:49Z",
   "h": 8,
   "due": "2026-12-31T19:00:00Z",
-  "ret": null
+  "ret": -1.062,
+  "hit": false,
+  "px_due": 0.04005
  },
  "AVNTUSDT|oversold_bounce|1798736400000": {
   "sym": "AVNTUSDT",
@@ -12104,6 +12106,17 @@
   "ts": "2026-12-31T18:49:09Z",
   "h": 8,
   "due": "2026-12-31T20:45:00Z",
+  "ret": null
+ },
+ "ARKMUSDT|oversold_bounce|1798742700000": {
+  "sym": "ARKMUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.06061,
+  "ts": "2026-12-31T19:04:36Z",
+  "h": 8,
+  "due": "2026-12-31T21:00:00Z",
   "ret": null
  }
 }
