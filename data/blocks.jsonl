@@ -10414,3 +10414,17 @@
 {"k": "AVNTUSDT|2026-12-31T20", "ts": "2026-12-31T20:44:06Z", "sym": "AVNTUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 73, "block": "观望：持仓量 5m +42.7%（Gate）但现货没放量，疑似空头挤压/诱多"}
 {"k": "DGAIUSDT|2026-12-31T20", "ts": "2026-12-31T20:44:06Z", "sym": "DGAIUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 60, "block": "排队：本轮已满 3 个"}
 {"k": "TRIAUSDT|2026-12-31T20", "ts": "2026-12-31T20:44:06Z", "sym": "TRIAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 91%（自身 30 日中位 99%，0.916× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "AVNTUSDT|2026-12-31T21", "ts": "2026-12-31T21:04:06Z", "sym": "AVNTUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 73, "block": "观望：持仓量 5m +45.1%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "ARKMUSDT|2026-12-31T21", "ts": "2026-12-31T21:04:06Z", "sym": "ARKMUSDT", "dir": "做多", "dir_raw": "做空", "fc": null, "wr": 67, "block": "冷却期内"}
+{"k": "CYPHUSDT|2026-12-31T21", "ts": "2026-12-31T21:04:06Z", "sym": "CYPHUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 62, "block": "观望：费率 -0.253% 空头极度拥挤，做空易被轧空"}
+{"k": "KMNOUSDT|2026-12-31T21", "ts": "2026-12-31T21:04:06Z", "sym": "KMNOUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 50, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
+{"k": "REDUSDT|2026-12-31T21", "ts": "2026-12-31T21:04:06Z", "sym": "REDUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 56, "block": "观望：持仓量 5m +825.8%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "PROVEUSDT|2026-12-31T21", "ts": "2026-12-31T21:04:06Z", "sym": "PROVEUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 61, "block": "观望：多空证据打平，等方向明朗"}
+{"k": "MSTUUSDT|2026-12-31T21", "ts": "2026-12-31T21:04:06Z", "sym": "MSTUUSDT", "dir": "做空", "dir_raw": "做多", "fc": null, "wr": 52, "block": "胜率 52% < 该币门槛 55%"}
+{"k": "TRIAUSDT|2026-12-31T21", "ts": "2026-12-31T21:04:06Z", "sym": "TRIAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 91%（自身 30 日中位 99%，0.920× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "MAGMAUSDT|2026-12-31T21", "ts": "2026-12-31T21:04:06Z", "sym": "MAGMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 81%（自身 30 日中位 98%，0.823× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "CNPYUSDT|2026-12-31T21", "ts": "2026-12-31T21:04:06Z", "sym": "CNPYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 89%（自身 30 日中位 100%，0.896× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "BANANAUSDT|2026-12-31T21", "ts": "2026-12-31T21:04:06Z", "sym": "BANANAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 93%（自身 30 日中位 100%，0.933× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "TURBOUSDT|2026-12-31T21", "ts": "2026-12-31T21:04:06Z", "sym": "TURBOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 95%，0.910× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "MINAUSDT|2026-12-31T21", "ts": "2026-12-31T21:04:06Z", "sym": "MINAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 89%（自身 30 日中位 100%，0.890× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "JELLYJELLYUSDT|2026-12-31T21", "ts": "2026-12-31T21:04:06Z", "sym": "JELLYJELLYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.14，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
