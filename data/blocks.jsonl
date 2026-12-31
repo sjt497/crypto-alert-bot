@@ -9894,3 +9894,10 @@
 {"k": "ANTHROPICUSDT|2026-12-31T03", "ts": "2026-12-31T03:02:10Z", "sym": "ANTHROPICUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
 {"k": "BCHUSDT|2026-12-31T03", "ts": "2026-12-31T03:02:10Z", "sym": "BCHUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.0（基线 1.70，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "PYTHUSDT|2026-12-31T03", "ts": "2026-12-31T03:02:10Z", "sym": "PYTHUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.27，2.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "GRAMUSDT|2026-12-31T03", "ts": "2026-12-31T03:21:10Z", "sym": "GRAMUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 52, "block": "冷却期内"}
+{"k": "ARKMUSDT|2026-12-31T03", "ts": "2026-12-31T03:21:10Z", "sym": "ARKMUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 61, "block": "观望：持仓量 5m +13.6%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "KMNOUSDT|2026-12-31T03", "ts": "2026-12-31T03:21:10Z", "sym": "KMNOUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 59, "block": "观望：价格还在 15m 20 均线上方，做空右侧没成立"}
+{"k": "PROVEUSDT|2026-12-31T03", "ts": "2026-12-31T03:21:10Z", "sym": "PROVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 89%（自身 30 日中位 100%，0.888× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "BIOUSDT|2026-12-31T03", "ts": "2026-12-31T03:21:10Z", "sym": "BIOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.3（基线 1.17，2.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "JELLYJELLYUSDT|2026-12-31T03", "ts": "2026-12-31T03:21:10Z", "sym": "JELLYJELLYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.14，1.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "STRKUSDT|2026-12-31T03", "ts": "2026-12-31T03:21:10Z", "sym": "STRKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.2（基线 2.17，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
