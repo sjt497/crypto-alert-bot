@@ -11639,5 +11639,38 @@
   "h": 8,
   "due": "2026-12-31T10:15:00Z",
   "ret": null
+ },
+ "ARKMUSDT|ema_stack_up|1798704900000": {
+  "sym": "ARKMUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.06303,
+  "ts": "2026-12-31T08:42:22Z",
+  "h": 8,
+  "due": "2026-12-31T10:30:00Z",
+  "ret": null
+ },
+ "POPCATUSDT|oversold_bounce|1798704900000": {
+  "sym": "POPCATUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.02693,
+  "ts": "2026-12-31T08:43:38Z",
+  "h": 8,
+  "due": "2026-12-31T10:30:00Z",
+  "ret": null
+ },
+ "APRUSDT|oversold_bounce|1798704900000": {
+  "sym": "APRUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.02274,
+  "ts": "2026-12-31T08:44:09Z",
+  "h": 8,
+  "due": "2026-12-31T10:30:00Z",
+  "ret": null
  }
 }
