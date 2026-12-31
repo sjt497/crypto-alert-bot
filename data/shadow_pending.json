@@ -11529,5 +11529,27 @@
   "ret": -2.652,
   "hit": false,
   "px_due": 0.04589
+ },
+ "APRUSDT|ema_stack_dn|1798699500000": {
+  "sym": "APRUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.02277,
+  "ts": "2026-12-31T07:06:03Z",
+  "h": 8,
+  "due": "2026-12-31T09:00:00Z",
+  "ret": null
+ },
+ "YBUSDT|ema_stack_dn|1798699500000": {
+  "sym": "YBUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.0612,
+  "ts": "2026-12-31T07:06:29Z",
+  "h": 8,
+  "due": "2026-12-31T09:00:00Z",
+  "ret": null
  }
 }
