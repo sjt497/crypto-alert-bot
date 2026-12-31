@@ -12020,7 +12020,9 @@
   "ts": "2026-12-31T17:45:15Z",
   "h": 8,
   "due": "2026-12-31T19:45:00Z",
-  "ret": null
+  "ret": -0.229,
+  "hit": false,
+  "px_due": 0.004786
  },
  "PROVEUSDT|oversold_bounce|1798739100000": {
   "sym": "PROVEUSDT",
@@ -12141,6 +12143,28 @@
   "ts": "2026-12-31T19:38:07Z",
   "h": 8,
   "due": "2026-12-31T21:30:00Z",
+  "ret": null
+ },
+ "REDUSDT|ema_stack_dn|1798745400000": {
+  "sym": "REDUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.0998,
+  "ts": "2026-12-31T19:55:19Z",
+  "h": 8,
+  "due": "2026-12-31T21:45:00Z",
+  "ret": null
+ },
+ "MSTUUSDT|oversold_bounce|1798745400000": {
+  "sym": "MSTUUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 5.171,
+  "ts": "2026-12-31T19:55:33Z",
+  "h": 8,
+  "due": "2026-12-31T21:45:00Z",
   "ret": null
  }
 }
