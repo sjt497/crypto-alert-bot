@@ -9981,3 +9981,9 @@
 {"k": "ZKUSDT|2026-12-31T06", "ts": "2026-12-31T06:29:49Z", "sym": "ZKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.1（基线 0.55，2.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "MAGMAUSDT|2026-12-31T06", "ts": "2026-12-31T06:29:49Z", "sym": "MAGMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 80%（自身 30 日中位 98%，0.814× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "PEOPLEUSDT|2026-12-31T06", "ts": "2026-12-31T06:29:49Z", "sym": "PEOPLEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.21，1.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "NGUSDT|2026-12-31T06", "ts": "2026-12-31T06:49:08Z", "sym": "NGUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 60, "block": "排队：本轮已满 3 个"}
+{"k": "REDUSDT|2026-12-31T06", "ts": "2026-12-31T06:49:08Z", "sym": "REDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 100%，0.865× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "HOMEUSDT|2026-12-31T06", "ts": "2026-12-31T06:49:08Z", "sym": "HOMEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 16.6（基线 7.40，2.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "SOXLUSDT|2026-12-31T06", "ts": "2026-12-31T06:49:08Z", "sym": "SOXLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股休市（美东 01:47），不新开仓"}
+{"k": "SOXSUSDT|2026-12-31T06", "ts": "2026-12-31T06:49:08Z", "sym": "SOXSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 2.83，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "TRIAUSDT|2026-12-31T06", "ts": "2026-12-31T06:49:08Z", "sym": "TRIAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.11，3.1×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
