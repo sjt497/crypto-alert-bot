@@ -12120,5 +12120,27 @@
   "h": 8,
   "due": "2026-12-31T21:00:00Z",
   "ret": null
+ },
+ "AVNTUSDT|ema_stack_dn|1798744500000": {
+  "sym": "AVNTUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.04058,
+  "ts": "2026-12-31T19:36:49Z",
+  "h": 8,
+  "due": "2026-12-31T21:30:00Z",
+  "ret": null
+ },
+ "MSTUUSDT|oversold_bounce|1798744500000": {
+  "sym": "MSTUUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 5.144,
+  "ts": "2026-12-31T19:38:07Z",
+  "h": 8,
+  "due": "2026-12-31T21:30:00Z",
+  "ret": null
  }
 }
