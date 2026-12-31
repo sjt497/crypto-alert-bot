@@ -11875,5 +11875,27 @@
   "h": 12,
   "due": "2026-12-31T17:30:00Z",
   "ret": null
+ },
+ "SOXLUSDT|ema_stack_dn|1798727400000": {
+  "sym": "SOXLUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 34.26,
+  "ts": "2026-12-31T14:54:49Z",
+  "h": 8,
+  "due": "2026-12-31T16:45:00Z",
+  "ret": null
+ },
+ "INTCUSDT|ema_stack_dn|1798727400000": {
+  "sym": "INTCUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 55.91,
+  "ts": "2026-12-31T14:55:13Z",
+  "h": 8,
+  "due": "2026-12-31T16:45:00Z",
+  "ret": null
  }
 }
