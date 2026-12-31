@@ -11357,7 +11357,9 @@
   "ts": "2026-12-31T00:52:10Z",
   "h": 8,
   "due": "2026-12-31T02:45:00Z",
-  "ret": null
+  "ret": 2.52,
+  "hit": true,
+  "px_due": 5.777
  },
  "PROVEUSDT|ema_stack_up|1798677900000": {
   "sym": "PROVEUSDT",
