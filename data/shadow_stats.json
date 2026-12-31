@@ -22,10 +22,10 @@
    "short_n": 0
   },
   "oversold_bounce": {
-   "n": 248,
-   "hits": 93,
-   "ret_sum": -6.5011,
-   "long_n": 248,
+   "n": 249,
+   "hits": 94,
+   "ret_sum": -4.9065,
+   "long_n": 249,
    "short_n": 0
   },
   "range_high_vol": {
@@ -37,7 +37,7 @@
   }
  },
  "all": {
-  "n": 928,
-  "ret_sum": -9.2307
+  "n": 929,
+  "ret_sum": -7.6361
  }
 }

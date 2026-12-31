@@ -10407,3 +10407,7 @@
 {"k": "REDUSDT|2026-12-31T20", "ts": "2026-12-31T20:15:01Z", "sym": "REDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 95%（自身 30 日中位 100%，0.946× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "BANANAUSDT|2026-12-31T20", "ts": "2026-12-31T20:15:01Z", "sym": "BANANAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 91%（自身 30 日中位 100%，0.909× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "CYPHUSDT|2026-12-31T20", "ts": "2026-12-31T20:15:01Z", "sym": "CYPHUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 91%（自身 30 日中位 100%，0.908× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "KMNOUSDT|2026-12-31T20", "ts": "2026-12-31T20:29:45Z", "sym": "KMNOUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 48, "block": "冷却期内"}
+{"k": "BTWUSDT|2026-12-31T20", "ts": "2026-12-31T20:29:45Z", "sym": "BTWUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.61，1.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ZAMAUSDT|2026-12-31T20", "ts": "2026-12-31T20:29:45Z", "sym": "ZAMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.09，3.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "JELLYJELLYUSDT|2026-12-31T20", "ts": "2026-12-31T20:29:45Z", "sym": "JELLYJELLYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.14，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
