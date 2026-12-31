@@ -11825,7 +11825,9 @@
   "ts": "2026-12-31T13:58:17Z",
   "h": 12,
   "due": "2026-12-31T16:45:00Z",
-  "ret": null
+  "ret": 0.118,
+  "hit": false,
+  "px_due": 42.47
  },
  "SOXLUSDT|ema_stack_dn|1798723800000": {
   "sym": "SOXLUSDT",
@@ -11899,7 +11901,9 @@
   "ts": "2026-12-31T14:54:49Z",
   "h": 8,
   "due": "2026-12-31T16:45:00Z",
-  "ret": null
+  "ret": -2.248,
+  "hit": true,
+  "px_due": 33.49
  },
  "INTCUSDT|ema_stack_dn|1798727400000": {
   "sym": "INTCUSDT",
@@ -11910,7 +11914,9 @@
   "ts": "2026-12-31T14:55:13Z",
   "h": 8,
   "due": "2026-12-31T16:45:00Z",
-  "ret": null
+  "ret": -0.393,
+  "hit": true,
+  "px_due": 55.69
  },
  "CYPHUSDT|ema_stack_dn|1798732800000": {
   "sym": "CYPHUSDT",
@@ -11965,6 +11971,17 @@
   "ts": "2026-12-31T16:42:35Z",
   "h": 8,
   "due": "2026-12-31T18:30:00Z",
+  "ret": null
+ },
+ "AVNTUSDT|oversold_bounce|1798735500000": {
+  "sym": "AVNTUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.04048,
+  "ts": "2026-12-31T17:03:49Z",
+  "h": 8,
+  "due": "2026-12-31T19:00:00Z",
   "ret": null
  }
 }
