@@ -11630,7 +11630,9 @@
   "ts": "2026-12-31T08:08:20Z",
   "h": 12,
   "due": "2026-12-31T11:00:00Z",
-  "ret": null
+  "ret": 0.685,
+  "hit": true,
+  "px_due": 0.0661
  },
  "KMNOUSDT|ema_stack_up|1798704000000": {
   "sym": "KMNOUSDT",
