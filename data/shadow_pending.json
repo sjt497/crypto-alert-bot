@@ -12007,7 +12007,9 @@
   "ts": "2026-12-31T17:26:29Z",
   "h": 8,
   "due": "2026-12-31T19:15:00Z",
-  "ret": null
+  "ret": -0.074,
+  "hit": false,
+  "px_due": 0.04059
  },
  "TRUTHUSDT|ema_stack_up|1798738200000": {
   "sym": "TRUTHUSDT",
