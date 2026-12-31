@@ -11493,5 +11493,16 @@
   "h": 8,
   "due": "2026-12-31T06:00:00Z",
   "ret": null
+ },
+ "AVNTUSDT|ema_stack_dn|1798690500000": {
+  "sym": "AVNTUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.04665,
+  "ts": "2026-12-31T04:43:41Z",
+  "h": 8,
+  "due": "2026-12-31T06:30:00Z",
+  "ret": null
  }
 }
