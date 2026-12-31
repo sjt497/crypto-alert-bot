@@ -11573,5 +11573,27 @@
   "h": 8,
   "due": "2026-12-31T09:15:00Z",
   "ret": null
+ },
+ "YBUSDT|oversold_bounce|1798701300000": {
+  "sym": "YBUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.06091,
+  "ts": "2026-12-31T07:36:36Z",
+  "h": 8,
+  "due": "2026-12-31T09:30:00Z",
+  "ret": null
+ },
+ "APRUSDT|oversold_bounce|1798701300000": {
+  "sym": "APRUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.02272,
+  "ts": "2026-12-31T07:36:56Z",
+  "h": 8,
+  "due": "2026-12-31T09:30:00Z",
+  "ret": null
  }
 }
