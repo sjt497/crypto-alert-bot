@@ -10429,3 +10429,11 @@
 {"k": "MINAUSDT|2026-12-31T21", "ts": "2026-12-31T21:04:06Z", "sym": "MINAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 89%（自身 30 日中位 100%，0.890× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "JELLYJELLYUSDT|2026-12-31T21", "ts": "2026-12-31T21:04:06Z", "sym": "JELLYJELLYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.14，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ANTHROPICUSDT|2026-12-31T21", "ts": "2026-12-31T21:23:16Z", "sym": "ANTHROPICUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "C98USDT|2026-12-31T21", "ts": "2026-12-31T21:43:50Z", "sym": "C98USDT", "dir": "做空", "dir_raw": "观望", "fc": null, "wr": 49, "block": "胜率 49% < 该币门槛 55%"}
+{"k": "INJUSDT|2026-12-31T21", "ts": "2026-12-31T21:43:50Z", "sym": "INJUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 45, "block": "排队：本轮已满 3 个"}
+{"k": "SOLUSDT|2026-12-31T21", "ts": "2026-12-31T21:43:50Z", "sym": "SOLUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 61, "block": "排队：本轮已满 3 个"}
+{"k": "KGENUSDT|2026-12-31T21", "ts": "2026-12-31T21:43:50Z", "sym": "KGENUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 62, "block": "观望：持仓量 5m +11.8%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "MINIMAXUSDT|2026-12-31T21", "ts": "2026-12-31T21:43:50Z", "sym": "MINIMAXUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 59, "block": "排队：本轮已满 3 个"}
+{"k": "XCUUSDT|2026-12-31T21", "ts": "2026-12-31T21:43:50Z", "sym": "XCUUSDT", "dir": "做多", "dir_raw": "做空", "fc": null, "wr": 60, "block": "冷却期内"}
+{"k": "WLFIUSDT|2026-12-31T21", "ts": "2026-12-31T21:43:50Z", "sym": "WLFIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.84，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "AAVEUSDT|2026-12-31T21", "ts": "2026-12-31T21:43:50Z", "sym": "AAVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.8（基线 1.52，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

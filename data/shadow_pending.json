@@ -12150,7 +12150,9 @@
   "ts": "2026-12-31T19:36:49Z",
   "h": 8,
   "due": "2026-12-31T21:30:00Z",
-  "ret": null
+  "ret": 3.499,
+  "hit": false,
+  "px_due": 0.042
  },
  "MSTUUSDT|oversold_bounce|1798744500000": {
   "sym": "MSTUUSDT",
@@ -12161,7 +12163,9 @@
   "ts": "2026-12-31T19:38:07Z",
   "h": 8,
   "due": "2026-12-31T21:30:00Z",
-  "ret": null
+  "ret": 4.16,
+  "hit": true,
+  "px_due": 5.358
  },
  "REDUSDT|ema_stack_dn|1798745400000": {
   "sym": "REDUSDT",
@@ -12194,6 +12198,17 @@
   "ts": "2026-12-31T21:02:34Z",
   "h": 8,
   "due": "2026-12-31T23:00:00Z",
+  "ret": null
+ },
+ "C98USDT|ema_stack_up|1798751700000": {
+  "sym": "C98USDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.01045,
+  "ts": "2026-12-31T21:41:24Z",
+  "h": 8,
+  "due": "2026-12-31T23:30:00Z",
   "ret": null
  }
 }
