@@ -11890,7 +11890,9 @@
   "ts": "2026-12-31T14:36:57Z",
   "h": 12,
   "due": "2026-12-31T17:30:00Z",
-  "ret": null
+  "ret": -1.765,
+  "hit": false,
+  "px_due": 42.29
  },
  "SOXLUSDT|ema_stack_dn|1798727400000": {
   "sym": "SOXLUSDT",
@@ -11993,6 +11995,17 @@
   "ts": "2026-12-31T17:26:29Z",
   "h": 8,
   "due": "2026-12-31T19:15:00Z",
+  "ret": null
+ },
+ "TRUTHUSDT|ema_stack_up|1798738200000": {
+  "sym": "TRUTHUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.004797,
+  "ts": "2026-12-31T17:45:15Z",
+  "h": 8,
+  "due": "2026-12-31T19:45:00Z",
   "ret": null
  }
 }
