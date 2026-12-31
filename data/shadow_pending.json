@@ -11504,5 +11504,16 @@
   "h": 8,
   "due": "2026-12-31T06:30:00Z",
   "ret": null
+ },
+ "AVNTUSDT|oversold_bounce|1798691400000": {
+  "sym": "AVNTUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.04714,
+  "ts": "2026-12-31T04:57:31Z",
+  "h": 8,
+  "due": "2026-12-31T06:45:00Z",
+  "ret": null
  }
 }
