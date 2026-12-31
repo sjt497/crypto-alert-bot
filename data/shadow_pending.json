@@ -11422,7 +11422,9 @@
   "ts": "2026-12-31T01:16:02Z",
   "h": 12,
   "due": "2026-12-31T04:15:00Z",
-  "ret": null
+  "ret": 0.365,
+  "hit": true,
+  "px_due": 5.78
  },
  "AVNTUSDT|ema_stack_up|1798679700000": {
   "sym": "AVNTUSDT",
