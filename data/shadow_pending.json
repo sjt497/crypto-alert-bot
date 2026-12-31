@@ -11760,7 +11760,9 @@
   "ts": "2026-12-31T12:10:15Z",
   "h": 8,
   "due": "2026-12-31T14:00:00Z",
-  "ret": null
+  "ret": -7.131,
+  "hit": false,
+  "px_due": 0.11435
  },
  "PROVEUSDT|break_20h|1798717500000": {
   "sym": "PROVEUSDT",
@@ -11782,7 +11784,9 @@
   "ts": "2026-12-31T12:10:22Z",
   "h": 8,
   "due": "2026-12-31T14:00:00Z",
-  "ret": null
+  "ret": -1.205,
+  "hit": false,
+  "px_due": 0.004755
  },
  "CRMLUSDT|oversold_bounce|1798721100000": {
   "sym": "CRMLUSDT",
@@ -11835,6 +11839,17 @@
   "score": 1.0,
   "px": 0.02573,
   "ts": "2026-12-31T14:00:01Z",
+  "h": 8,
+  "due": "2026-12-31T16:00:00Z",
+  "ret": null
+ },
+ "XAGUSDT|ema_stack_up|1798724700000": {
+  "sym": "XAGUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 42.51,
+  "ts": "2026-12-31T14:14:44Z",
   "h": 8,
   "due": "2026-12-31T16:00:00Z",
   "ret": null
