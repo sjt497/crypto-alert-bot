@@ -11773,7 +11773,9 @@
   "ts": "2026-12-31T12:10:15Z",
   "h": 12,
   "due": "2026-12-31T15:00:00Z",
-  "ret": null
+  "ret": -10.534,
+  "hit": false,
+  "px_due": 0.11016
  },
  "TRUTHUSDT|ema_stack_up|1798717500000": {
   "sym": "TRUTHUSDT",
@@ -11797,7 +11799,9 @@
   "ts": "2026-12-31T13:02:25Z",
   "h": 8,
   "due": "2026-12-31T15:00:00Z",
-  "ret": null
+  "ret": -1.689,
+  "hit": false,
+  "px_due": 3.8173
  },
  "XAGUSDT|ema_stack_up|1798723800000": {
   "sym": "XAGUSDT",
