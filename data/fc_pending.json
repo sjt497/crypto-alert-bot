@@ -11859,26 +11859,6 @@
    "macro": -18.5
   }
  },
- "CLOUSDT|4h": {
-  "sym": "CLOUSDT",
-  "tf": "4h",
-  "dir": "看多",
-  "conf": 60,
-  "px": 0.06108,
-  "ts": "2026-12-30T22:18:38Z",
-  "due": "2026-12-31T02:18:41Z",
-  "cap": false,
-  "factors": {
-   "mom": 14.0,
-   "ma": 100.0,
-   "vol": 9.3,
-   "oi": 1.4,
-   "news": 0.0,
-   "btc": 61.5,
-   "fund": -4.0,
-   "macro": -33.1
-  }
- },
  "CLOUSDT|1d": {
   "sym": "CLOUSDT",
   "tf": "1d",
@@ -12357,26 +12337,6 @@
    "btc": 100.0,
    "fund": -35.0,
    "macro": -27.5
-  }
- },
- "PROVEUSDT|1h": {
-  "sym": "PROVEUSDT",
-  "tf": "1h",
-  "dir": "看多",
-  "conf": 60,
-  "px": 0.11892,
-  "ts": "2026-12-31T01:11:24Z",
-  "due": "2026-12-31T02:11:27Z",
-  "cap": false,
-  "factors": {
-   "mom": 87.1,
-   "ma": 0.0,
-   "vol": 60.0,
-   "oi": -0.9,
-   "news": 0.0,
-   "btc": 100.0,
-   "fund": 70.0,
-   "macro": -27.6
   }
  },
  "PROVEUSDT|4h": {
