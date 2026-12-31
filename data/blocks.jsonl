@@ -10482,3 +10482,4 @@
 {"k": "MINIMAXUSDT|2026-12-31T23", "ts": "2026-12-31T23:24:40Z", "sym": "MINIMAXUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 60, "block": "冷却期内"}
 {"k": "BANANAUSDT|2026-12-31T23", "ts": "2026-12-31T23:24:40Z", "sym": "BANANAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 84%（自身 30 日中位 100%，0.844× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "CNPYUSDT|2026-12-31T23", "ts": "2026-12-31T23:24:40Z", "sym": "CNPYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 100%，0.873× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "BASEDUSDT|2026-12-31T23", "ts": "2026-12-31T23:45:52Z", "sym": "BASEDUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 56, "block": "排队：本轮已满 3 个"}

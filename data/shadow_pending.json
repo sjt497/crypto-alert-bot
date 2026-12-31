@@ -12215,7 +12215,9 @@
   "ts": "2026-12-31T21:41:24Z",
   "h": 8,
   "due": "2026-12-31T23:30:00Z",
-  "ret": null
+  "ret": -21.053,
+  "hit": false,
+  "px_due": 0.00825
  },
  "PROVEUSDT|oversold_bounce|1798753500000": {
   "sym": "PROVEUSDT",
