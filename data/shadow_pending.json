@@ -11591,7 +11591,9 @@
   "ts": "2026-12-31T07:36:36Z",
   "h": 8,
   "due": "2026-12-31T09:30:00Z",
-  "ret": null
+  "ret": 6.928,
+  "hit": true,
+  "px_due": 0.06513
  },
  "APRUSDT|oversold_bounce|1798701300000": {
   "sym": "APRUSDT",
@@ -11602,7 +11604,9 @@
   "ts": "2026-12-31T07:36:56Z",
   "h": 8,
   "due": "2026-12-31T09:30:00Z",
-  "ret": null
+  "ret": 0.572,
+  "hit": true,
+  "px_due": 0.02285
  },
  "APRUSDT|oversold_bounce|1798702200000": {
   "sym": "APRUSDT",
@@ -11613,7 +11617,9 @@
   "ts": "2026-12-31T07:51:04Z",
   "h": 8,
   "due": "2026-12-31T09:45:00Z",
-  "ret": null
+  "ret": 0.524,
+  "hit": true,
+  "px_due": 0.02301
  },
  "YBUSDT|break_20h|1798703100000": {
   "sym": "YBUSDT",
