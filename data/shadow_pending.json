@@ -11617,5 +11617,27 @@
   "h": 12,
   "due": "2026-12-31T11:00:00Z",
   "ret": null
+ },
+ "KMNOUSDT|ema_stack_up|1798704000000": {
+  "sym": "KMNOUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.01924,
+  "ts": "2026-12-31T08:27:58Z",
+  "h": 8,
+  "due": "2026-12-31T10:15:00Z",
+  "ret": null
+ },
+ "POPCATUSDT|oversold_bounce|1798704000000": {
+  "sym": "POPCATUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.02672,
+  "ts": "2026-12-31T08:29:33Z",
+  "h": 8,
+  "due": "2026-12-31T10:15:00Z",
+  "ret": null
  }
 }
