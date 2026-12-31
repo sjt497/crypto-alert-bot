@@ -11875,7 +11875,9 @@
   "ts": "2026-12-31T14:36:57Z",
   "h": 8,
   "due": "2026-12-31T16:30:00Z",
-  "ret": null
+  "ret": -1.58,
+  "hit": false,
+  "px_due": 42.37
  },
  "XAGUSDT|break_20h|1798726500000": {
   "sym": "XAGUSDT",
@@ -11941,6 +11943,28 @@
   "ts": "2026-12-31T16:23:11Z",
   "h": 8,
   "due": "2026-12-31T18:15:00Z",
+  "ret": null
+ },
+ "AVNTUSDT|ema_stack_dn|1798733700000": {
+  "sym": "AVNTUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.04097,
+  "ts": "2026-12-31T16:42:35Z",
+  "h": 8,
+  "due": "2026-12-31T18:30:00Z",
+  "ret": null
+ },
+ "AVNTUSDT|oversold_bounce|1798733700000": {
+  "sym": "AVNTUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.04097,
+  "ts": "2026-12-31T16:42:35Z",
+  "h": 8,
+  "due": "2026-12-31T18:30:00Z",
   "ret": null
  }
 }
