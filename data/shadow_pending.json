@@ -12231,5 +12231,16 @@
   "ret": -0.786,
   "hit": false,
   "px_due": 0.10355
+ },
+ "PROVEUSDT|ema_stack_dn|1798761600000": {
+  "sym": "PROVEUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.10379,
+  "ts": "2027-01-01T00:25:59Z",
+  "h": 8,
+  "due": "2027-01-01T02:15:00Z",
+  "ret": null
  }
 }
