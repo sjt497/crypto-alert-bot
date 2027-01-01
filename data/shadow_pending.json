@@ -12553,7 +12553,9 @@
   "ts": "2027-01-01T16:07:42Z",
   "h": 8,
   "due": "2027-01-01T18:00:00Z",
-  "ret": null
+  "ret": 1.371,
+  "hit": false,
+  "px_due": 19.7517
  },
  "KMNOUSDT|oversold_bounce|1798818300000": {
   "sym": "KMNOUSDT",
@@ -12564,7 +12566,9 @@
   "ts": "2027-01-01T16:09:08Z",
   "h": 8,
   "due": "2027-01-01T18:00:00Z",
-  "ret": null
+  "ret": -1.399,
+  "hit": false,
+  "px_due": 0.01903
  },
  "KMNOUSDT|oversold_bounce|1798820100000": {
   "sym": "KMNOUSDT",
@@ -12575,6 +12579,17 @@
   "ts": "2027-01-01T16:43:03Z",
   "h": 8,
   "due": "2027-01-01T18:30:00Z",
+  "ret": null
+ },
+ "KMNOUSDT|ema_stack_dn|1798825500000": {
+  "sym": "KMNOUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.01901,
+  "ts": "2027-01-01T18:04:45Z",
+  "h": 8,
+  "due": "2027-01-01T20:00:00Z",
   "ret": null
  }
 }
