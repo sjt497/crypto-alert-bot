@@ -11025,3 +11025,7 @@
 {"k": "BZUSDT|2027-01-01T23", "ts": "2027-01-01T23:19:25Z", "sym": "BZUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股盘后（美东 18:18），只管理已有仓位不新开，不新开仓"}
 {"k": "BCHUSDT|2027-01-01T23", "ts": "2027-01-01T23:19:25Z", "sym": "BCHUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 1.83，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "SPYUSDT|2027-01-01T23", "ts": "2027-01-01T23:19:25Z", "sym": "SPYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：24h 额 $3.98M < $5.00M（流动性不够，滑点大）"}
+{"k": "RAVEUSDT|2027-01-01T23", "ts": "2027-01-01T23:36:33Z", "sym": "RAVEUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 63, "block": "冷却期内"}
+{"k": "JELLYJELLYUSDT|2027-01-01T23", "ts": "2027-01-01T23:36:33Z", "sym": "JELLYJELLYUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 65, "block": "冷却期内"}
+{"k": "QQQUSDT|2027-01-01T23", "ts": "2027-01-01T23:36:33Z", "sym": "QQQUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股盘后（美东 18:36），只管理已有仓位不新开，不新开仓"}
+{"k": "APTUSDT|2027-01-01T23", "ts": "2027-01-01T23:36:33Z", "sym": "APTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.1（基线 2.09，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
