@@ -12410,7 +12410,9 @@
   "ts": "2027-01-01T02:56:54Z",
   "h": 8,
   "due": "2027-01-01T04:45:00Z",
-  "ret": null
+  "ret": 0.103,
+  "hit": false,
+  "px_due": 0.0975
  },
  "REDUSDT|oversold_bounce|1798770600000": {
   "sym": "REDUSDT",
@@ -12421,7 +12423,9 @@
   "ts": "2027-01-01T02:56:54Z",
   "h": 8,
   "due": "2027-01-01T04:45:00Z",
-  "ret": null
+  "ret": 0.103,
+  "hit": false,
+  "px_due": 0.0975
  },
  "REDUSDT|oversold_bounce|1798772400000": {
   "sym": "REDUSDT",
