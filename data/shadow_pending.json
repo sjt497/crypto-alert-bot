@@ -12535,5 +12535,27 @@
   "h": 8,
   "due": "2027-01-01T17:45:00Z",
   "ret": null
+ },
+ "CYPHUSDT|ema_stack_dn|1798818300000": {
+  "sym": "CYPHUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 19.4846,
+  "ts": "2027-01-01T16:07:42Z",
+  "h": 8,
+  "due": "2027-01-01T18:00:00Z",
+  "ret": null
+ },
+ "KMNOUSDT|oversold_bounce|1798818300000": {
+  "sym": "KMNOUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.0193,
+  "ts": "2027-01-01T16:09:08Z",
+  "h": 8,
+  "due": "2027-01-01T18:00:00Z",
+  "ret": null
  }
 }
