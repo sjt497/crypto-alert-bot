@@ -10681,3 +10681,4 @@
 {"k": "AVNTUSDT|2027-01-01T08", "ts": "2027-01-01T08:23:15Z", "sym": "AVNTUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 76, "block": "冷却期内"}
 {"k": "BANANAUSDT|2027-01-01T08", "ts": "2027-01-01T08:23:15Z", "sym": "BANANAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 82%（自身 30 日中位 100%，0.816× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "INITUSDT|2027-01-01T08", "ts": "2027-01-01T08:23:15Z", "sym": "INITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.9（基线 1.50，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "OPUSDT|2027-01-01T08", "ts": "2027-01-01T08:44:23Z", "sym": "OPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.8（基线 2.01，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
