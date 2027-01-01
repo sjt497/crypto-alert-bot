@@ -10703,3 +10703,20 @@
 {"k": "POPCATUSDT|2027-01-01T09", "ts": "2027-01-01T09:41:24Z", "sym": "POPCATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.5（基线 0.23，6.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "LABUSDT|2027-01-01T09", "ts": "2027-01-01T09:41:24Z", "sym": "LABUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.71，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "PUMPUSDT|2027-01-01T09", "ts": "2027-01-01T09:41:24Z", "sym": "PUMPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 9.5（基线 10.02，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "AVNTUSDT|2027-01-01T10", "ts": "2027-01-01T10:08:10Z", "sym": "AVNTUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 74, "block": "冷却期内"}
+{"k": "CYPHUSDT|2027-01-01T10", "ts": "2027-01-01T10:08:10Z", "sym": "CYPHUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 59, "block": "冷却期内"}
+{"k": "KMNOUSDT|2027-01-01T10", "ts": "2027-01-01T10:08:10Z", "sym": "KMNOUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 70, "block": "观望：观望（反抽概率只有 56%，等不到反抽；且价格已走完一段，追空容易卖在坑底，宁可"}
+{"k": "C98USDT|2027-01-01T10", "ts": "2027-01-01T10:08:10Z", "sym": "C98USDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 84%（自身 30 日中位 100%，0.835× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "RIVERUSDT|2027-01-01T10", "ts": "2027-01-01T10:08:10Z", "sym": "RIVERUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.9（基线 2.18，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "UBUSDT|2027-01-01T10", "ts": "2027-01-01T10:08:10Z", "sym": "UBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 91%（自身 30 日中位 98%，0.927× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "POPCATUSDT|2027-01-01T10", "ts": "2027-01-01T10:08:10Z", "sym": "POPCATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.5（基线 0.23，6.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "WLDUSDT|2027-01-01T10", "ts": "2027-01-01T10:08:10Z", "sym": "WLDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.4（基线 1.60，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "PUMPUSDT|2027-01-01T10", "ts": "2027-01-01T10:08:10Z", "sym": "PUMPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 9.6（基线 10.02，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ENJUSDT|2027-01-01T10", "ts": "2027-01-01T10:08:10Z", "sym": "ENJUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 86%（自身 30 日中位 99%，0.869× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "AEROUSDT|2027-01-01T10", "ts": "2027-01-01T10:08:10Z", "sym": "AEROUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.05，2.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MINAUSDT|2027-01-01T10", "ts": "2027-01-01T10:08:10Z", "sym": "MINAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 92%（自身 30 日中位 100%，0.920× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "CNPYUSDT|2027-01-01T10", "ts": "2027-01-01T10:08:10Z", "sym": "CNPYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 89%（自身 30 日中位 100%，0.895× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "PIEVERSEUSDT|2027-01-01T10", "ts": "2027-01-01T10:08:10Z", "sym": "PIEVERSEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.60，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "DGAIUSDT|2027-01-01T10", "ts": "2027-01-01T10:08:10Z", "sym": "DGAIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.17，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "TURBOUSDT|2027-01-01T10", "ts": "2027-01-01T10:08:10Z", "sym": "TURBOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 88%（自身 30 日中位 95%，0.925× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "PIUSDT|2027-01-01T10", "ts": "2027-01-01T10:08:10Z", "sym": "PIUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.74，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
