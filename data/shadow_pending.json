@@ -12308,5 +12308,16 @@
   "h": 8,
   "due": "2027-01-01T03:30:00Z",
   "ret": null
+ },
+ "KMNOUSDT|ema_stack_up|1798766100000": {
+  "sym": "KMNOUSDT",
+  "f": "ema_stack_up",
+  "dir": "多",
+  "score": 2.0,
+  "px": 0.02059,
+  "ts": "2027-01-01T01:44:43Z",
+  "h": 8,
+  "due": "2027-01-01T03:30:00Z",
+  "ret": null
  }
 }

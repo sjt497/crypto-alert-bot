@@ -10517,3 +10517,4 @@
 {"k": "PROVEUSDT|2027-01-01T01", "ts": "2027-01-01T01:30:32Z", "sym": "PROVEUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 60, "block": "观望：多空证据打平，等方向明朗"}
 {"k": "CYPHUSDT|2027-01-01T01", "ts": "2027-01-01T01:30:32Z", "sym": "CYPHUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 58, "block": "冷却期内"}
 {"k": "VIRTUALUSDT|2027-01-01T01", "ts": "2027-01-01T01:30:32Z", "sym": "VIRTUALUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.6（基线 1.72，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "OKBUSDT|2027-01-01T01", "ts": "2027-01-01T01:45:13Z", "sym": "OKBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.26，1.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
