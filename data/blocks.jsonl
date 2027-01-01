@@ -10625,3 +10625,7 @@
 {"k": "KMNOUSDT|2027-01-01T06", "ts": "2027-01-01T06:26:26Z", "sym": "KMNOUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 58, "block": "冷却期内"}
 {"k": "OKBUSDT|2027-01-01T06", "ts": "2027-01-01T06:26:26Z", "sym": "OKBUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 70, "block": "冷却期内"}
 {"k": "POPCATUSDT|2027-01-01T06", "ts": "2027-01-01T06:26:26Z", "sym": "POPCATUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 60, "block": "冷却期内"}
+{"k": "DGAIUSDT|2027-01-01T06", "ts": "2027-01-01T06:40:35Z", "sym": "DGAIUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 76, "block": "冷却期内"}
+{"k": "ACUUSDT|2027-01-01T06", "ts": "2027-01-01T06:40:35Z", "sym": "ACUUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "MAGMAUSDT|2027-01-01T06", "ts": "2027-01-01T06:40:35Z", "sym": "MAGMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 79%（自身 30 日中位 98%，0.803× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "ENAUSDT|2027-01-01T06", "ts": "2027-01-01T06:40:35Z", "sym": "ENAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.29，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
