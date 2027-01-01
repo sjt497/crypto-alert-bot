@@ -10961,3 +10961,15 @@
 {"k": "YBUSDT|2027-01-01T20", "ts": "2027-01-01T20:23:42Z", "sym": "YBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.7（基线 0.21，3.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "TRUMPUSDT|2027-01-01T20", "ts": "2027-01-01T20:23:42Z", "sym": "TRUMPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.88，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ONDOUSDT|2027-01-01T20", "ts": "2027-01-01T20:45:31Z", "sym": "ONDOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 1.71，0.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MINAUSDT|2027-01-01T21", "ts": "2027-01-01T21:06:33Z", "sym": "MINAUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 62, "block": "观望：持仓量 5m +145.4%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "KMNOUSDT|2027-01-01T21", "ts": "2027-01-01T21:06:33Z", "sym": "KMNOUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 59, "block": "观望：持仓量 5m +53.4%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "BANANAUSDT|2027-01-01T21", "ts": "2027-01-01T21:06:33Z", "sym": "BANANAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 77%（自身 30 日中位 100%，0.766× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "TURBOUSDT|2027-01-01T21", "ts": "2027-01-01T21:06:33Z", "sym": "TURBOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 85%（自身 30 日中位 95%，0.890× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "MAGMAUSDT|2027-01-01T21", "ts": "2027-01-01T21:06:33Z", "sym": "MAGMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 79%（自身 30 日中位 98%，0.801× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "TRIAUSDT|2027-01-01T21", "ts": "2027-01-01T21:06:33Z", "sym": "TRIAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 92%（自身 30 日中位 99%，0.927× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "POPCATUSDT|2027-01-01T21", "ts": "2027-01-01T21:06:33Z", "sym": "POPCATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 90%（自身 30 日中位 98%，0.924× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "TRUMPUSDT|2027-01-01T21", "ts": "2027-01-01T21:06:33Z", "sym": "TRUMPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.88，0.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BICOUSDT|2027-01-01T21", "ts": "2027-01-01T21:06:33Z", "sym": "BICOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 84%（自身 30 日中位 100%，0.839× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "BZUSDT|2027-01-01T21", "ts": "2027-01-01T21:06:33Z", "sym": "BZUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "股票筛选淘汰：美股盘后（美东 16:06），只管理已有仓位不新开，不新开仓"}
+{"k": "CLUSDT|2027-01-01T21", "ts": "2027-01-01T21:06:33Z", "sym": "CLUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 1.41，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "C98USDT|2027-01-01T21", "ts": "2027-01-01T21:06:33Z", "sym": "C98USDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 92%（自身 30 日中位 100%，0.922× < 0.95× —— 控盘相对下降，庄家在撤）"}
