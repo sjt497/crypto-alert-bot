@@ -12527,7 +12527,9 @@
   "ts": "2027-01-01T15:30:47Z",
   "h": 8,
   "due": "2027-01-01T17:30:00Z",
-  "ret": null
+  "ret": 0.022,
+  "hit": false,
+  "px_due": 0.08899
  },
  "KMNOUSDT|ema_stack_dn|1798817400000": {
   "sym": "KMNOUSDT",
@@ -12538,7 +12540,9 @@
   "ts": "2027-01-01T15:48:21Z",
   "h": 8,
   "due": "2027-01-01T17:45:00Z",
-  "ret": null
+  "ret": 0.052,
+  "hit": false,
+  "px_due": 0.01922
  },
  "CYPHUSDT|ema_stack_dn|1798818300000": {
   "sym": "CYPHUSDT",
