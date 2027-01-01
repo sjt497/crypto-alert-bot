@@ -10622,3 +10622,6 @@
 {"k": "TRUMPUSDT|2027-01-01T06", "ts": "2027-01-01T06:07:44Z", "sym": "TRUMPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.93，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "VVVUSDT|2027-01-01T06", "ts": "2027-01-01T06:07:44Z", "sym": "VVVUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.24，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "C98USDT|2027-01-01T06", "ts": "2027-01-01T06:07:44Z", "sym": "C98USDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 78%（自身 30 日中位 100%，0.781× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "KMNOUSDT|2027-01-01T06", "ts": "2027-01-01T06:26:26Z", "sym": "KMNOUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 58, "block": "冷却期内"}
+{"k": "OKBUSDT|2027-01-01T06", "ts": "2027-01-01T06:26:26Z", "sym": "OKBUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 70, "block": "冷却期内"}
+{"k": "POPCATUSDT|2027-01-01T06", "ts": "2027-01-01T06:26:26Z", "sym": "POPCATUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 60, "block": "冷却期内"}
