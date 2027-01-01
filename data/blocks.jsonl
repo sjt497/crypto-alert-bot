@@ -10752,3 +10752,7 @@
 {"k": "LITUSDT|2027-01-01T11", "ts": "2027-01-01T11:21:06Z", "sym": "LITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.13，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "JUPUSDT|2027-01-01T11", "ts": "2027-01-01T11:21:06Z", "sym": "JUPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.48，0.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "ADAUSDT|2027-01-01T11", "ts": "2027-01-01T11:36:37Z", "sym": "ADAUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 71, "block": "冷却期内"}
+{"k": "UBUSDT|2027-01-01T11", "ts": "2027-01-01T11:57:35Z", "sym": "UBUSDT", "dir": "做空", "dir_raw": "观望", "fc": null, "wr": 48, "block": "观望：持仓量 5m +33.5%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "GRASSUSDT|2027-01-01T11", "ts": "2027-01-01T11:57:35Z", "sym": "GRASSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.21，1.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "KAITOUSDT|2027-01-01T11", "ts": "2027-01-01T11:57:35Z", "sym": "KAITOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 4.9（基线 7.15，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ZENUSDT|2027-01-01T11", "ts": "2027-01-01T11:57:35Z", "sym": "ZENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
