@@ -10518,3 +10518,20 @@
 {"k": "CYPHUSDT|2027-01-01T01", "ts": "2027-01-01T01:30:32Z", "sym": "CYPHUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 58, "block": "冷却期内"}
 {"k": "VIRTUALUSDT|2027-01-01T01", "ts": "2027-01-01T01:30:32Z", "sym": "VIRTUALUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.6（基线 1.72，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "OKBUSDT|2027-01-01T01", "ts": "2027-01-01T01:45:13Z", "sym": "OKBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.5（基线 0.26，1.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "REDUSDT|2027-01-01T02", "ts": "2027-01-01T02:04:27Z", "sym": "REDUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 57, "block": "冷却期内"}
+{"k": "PROVEUSDT|2027-01-01T02", "ts": "2027-01-01T02:04:27Z", "sym": "PROVEUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 61, "block": "观望：持仓量 5m +37.0%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "MSTUUSDT|2027-01-01T02", "ts": "2027-01-01T02:04:27Z", "sym": "MSTUUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 58, "block": "观望：持仓量 5m +24.6%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "AVNTUSDT|2027-01-01T02", "ts": "2027-01-01T02:04:27Z", "sym": "AVNTUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 77, "block": "冷却期内"}
+{"k": "CYPHUSDT|2027-01-01T02", "ts": "2027-01-01T02:04:27Z", "sym": "CYPHUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 66, "block": "观望：持仓量 5m +23.6%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "XCUUSDT|2027-01-01T02", "ts": "2027-01-01T02:04:27Z", "sym": "XCUUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 67, "block": "观望：现价进（连跌 4 根、前低 6.0182 → 等不到反抽（回归概率 52%），不"}
+{"k": "RENDERUSDT|2027-01-01T02", "ts": "2027-01-01T02:04:27Z", "sym": "RENDERUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 69, "block": "冷却期内"}
+{"k": "MINIMAXUSDT|2027-01-01T02", "ts": "2027-01-01T02:04:27Z", "sym": "MINIMAXUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 56, "block": "冷却期内"}
+{"k": "MAGMAUSDT|2027-01-01T02", "ts": "2027-01-01T02:04:27Z", "sym": "MAGMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 81%（自身 30 日中位 98%，0.818× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "AXISUSDT|2027-01-01T02", "ts": "2027-01-01T02:04:27Z", "sym": "AXISUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.16，1.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ENJUSDT|2027-01-01T02", "ts": "2027-01-01T02:04:27Z", "sym": "ENJUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 89%（自身 30 日中位 99%，0.899× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "MAGICUSDT|2027-01-01T02", "ts": "2027-01-01T02:04:27Z", "sym": "MAGICUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.12，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MINAUSDT|2027-01-01T02", "ts": "2027-01-01T02:04:27Z", "sym": "MINAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 90%（自身 30 日中位 100%，0.900× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "GRASSUSDT|2027-01-01T02", "ts": "2027-01-01T02:04:27Z", "sym": "GRASSUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.21，1.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "TURBOUSDT|2027-01-01T02", "ts": "2027-01-01T02:04:27Z", "sym": "TURBOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 95%，0.915× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "TRUMPUSDT|2027-01-01T02", "ts": "2027-01-01T02:04:27Z", "sym": "TRUMPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.93，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "VIRTUALUSDT|2027-01-01T02", "ts": "2027-01-01T02:04:27Z", "sym": "VIRTUALUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.7（基线 1.72，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
