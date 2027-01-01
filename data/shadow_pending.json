@@ -12439,5 +12439,16 @@
   "ret": 0.103,
   "hit": false,
   "px_due": 0.0976
+ },
+ "ENJUSDT|ema_stack_dn|1798781400000": {
+  "sym": "ENJUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.01868,
+  "ts": "2027-01-01T05:45:13Z",
+  "h": 8,
+  "due": "2027-01-01T07:45:00Z",
+  "ret": null
  }
 }
