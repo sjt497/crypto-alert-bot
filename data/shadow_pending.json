@@ -12491,5 +12491,27 @@
   "ret": 1.156,
   "hit": true,
   "px_due": 0.02013
+ },
+ "AVNTUSDT|ema_stack_dn|1798812900000": {
+  "sym": "AVNTUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 0.042,
+  "ts": "2027-01-01T14:33:11Z",
+  "h": 8,
+  "due": "2027-01-01T16:30:00Z",
+  "ret": null
+ },
+ "CYPHUSDT|ema_stack_dn|1798812900000": {
+  "sym": "CYPHUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 19.52,
+  "ts": "2027-01-01T14:34:38Z",
+  "h": 8,
+  "due": "2027-01-01T16:30:00Z",
+  "ret": null
  }
 }
