@@ -12293,7 +12293,9 @@
   "ts": "2027-01-01T01:10:48Z",
   "h": 12,
   "due": "2027-01-01T04:00:00Z",
-  "ret": null
+  "ret": -0.389,
+  "hit": false,
+  "px_due": 0.02049
  },
  "REDUSDT|oversold_bounce|1798764300000": {
   "sym": "REDUSDT",
@@ -12343,7 +12345,9 @@
   "ts": "2027-01-01T02:02:33Z",
   "h": 8,
   "due": "2027-01-01T04:00:00Z",
-  "ret": null
+  "ret": 1.975,
+  "hit": false,
+  "px_due": 0.0981
  },
  "MSTUUSDT|oversold_bounce|1798767900000": {
   "sym": "MSTUUSDT",
@@ -12354,7 +12358,9 @@
   "ts": "2027-01-01T02:02:45Z",
   "h": 8,
   "due": "2027-01-01T04:00:00Z",
-  "ret": null
+  "ret": 0.208,
+  "hit": true,
+  "px_due": 5.287
  },
  "REDUSDT|oversold_bounce|1798768800000": {
   "sym": "REDUSDT",
@@ -12365,7 +12371,9 @@
   "ts": "2027-01-01T02:21:45Z",
   "h": 8,
   "due": "2027-01-01T04:15:00Z",
-  "ret": null
+  "ret": 1.346,
+  "hit": true,
+  "px_due": 0.0979
  },
  "POPCATUSDT|oversold_bounce|1798768800000": {
   "sym": "POPCATUSDT",
@@ -12376,7 +12384,9 @@
   "ts": "2027-01-01T02:23:08Z",
   "h": 8,
   "due": "2027-01-01T04:15:00Z",
-  "ret": null
+  "ret": 0.584,
+  "hit": true,
+  "px_due": 0.02583
  },
  "KMNOUSDT|ema_stack_up|1798769700000": {
   "sym": "KMNOUSDT",
