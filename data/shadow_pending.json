@@ -12297,5 +12297,16 @@
   "h": 8,
   "due": "2027-01-01T03:00:00Z",
   "ret": null
+ },
+ "CYPHUSDT|ema_stack_dn|1798766100000": {
+  "sym": "CYPHUSDT",
+  "f": "ema_stack_dn",
+  "dir": "空",
+  "score": -2.0,
+  "px": 19.373,
+  "ts": "2027-01-01T01:30:30Z",
+  "h": 8,
+  "due": "2027-01-01T03:30:00Z",
+  "ret": null
  }
 }
