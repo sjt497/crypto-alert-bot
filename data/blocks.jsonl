@@ -10651,3 +10651,10 @@
 {"k": "ENJUSDT|2027-01-01T07", "ts": "2027-01-01T07:02:40Z", "sym": "ENJUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 92%（自身 30 日中位 99%，0.934× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "ZAMAUSDT|2027-01-01T07", "ts": "2027-01-01T07:02:40Z", "sym": "ZAMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.09，2.3×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "TRUMPUSDT|2027-01-01T07", "ts": "2027-01-01T07:02:40Z", "sym": "TRUMPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.93，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "AVNTUSDT|2027-01-01T07", "ts": "2027-01-01T07:21:31Z", "sym": "AVNTUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 82, "block": "冷却期内"}
+{"k": "PROVEUSDT|2027-01-01T07", "ts": "2027-01-01T07:21:31Z", "sym": "PROVEUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 61, "block": "观望：费率 -0.421% 空头极度拥挤，做空易被轧空"}
+{"k": "ALGOUSDT|2027-01-01T07", "ts": "2027-01-01T07:21:31Z", "sym": "ALGOUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 51, "block": "排队：本轮已满 3 个"}
+{"k": "MAGMAUSDT|2027-01-01T07", "ts": "2027-01-01T07:21:31Z", "sym": "MAGMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 79%（自身 30 日中位 98%，0.801× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "C98USDT|2027-01-01T07", "ts": "2027-01-01T07:21:31Z", "sym": "C98USDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 85%（自身 30 日中位 100%，0.846× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "TRUSTUSDT|2027-01-01T07", "ts": "2027-01-01T07:21:31Z", "sym": "TRUSTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.38，1.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MAGICUSDT|2027-01-01T07", "ts": "2027-01-01T07:21:31Z", "sym": "MAGICUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.1（基线 0.12，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
