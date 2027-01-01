@@ -12397,7 +12397,9 @@
   "ts": "2027-01-01T02:36:15Z",
   "h": 8,
   "due": "2027-01-01T04:30:00Z",
-  "ret": null
+  "ret": -0.63,
+  "hit": false,
+  "px_due": 0.02049
  },
  "REDUSDT|ema_stack_dn|1798770600000": {
   "sym": "REDUSDT",
