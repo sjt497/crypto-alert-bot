@@ -10535,3 +10535,8 @@
 {"k": "TURBOUSDT|2027-01-01T02", "ts": "2027-01-01T02:04:27Z", "sym": "TURBOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 87%（自身 30 日中位 95%，0.915× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "TRUMPUSDT|2027-01-01T02", "ts": "2027-01-01T02:04:27Z", "sym": "TRUMPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 0.93，0.9×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "VIRTUALUSDT|2027-01-01T02", "ts": "2027-01-01T02:04:27Z", "sym": "VIRTUALUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.7（基线 1.72，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "POPCATUSDT|2027-01-01T02", "ts": "2027-01-01T02:23:40Z", "sym": "POPCATUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 64, "block": "观望：多空证据打平，等方向明朗"}
+{"k": "TRUSTUSDT|2027-01-01T02", "ts": "2027-01-01T02:23:40Z", "sym": "TRUSTUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.6（基线 0.38，1.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BANANAUSDT|2027-01-01T02", "ts": "2027-01-01T02:23:40Z", "sym": "BANANAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 71%（自身 30 日中位 100%，0.710× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "RAVEUSDT|2027-01-01T02", "ts": "2027-01-01T02:23:40Z", "sym": "RAVEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.39，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "MONUSDT|2027-01-01T02", "ts": "2027-01-01T02:23:40Z", "sym": "MONUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.1（基线 1.07，1.0×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}

@@ -12241,7 +12241,9 @@
   "ts": "2027-01-01T00:25:59Z",
   "h": 8,
   "due": "2027-01-01T02:15:00Z",
-  "ret": null
+  "ret": 1.436,
+  "hit": false,
+  "px_due": 0.10528
  },
  "XCUUSDT|ema_stack_up|1798762500000": {
   "sym": "XCUUSDT",
@@ -12340,6 +12342,28 @@
   "ts": "2027-01-01T02:02:45Z",
   "h": 8,
   "due": "2027-01-01T04:00:00Z",
+  "ret": null
+ },
+ "REDUSDT|oversold_bounce|1798768800000": {
+  "sym": "REDUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.0966,
+  "ts": "2027-01-01T02:21:45Z",
+  "h": 8,
+  "due": "2027-01-01T04:15:00Z",
+  "ret": null
+ },
+ "POPCATUSDT|oversold_bounce|1798768800000": {
+  "sym": "POPCATUSDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.02568,
+  "ts": "2027-01-01T02:23:08Z",
+  "h": 8,
+  "due": "2027-01-01T04:15:00Z",
   "ret": null
  }
 }
