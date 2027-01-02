@@ -12680,5 +12680,16 @@
   "h": 8,
   "due": "2027-01-02T06:00:00Z",
   "ret": null
+ },
+ "API3USDT|oversold_bounce|1798864200000": {
+  "sym": "API3USDT",
+  "f": "oversold_bounce",
+  "dir": "多",
+  "score": 1.0,
+  "px": 0.1311,
+  "ts": "2027-01-02T04:49:20Z",
+  "h": 8,
+  "due": "2027-01-02T06:45:00Z",
+  "ret": null
  }
 }
