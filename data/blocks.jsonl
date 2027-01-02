@@ -11099,3 +11099,5 @@
 {"k": "BANANAUSDT|2027-01-02T03", "ts": "2027-01-02T03:06:02Z", "sym": "BANANAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 89%（自身 30 日中位 100%，0.888× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "POPCATUSDT|2027-01-02T03", "ts": "2027-01-02T03:06:02Z", "sym": "POPCATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 90%（自身 30 日中位 98%，0.916× < 0.95× —— 控盘相对下降，庄家在撤）"}
 {"k": "ENJUSDT|2027-01-02T03", "ts": "2027-01-02T03:06:02Z", "sym": "ENJUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 93%（自身 30 日中位 99%，0.943× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "ZECUSDT|2027-01-02T03", "ts": "2027-01-02T03:19:24Z", "sym": "ZECUSDT", "dir": "做多", "dir_raw": "做多", "fc": null, "wr": 42, "block": "冷却期内"}
+{"k": "TURBOUSDT|2027-01-02T03", "ts": "2027-01-02T03:19:24Z", "sym": "TURBOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 89%（自身 30 日中位 95%，0.935× < 0.95× —— 控盘相对下降，庄家在撤）"}
