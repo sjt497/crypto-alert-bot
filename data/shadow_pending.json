@@ -12670,7 +12670,9 @@
   "ts": "2027-01-02T03:54:42Z",
   "h": 8,
   "due": "2027-01-02T05:45:00Z",
-  "ret": null
+  "ret": 0.613,
+  "hit": false,
+  "px_due": 0.1313
  },
  "API3USDT|oversold_bounce|1798861500000": {
   "sym": "API3USDT",
@@ -12681,7 +12683,9 @@
   "ts": "2027-01-02T04:13:45Z",
   "h": 8,
   "due": "2027-01-02T06:00:00Z",
-  "ret": null
+  "ret": 0.076,
+  "hit": false,
+  "px_due": 0.1312
  },
  "API3USDT|oversold_bounce|1798864200000": {
   "sym": "API3USDT",
@@ -12692,7 +12696,9 @@
   "ts": "2027-01-02T04:49:20Z",
   "h": 8,
   "due": "2027-01-02T06:45:00Z",
-  "ret": null
+  "ret": 0.381,
+  "hit": true,
+  "px_due": 0.1316
  },
  "API3USDT|oversold_bounce|1798865100000": {
   "sym": "API3USDT",
@@ -12703,7 +12709,9 @@
   "ts": "2027-01-02T05:07:04Z",
   "h": 8,
   "due": "2027-01-02T07:00:00Z",
-  "ret": null
+  "ret": -0.303,
+  "hit": false,
+  "px_due": 0.1314
  },
  "API3USDT|ema_stack_dn|1798866000000": {
   "sym": "API3USDT",
