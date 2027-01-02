@@ -11235,3 +11235,21 @@
 {"k": "CNPYUSDT|2027-01-02T10", "ts": "2027-01-02T10:17:24Z", "sym": "CNPYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 4.9（基线 1.51，3.2×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
 {"k": "YBUSDT|2027-01-02T10", "ts": "2027-01-02T10:17:24Z", "sym": "YBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 8% < 绝对地板 50%（做市商盘，不是庄盘）"}
 {"k": "PEOPLEUSDT|2027-01-02T10", "ts": "2027-01-02T10:17:24Z", "sym": "PEOPLEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.3（基线 0.21，1.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "YBUSDT|2027-01-02T11", "ts": "2027-01-02T11:00:14Z", "sym": "YBUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 62, "block": "排队：本轮已满 3 个"}
+{"k": "TURBOUSDT|2027-01-02T11", "ts": "2027-01-02T11:00:14Z", "sym": "TURBOUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 65, "block": "观望：持仓量 5m +8.5%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "ATHUSDT|2027-01-02T11", "ts": "2027-01-02T11:00:14Z", "sym": "ATHUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 62, "block": "观望：持仓量 5m +16.2%（Gate）但现货没放量，疑似空头挤压/诱多"}
+{"k": "AVNTUSDT|2027-01-02T11", "ts": "2027-01-02T11:00:14Z", "sym": "AVNTUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 60, "block": "排队：本轮已满 3 个"}
+{"k": "USUSDT|2027-01-02T11", "ts": "2027-01-02T11:00:14Z", "sym": "USUSDT", "dir": "做空", "dir_raw": "做空", "fc": null, "wr": 44, "block": "胜率 44% < 该币门槛 55%"}
+{"k": "LAYERUSDT|2027-01-02T11", "ts": "2027-01-02T11:00:14Z", "sym": "LAYERUSDT", "dir": "做多", "dir_raw": "观望", "fc": null, "wr": 71, "block": "观望：多空证据打平，等方向明朗"}
+{"k": "MAGMAUSDT|2027-01-02T11", "ts": "2027-01-02T11:00:14Z", "sym": "MAGMAUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 79%（自身 30 日中位 98%，0.805× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "CNPYUSDT|2027-01-02T11", "ts": "2027-01-02T11:00:14Z", "sym": "CNPYUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 5.1（基线 1.51，3.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BEATUSDT|2027-01-02T11", "ts": "2027-01-02T11:00:14Z", "sym": "BEATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.8（基线 1.03，0.7×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "BICOUSDT|2027-01-02T11", "ts": "2027-01-02T11:00:14Z", "sym": "BICOUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 92%（自身 30 日中位 100%，0.924× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "PIEVERSEUSDT|2027-01-02T11", "ts": "2027-01-02T11:00:14Z", "sym": "PIEVERSEUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.4（基线 0.60，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "STRKUSDT|2027-01-02T11", "ts": "2027-01-02T11:00:14Z", "sym": "STRKUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 2.0（基线 2.40，0.8×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "LITUSDT|2027-01-02T11", "ts": "2027-01-02T11:00:14Z", "sym": "LITUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 0.2（基线 0.13，1.4×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "POPCATUSDT|2027-01-02T11", "ts": "2027-01-02T11:00:14Z", "sym": "POPCATUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：控盘 90%（自身 30 日中位 98%，0.919× < 0.95× —— 控盘相对下降，庄家在撤）"}
+{"k": "PUMPUSDT|2027-01-02T11", "ts": "2027-01-02T11:00:14Z", "sym": "PUMPUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 15.3（基线 10.02，1.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "UBUSDT|2027-01-02T11", "ts": "2027-01-02T11:00:14Z", "sym": "UBUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 3.8（基线 1.50，2.5×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
+{"k": "ZENUSDT|2027-01-02T11", "ts": "2027-01-02T11:00:14Z", "sym": "ZENUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：OI 数据缺失（拿不到持仓量，无法判断对倒强度）"}
+{"k": "WLDUSDT|2027-01-02T11", "ts": "2027-01-02T11:00:14Z", "sym": "WLDUSDT", "dir": null, "dir_raw": null, "fc": null, "wr": null, "block": "妖币筛选淘汰：Vol/OI 1.0（基线 1.60，0.6×） —— 对倒不够凶（要≥基线 5.0 倍且 Vol/OI≥1.5）"}
